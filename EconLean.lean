@@ -490,6 +490,9 @@ public import EconLean.Audit.Statements.MacroBatch32
 public import EconLean.Macro.NK.TaylorPerils
 public import EconLean.Macro.Monetary.KrugmanTrap
 public import EconLean.Audit.Statements.MacroBatch33
+public import EconLean.Macro.Growth.Uzawa
+public import EconLean.Macro.Growth.SemiEndogenous
+public import EconLean.Audit.Statements.MacroBatch34
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
