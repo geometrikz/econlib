@@ -231,7 +231,7 @@ open scoped MatrixOrder Matrix.Norms.L2Operator
 
 /-- The **noncentral χ² distribution** with mean vector `μ`: the law of `∑ᵢ (Zᵢ + μᵢ)²` for
 independent standard normals `Zᵢ`, `i ∈ ι`. (Classically it depends on `μ` only through `|ι|` and
-the noncentrality `‖μ‖²`; that invariance is not formalized here.) -/
+the noncentrality `‖μ‖²`; see `ncChiSq_reindex` and `ncChiSq_eq_of_dotProduct_eq`.) -/
 noncomputable def ncChiSq {ι : Type*} [Fintype ι] (μ : ι → ℝ) : Measure ℝ :=
   (Measure.pi fun _ : ι => gaussianReal 0 1).map (fun z => ∑ i, (z i + μ i) ^ 2)
 

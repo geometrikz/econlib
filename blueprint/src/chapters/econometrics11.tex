@@ -1,4 +1,4 @@
-% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean
+% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean
 \chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
 \label{chap:econometrics11}
 
@@ -390,4 +390,64 @@ $\mathrm{Var}(s^2) = 1$ and $P(\mathrm{SSR}/6\le 1\le\mathrm{SSR}) = P(1\le\chi^
 \begin{proof}
 \leanok
 Direct instantiation.
+\end{proof}
+
+\section{The noncentral \texorpdfstring{$\chi^2$}{chi-squared}: dependence on the noncentrality only, and variance}
+\label{sec:noncentral-chi-squared-variance}
+
+Convention: $\chi^2(\mu)$ is the law of $\sum_{i\in\iota}(Z_i + \mu_i)^2$ with independent standard normals, with
+noncentrality $\lambda = \|\mu\|^2$.
+
+\begin{theorem}[$\chi^2(\mu)$ depends only on $\|\mu\|^2$]
+\label{thm:nc-chi-squared-invariance}
+\lean{Econ.Asymptotics.ncChiSq_eq_map_stdGaussian, Econ.Asymptotics.ncChiSq_eq_of_dotProduct_eq, Econ.Asymptotics.ncChiSq_reindex}
+\leanok
+\uses{def:nc-chi-squared}
+If $\mu,\nu\in\mathbb R^\iota$ have $\mu^\top\mu = \nu^\top\nu$ then $\chi^2(\mu) = \chi^2(\nu)$. Hence the noncentral
+$\chi^2$ is determined by the number of degrees of freedom $|\iota|$ and $\lambda$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\chi^2(\mu)$ is the law of $\|W + \mu\|^2$ for $W$ standard Gaussian on Euclidean space $\mathbb R^\iota$. Let $R$ be the
+reflection in the hyperplane orthogonal to $\mu - \nu$; it is a linear isometry with $R\mu = \nu$ (as $\|\mu\| = \|\nu\|$)
+and $RW$ is again standard Gaussian. So $\|RW + \nu\|^2 = \|R(W + \mu)\|^2 = \|W + \mu\|^2$ has law $\chi^2(\mu)$ and also law
+$\chi^2(\nu)$.
+\end{proof}
+
+\begin{lemma}[Moments of a shifted normal]
+\label{lem:shifted-normal-moments}
+\lean{Econ.Asymptotics.integrable_pow_gaussianReal, Econ.Asymptotics.integral_pow_three_gaussianReal, Econ.Asymptotics.integral_add_pow_four_gaussianReal, Econ.Asymptotics.memLp_add_sq_gaussianReal, Econ.Asymptotics.variance_add_sq_gaussianReal}
+\leanok
+\uses{lem:gaussian-fourth-moment, thm:nc-chi-squared-mean}
+For $Z\sim N(0,1)$ and $a\in\mathbb R$: all moments are finite, $E[Z^3] = 0$, $E[(Z+a)^4] = 3 + 6a^2 + a^4$, and
+$\mathrm{Var}((Z+a)^2) = 2 + 4a^2$.
+\end{lemma}
+\begin{proof}
+\leanok
+$E[Z^3] = 0$ because $-Z\sim Z$. Expanding $(Z+a)^4$ and using $E[Z] = E[Z^3] = 0$, $E[Z^2] = 1$, $E[Z^4] = 3$ gives the
+fourth moment; then $\mathrm{Var}((Z+a)^2) = 3 + 6a^2 + a^4 - (1 + a^2)^2 = 2 + 4a^2$.
+\end{proof}
+
+\begin{theorem}[Variance of the noncentral $\chi^2$]
+\label{thm:nc-chi-squared-variance}
+\lean{Econ.Asymptotics.variance_ncChiSq}
+\leanok
+\uses{def:nc-chi-squared, lem:shifted-normal-moments}
+$\mathrm{Var}(\chi^2(\mu)) = 2|\iota| + 4\|\mu\|^2 = 2(q + 2\lambda)$ with $q = |\iota|$.
+\end{theorem}
+\begin{proof}
+\leanok
+The summands $(Z_i + \mu_i)^2$ are independent, so their variances $2 + 4\mu_i^2$ add.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:nc-chi-squared-witness}
+\lean{Econ.Asymptotics.ncChiSq_witness}
+\leanok
+\uses{thm:nc-chi-squared-invariance, thm:nc-chi-squared-variance}
+$\chi^2((3,4)) = \chi^2((5,0))$, and its variance is $2\cdot 2 + 4\cdot 25 = 104$.
+\end{theorem}
+\begin{proof}
+\leanok
+Both mean vectors have squared norm $25$.
 \end{proof}

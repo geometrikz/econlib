@@ -338,7 +338,7 @@ design. New foundation items, added to PLAN.md §2: **F25** uniform LLN
 | C1.1 | OLS as projection | normal equations, idempotent projections, FWL | Hayashi 1; Davidson–MacKinnon | Mathlib linear algebra | E | ME1 | ✅ |
 | C1.2 | Gauss–Markov | BLUE | Hayashi 1.3 | Mathlib | E–M | ME1 | ✅ (fixed design) |
 | C1.3 | Omitted-variable bias | OVB formula | Angrist–Pischke 3 | C1.1 | E | ME1 | ✅ |
-| C1.4 | Normal linear model | exact t/F distributions | Hayashi 1.4 | Mathlib Gaussian; χ² (Asymptotics/ChiSquared) | M | ME1 | ✅ (NormalLinear: SSR/σ² ∼ χ²(n−k), β̂ ⫫ SSR, exact t(n−k) and F(q, n−k), one-sample witness; β̂ − β ∼ N(0, σ²(XᵀX)⁻¹), E[s²] = σ², F = t², t(m)² ∼ F(1,m); restricted least squares (feasible, minimising) and SSR form of F with F(q, n−k) law; exact t-interval coverage P(|t(n−k)| ≤ a); densities/quantiles open) |
+| C1.4 | Normal linear model | exact t/F distributions | Hayashi 1.4 | Mathlib Gaussian; χ² (Asymptotics/ChiSquared) | M | ME1 | ✅ (NormalLinear: SSR/σ² ∼ χ²(n−k), β̂ ⫫ SSR, exact t(n−k) and F(q, n−k), one-sample witness; β̂ − β ∼ N(0, σ²(XᵀX)⁻¹), E[s²] = σ², F = t², t(m)² ∼ F(1,m); restricted least squares (feasible, minimising) and SSR form of F with F(q, n−k) law; exact t-interval coverage P(|t(n−k)| ≤ a); Var(χ²(r)) = 2r, Var(s²) = 2σ⁴/(n−k), exact χ² interval for σ², t symmetric; densities/quantiles open) |
 | C1.5 | GLS / Aitken | GLS is BLUE | Aitken 1935 | C1.2 | E–M | ME1 | ✅ (Aitken BLUE, GLS covariance, whitening = OLS) |
 
 ### C2. Asymptotics and extremum estimators
