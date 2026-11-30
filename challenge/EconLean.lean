@@ -81,6 +81,7 @@ public import EconLean.GE.ExistenceAggregateDisposal
 public import EconLean.Foundations.Measure.Sierpinski
 public import EconLean.Foundations.Measure.Lyapunov
 public import EconLean.Foundations.Measure.LyapunovIntegral
+public import EconLean.Foundations.Measure.Barycenter
 public import EconLean.Foundations.ConvexifiedCorrespondence
 public import EconLean.Foundations.MonotoneCS
 public import EconLean.Foundations.MonotoneCSJoint
@@ -91,6 +92,9 @@ public import EconLean.GE.AumannExistence
 public import EconLean.GE.ApproximateEquilibrium
 public import EconLean.GE.DistributionalExistence
 public import EconLean.GE.DistributionalRealization
+public import EconLean.GE.AggregateEndowment
+public import EconLean.GE.AggregateRealization
+public import EconLean.GE.AumannGivenTypes
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost
@@ -152,6 +156,10 @@ public import EconLean.Econometrics.Asymptotics.TestPower
 public import EconLean.Econometrics.Asymptotics.OneSidedT
 public import EconLean.Econometrics.Asymptotics.LocalPower
 public import EconLean.Econometrics.NormalLinear
+public import EconLean.Econometrics.NormalLinearMoments
+public import EconLean.Econometrics.RestrictedLS
+public import EconLean.Econometrics.NormalLinearCI
+public import EconLean.Econometrics.NormalLinearVariance
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure
@@ -175,6 +183,10 @@ public import EconLean.Macro.Firms.Hopenhayn
 public import EconLean.Bridges.Representative.Constantinides
 public import EconLean.Bridges.Representative.Werning
 public import EconLean.Macro.MFG.LasryLions
+public import EconLean.Macro.DP.MonotoneConvergence
+public import EconLean.Macro.HA.StationaryConvergence
+public import EconLean.Macro.DP.CompetitiveGrowth
+public import EconLean.Macro.DP.RecursiveCompetitive
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
 public import EconLean.Bridges.Aggregation.SMD
@@ -185,10 +197,15 @@ public import EconLean.Games.Potential
 public import EconLean.Games.Supermodular
 public import EconLean.Games.SupermodularCS
 public import EconLean.Games.OrdinalSupermodular
+public import EconLean.Games.SupermodularISD
+public import EconLean.Games.SupermodularRationalizable
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
 public import EconLean.Games.Correlated
 public import EconLean.Games.Rationalizability
+public import EconLean.Games.Pearce
+public import EconLean.Games.RationalizableTwoPlayer
+public import EconLean.Games.RationalizableThreePlayer
 public import EconLean.Games.Bayesian
 public import EconLean.Games.Extensive
 public import EconLean.Games.Repeated
@@ -314,6 +331,14 @@ public import EconLean.Macro.Credit.KMPersistence
 public import EconLean.Macro.Information.AngeletosLian
 public import EconLean.Macro.NK.ForwardGuidance
 public import EconLean.Macro.NK.THANKRisk
+public import EconLean.Macro.Labor.ShimerPuzzle
+public import EconLean.Macro.Monetary.BaumolTobin
+public import EconLean.Macro.Investment.TobinQ
+public import EconLean.Macro.Monetary.UnpleasantArithmetic
+public import EconLean.Macro.Monetary.Cagan
+public import EconLean.Macro.Labor.EndogenousSeparation
+public import EconLean.Macro.Monetary.Rogoff
+public import EconLean.Macro.Monetary.Poole
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
@@ -364,5 +389,9 @@ public import EconLean.Behavioral.LevelKForwardGuidance
 public import EconLean.Behavioral.DeGroot
 public import EconLean.Networks.JacksonWolinsky
 public import EconLean.Information.PersuasionMessages
+public import EconLean.Behavioral.ShroudedEducation
+public import EconLean.Behavioral.RabinCalibration
+public import EconLean.Behavioral.CPERiskAttitudes
+public import EconLean.Networks.EisenbergNoe
 
 @[expose] public section

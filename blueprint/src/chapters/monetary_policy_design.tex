@@ -1,0 +1,60 @@
+% Lean: EconLean/Macro/Monetary/Rogoff.lean, EconLean/Macro/Monetary/Poole.lean
+\chapter{Monetary Policy Design under Shocks}
+\label{chap:monetary_policy_design}
+
+Sources: Rogoff (1985); Poole (1970); Walsh, \emph{Monetary Theory and Policy}, \S7.3 and \S11.2; Romer, ch.~12.
+
+\section{The conservative central banker}
+
+\begin{definition}[Rogoff economy]
+\label{def:rogoff_econ}
+\lean{Econ.Rogoff.ShockDist, Econ.Rogoff.bankerLoss, Econ.Rogoff.policy, Econ.Rogoff.L, Econ.Rogoff.g}
+\leanok
+Supply shocks \(e\) with weights \(w\), mean zero, variance \(\sigma^2>0\). The banker with weight \(\lambda_b\ge0\) minimizes \(\pi^2+\lambda_b(\pi-\pi^e+e-k)^2\) taking \(\pi^e\) as given.
+\end{definition}
+
+\begin{theorem}[Discretionary equilibrium]
+\label{thm:rogoff_eq}
+\lean{Econ.Rogoff.banker_best_response, Econ.Rogoff.banker_best_response_unique, Econ.Rogoff.re_expectations, Econ.Rogoff.policy_eq, Econ.Rogoff.expected_loss_eq}
+\leanok
+\uses{def:rogoff_econ}
+The unique best response is \(\pi(e)=\lambda_b(\pi^e+k-e)/(1+\lambda_b)\); rational expectations force \(\pi^e=\lambda_bk\); society's expected loss is
+\(L(\lambda_b)=\lambda_b^2k^2+\lambda k^2+\sigma^2(\lambda_b^2+\lambda)/(1+\lambda_b)^2\).
+\end{theorem}
+\begin{proof}
+\leanok
+The loss minus its value at the candidate equals \((1+\lambda_b)(\pi-\pi^*)^2\). Taking expectations of the policy and using \(\sum w=1\), \(\sum we=0\) gives \(\pi^e=\lambda_b(\pi^e+k)/(1+\lambda_b)\). Substitute the policy into the social loss and use the moment conditions.
+\end{proof}
+
+\begin{theorem}[Optimal conservatism]
+\label{thm:rogoff_opt}
+\lean{Econ.Rogoff.hasDerivAt_L, Econ.Rogoff.deriv_L_eq, Econ.Rogoff.g_strictMonoOn, Econ.Rogoff.continuous_g, Econ.Rogoff.exists_optimal}
+\leanok
+\uses{thm:rogoff_eq}
+If \(\lambda>0\), \(k\ne0\), \(\sigma^2>0\), there is \(\lambda_b^*\) with \(0<\lambda_b^*<\lambda\) that strictly minimizes \(L\) on \([0,\infty)\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(L'(x)=2g(x)/(1+x)^3\) with \(g(x)=xk^2(1+x)^3-\sigma^2(\lambda-x)\). \(g\) is continuous, strictly increasing on \([0,\infty)\), \(g(0)=-\sigma^2\lambda<0\) and \(g(\lambda)=\lambda k^2(1+\lambda)^3>0\); by the intermediate value theorem it has a unique root \(x^*\in(0,\lambda)\). So \(L\) strictly decreases on \([0,x^*]\) and strictly increases on \([x^*,\infty)\).
+\end{proof}
+
+\section{Instrument choice}
+
+\begin{definition}[Poole IS--LM]
+\label{def:poole}
+\lean{Econ.Poole.ShockDist, Econ.Poole.IS, Econ.Poole.LM}
+\leanok
+\(y=-ai+u\), \(m=y-ci+v\), \(a,c>0\); uncorrelated mean-zero shocks with variances \(\sigma_u^2,\sigma_v^2\).
+\end{definition}
+
+\begin{theorem}[Poole's criterion]
+\label{thm:poole}
+\lean{Econ.Poole.interest_target, Econ.Poole.money_target, Econ.Poole.loss_interest, Econ.Poole.loss_money, Econ.Poole.money_better_iff, Econ.Poole.su_nonneg, Econ.Poole.sv_nonneg, Econ.Poole.interest_better_of_lm, Econ.Poole.money_better_of_is}
+\leanok
+\uses{def:poole}
+An interest-rate target gives \(E y^2=\sigma_u^2\); a money target gives \((c^2\sigma_u^2+a^2\sigma_v^2)/(a+c)^2\). Money targeting is better iff \(a\sigma_v^2<(a+2c)\sigma_u^2\).
+\end{theorem}
+\begin{proof}
+\leanok
+With \(i=0\), \(y=u\). With \(m=0\), solve the two linear equations: \(y=(cu-av)/(a+c)\). Expand the square and use the moment conditions. Multiply the comparison by \((a+c)^2>0\) and simplify.
+\end{proof}

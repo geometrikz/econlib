@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -249,6 +249,25 @@ Monotonicity term by term, using $F_p(k)=1-G_p(k+1)$. The EU identity splits the
 telescopes the loss part. The fair coin's CPT value is $w^+(\tfrac12)v_2+w^-(\tfrac12)v_0<0$.
 \end{proof}
 
+\section{Calibration of expected utility}
+
+\begin{theorem}[Rabin: calibration theorem]
+\label{thm:beh-rabin-calibration}
+\lean{Econ.RabinCalibration.Rejects, Econ.RabinCalibration.three_point, Econ.RabinCalibration.incr_anti, Econ.RabinCalibration.calibration, Econ.RabinCalibration.calibration_100_110, Econ.RabinCalibration.cara_concave, Econ.RabinCalibration.cara_monotone, Econ.RabinCalibration.cara_rejects, Econ.RabinCalibration.cara100_concave, Econ.RabinCalibration.cara100_monotone, Econ.RabinCalibration.cara100_rejects, Econ.RabinCalibration.cara100_calibrates}
+\leanok
+Let $u:\mathbb R\to\mathbb R$ be increasing and concave, and $0<\ell<g$. If an expected-utility maximizer with utility $u$
+(weakly) rejects the 50-50 bet ``lose $\ell$, gain $g$'' at every wealth level, then at every wealth level she rejects
+``lose $L$, gain $G$'' for every $G$ whenever $L\ge 2g\ell/(g-\ell)+\ell$. For instance, rejecting ``lose 100, gain 110''
+everywhere implies rejecting ``lose 2300, gain any amount''. The hypotheses hold for CARA utility $-e^{-x/100}$. The
+constant is cruder than Rabin's Table I; his bounded-wealth-range version is not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $h=\ell+g$ and $A_k=u(w+kh+\ell)-u(w+kh)$. Rejection at $w+kh+\ell$ and the three-point concavity inequality give
+$gA_{k+1}\le\ell A_k$ and $u(w+(k+1)h)-u(w+kh)\le2A_k$; by induction $(g-\ell)(u(w+nh)-u(w))\le2g(A_0-A_n)\le2gA_0$.
+Concavity also gives $u(w)-u(w-m\ell)\ge mA_0$. Take $n$ with $G\le nh$ and $m=\lceil 2g/(g-\ell)\rceil$.
+\end{proof}
+
 \section{Reference-dependent preferences}
 \label{sec:beh-kr}
 
@@ -292,6 +311,24 @@ and selling iff $p\ge v(1+\eta)/(1+\eta\lambda)$.
 \begin{proof}
 \leanok
 Compute the two utilities in each comparison and solve the linear inequality in $p$.
+\end{proof}
+
+\begin{theorem}[K\H{o}szegi--Rabin 2007: risk attitudes under CPE]
+\label{thm:beh-kr-cpe-risk}
+\lean{Econ.ReferenceDependence.money, Econ.ReferenceDependence.binBundle, Econ.ReferenceDependence.lot, Econ.ReferenceDependence.cpeV, Econ.ReferenceDependence.cpe_value, Econ.ReferenceDependence.cpe_sure, Econ.ReferenceDependence.cpe_rejects_scaled, Econ.ReferenceDependence.cpe_accepts_of_eta_zero, Econ.ReferenceDependence.cpe_fosd_violation, Econ.ReferenceDependence.cpe_fosd_iff, Econ.ReferenceDependence.example_violation}
+\leanok
+With money valued linearly and gain--loss slopes $\eta$ (gains) and $\eta\lambda$ (losses), the CPE value of a binary
+lottery paying $H$ with probability $p$ and $L\le H$ otherwise is $L+p(H-L)-\eta(\lambda-1)p(1-p)(H-L)$.
+(i) First-order risk aversion: if $g-\ell<\eta(\lambda-1)(g+\ell)/2$, the sure $w$ beats the 50-50 bet $w-\varepsilon\ell$ /
+$w+\varepsilon g$ at every scale $\varepsilon>0$; with $\eta=0$ every bet with $g>\ell$ is accepted.
+(ii) With $\eta\ge0$, $\lambda\ge1$ and $L<H$, CPE values of binary lotteries increase with the probability of $H$ iff
+$\eta(\lambda-1)\le1$; if $\eta(\lambda-1)>1$ the sure $L$ beats any lottery giving $H$ with probability
+$0<p<1-1/(\eta(\lambda-1))$, violating first-order stochastic dominance. Only binary lotteries are covered.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand $U(F\mid F)=\sum_{i,j}F_iF_j\,[x_i+\mu(x_i-x_j)]$: the cross terms contribute $p(1-p)[\eta(H-L)-\eta\lambda(H-L)]$.
+Then $V(p')-V(p)=(p'-p)(H-L)\bigl(1-\eta(\lambda-1)(1-p-p')\bigr)$.
 \end{proof}
 
 \section{Temptation}
@@ -819,6 +856,23 @@ $\alpha(\hat v-\hat c)<e-\hat c$, unshrouding is profitable.
 \leanok
 An educated consumer pays $p+\min(\hat p,e)\le p^*+e$; the firm earns $p-c$ plus $\hat p-\hat c$ if $\hat p\le e$, at most
 $e-\hat c-\alpha(\hat v-\hat c)$ or $p^*-c$.
+\end{proof}
+
+\begin{theorem}[Gabaix--Laibson: curse of debiasing for any education rate]
+\label{thm:beh-gl-education}
+\lean{Econ.Shrouding.Market.profitEducate, Econ.Shrouding.Market.profitEducate_one, Econ.Shrouding.Market.profitEducate_zero, Econ.Shrouding.Market.profitEducate_nonpos, Econ.Shrouding.Market.profitEducate_pos, Econ.Shrouding.Market.shrouded_equilibrium_iff, Econ.Shrouding.Market.example_market, Econ.Shrouding.Market.example_shrouded, Econ.Shrouding.Market.example_unshrouded}
+\leanok
+\uses{thm:beh-gl}
+Suppose unshrouding educates only a share $\lambda\in[0,1]$ of the myopes. With $\alpha\in[0,1]$ and $\hat c\le e\le\hat v$,
+the shrouded prices $(p^*,\hat v)$ admit no profitable single-firm deviation (shrouded, or unshrouding with rate
+$\lambda$, add-on price at most $\hat v$) iff $e-\hat c\le\alpha(\hat v-\hat c)$. The condition does not involve $\lambda$.
+The cases $\lambda=1$ and $\lambda=0$ are the unshrouded and shrouded deviations of Theorem~\ref{thm:beh-gl}.
+\end{theorem}
+\begin{proof}
+\leanok
+If the deviator serves everyone with $\hat p\le e$, its margin is at most $p^*-c+e-\hat c=e-\hat c-\alpha(\hat v-\hat c)$.
+If $\hat p>e$ and $p\le p^*$, its profit is $(p-c)+\alpha(1-\lambda)(\hat p-\hat c)\le p-p^*-\alpha\lambda(\hat v-\hat c)\le0$.
+Conversely, unshrouding at $(p^*,e)$ earns exactly $e-\hat c-\alpha(\hat v-\hat c)$.
 \end{proof}
 
 \begin{theorem}[DellaVigna--Malmendier: contracts for present-biased consumers]
@@ -1549,4 +1603,42 @@ by $1-n\delta<1$ every $K$ steps. The maximum decreases and the minimum increase
 coordinate. Applying this to unit vectors gives $(T^t)_{ij}\to\pi_j$; limits of $T^{t+1}=T^tT$ give $\pi^\top T=\pi^\top$,
 and $\pi=\pi T^k$ gives positivity. Any stationary probability $\pi'$ satisfies $\pi'=\pi'T^t\to\pi$. For the
 undirected case, $\sum_i\frac{d_i}{D}\frac{g_{ij}}{d_i}=\frac{1}{D}\sum_i g_{ji}=\frac{d_j}{D}$.
+\end{proof}
+
+\section{Financial contagion: clearing payments}
+
+Source: Eisenberg and Noe (2001); the clearing model behind Acemoglu, Ozdaglar and Tahbaz-Salehi (2015).
+
+\begin{definition}[Financial network and clearing vector]
+\label{def:en-clearing}
+\lean{Econ.EisenbergNoe.Network, Econ.EisenbergNoe.Network.pbar, Econ.EisenbergNoe.Network.rel, Econ.EisenbergNoe.Network.inflow, Econ.EisenbergNoe.Network.Φ, Econ.EisenbergNoe.Network.IsClearing, Econ.EisenbergNoe.Network.equity, Econ.EisenbergNoe.Network.pbar_nonneg, Econ.EisenbergNoe.Network.rel_nonneg, Econ.EisenbergNoe.Network.sum_rel_le, Econ.EisenbergNoe.Network.sum_rel_mul, Econ.EisenbergNoe.Network.Φ_mono, Econ.EisenbergNoe.Network.Φ_nonneg, Econ.EisenbergNoe.Network.Φ_le_pbar}
+\leanok
+Banks $i\in\iota$ (finite) owe $L_{ij}\ge0$ to each other ($L_{ii}=0$) and hold external assets $e_i\ge0$. Total
+obligations are $\bar p_i=\sum_jL_{ij}$ and $\pi_{ji}=L_{ji}/\bar p_j$ (zero if $\bar p_j=0$). A clearing vector is
+$x\ge0$ with $x_i=\min\bigl(\bar p_i,\;e_i+\sum_j\pi_{ji}x_j\bigr)$ for all $i$ (limited liability and absolute
+priority). Equity is $e_i+\sum_j\pi_{ji}x_j-x_i$. There are no default costs and no outside creditors.
+\end{definition}
+
+\begin{theorem}[Eisenberg--Noe: existence, uniqueness, contagion]
+\label{thm:en-clearing}
+\lean{Econ.EisenbergNoe.Network.exists_greatest, Econ.EisenbergNoe.Network.exists_least, Econ.EisenbergNoe.Network.greatest_clearing, Econ.EisenbergNoe.Network.least_clearing, Econ.EisenbergNoe.Network.clearing_le_pbar, Econ.EisenbergNoe.Network.clearing_le_assets, Econ.EisenbergNoe.Network.clearing_eq_of_default, Econ.EisenbergNoe.Network.sum_inflow, Econ.EisenbergNoe.Network.eq_of_le_of_pos, Econ.EisenbergNoe.Network.clearing_unique, Econ.EisenbergNoe.Network.equity_nonneg, Econ.EisenbergNoe.Network.equity_eq_zero_of_default, Econ.EisenbergNoe.Network.total_equity, Econ.EisenbergNoe.Network.clearing_le_of_e_le, Econ.EisenbergNoe.mutualDebt, Econ.EisenbergNoe.mutualDebt_clearing, Econ.EisenbergNoe.mutualDebt_not_unique, Econ.EisenbergNoe.chain, Econ.EisenbergNoe.chain_clearing_iff, Econ.EisenbergNoe.chain_contagion}
+\leanok
+\uses{def:en-clearing}
+(i) A greatest and a least clearing vector exist; the greatest dominates every $y\ge0$ with $y\le\Phi(y)$.
+(ii) If $e_i>0$ for every bank, the clearing vector is unique (EN Theorem 2 under the sufficient condition $e\gg0$
+for regularity). (iii) At a clearing vector equity is nonnegative, zero for defaulting banks, and sums to
+$\sum_ie_i$. (iv) Raising external assets with the same liabilities can only raise the greatest clearing vector.
+(v) Without positive external assets uniqueness fails: two banks owing each other $1$ are cleared by every
+$(t,t)$, $t\in[0,1]$. In the chain $0\to1\to2$ with unit debts and $e=(1/2,1/4,0)$ the unique clearing vector is
+$(1/2,3/4,0)$, so bank $1$ defaults although it would be solvent if bank $0$ paid in full.
+\end{theorem}
+\begin{proof}
+\leanok
+$\Phi$ is monotone and maps $[0,\bar p]$ into itself. Let $s$ be the coordinatewise supremum of
+$A=\{x\ge0: x\le\Phi(x)\}$; then $x\le\Phi(x)\le\Phi(s)$ for $x\in A$, so $s\le\Phi(s)$, and $\Phi(s)\in A$ gives
+$\Phi(s)\le s$ (Knaster--Tarski); dually for the least. For uniqueness let $x\le g$ be clearing, $D=\{i:x_i<g_i\}\ne
+\emptyset$ and $c_j=\sum_{i\in D}\pi_{ji}\le1$. Banks in $D$ default at $x$, so $\sum_Dx=\sum_De+\sum_jc_jx_j$, while
+$\sum_Dg\le\sum_De+\sum_jc_jg_j$. Subtracting, $\sum_{j\in D}(1-c_j)(g_j-x_j)\le0$, so $c_j=1$ on $D$, and then
+$\sum_De\le\sum_Dx-\sum_{j\in D}x_j=0$, contradicting $e>0$. Total equity: each bank's payment is fully
+distributed, $\sum_i\pi_{ji}x_j=x_j$ (if $\bar p_j=0$ then $x_j=0$).
 \end{proof}

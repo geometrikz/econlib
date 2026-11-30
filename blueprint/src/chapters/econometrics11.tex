@@ -1,4 +1,4 @@
-% Lean: EconLean/Econometrics/NormalLinear.lean
+% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean
 \chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
 \label{chap:econometrics11}
 
@@ -127,4 +127,267 @@ $\hat\beta = \bar y$; the $t$ statistic for $\beta = 0$ is $t(2)$ and the $F$ st
 \begin{proof}
 \leanok
 All hypotheses are checked directly ($r^\top(X^\top X)^{-1}r = 1/3$).
+\end{proof}
+
+\section{Sampling distribution of \texorpdfstring{$\hat\beta$}{beta-hat}, unbiasedness of \texorpdfstring{$s^2$}{s squared}, and \texorpdfstring{$F = t^2$}{F = t squared}}
+\label{sec:normal-linear-moments}
+
+\begin{theorem}[Sampling distribution of OLS]
+\label{thm:ols-normal}
+\lean{Econ.NormalLinear.map_olsCoef_sub}
+\leanok
+\uses{lem:ols-algebra, lem:gaussian-linear}
+$\hat\beta-\beta\sim N(0,\sigma^2(X^\top X)^{-1})$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\hat\beta-\beta = (\sigma A)\varepsilon$ and $(\sigma A)(\sigma A)^\top = \sigma^2AA^\top = \sigma^2(X^\top X)^{-1}$; a linear image of
+$N(0,I)$ is $N(0,(\sigma A)(\sigma A)^\top)$.
+\end{proof}
+
+\begin{theorem}[Unbiasedness of $s^2$]
+\label{thm:s2-unbiased}
+\lean{Econ.NormalLinear.integral_ssr_div}
+\leanok
+\uses{thm:ssr-chi-squared, lem:chi-squared-props}
+If $n > k$ and $\sigma\neq0$ then $E[s^2] = E[\mathrm{SSR}/(n-k)] = \sigma^2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, which has mean $n-k$.
+\end{proof}
+
+\begin{theorem}[$F = t^2$ for one restriction]
+\label{thm:f-eq-t-sq}
+\lean{Econ.NormalLinear.fStatNL_rowMat_eq_sq}
+\leanok
+\uses{thm:exact-t, thm:exact-f, lem:t-sq-wald}
+For a single restriction $r^\top\beta = c$ written as $R = r^\top$, $F = t^2$ whenever $r^\top(X^\top X)^{-1}r\ge0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$R(X^\top X)^{-1}R^\top$ is the $1\times1$ matrix $(v)$ with $v = r^\top(X^\top X)^{-1}r$, so
+$F = (r^\top\hat\beta-c)^2v^{-1}/s^2 = (r^\top\hat\beta-c)^2/(s^2v) = t^2$, using $\mathrm{SSR}\ge0$ and $v\ge0$.
+\end{proof}
+
+\begin{theorem}[$t(m)^2 = F(1,m)$]
+\label{thm:student-t-sq}
+\lean{Econ.NormalLinear.onesDesign, Econ.NormalLinear.onesDesign_gram, Econ.NormalLinear.onesDesign_gramInv, Econ.NormalLinear.onesDesign_isUnit, Econ.NormalLinear.onesDesign_v, Econ.NormalLinear.studentT_sq}
+\leanok
+\uses{thm:exact-t, thm:exact-f, thm:f-eq-t-sq}
+If $T\sim t(m)$ then $T^2\sim F(1,m)$.
+\end{theorem}
+\begin{proof}
+\leanok
+In the intercept-only model with $m+1$ observations, $\beta = 0$ and $\sigma = 1$, the $t$ statistic for $\beta = 0$ has law $t(m)$
+and the $F$ statistic has law $F(1,m)$ (Theorems~\ref{thm:exact-t} and~\ref{thm:exact-f}). They satisfy $F = t^2$ pointwise
+(Theorem~\ref{thm:f-eq-t-sq}), so the law of $t^2$ is $F(1,m)$.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:one-sample-moments-witness}
+\lean{Econ.NormalLinear.one_sample_moments_witness}
+\leanok
+\uses{thm:ols-normal, thm:s2-unbiased, thm:f-eq-t-sq}
+With $n = 3$, intercept only, $\beta = 0$, $\sigma = 1$: $\hat\beta\sim N(0,1/3)$, $E[s^2] = 1$, and $F = t^2$ for $\beta = 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct instantiation.
+\end{proof}
+
+\section{Restricted least squares and the SSR form of \texorpdfstring{$F$}{F}}
+\label{sec:restricted-ls}
+
+Let $K = R(X^\top X)^{-1}R^\top$ be invertible and write $\mathrm{SSE}(b) = \|y-Xb\|^2$, so $\mathrm{SSR}_U = \mathrm{SSE}(\hat\beta)$.
+
+\begin{definition}[Restricted least squares]
+\label{def:restricted-ls}
+\lean{Econ.NormalLinear.sse, Econ.NormalLinear.restrictedCoef, Econ.NormalLinear.dot_mulVec_symm, Econ.NormalLinear.mulVec_dot_eq, Econ.NormalLinear.olsCoef_normal_equations, Econ.NormalLinear.gram_quad_nonneg, Econ.NormalLinear.restricted_gap}
+\leanok
+\uses{lem:ols-algebra}
+$\tilde\beta = \hat\beta - (X^\top X)^{-1}R^\top K^{-1}(R\hat\beta - c)$. The normal equations $X^\top(y - X\hat\beta) = 0$ hold.
+\end{definition}
+
+\begin{theorem}[Restricted least squares]
+\label{thm:restricted-ls}
+\lean{Econ.NormalLinear.mulVec_restrictedCoef, Econ.NormalLinear.sse_eq_ssr_add, Econ.NormalLinear.sse_restrictedCoef_le, Econ.NormalLinear.sse_restrictedCoef_sub}
+\leanok
+\uses{def:restricted-ls}
+(i) $R\tilde\beta = c$. (ii) For every $b$, $\mathrm{SSE}(b) = \mathrm{SSR}_U + (b-\hat\beta)^\top X^\top X(b-\hat\beta)$.
+(iii) $\tilde\beta$ minimises $\mathrm{SSE}$ over $\{b : Rb = c\}$. (iv)
+$\mathrm{SSR}_R - \mathrm{SSR}_U = (R\hat\beta-c)^\top K^{-1}(R\hat\beta-c)$ with $\mathrm{SSR}_R = \mathrm{SSE}(\tilde\beta)$.
+\end{theorem}
+\begin{proof}
+\leanok
+(i) $R\tilde\beta = R\hat\beta - KK^{-1}(R\hat\beta-c) = c$. (ii) $y - Xb = e - X(b-\hat\beta)$ and $X^\top e = 0$.
+(iii) Write $b-\hat\beta = d+\delta$ with $d = b-\tilde\beta$, $\delta = \tilde\beta-\hat\beta$. Then $Rd = 0$ and
+$X^\top X\delta = -R^\top K^{-1}(R\hat\beta-c)$, so the cross term $d^\top X^\top X\delta = -(Rd)^\top K^{-1}(R\hat\beta - c)$ vanishes and
+$\mathrm{SSE}(b) = \mathrm{SSE}(\tilde\beta) + \|Xd\|^2$. (iv) $\delta^\top X^\top X\delta = w^\top Kw$ with $w = K^{-1}(R\hat\beta-c)$, which is
+$(R\hat\beta-c)^\top K^{-1}(R\hat\beta - c)$.
+\end{proof}
+
+\begin{theorem}[$F$ in SSR form]
+\label{thm:f-ssr}
+\lean{Econ.NormalLinear.fStatNL_eq_ssr, Econ.NormalLinear.map_fStat_ssr}
+\leanok
+\uses{thm:restricted-ls, thm:exact-f}
+$F = ((\mathrm{SSR}_R-\mathrm{SSR}_U)/q)/(\mathrm{SSR}_U/(n-k))$, which in the normal linear model is $F(q,n-k)$ under $H_0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute (iv) of Theorem~\ref{thm:restricted-ls} into the definition of $F$, then apply Theorem~\ref{thm:exact-f}.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:restricted-witness}
+\lean{Econ.NormalLinear.restricted_witness, Econ.NormalLinear.restricted_slope_witness}
+\leanok
+\uses{thm:restricted-ls, thm:f-ssr}
+Intercept only with $n = 3$, testing $\beta = 0$: $\tilde\beta = 0$, it minimises SSE under the restriction, and with
+$\beta = 0$, $\sigma = 1$ the SSR-form $F$ statistic is $F(1,2)$. With intercept and slope,
+$X = [(1,0),(1,1),(1,2)]$, testing slope $= 0$ (a line of feasible $b$): $\tilde\beta$ satisfies the restriction, minimises SSE over
+it, and the SSR-form $F$ statistic is $F(1,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$X^\top X = 3$ and $K = 1/3$ are invertible; apply Theorems~\ref{thm:restricted-ls} and~\ref{thm:f-ssr}.
+\end{proof}
+
+\section{Exact confidence intervals and the noncentral \texorpdfstring{$\chi^2$}{chi-squared} mean}
+\label{sec:normal-linear-ci}
+
+\begin{lemma}[Positive SSR]
+\label{lem:ssr-pos-ae}
+\lean{Econ.NormalLinear.ssr_ne_zero_ae}
+\leanok
+\uses{thm:ssr-chi-squared, lem:chi-squared-props}
+If $n > k$ and $\sigma\ne0$ then $\mathrm{SSR}\ne0$ almost surely.
+\end{lemma}
+\begin{proof}
+\leanok
+$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, which has no atom at $0$.
+\end{proof}
+
+\begin{theorem}[Exact coverage of the $t$ interval]
+\label{thm:t-interval}
+\lean{Econ.NormalLinear.t_interval_coverage}
+\leanok
+\uses{thm:exact-t, lem:ssr-pos-ae}
+Let $n > k$, $\sigma > 0$, $v = r^\top(X^\top X)^{-1}r > 0$ and $\mathrm{se} = \sqrt{s^2v}$. For every $a$,
+$P\bigl(r^\top\beta\in[r^\top\hat\beta - a\,\mathrm{se},\ r^\top\hat\beta + a\,\mathrm{se}]\bigr) = P(|T|\le a)$ with $T\sim t(n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+On the almost sure event $\mathrm{SSR} > 0$ we have $\mathrm{se} > 0$, and the interval contains $r^\top\beta$ iff
+$|r^\top\hat\beta - r^\top\beta|/\mathrm{se}\le a$, i.e.\ iff $|t|\le a$ for the $t$ statistic at $c = r^\top\beta$, which is
+$t(n-k)$ by Theorem~\ref{thm:exact-t}.
+\end{proof}
+
+\begin{theorem}[Mean of the noncentral $\chi^2$]
+\label{thm:nc-chi-squared-mean}
+\lean{Econ.NormalLinear.integral_add_sq_gaussian, Econ.NormalLinear.integral_ncChiSq, Econ.NormalLinear.integral_ncChiSq_whitened}
+\leanok
+\uses{def:nc-chi-squared, thm:wald-local-ncchi}
+$E[\chi^2(\mu)] = |\iota| + \|\mu\|^2$. In particular the local Wald limit $\chi^2(M^{-1/2}h)$ has mean $q + h^\top M^{-1}h$.
+\end{theorem}
+\begin{proof}
+\leanok
+$E[(Z+a)^2] = E[Z^2] + 2aE[Z] + a^2 = 1 + a^2$; sum over coordinates. The noncentrality identity
+$\|M^{-1/2}h\|^2 = h^\top M^{-1}h$ is Theorem~\ref{thm:wald-local-ncchi}.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:ci-witness}
+\lean{Econ.NormalLinear.ci_witness}
+\leanok
+\uses{thm:t-interval, thm:nc-chi-squared-mean, thm:one-sample-moments-witness}
+In the one-sample model with $n = 3$ the $t$ interval covers $\beta$ with probability $P(|t(2)|\le a)$; and
+$E[\chi^2((1,0))] = 3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct instantiation.
+\end{proof}
+
+\section{Variance of \texorpdfstring{$s^2$}{s squared}, the \texorpdfstring{$\chi^2$}{chi-squared} interval for \texorpdfstring{$\sigma^2$}{sigma squared}, and symmetry of \texorpdfstring{$t$}{t}}
+\label{sec:normal-linear-variance}
+
+\begin{lemma}[Gaussian fourth moment]
+\label{lem:gaussian-fourth-moment}
+\lean{Econ.NormalLinear.integral_pow_four_gaussianReal, Econ.NormalLinear.integral_sq_gaussianReal, Econ.NormalLinear.memLp_sq_gaussianReal, Econ.NormalLinear.variance_sq_gaussianReal}
+\leanok
+For $Z\sim N(0,1)$: $E[Z^2] = 1$, $E[Z^4] = 3$, $Z^2\in L^2$ and $\mathrm{Var}(Z^2) = 2$.
+\end{lemma}
+\begin{proof}
+\leanok
+The moment generating function is $M(t) = e^{t^2/2}$, finite everywhere, so $E[Z^4] = M^{(4)}(0)$. Differentiating,
+$M' = t e^{t^2/2}$, $M'' = (1+t^2)e^{t^2/2}$, $M''' = (3t+t^3)e^{t^2/2}$, $M^{(4)}(0) = 3$. Then
+$\mathrm{Var}(Z^2) = E[Z^4] - (E[Z^2])^2 = 2$.
+\end{proof}
+
+\begin{theorem}[Variance of $\chi^2$]
+\label{thm:chi-squared-variance}
+\lean{Econ.NormalLinear.variance_chiSq}
+\leanok
+\uses{def:chi-squared, lem:gaussian-fourth-moment}
+$\mathrm{Var}(\chi^2(r)) = 2r$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\chi^2(r)$ is the law of $\sum_{i\le r} Z_i^2$ with independent $Z_i$; variances of independent summands add, each being $2$.
+\end{proof}
+
+\begin{theorem}[Variance of $s^2$]
+\label{thm:s2-variance}
+\lean{Econ.NormalLinear.variance_ssr_div}
+\leanok
+\uses{thm:ssr-chi-squared, thm:chi-squared-variance}
+If $X^\top X$ is invertible, $n > k$ and $\sigma\ne 0$, $\mathrm{Var}(s^2) = 2\sigma^4/(n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$s^2 = \frac{\sigma^2}{n-k}\cdot\mathrm{SSR}/\sigma^2$ with $\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, so
+$\mathrm{Var}(s^2) = \frac{\sigma^4}{(n-k)^2}\cdot 2(n-k)$.
+\end{proof}
+
+\begin{theorem}[Exact $\chi^2$ interval for $\sigma^2$]
+\label{thm:sigma-sq-interval}
+\lean{Econ.NormalLinear.sigma_sq_interval_coverage}
+\leanok
+\uses{thm:ssr-chi-squared}
+For $X^\top X$ invertible, $\sigma\ne 0$, $a > 0$, $b > 0$: $P(\mathrm{SSR}/b\le\sigma^2\le\mathrm{SSR}/a) = P(a\le\chi^2(n-k)\le b)$. With $a, b$ the
+$\alpha/2$ and $1-\alpha/2$ quantiles of $\chi^2(n-k)$ this is the textbook $1-\alpha$ interval (quantiles are not
+constructed in Lean).
+\end{theorem}
+\begin{proof}
+\leanok
+Since $a, b, \sigma^2 > 0$, $\mathrm{SSR}/b\le\sigma^2\le\mathrm{SSR}/a$ iff $a\le\mathrm{SSR}/\sigma^2\le b$, an event of
+probability $\chi^2(n-k)([a,b])$ by Theorem~\ref{thm:ssr-chi-squared}.
+\end{proof}
+
+\begin{theorem}[Symmetry of Student's $t$]
+\label{thm:student-t-symmetric}
+\lean{Econ.NormalLinear.studentT_map_neg, Econ.NormalLinear.studentT_Iio_neg}
+\leanok
+\uses{def:student-t-f}
+If $T\sim t(m)$ then $-T\sim t(m)$; in particular $P(T < -a) = P(T > a)$ for every $a$.
+\end{theorem}
+\begin{proof}
+\leanok
+$-Z/\sqrt{V/m} = (-Z)/\sqrt{V/m}$ and $(-Z, V)$ has the same law as $(Z, V)$ because $-Z\sim N(0,1)$ and the joint law is a
+product.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:variance-witness}
+\lean{Econ.NormalLinear.variance_witness}
+\leanok
+\uses{thm:chi-squared-variance, thm:s2-variance, thm:sigma-sq-interval, thm:student-t-symmetric, thm:one-sample-moments-witness}
+$\mathrm{Var}(\chi^2(3)) = 6$; in the one-sample model with three observations, $\beta = 0$, $\sigma = 1$:
+$\mathrm{Var}(s^2) = 1$ and $P(\mathrm{SSR}/6\le 1\le\mathrm{SSR}) = P(1\le\chi^2(2)\le 6)$; and $P(t(2) < -1) = P(t(2) > 1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct instantiation.
 \end{proof}

@@ -136,21 +136,20 @@ theorem inCore_iff_typeEconomy [Nonempty ι] (hU : Continuous (Function.uncurry 
 
 end TypeEconomy
 
-/-- **Realization of an equilibrium distribution** (Hildenbrand 1974, ch. 2, on
-Aumann's population). If `(p, ρ)` is an equilibrium distribution, there are a
+/-- **Realization of an equilibrium distribution** for nonnegative endowments. If `(p, ρ)` is an equilibrium distribution, there are a
 measurable type assignment `τ` and a measurable allocation `x` on `[0, 1]` whose
 joint law is exactly `ρ`, and `(p, x)` is a Walrasian equilibrium of the type
 economy. -/
-theorem exists_realization [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpace K]
+theorem exists_realization_of_nonneg [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpace K]
     [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ} {ω : K → ι → ℝ}
-    (hω : Continuous ω) (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ}
+    (hω : Continuous ω) (hω0 : ∀ t, 0 ≤ ω t) {p : ι → ℝ}
     (ρ : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ρ]
     (hd : ∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1)) p (cost p (ω z.1)))
     (hi : Integrable (fun z : K × (ι → ℝ) => z.2) ρ)
     (he : ∫ z, z.2 ∂ρ = ∫ t, ω t ∂(ρ.map Prod.fst)) :
     ∃ (τ : ℝ → K) (hτ : Measurable τ) (x : ℝ → ι → ℝ), Measurable x ∧
       (volume.restrict (Icc (0 : ℝ) 1)).map (fun a => (τ a, x a)) = ρ ∧
-      (typeEconomy U hω (fun t i => (hωpos t i).le) hτ).IsWalrasianEquilibrium p x := by
+      (typeEconomy U hω hω0 hτ).IsWalrasianEquilibrium p x := by
   have hKne : Nonempty K := by
     rcases isEmpty_or_nonempty K with h | h
     · have := measure_univ (μ := ρ)
@@ -180,6 +179,23 @@ theorem exists_realization [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpa
     rw [← integral_map hg.aemeasurable measurable_snd.aestronglyMeasurable, hgmap, he, ← hτmap,
       integral_map hτ.aemeasurable hω.measurable.aestronglyMeasurable]
   · exact ae_of_ae_map hg.aemeasurable (hgmap.symm ▸ hd)
+
+/-- **Realization of an equilibrium distribution** (Hildenbrand 1974, ch. 2, on
+Aumann's population). If `(p, ρ)` is an equilibrium distribution, there are a
+measurable type assignment `τ` and a measurable allocation `x` on `[0, 1]` whose
+joint law is exactly `ρ`, and `(p, x)` is a Walrasian equilibrium of the type
+economy. -/
+theorem exists_realization [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpace K]
+    [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ} {ω : K → ι → ℝ}
+    (hω : Continuous ω) (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ}
+    (ρ : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ρ]
+    (hd : ∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1)) p (cost p (ω z.1)))
+    (hi : Integrable (fun z : K × (ι → ℝ) => z.2) ρ)
+    (he : ∫ z, z.2 ∂ρ = ∫ t, ω t ∂(ρ.map Prod.fst)) :
+    ∃ (τ : ℝ → K) (hτ : Measurable τ) (x : ℝ → ι → ℝ), Measurable x ∧
+      (volume.restrict (Icc (0 : ℝ) 1)).map (fun a => (τ a, x a)) = ρ ∧
+      (typeEconomy U hω (fun t i => (hωpos t i).le) hτ).IsWalrasianEquilibrium p x :=
+  exists_realization_of_nonneg hω (fun t i => (hωpos t i).le) ρ hd hi he
 
 /-- **Existence on Aumann's population.** Every distribution `ν` of types is the
 type distribution of a measurable assignment `τ : [0,1] → K`, and the resulting

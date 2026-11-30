@@ -1387,3 +1387,189 @@ The cost is the control cost of $\beta$ plus a term bilinear in the flow $\mu^\b
 optimality of $\alpha$ against $m$ (versus $\alpha'$) and of $\alpha'$ against $m'$ (versus $\alpha$): the control costs
 cancel and what remains is the displayed sum. Each term is nonnegative by monotonicity, so all vanish.
 \end{proof}
+
+\section{Convergence to the stationary distribution: Hopenhayn--Prescott}
+\label{sec:hp_convergence}
+
+\begin{lemma}[Monotone kernels in the upper-set distance]
+\label{lem:upper_dist_step}
+\lean{Econ.upperDist_comp_le, Econ.upperDist_comp_le_of_splitting, Econ.upperDist_iterComp_le}
+\leanok
+\uses{lem:monotone_kernel, lem:fosd_upper}
+Let $K$ be a monotone Markov kernel and suppose $|\mu(U)-\nu(U)|\le D$ for every measurable upper set $U$. If
+$x\mapsto K(x,U)$ takes values in $[m,m+l]$, then $|(K\mu)(U)-(K\nu)(U)|\le lD$. If from every state $K$ puts
+probability at least $\delta$ on $\{x\le c\}$ and on $\{x\ge c\}$, then $|(K\mu)(U)-(K\nu)(U)|\le(1-\delta)D$ for every
+measurable upper set $U$; iterating, if $\pi$ is $K$-invariant then $|(\mu K^b)(U)-\pi(U)|\le(1-\delta)^b$.
+\end{lemma}
+\begin{proof}
+\leanok
+$(K\mu)(U)=\int K(x,U)\,d\mu$ and $x\mapsto K(x,U)$ is increasing, so the first claim is the bound on integrals of
+increasing functions by the upper-set distance (layer cake). If $c\in U$ then $K(x,U)\ge K(x,\{x\ge c\})\ge\delta$, so
+$K(\cdot,U)$ ranges in $[\delta,1]$; if $c\notin U$ then $U$ is disjoint from $\{x\le c\}$, so $K(x,U)\le1-\delta$. Either
+way the range has length $1-\delta$. For the iteration, $\pi=K\pi$ and the distance starts at most $1$.
+\end{proof}
+
+\begin{theorem}[Hopenhayn--Prescott convergence]
+\label{thm:hp_convergence}
+\lean{Econ.monotone_convergence, Econ.monotone_convergence_integral, Econ.tendsto_pow_div_of_splitting,
+  Econ.tendsto_of_monotone_mixing}
+\leanok
+\uses{lem:upper_dist_step, thm:unique_splitting}
+Let $\kappa$ be a monotone Markov kernel with the splitting condition: from every state, after $N$ steps the state is
+$\le c$ with probability at least $\delta$ and $\ge c$ with probability at least $\delta$. If $\pi$ is
+$\kappa$-invariant, then for every initial distribution $\mu$, every $n$ and every measurable upper set $U$,
+$|(\mu\kappa^n)(U)-\pi(U)|\le(1-\delta)^{\lfloor n/N\rfloor}$, and for measurable increasing $f$ with values in $[m,m+l]$,
+$|\int f\,d(\mu\kappa^n)-\int f\,d\pi|\le l(1-\delta)^{\lfloor n/N\rfloor}$. If $N>0$ and $\delta>0$, then
+$(\mu\kappa^n)(U)\to\pi(U)$ and $\int f\,d(\mu\kappa^n)\to\int f\,d\pi$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $n=a+Nb$ with $a=n\bmod N$. Then $\mu\kappa^n=(\mu\kappa^a)(\kappa^N)^b$, $\kappa^N$ is monotone with the splitting
+property for one step, and $\pi$ is $\kappa^N$-invariant, so Lemma~\ref{lem:upper_dist_step} gives the bound with
+$b=\lfloor n/N\rfloor$. The integral bound follows from the layer-cake bound, and convergence from
+$(1-\delta)^{\lfloor n/N\rfloor}\to0$.
+\end{proof}
+
+\begin{theorem}[Stability of the stationary wealth distribution in the Aiyagari example]
+\label{thm:slack_convergence}
+\lean{Econ.AiyagariEconomy.slack_mixing, Econ.AiyagariEconomy.measurableSet_Iic_prod, Econ.AiyagariEconomy.slack_convergence,
+  Econ.AiyagariEconomy.slack_equilibrium_stable}
+\leanok
+\uses{thm:hp_convergence, thm:slack_unique}
+In the economy of Theorem~\ref{thm:slack_unique}, at every $r\in[r_{lo},r_{hi}]$ the optimal policy's transition kernel
+is monotone and splits with $N=321$, $\delta=(9/10)^{321}$. Hence from every initial distribution $\mu$ of wealth and
+employment, every measurable upper set has probability within $(1-\delta)^{\lfloor n/321\rfloor}$ of its stationary
+value after $n$ periods, and aggregate wealth is within $\bar k(1-\delta)^{\lfloor n/321\rfloor}$ of its stationary
+level. At the equilibrium interest rate, aggregate household wealth converges to the capital demand $Lk(r)$ from every
+initial distribution (prices held fixed).
+\end{theorem}
+\begin{proof}
+\leanok
+The splitting argument of Theorem~\ref{thm:slack_unique} (employed households save at least $k_h/100$; long unemployment
+spells run wealth below it) gives monotonicity and splitting; apply Theorem~\ref{thm:hp_convergence} with
+$f(a,z)=a\in[0,\bar k]$, and use market clearing $\int a\,d\pi=Lk(r)$.
+\end{proof}
+
+\section{Competitive equilibrium in the Brock--Mirman economy}
+\label{sec:ce_growth}
+
+\begin{definition}[Firms, household and competitive equilibrium]
+\label{def:ce_growth}
+\lean{Econ.CompetitiveGrowth.output, Econ.CompetitiveGrowth.IsFirmOptimal, Econ.CompetitiveGrowth.rental,
+  Econ.CompetitiveGrowth.wage, Econ.CompetitiveGrowth.HHFeasible, Econ.CompetitiveGrowth.hhPayoff,
+  Econ.CompetitiveGrowth.HHOptimal, Econ.CompetitiveGrowth.IsCE}
+\leanok
+A firm rents capital $K\ge0$ and labour $L\ge0$ at prices $(r,w)$ and produces $K^\alpha L^{1-\alpha}$; its choice
+$(k,1)$ is optimal if it maximises profit. The household owns capital and one unit of labour; its budget is
+$c_t+a_{t+1}=r_ta_t+w_t$ with $c_t>0$ and $a_{t+1}\ge0$, and it maximises $\sum_t\beta^t\log c_t$ in the partial-sum
+sense of the sequence problem. A competitive equilibrium from $k_0$ is $(k,r,w)$ with $k_t>0$, $(k_t,1)$ optimal for the
+firm at $(r_t,w_t)$, and $k$ optimal for the household at $(r,w)$.
+\end{definition}
+
+\begin{lemma}[Firm optimality is marginal-product pricing]
+\label{lem:ce_firm}
+\lean{Econ.CompetitiveGrowth.rental_mul_add_wage, Econ.CompetitiveGrowth.output_le,
+  Econ.CompetitiveGrowth.isFirmOptimal_iff, Econ.CompetitiveGrowth.goods_clearing}
+\leanok
+\uses{def:ce_growth}
+For $k>0$: $(k,1)$ is optimal at $(r,w)$ iff $r=\alpha k^{\alpha-1}$ and $w=(1-\alpha)k^\alpha$. Then $rk+w=k^\alpha$, so in
+equilibrium $c_t+k_{t+1}=k_t^\alpha$.
+\end{lemma}
+\begin{proof}
+\leanok
+At marginal-product prices, weighted AM--GM gives
+$K^\alpha L^{1-\alpha}=k^\alpha(K/k)^\alpha L^{1-\alpha}\le k^\alpha(\alpha K/k+(1-\alpha)L)=rK+wL$, while profit at
+$(k,1)$ is $0$. Conversely, $k$ maximises $K^\alpha-rK$ (interior), so $r=\alpha k^{\alpha-1}$; profit at $(tk,t)$ is $t$
+times profit at $(k,1)$, and comparing $t=0$ with $t=2$ shows that profit is $0$, so $w=k^\alpha-rk=(1-\alpha)k^\alpha$.
+\end{proof}
+
+\begin{theorem}[Welfare theorems and equivalence]
+\label{thm:ce_growth}
+\lean{Econ.CompetitiveGrowth.planner_isCE, Econ.CompetitiveGrowth.isCE_optimal,
+  Econ.CompetitiveGrowth.optimal_plan_unique, Econ.CompetitiveGrowth.isCE_iff}
+\leanok
+\uses{lem:ce_firm, thm:brockMirman_value}
+(Second welfare theorem) the planner's plan $k_{t+1}=\alpha\beta k_t^\alpha$ with marginal-product prices is a
+competitive equilibrium. (First welfare theorem) in every competitive equilibrium the capital path is optimal for the
+planner and attains $V(k_0)$. The planner's optimal plan is unique. Hence $(k,r,w)$ is a competitive equilibrium iff $k$ is
+the planner's plan and prices are marginal products.
+\end{theorem}
+\begin{proof}
+\leanok
+Second welfare theorem: along the planner's plan $c_t=(1-\alpha\beta)k_t^\alpha$ and the household's Euler equation
+$\beta r_{t+1}/c_{t+1}=1/c_t$ holds. For any feasible household plan $a$, $\log c'_t\le\log c_t+(c'_t-c_t)/c_t$; with
+$D_t=\beta^tr_t/c_t$ the linear terms telescope to $-D_n(a_n-k_n)\le D_nk_n=\beta^n\alpha/(1-\alpha\beta)\to0$ (using
+$a_n\ge0$). First welfare theorem: by the tangent-plane inequality, every planner-feasible plan $x$ satisfies
+$x_t^\alpha\le r_tx_t+w_t$, so it is affordable for the household with at least the planner's consumption; household
+optimality of $k$ then bounds the planner's payoff of $x$ by that of $k$. Uniqueness: if two optimal plans differ, first
+at date $T+1$, their midpoint is feasible (concavity of $k^\alpha$), and by concavity of $\log$ its payoff exceeds the
+average by at least $\beta^T(\log\frac{c_T+c'_T}{2}-\frac{\log c_T+\log c'_T}{2})>0$, contradicting the optimal value.
+\end{proof}
+
+\section{Recursive competitive equilibrium and exact aggregation}
+\label{sec:rce_growth}
+
+\begin{lemma}[Euler equation and transversality for the household]
+\label{lem:hh_euler}
+\lean{Econ.CompetitiveGrowth.hhOptimal_of_euler}
+\leanok
+\uses{def:ce_growth}
+At price sequences with $r_t\ge0$, a feasible household plan with $c_t>0$, the Euler equation
+$\beta r_{t+1}/c_{t+1}=1/c_t$ and the transversality condition $\beta^nr_na_n/c_n\to0$ is optimal.
+\end{lemma}
+\begin{proof}
+\leanok
+For a feasible plan $a'$, $\log c'_t\le\log c_t+(c'_t-c_t)/c_t$ and
+$c'_t-c_t=r_t(a'_t-a_t)-(a'_{t+1}-a_{t+1})$. With $D_t=\beta^tr_t/c_t$ the Euler equation gives
+$\beta^t/c_t=D_{t+1}$, so the linear terms telescope to $-D_n(a'_n-a_n)\le D_na_n$ for $n\ge1$ (as $a'_n\ge0$), which
+tends to $0$.
+\end{proof}
+
+\begin{definition}[Recursive competitive equilibrium]
+\label{def:rce}
+\lean{Econ.CompetitiveGrowth.aggPath, Econ.CompetitiveGrowth.indPath, Econ.CompetitiveGrowth.aggPath_succ,
+  Econ.CompetitiveGrowth.IsRCE}
+\leanok
+\uses{def:ce_growth}
+Price functions $r(K),w(K)$, a law of motion $H$ and a household policy $g(k,K)$ such that the firm's choice $(K,1)$ is
+optimal at $(r(K),w(K))$ for $K>0$, $H$ preserves $(0,\infty)$, from every $k_0\ge0$ and $K_0>0$ the plan
+$k_{t+1}=g(k_t,K_t)$, $K_{t+1}=H(K_t)$ is optimal for the household at prices $r(K_t),w(K_t)$, and $g(K,K)=H(K)$.
+\end{definition}
+
+\begin{theorem}[The Brock--Mirman recursive equilibrium]
+\label{thm:rce_bm}
+\lean{Econ.CompetitiveGrowth.aggPath_pos, Econ.CompetitiveGrowth.indPath_eq, Econ.CompetitiveGrowth.isRCE_brockMirman,
+  Econ.CompetitiveGrowth.isRCE_unique}
+\leanok
+\uses{def:rce, lem:hh_euler, lem:ce_firm, thm:ce_growth}
+Marginal-product price functions, $H(K)=\alpha\beta K^\alpha$ and the linear policy $g(k,K)=\beta r(K)k$ form a recursive
+competitive equilibrium. In every recursive competitive equilibrium $H(K)=\alpha\beta K^\alpha$ and prices are marginal
+products.
+\end{theorem}
+\begin{proof}
+\leanok
+Under $g$, $k_t=(k_0/K_0)K_t$, so with $\theta=k_0/K_0$ consumption is
+$c_t=r_tk_t+w_t-k_{t+1}=\kappa K_t^\alpha$ with $\kappa=(1-\beta)\alpha\theta+1-\alpha>0$ (using $r_tK_t=\alpha K_t^\alpha$).
+The Euler equation holds because $K_{t+1}=\alpha\beta K_t^\alpha$, and $\beta^nr_nk_n/c_n=\beta^n\alpha\theta/\kappa\to0$;
+apply Lemma~\ref{lem:hh_euler}. Consistency: $\beta r(K)K=\alpha\beta K^\alpha$. Uniqueness: along $K_{t+1}=H(K_t)$ the
+representative household's plan is $K$ itself by consistency, so $(K,r(K_t),w(K_t))$ is a sequential competitive
+equilibrium, which by Theorem~\ref{thm:ce_growth} has $K_1=\alpha\beta K_0^\alpha$.
+\end{proof}
+
+\begin{theorem}[Exact aggregation]
+\label{thm:exact_aggregation}
+\lean{Econ.CompetitiveGrowth.aggregate_capital, Econ.CompetitiveGrowth.relative_wealth_const,
+  Econ.CompetitiveGrowth.heterogeneous_equilibrium}
+\leanok
+\uses{thm:rce_bm}
+Households with weights $\mu_i\ge0$, $\sum_i\mu_i=1$, and initial capital $k_{i,0}\ge0$ with $\sum_i\mu_ik_{i,0}=K_0>0$,
+each following $k_{i,t+1}=\beta r_tk_{i,t}$ at the representative-agent prices, are each optimal; average capital equals
+$K_t$ in every period, the firm's choice is optimal and the goods market clears, so the representative-agent prices
+support an equilibrium of the heterogeneous economy whatever the initial wealth distribution (uniqueness is not
+claimed). Each household's share $k_{i,t}/K_t$ is constant.
+\end{theorem}
+\begin{proof}
+\leanok
+$k_{i,t}=(k_{i,0}/K_0)K_t$, so $\sum_i\mu_ik_{i,t}=K_t\sum_i\mu_ik_{i,0}/K_0=K_t$. Optimality is
+Theorem~\ref{thm:rce_bm} applied from $(k_{i,0},K_0)$. Goods clearing: $\sum_i\mu_ic_{i,t}=r_tK_t+w_t-K_{t+1}=K_t^\alpha-K_{t+1}$.
+\end{proof}

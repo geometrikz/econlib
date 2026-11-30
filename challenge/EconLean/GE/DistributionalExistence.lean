@@ -29,12 +29,28 @@ theorem cost_pos_of_mem_priceSimplex {p v : ι → ℝ} (hp : p ∈ priceSimplex
 
 variable {K : Type*} [TopologicalSpace K]
 
+theorem eventually_lt_sum_of_mem_demand_of_cost_pos [CompactSpace K] [DecidableEq ι]
+    {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
+    (hmono : ∀ t, StronglyMonotone (prefOf (U t))) {ω : K → ι → ℝ} (hω : Continuous ω)
+    {p : ι → ℝ} (hwpos : ∀ t, 0 < cost p (ω t)) {i : ι}
+    (hpi : p i = 0) (B : ℝ) :
+    ∀ᶠ q in 𝓝 p, ∀ t d, d ∈ demand (prefOf (U t)) q (cost q (ω t)) → B < ∑ j, d j := by
+  sorry
+
 theorem eventually_lt_sum_of_mem_demand [CompactSpace K] [DecidableEq ι]
     {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
     (hmono : ∀ t, StronglyMonotone (prefOf (U t))) {ω : K → ι → ℝ} (hω : Continuous ω)
     (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ} (hp : p ∈ priceSimplex ι) {i : ι}
     (hpi : p i = 0) (B : ℝ) :
     ∀ᶠ q in 𝓝 p, ∀ t d, d ∈ demand (prefOf (U t)) q (cost q (ω t)) → B < ∑ j, d j := by
+  sorry
+
+theorem isClosed_demand_graph_of_nonneg [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) {ω : K → ι → ℝ} (hω : Continuous ω)
+    (hω0 : ∀ t, 0 ≤ ω t) {P : Set (ι → ℝ)} (hP : IsClosed P)
+    (hPpos : ∀ q ∈ P, PositivePrices q) :
+    IsClosed {z : (ι → ℝ) × K × (ι → ℝ) |
+      z.1 ∈ P ∧ z.2.2 ∈ demand (prefOf (U z.2.1)) z.1 (cost z.1 (ω z.2.1))} := by
   sorry
 
 theorem isClosed_demand_graph [Nonempty ι] {U : K → (ι → ℝ) → ℝ}

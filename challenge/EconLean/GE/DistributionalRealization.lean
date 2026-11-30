@@ -62,6 +62,18 @@ theorem inCore_iff_typeEconomy [Nonempty ι] (hU : Continuous (Function.uncurry 
 
 end TypeEconomy
 
+theorem exists_realization_of_nonneg [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpace K]
+    [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ} {ω : K → ι → ℝ}
+    (hω : Continuous ω) (hω0 : ∀ t, 0 ≤ ω t) {p : ι → ℝ}
+    (ρ : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ρ]
+    (hd : ∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1)) p (cost p (ω z.1)))
+    (hi : Integrable (fun z : K × (ι → ℝ) => z.2) ρ)
+    (he : ∫ z, z.2 ∂ρ = ∫ t, ω t ∂(ρ.map Prod.fst)) :
+    ∃ (τ : ℝ → K) (hτ : Measurable τ) (x : ℝ → ι → ℝ), Measurable x ∧
+      (volume.restrict (Icc (0 : ℝ) 1)).map (fun a => (τ a, x a)) = ρ ∧
+      (typeEconomy U hω hω0 hτ).IsWalrasianEquilibrium p x := by
+  sorry
+
 theorem exists_realization [Nonempty ι] {K : Type*} [MetricSpace K] [CompactSpace K]
     [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ} {ω : K → ι → ℝ}
     (hω : Continuous ω) (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ}

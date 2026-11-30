@@ -1,0 +1,86 @@
+% Lean: EconLean/Macro/Investment/TobinQ.lean, EconLean/Macro/Monetary/UnpleasantArithmetic.lean
+\chapter{Tobin's q and Unpleasant Arithmetic}
+\label{chap:q_unpleasant}
+
+Sources: Hayashi (1982); Abel (1979); Hall--Jorgenson (1967); Sargent--Wallace (1981); Ljungqvist--Sargent ch.~26.
+
+\section{Marginal and average q}
+
+\begin{definition}[Firm and first-order conditions]
+\label{def:tq_firm}
+\lean{Econ.TobinQ.Firm, Econ.TobinQ.Path, Econ.TobinQ.Firm.cash, Econ.TobinQ.Firm.rent, Econ.TobinQ.Firm.SatisfiesFOC, Econ.TobinQ.Firm.mv0}
+\leanok
+Cash flow $\pi_t=F-wL-I-\phi$; $K_{t+1}=(1-\delta)K_t+I_t$; $F_L=w$, $1+\phi_I=\lambda_t$,
+$\lambda_t=\beta(F_K-\phi_K+(1-\delta)\lambda_{t+1})$; rents $R=(F-F_KK-F_LL)-(\phi-\phi_II-\phi_KK)$.
+\end{definition}
+
+\begin{theorem}[Value identities]
+\label{thm:tq_value}
+\lean{Econ.TobinQ.Firm.period_identity, Econ.TobinQ.Firm.value_identity, Econ.TobinQ.Firm.value_tendsto, Econ.TobinQ.Firm.exdiv_identity, Econ.TobinQ.Firm.average_ge_marginal}
+\leanok
+\uses{def:tq_firm}
+$\sum_{t\le T}\beta^t\pi_t+\beta^T\lambda_TK_{T+1}=m_0K_0+\sum_{t\le T}\beta^tR_t$, and ex-dividend
+$\sum_{1\le t\le T}\beta^t\pi_t+\beta^T\lambda_TK_{T+1}=\lambda_0K_1+\sum_{1\le t\le T}\beta^tR_t$.
+\end{theorem}
+\begin{proof}
+\leanok
+Each period $\pi_t+\lambda_tK_{t+1}=m_tK_t+R_t$; the Euler equation makes the sum telescope.
+\end{proof}
+
+\begin{theorem}[Hayashi]
+\label{thm:tq_hayashi}
+\lean{Econ.TobinQ.euler_of_homogeneous, Econ.TobinQ.Firm.hayashi, Econ.TobinQ.Firm.hayashi_of_homogeneous, Econ.TobinQ.Firm.hayashi_exdiv}
+\leanok
+\uses{thm:tq_value}
+With $F$ and $\phi$ homogeneous of degree one, rents vanish and $\lambda_0=V_0^{ex}/K_1$: marginal q equals average q.
+\end{theorem}
+\begin{proof}
+\leanok
+Euler's identity: differentiate $t\mapsto f(tx,ty)=tf(x,y)$ at $t=1$.
+\end{proof}
+
+\begin{theorem}[Q investment and user cost]
+\label{thm:tq_investment}
+\lean{Econ.TobinQ.quad, Econ.TobinQ.quad_hasDerivAt_I, Econ.TobinQ.quad_hasDerivAt_K, Econ.TobinQ.quadratic_euler, Econ.TobinQ.quad_homogeneous, Econ.TobinQ.q_investment, Econ.TobinQ.Firm.q_investment_observable, Econ.TobinQ.Firm.user_cost}
+\leanok
+\uses{thm:tq_hayashi}
+With $\phi=(\chi/2)I^2/K$, $I_0/K_0=(V_0^{ex}/K_1-1)/\chi$; without adjustment costs $F_K=r+\delta$.
+\end{theorem}
+\begin{proof}
+\leanok
+Invert the investment FOC and substitute Hayashi's equality.
+\end{proof}
+
+\section{Unpleasant monetarist arithmetic}
+
+\begin{definition}[Debt and seigniorage]
+\label{def:ua_model}
+\lean{Econ.UnpleasantArithmetic.Params, Econ.UnpleasantArithmetic.Params.debtPath, Econ.UnpleasantArithmetic.Params.seign}
+\leanok
+$b_{t+1}=Rb_t+d-s_t$; steady seigniorage $\sigma(\pi)=h(1-1/(G(1+\pi)))$.
+\end{definition}
+
+\begin{theorem}[Steady state]
+\label{thm:ua_steady}
+\lean{Econ.UnpleasantArithmetic.Params.debtPath_eq, Econ.UnpleasantArithmetic.Params.steady_iff, Econ.UnpleasantArithmetic.Params.seign_lt, Econ.UnpleasantArithmetic.Params.seign_strictMonoOn, Econ.UnpleasantArithmetic.Params.inflation_iff, Econ.UnpleasantArithmetic.Params.infeasible, Econ.UnpleasantArithmetic.Params.tight_infeasible}
+\leanok
+\uses{def:ua_model}
+Constant debt from $T$ requires $s=d+(R-1)b_T$, financed by $\pi=h/(G(h-s))-1$ when $s<h$ and by no inflation otherwise.
+\end{theorem}
+\begin{proof}
+\leanok
+Iterate the budget constraint; $\sigma$ is strictly increasing and below $h$.
+\end{proof}
+
+\begin{theorem}[Unpleasant arithmetic]
+\label{thm:ua_unpleasant}
+\lean{Econ.UnpleasantArithmetic.Params.debt_strictAnti, Econ.UnpleasantArithmetic.Params.pleasant_now, Econ.UnpleasantArithmetic.Params.inflation_lt_of_seign_lt, Econ.UnpleasantArithmetic.Params.unpleasant, Econ.UnpleasantArithmetic.Params.pleasant_if_R_lt_one}
+\leanok
+\uses{thm:ua_steady}
+Tighter money before $T$ lowers inflation then but raises debt at $T$, so with $R>1$ steady inflation after $T$
+is strictly higher; with $R<1$ it is lower.
+\end{theorem}
+\begin{proof}
+\leanok
+Debt at $T$ is increasing in past deficits net of seigniorage; required seigniorage moves with $(R-1)b_T$.
+\end{proof}

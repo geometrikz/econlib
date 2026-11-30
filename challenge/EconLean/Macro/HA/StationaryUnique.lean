@@ -69,6 +69,21 @@ theorem slack_saving_floor (r : Icc slackEconomy.rlo slackEconomy.rhi)
 theorem slack_bounds : slackEconomy.kbar ≤ 4000 ∧ 4 / 49 ≤ CDFirm.tenth.kOfR (-1 / 20) := by
   sorry
 
+theorem slack_mixing (r : Icc slackEconomy.rlo slackEconomy.rhi)
+    (g : slackEconomy.household.S × Fin 2 → slackEconomy.household.S) (hg : Measurable g)
+    (hpol : ∀ s, (slackEconomy.household.slice r).toStochDynProg.policy s = {g s}) :
+    IsMonotoneKernel (policyKernel slackEconomy.Q g hg) ∧
+    ∃ c : slackEconomy.household.S × Fin 2,
+      (∀ x, (9 / 10 : ℝ) ^ 321 ≤ ((policyKernel slackEconomy.Q g hg ^ 321) x).real (Iic c)) ∧
+      (∀ x, (9 / 10 : ℝ) ^ 321 ≤ ((policyKernel slackEconomy.Q g hg ^ 321) x).real (Ici c)) := by
+  sorry
+
+theorem measurableSet_Iic_prod {S Z : Type*} [TopologicalSpace S] [LinearOrder S]
+    [OrderClosedTopology S] [MeasurableSpace S] [OpensMeasurableSpace S] [Finite Z]
+    [Preorder Z] [MeasurableSpace Z] [MeasurableSingletonClass Z] (c : S × Z) :
+    MeasurableSet (Iic c) := by
+  sorry
+
 theorem slack_stationary_unique (r : Icc slackEconomy.rlo slackEconomy.rhi)
     (g : slackEconomy.household.S × Fin 2 → slackEconomy.household.S) (hg : Measurable g)
     (hpol : ∀ s, (slackEconomy.household.slice r).toStochDynProg.policy s = {g s})

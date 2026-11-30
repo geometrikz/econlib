@@ -1,4 +1,4 @@
-% Lean: EconLean/Games/{Strategic,Mixed,ZeroSum,Correlated,Rationalizability,Bayesian,Extensive}.lean
+% Lean: EconLean/Games/{Strategic,Mixed,ZeroSum,Correlated,Rationalizability,Pearce,Bayesian,Extensive}.lean
 \chapter{Game Theory}
 \label{chap:games}
 
@@ -216,8 +216,76 @@ inclusion induct on $n$: if $t \in R_i$ were dominated by $t'$ relative to $\mat
 profile $s$ with $P_\sigma(s) > 0$ has $(t, s_{-i}) \in \mathrm{isd}_n$, so $u_i(t, s_{-i}) < u_i(t', s_{-i})$;
 averaging with \texttt{pureDev\_eq\_sum\_update} gives $\mathrm{dev}_i(t) < \mathrm{dev}_i(t')$, contradicting
 best response. With a mixed dominator $\tau$ the same averaging gives
-$\mathrm{dev}_i(t) < \sum_x \tau(x)\mathrm{dev}_i(x) \le \mathrm{dev}_i(t)$. The converse inclusion (two players,
-mixed dominance) is not formalized.
+$\mathrm{dev}_i(t) < \sum_x \tau(x)\mathrm{dev}_i(x) \le \mathrm{dev}_i(t)$. For the converse with correlated beliefs see
+Theorem~\ref{thm:corr-rationalizable}.
+\end{proof}
+
+\begin{theorem}[Pearce's lemma; Pearce 1984, Osborne--Rubinstein Lemma~60.1]
+\label{thm:pearce-lemma}
+\lean{Econ.extendZero, Econ.sum_extendZero_mul, Econ.extendZero_mem, Econ.extendZero_supp, Econ.matrixPayoff_degen_col, Econ.matrixPayoff_degen_row, Econ.exists_pos_of_lottery, Econ.pearce_lemma, Econ.pearceU, Econ.pearceU_never_best, Econ.pearceU_mixed_dominated, Econ.pearceU_not_pure_dominated}
+\leanok
+\uses{thm:minimax}
+Let $U(x,c)$ be payoffs of choices $x$ in states $c$, $D$ a finite set of alternatives and $K$ a nonempty finite set of
+states. A choice $t$ is a best response among $D$ to some belief on $K$ iff no lottery on $D$ strictly beats $t$ in
+every state of $K$. In the game with payoffs $A=(3,0)$, $B=(0,3)$, $C=(1,1)$, $C$ is never a best response and is
+dominated by $\tfrac12 A + \tfrac12 B$ but by no pure strategy.
+\end{theorem}
+\begin{proof}
+\leanok
+If $\mu$ makes $t$ a best response and $\tau$ dominated it, averaging gives $E_\mu U(t) < \sum_x \tau_x E_\mu U(x)
+\le E_\mu U(t)$. Conversely apply the minimax theorem to the matrix game $U(x,c) - U(t,c)$ on $D \times K$: a positive
+value gives a dominating lottery, a nonpositive value gives a belief against which $t$ is a best response.
+\end{proof}
+
+\begin{theorem}[Correlated rationalizability equals iterated mixed dominance; Pearce 1984]
+\label{thm:corr-rationalizable}
+\lean{Econ.corrDev, Econ.IsCorrBRSet, Econ.CorrRationalizable, Econ.IsBRSet.isCorrBRSet, Econ.Rationalizable.corrRationalizable, Econ.corrDev_lt_of_dominated, Econ.not_strictlyDominatedMixed_of_corrBR, Econ.IsCorrBRSet.subset_isdMixed, Econ.corrBR_mem_isdMixed, Econ.exists_corrBR, Econ.isdMixed_nonempty, Econ.exists_isdMixed_stable, Econ.corrRationalizable_iff_isdMixed, Econ.corrRationalizable_iff_forall}
+\leanok
+\uses{thm:pearce-lemma}
+In a finite game, a strategy is rationalizable with correlated beliefs iff it survives every round of iterated deletion
+of strategies strictly dominated by mixed strategies; the surviving sets stabilize after finitely many rounds and
+never become empty. Rationalizability with independent beliefs implies correlated rationalizability.
+\end{theorem}
+\begin{proof}
+\leanok
+A best response to a belief on surviving profiles is never dominated, so best-response sets survive every round. The
+surviving sets decrease in a finite lattice, hence stabilize at some $R^*$. For $t \in R^*_i$, Pearce's lemma gives a
+belief on $R^*$ against which $t$ is best among $R^*_i$; a best response $b$ over all of $S_i$ to that belief survives,
+so $b \in R^*_i$ and $t$ is a best response over all of $S_i$. Thus $R^*$ is a correlated best-response set.
+\end{proof}
+
+\begin{theorem}[Two players: rationalizability equals iterated mixed dominance; MWG \S8.C]
+\label{thm:rationalizable-two-player}
+\lean{Econ.AtMostTwoPlayers, Econ.atMostTwoPlayers_bool, Econ.margOf, Econ.sum_mul_eval_eq, Econ.margOf_mem, Econ.exists_of_margOf_pos, Econ.margOf_profileProb, Econ.sum_eq_of_twoPlayers, Econ.IsCorrBRSet.isBRSet_of_twoPlayers, Econ.rationalizable_iff_corr_of_twoPlayers, Econ.rationalizable_iff_isdMixed_of_twoPlayers, Econ.rationalizable_iff_forall_isdMixed_of_twoPlayers, Econ.pearceGame, Econ.pearceGame_C_not_rationalizable, Econ.pearceGame_A_rationalizable}
+\leanok
+\uses{thm:corr-rationalizable}
+In a finite game with at most two players, a strategy is rationalizable (with independent beliefs) iff it is
+rationalizable with correlated beliefs, iff it survives every round of iterated deletion of strategies strictly
+dominated by mixed strategies. In the two-player version of the Pearce example, $C$ is not rationalizable and $A$ is.
+\end{theorem}
+\begin{proof}
+\leanok
+With one opponent $j$, the payoff of $i$ from $t$ depends on a profile only through $s_j$, so the expected payoff under
+a correlated belief $\mu$ equals the expected payoff under the product of its marginals, which is an independent
+belief supported on the same sets. Hence correlated best-response sets are best-response sets, and the claim follows
+from Theorem~\ref{thm:corr-rationalizable}.
+\end{proof}
+
+\begin{theorem}[Three players: correlated rationalizability is strictly weaker]
+\label{thm:rationalizable-three-player}
+\lean{Econ.isZero, Econ.threeV, Econ.threeGame, Econ.not_atMostTwoPlayers_fin_three, Econ.sum_profileProb_mul_two, Econ.sum_isZero, Econ.sum_one_sub_isZero, Econ.pureDev_threeGame, Econ.threeGame_B_not_bestResponse, Econ.threeGame_B_not_rationalizable, Econ.halfHalf, Econ.sum_halfHalf_mul, Econ.halfHalf_mem, Econ.threeGame_B_corrRationalizable, Econ.exists_corrRationalizable_not_rationalizable, Econ.threeGame_B_mem_isdMixed, Econ.exists_isdMixed_not_rationalizable}
+\leanok
+\uses{thm:corr-rationalizable, thm:rationalizable-two-player}
+There is a three-player finite game in which a strategy of player 3 is rationalizable with correlated beliefs (so it
+survives every round of iterated deletion of mixed-dominated strategies) but is not rationalizable with independent
+beliefs. Players 1 and 2 are indifferent; player 3 chooses among $A$ ($8$ if both others play $0$), $B$ ($4$ if both
+play $0$ or both play something else), $C$ ($8$ if both play something else) and $D$ ($3$).
+\end{theorem}
+\begin{proof}
+\leanok
+Against the correlated belief putting $\tfrac12$ on each coordinated cell, $A$, $B$, $C$ give $4$ and $D$ gives $3$.
+Against independent beliefs with $p, q$ the probabilities of $0$, $B = 4pq + 4(1-p)(1-q) = (A + C)/2$, so $B \ge
+\max(A, C)$ forces $pq = (1-p)(1-q)$, i.e.\ $p + q = 1$, and then $B = 8pq \le 2 < 3 = D$.
 \end{proof}
 
 \section{Bayesian games}
@@ -533,4 +601,41 @@ cardinal complements.
 If the greatest best response $t'$ at $s' \ge s$ were below $t$, the greatest at $s$, then $t$ weakly beats $t'$ at
 $s$, hence at $s'$ by single crossing, contradicting maximality. For the least best response use the strict half.
 The rest follows the proofs of Theorems~\ref{thm:supermodular} and~\ref{thm:supermodular-cs}.
+\end{proof}
+
+\begin{theorem}[Dominance solvability under strategic complements; Milgrom--Roberts 1990, Thm.~5]
+\label{thm:supermodular-isd}
+\lean{Econ.bestResponse_mem_isd, Econ.upperIter, Econ.lowerIter, Econ.isd_le_upperIter, Econ.lowerIter_le_isd, Econ.exists_upperIter_nash, Econ.exists_lowerIter_nash, Econ.isd_between_extremal_nash, Econ.isd_extremal_nash, Econ.isd_eq_singleton_of_unique_nash, Econ.quadTarget, Econ.quadGame, Econ.quadTarget_mono, Econ.quadGame_complements, Econ.quadGame_nash, Econ.quadGame_unique, Econ.quadGame_dominance_solvable}
+\leanok
+\uses{thm:ordinal-supermodular, lem:tarski-finite}
+In a finite game with ordinal strategic complements, after finitely many rounds of iterated deletion of strictly
+dominated (pure) strategies, each player's least and greatest surviving strategies are her strategies in the least
+and the greatest pure Nash equilibria. In particular, a unique pure equilibrium makes the game dominance solvable; a
+two-player quadratic game on $\{0,1,2,3\}$ with best responses $0 \mapsto 1$, otherwise $\mapsto 2$, is an example.
+\end{theorem}
+\begin{proof}
+\leanok
+A best response to a profile surviving $n$ rounds survives $n+1$ rounds. Let $\bar z^0$ be the top profile and
+$\bar z^{k+1} = \overline{BR}(\bar z^k)$. By induction $\bar z^k$ survives $k$ rounds and bounds all survivors: if
+$t > b = \overline{BR}_i(\bar z^k)$ then $t$ is strictly worse than $b$ at $\bar z^k$, hence by single crossing at every
+surviving profile $s \le \bar z^k$, so $t$ is deleted. The decreasing sequence $\bar z^k$ stabilizes at an
+equilibrium, which lies below the greatest one. The lower bound is dual, and equilibria always survive.
+\end{proof}
+
+\begin{theorem}[Rationalizability and mixed dominance under strategic complements; Milgrom--Roberts 1990]
+\label{thm:supermodular-rationalizable}
+\lean{Econ.isdMixed_antitone, Econ.bestResponse_mem_isdMixed, Econ.isNash_mem_isdMixed, Econ.strictlyDominatedMixed_of_pure, Econ.isdMixed_le_upperIter, Econ.lowerIter_le_isdMixed, Econ.isdMixed_extremal_nash, Econ.isNash_rationalizable, Econ.rationalizable_extremal_nash, Econ.rationalizable_iff_of_unique_nash, Econ.isdMixed_eq_singleton_of_unique_nash, Econ.quadGame_rationalizable}
+\leanok
+\uses{thm:supermodular-isd}
+In a finite game with ordinal strategic complements, each player's least and greatest rationalizable strategies,
+and (after finitely many rounds) her least and greatest survivors of iterated deletion of strategies strictly
+dominated by mixed strategies, are her strategies in the least and greatest pure Nash equilibria. With a unique pure
+equilibrium it is the only rationalizable profile and the only survivor.
+\end{theorem}
+\begin{proof}
+\leanok
+Pure equilibrium strategies are rationalizable and survive mixed dominance, since a best response to a surviving
+profile cannot be strictly dominated by any lottery. The pure dominators used in the proof of
+Theorem~\ref{thm:supermodular-isd} are degenerate lotteries, so the same induction bounds the mixed survivors.
+Rationalizable strategies survive pure-strategy deletion, so they inherit the bounds of Theorem~\ref{thm:supermodular-isd}.
 \end{proof}
