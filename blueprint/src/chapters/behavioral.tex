@@ -1742,6 +1742,23 @@ the closed set $\{o\}\cup g_o$ around any sponsor $o$ is everyone, and nobody el
 dropping a link to a leaf loses one contact and saves $c>1$.
 \end{proof}
 
+\begin{theorem}[Bala--Goyal one-way flow: Nash networks for $c<1$]
+\label{thm:bg-oneway-nash}
+\lean{Econ.BalaGoyalOneWay.wheel_nash, Econ.BalaGoyalOneWay.observes_all_of_nash, Econ.BalaGoyalOneWay.nash_sponsors_link, Econ.BalaGoyalOneWay.reach_from_empty, Econ.BalaGoyalOneWay.empty_strict_iff}
+\leanok
+\uses{thm:bg-wheel}
+In the one-way flow model with $n\ge2$ agents, the wheel is a Nash network for $0<c<n-1$. If $c<1$, in every Nash
+network every agent observes every other agent, so every agent sponsors at least one link. The empty network is a
+strict Nash network iff $c>1$ (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+The wheel is strict Nash, hence Nash. If $i$ does not observe $j$ in a Nash network, adding the link $i\to j$ costs
+$c<1$ and adds at least $j$ to what $i$ observes, a profitable deviation. Observing everyone with $n\ge2$ requires a
+link of one's own. Against the empty network, a deviation to a set $s$ of links reaches at most $|s\setminus\{i\}|+1$
+agents at cost $c|s|$, so it is unprofitable iff $c>1$ (for $c\le1$ a single link is weakly profitable).
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
