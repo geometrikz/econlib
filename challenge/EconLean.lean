@@ -361,6 +361,8 @@ public import EconLean.Macro.Monetary.LafferDynamics
 public import EconLean.Macro.Monetary.SeigniorageSteady
 public import EconLean.Macro.OLG.PerpetualYouth
 public import EconLean.Macro.Climate.PricesVsQuantities
+public import EconLean.Macro.Open.Dornbusch
+public import EconLean.Macro.Open.BalassaSamuelson
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
