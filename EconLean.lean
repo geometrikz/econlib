@@ -548,5 +548,7 @@ public import EconLean.Behavioral.CPEDominance
 public import EconLean.Audit.Statements.BehavioralXXXVIII
 public import EconLean.Networks.Contagion
 public import EconLean.Audit.Statements.BehavioralXXXIX
+public import EconLean.Networks.ContagionLarge
+public import EconLean.Audit.Statements.BehavioralXL
 
 @[expose] public section

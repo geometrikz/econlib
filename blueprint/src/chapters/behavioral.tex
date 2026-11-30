@@ -1704,3 +1704,23 @@ $s_k=\max(0,s_0-kc_0)$, $s_{k+1}=\max(0,s_k-c_0)$ and $\min(y,\max(0,c_0+y-s_k))
 cycle. Any clearing vector is bounded by the candidate by induction along the ring, starting from bank $0$.
 \end{proof}
 
+\begin{theorem}[Phase transition in the complete network]
+\label{thm:aot-phase-transition}
+\lean{Econ.Contagion.largeVec, Econ.Contagion.sum_largeVec, Econ.Contagion.sum_shocked, Econ.Contagion.complete_large_unique, Econ.Contagion.complete_large_all_default, Econ.Contagion.complete_phase_transition}
+\leanok
+\uses{thm:aot-ring-complete}
+In the complete network with $m=n+2$ banks, buffer $c_0>0$ and interbank debts $y>(n+1)c_0$: if bank $0$ is hit by
+$\varepsilon>(n+2)c_0$, the clearing vector is unique, bank $0$ pays nothing and every other bank pays $(n+1)c_0<y$, so
+every bank defaults. A shock $c_0<\varepsilon\le(n+2)c_0$ leaves only bank $0$ in default (Theorem~\ref{thm:aot-ring-complete}).
+Thus the outcome jumps from one default to systemic default at $\varepsilon=(n+2)c_0$, even without liquidation costs.
+Cross-network comparisons for large shocks (AOT) are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+If bank $0$ paid a positive amount, every bank would pay at most its buffer plus inflow; summing, and using that total
+inflow equals total payments, gives $0\le(n+2)c_0-\varepsilon$, a contradiction. With $x_0=0$, bank $i\ne0$ receives
+$(S-x_i)/(n+1)$ where $S\le(n+1)\max_jx_j$ and $S\ge(n+1)\min_jx_j$; the largest payment $M$ satisfies
+$M\le c_0+nM/(n+1)$, so $M\le(n+1)c_0<y$, and the smallest $m$ is below $y$, hence uncapped, so $m\ge c_0+nm/(n+1)$, i.e.\
+$m\ge(n+1)c_0$. Conversely the stated vector clears by direct computation.
+\end{proof}
+

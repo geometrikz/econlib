@@ -420,5 +420,6 @@ public import EconLean.Networks.EisenbergNoe
 public import EconLean.Behavioral.CPEGeneral
 public import EconLean.Behavioral.CPEDominance
 public import EconLean.Networks.Contagion
+public import EconLean.Networks.ContagionLarge
 
 @[expose] public section
