@@ -259,7 +259,7 @@ check (PLAN.md §8.0) before it is marked ✅.
 | B5.3 | Income fluctuation problem | bounded assets; stationary distribution | Chamberlain–Wilson 2000 | B1.6, B1.8 | H | M11 | 🟡 |
 | B5.4 | Huggett / Aiyagari | existence of stationary equilibrium | Huggett 1993; Aiyagari 1994; Açıkgöz 2018 | B5.3 | R | M11 | 🔬 |
 | B5.5 | Two-agent NK (THANK) | closed forms; amplification condition | Bilbiie 2008, 2020 | B6.2 | M | M11 | 🟡 |
-| B5.6 | As-if result | when HA Euler = RA Euler | Werning 2015 | B5.3 | M–H | M11 | 🟡 |
+| B5.6 | As-if result | when HA Euler = RA Euler | Werning 2015 | B5.3 | M–H | M11 | ✅ (zero-liquidity case) |
 | B5.7 | Intertemporal Keynesian cross | iMPCs and GE multipliers | Auclert–Rognlie–Straub 2024 | B1.11 | M | M11 | 🟢 (guess) |
 | B5.8 | Krusell–Smith | definitions only (numerical result) | Krusell–Smith 1998 | B5.4 | — | M11 | 🔬 |
 | B5.9 | Discrete-time MFG | existence; Lasry–Lions uniqueness | Lasry–Lions 2007; Light–Weintraub 2022 | Kakutani, B1.8 | H | M11 | 🟡 |
@@ -406,7 +406,7 @@ design. New foundation items, added to PLAN.md §2: **F25** uniform LLN
 | ID | Bridge | First results to formalize | Deps | Diff | MS | Status |
 |---|---|---|---|---|---|---|
 | D0 | Aggregation map (B0) | SMD; Gorman; GS; law of demand; Hildenbrand; MP; Grandmont | A1, A8 | H | MU1 | 🟢 (SMD, Gorman, GS, law of demand) |
-| D1 | Heterogeneous → representative | Constantinides; Werning as-if; Hulten | B5.6, B8.1 | M–H | M12 | 🟡 |
+| D1 | Heterogeneous → representative | Constantinides; Werning as-if; Hulten | B5.6, B8.1 | M–H | M12 | ✅ (Constantinides 1982, Werning 2015 zero-liquidity as-if, Hulten) |
 | D2 | Finite → continuum | Debreu–Scarf; Cournot → competition; Aumann | A8.8, A7.4, F22 | H | M12 | 🟡 |
 | D3 | Static → recursive | AD ⟺ Radner ⟺ RCE | A8.11, B1.10 | M | M12 | 🟢 |
 | D4 | PE → GE | sequence-space decomposition | B1.11 | M | M12 | 🟢 (guess) |

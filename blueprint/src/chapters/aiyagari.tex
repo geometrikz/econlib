@@ -1299,3 +1299,54 @@ $\lambda_iu_i'(c_i(s))=q(s)/w(s)$; (ii) bounds it above by the tangent line, so 
 by $w(s)$ and sum.
 \end{proof}
 
+\section{Werning's as-if result (zero liquidity)}
+\label{sec:werning}
+
+\begin{definition}[Zero-liquidity economy and bond price]
+\label{def:wer_economy}
+\lean{Econ.Werning.Economy, Econ.Werning.Economy.up, Econ.Werning.Economy.v, Econ.Werning.Economy.IsZLPrice,
+  Econ.Werning.Economy.q, Econ.Werning.Economy.κ, Econ.Werning.Economy.qRA, Econ.Werning.example₁}
+\leanok
+Aggregate income $Y(g)>0$ follows a finite Markov chain $P$; a household's income is $Y(g)s(e)$, where the
+idiosyncratic state moves with probabilities $T(g,g',e,e')$ that may depend on the aggregate transition. Utility is
+CRRA, $u'(c)=c^{-\sigma}$. With no borrowing and bonds in zero net supply, households consume their income, and a
+household values a bond at $v(g,e)=\beta E[u'(c')\mid g,e]/u'(c)$. A zero-liquidity price $q$ (the standard selection among prices
+supporting autarky) leaves no household wanting to save and the highest-valuation household indifferent. Let
+$\kappa(g,g',e)=\sum_{e'}T(g,g',e,e')(s(e')/s(e))^{-\sigma}$ and $q^{RA}(g)=\beta\sum_{g'}P(g,g')(Y(g')/Y(g))^{-\sigma}$.
+\end{definition}
+
+\begin{lemma}[Price and valuation]
+\label{lem:wer_price}
+\lean{Econ.Werning.Economy.isZLPrice_iff, Econ.Werning.Economy.up_ratio, Econ.Werning.Economy.v_eq}
+\leanok
+\uses{def:wer_economy}
+The zero-liquidity price is unique, $q(g)=\max_ev(g,e)$, and
+$v(g,e)=\beta\sum_{g'}P(g,g')(Y(g')/Y(g))^{-\sigma}\kappa(g,g',e)$.
+\end{lemma}
+\begin{proof}
+\leanok
+CRRA marginal utility factors: $(Ys')^{-\sigma}/(Ys)^{-\sigma}=(Y'/Y)^{-\sigma}(s'/s)^{-\sigma}$.
+\end{proof}
+
+\begin{theorem}[Werning: as-if]
+\label{thm:wer_as_if}
+\lean{Econ.Werning.Economy.as_if, Econ.Werning.Economy.as_if_of_acyclical, Econ.Werning.Economy.no_risk,
+  Econ.Werning.Economy.betaHat_ge, Econ.Werning.Economy.betaHat_gt, Econ.Werning.Economy.more_risk_ge,
+  Econ.Werning.Economy.countercyclical_ge,
+  Econ.Werning.example₁_as_if}
+\leanok
+\uses{lem:wer_price}
+If $\kappa(g,g',e)=\kappa_0(e)$ does not depend on the aggregate states (acyclical risk), then
+$q(g)=\hat\beta\sum_{g'}P(g,g')(Y(g')/Y(g))^{-\sigma}$ with $\hat\beta=\beta\max_e\kappa_0(e)$: the representative-agent
+Euler equation with a modified discount factor. Moreover $\hat\beta\ge\beta$, strictly if the highest-share household
+can fall to a lower share. Without idiosyncratic risk $q=q^{RA}$. If $\kappa(g,g',e)\ge\kappa_0(e)$ for all transitions
+(more risk), or if the risk of the household maximising $\kappa_0$ deviates by $d(g')$ with
+$\sum_{g'}P(g,g')(Y(g')/Y(g))^{-\sigma}d(g')\ge0$ (risk concentrated in low-income transitions), then
+$q(g)\ge\hat\beta\sum_{g'}P(g,g')(Y(g')/Y(g))^{-\sigma}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Under acyclicality $v(g,e)=\kappa_0(e)q^{RA}(g)$, so $q(g)=\max_e\kappa_0(e)\cdot q^{RA}(g)$. For the household with the
+largest share every ratio $s(e')/s(e)\le1$, so $(s(e')/s(e))^{-\sigma}\ge1$ and $\kappa_0\ge1$ there. The cyclical bound
+compares the valuation of the household maximising $\kappa_0$ term by term.
+\end{proof}
