@@ -605,3 +605,24 @@ with $E[x^2\varepsilon^2] = 17/2$, so the robust t-test of the true $\beta$ has 
 \leanok
 All moments are averages over four cells; independence and identical distribution come from the infinite product measure.
 \end{proof}
+
+\section{A heteroskedastic HC0 example with a positive-definite limit}
+\label{sec:hc0-hetero-pd}
+% Lean: EconLean/Econometrics/Asymptotics/HC0HeteroPD.lean
+
+\begin{theorem}[Example: noise growing with the regressor]
+\label{thm:hc0-hetero-pd}
+\lean{Econ.Asymptotics.heteroΩpd, Econ.Asymptotics.hetero_sandwich_pd_det, Econ.Asymptotics.hetero_pd_ne,
+  Econ.Asymptotics.hc0_hetero_witness_pd}
+\leanok
+\uses{thm:hc0-hetero-witness}
+On the same i.i.d.\ cells as Theorem~\ref{thm:hc0-hetero-witness}, take $x = (1,z)$ and $\varepsilon = (1+z)\eta$, so that
+$\operatorname{Var}(\varepsilon\mid z) = (1+z)^2\in\{1,4\}$. Every hypothesis of the HC0 consistency theorem holds,
+$Q = \begin{psmallmatrix}1&1/2\\1/2&1/2\end{psmallmatrix}$, $\Omega = \begin{psmallmatrix}5/2&2\\2&2\end{psmallmatrix}$ and
+$E[\varepsilon^2] = 5/2$. The HC0 sandwich converges almost surely to $\begin{psmallmatrix}2&-2\\-2&10\end{psmallmatrix}$, which is
+positive definite (determinant $16$), while the classical $\sigma^2Q^{-1} = \begin{psmallmatrix}5&-5\\-5&10\end{psmallmatrix}$ differs in the intercept variance and the covariance; the slope variance agrees because $z$ is balanced.
+\end{theorem}
+\begin{proof}
+\leanok
+All moments are averages over the four cells; then $2\times2$ matrix arithmetic.
+\end{proof}

@@ -172,6 +172,7 @@ public import EconLean.Econometrics.NormalLinearVariance
 public import EconLean.Econometrics.NoncentralChiSq
 public import EconLean.Econometrics.Asymptotics.HC0Consistency
 public import EconLean.Econometrics.Asymptotics.HC0Heteroskedastic
+public import EconLean.Econometrics.Asymptotics.HC0HeteroPD
 public import EconLean.Econometrics.Asymptotics.OLSAsymptoticNormal
 public import EconLean.Econometrics.Asymptotics.RobustTTest
 public import EconLean.Econometrics.CramerRaoGaussian
