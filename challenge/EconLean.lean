@@ -177,6 +177,7 @@ public import EconLean.Econometrics.Asymptotics.RobustTTest
 public import EconLean.Econometrics.CramerRaoGaussian
 public import EconLean.Econometrics.CramerRaoSample
 public import EconLean.Econometrics.CramerRaoVariance
+public import EconLean.Econometrics.CramerRaoTwoParameter
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure
