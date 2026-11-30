@@ -828,7 +828,8 @@ Aumann's core equivalence theorem, with the hypotheses of Lemma~\ref{lem:type_ec
 
 \begin{theorem}[Realization of an equilibrium distribution]
 \label{thm:dist_realization}
-\lean{Econ.DistExistence.exists_realization, Econ.DistExistence.exists_typeEconomy_isWalrasianEquilibrium}
+\lean{Econ.DistExistence.exists_realization, Econ.DistExistence.exists_realization_of_nonneg,
+  Econ.DistExistence.exists_typeEconomy_isWalrasianEquilibrium}
 \leanok
 \uses{thm:dist_existence, def:type_economy}
 If $(p, \rho)$ is an equilibrium distribution, there are measurable $\tau : [0,1] \to K$ and $x : [0,1] \to
@@ -934,4 +935,28 @@ Theorem~\ref{thm:agg_existence}.
 Still narrower than Aumann (1966): compact metric type space, utilities jointly continuous in the type, endowments
 continuous in the type, and strong monotonicity.
 \end{remark}
+
+\begin{theorem}[Aumann's population with only the mean endowment positive]
+\label{thm:agg_realization_core}
+\lean{Econ.DistExistence.inCore_iff_typeEconomy_of_integral_pos,
+  Econ.DistExistence.exists_typeEconomy_core_of_integral_pos,
+  Econ.DistExistence.uTilt_endowOneT_exists_typeEconomy_core, Econ.DistExistence.endowSplit,
+  Econ.DistExistence.continuous_endowSplit, Econ.DistExistence.endowSplit_nonneg,
+  Econ.DistExistence.not_positivePrices_endowSplit, Econ.DistExistence.integral_endowSplit_pos,
+  Econ.DistExistence.uTilt_endowSplit_exists_typeEconomy_core}
+\leanok
+\uses{thm:agg_existence, thm:dist_realization, thm:type_economy_core_equiv, thm:agg_existence_witness}
+Under the hypotheses of Theorem~\ref{thm:agg_existence}: (i) for every measurable type assignment
+$\tau : [0,1] \to K$ with distribution $\nu$, the core of the type economy is the set of Walrasian allocations;
+(ii) some such $\tau$ has a Walrasian equilibrium with $p \gg 0$, so its core is nonempty. This holds for the
+witnesses with endowment $(1, t)$ and with endowment $(\max(0, 1 - 2t), \max(0, 2t - 1))$, where no trader's
+endowment is strictly positive. The assignment $\tau$ in (ii) is constructed; Aumann (1966) for a given $\tau$ is not
+covered.
+\end{theorem}
+\begin{proof}
+\leanok
+The realization of Theorem~\ref{thm:dist_realization} needs only nonnegative endowments. For core equivalence the
+mean endowment of the type economy is $\int \omega_{\tau(a)} \, da = \int \omega \, d\nu \gg 0$ by change of
+variables, and Aumann's theorem applies as in Theorem~\ref{thm:type_economy_core_equiv}.
+\end{proof}
 
