@@ -1036,3 +1036,76 @@ endowments and any atomless measure space of traders; here characteristics come 
 continuous dependence, preferences are strongly monotone and given by utilities, and traders form $[0,1]$ with
 Lebesgue measure. This is the type-space special case.
 \end{remark}
+
+\section{Any nonatomic population of traders}
+\label{sec:aumann_population}
+
+\begin{definition}[Type economy on a measure space]
+\label{def:type_economy_on}
+\lean{Econ.DistExistence.typeEconomyOn}
+\leanok
+For a finite measure space of traders $(\Omega, \mu)$ and a measurable $\tau : \Omega \to K$, trader $a$ has utility
+$U_{\tau(a)}$ and endowment $\omega_{\tau(a)}$.
+\end{definition}
+
+\begin{theorem}[Aumann 1966 on any nonatomic population, type-space case]
+\label{thm:aumann_population}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_typeEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_typeEconomyOn, Econ.DistExistence.typeEconomyOn_core}
+\leanok
+\uses{thm:aumann_given_types, def:type_economy_on, thm:aumann_core}
+Under the hypotheses of Theorem~\ref{thm:agg_existence} on types, for every finite nonatomic measure space of traders
+and every measurable type assignment with $\int \omega_{\tau(a)} \, d\mu(a) \gg 0$ there is a Walrasian equilibrium with
+$p \gg 0$; the core is nonempty and equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+For a probability measure the purification argument of Theorem~\ref{thm:aumann_given_types} applies verbatim, with
+Lyapunov's convexity on $(\Omega, \mu)$. A finite nonzero $\mu$ is rescaled to $\mu / \mu(\Omega)$, which is nonatomic
+(absolutely continuous with respect to $\mu$) and has the same feasible allocations, demand condition and
+equilibria. Core equivalence is Aumann's theorem.
+\end{proof}
+
+\begin{theorem}[Witness: a population of mass $2$]
+\label{thm:aumann_population_witness}
+\lean{Econ.DistExistence.nonatomic_two_smul_volume_Icc,
+  Econ.DistExistence.idType_uTilt_endowSplit_massTwo_core}
+\leanok
+\uses{thm:aumann_population, thm:aumann_given_types_witness}
+With traders $[0,1]$ of total mass $2$, each her own non-convex type and no trader holding both goods, the core is
+nonempty and Walrasian.
+\end{theorem}
+\begin{proof}
+\leanok
+Twice Lebesgue measure is absolutely continuous with respect to Lebesgue measure, hence nonatomic; the mean endowment
+doubles and stays positive.
+\end{proof}
+
+\begin{lemma}[Products with a nonatomic factor]
+\label{lem:nonatomic_prod}
+\lean{Econ.DistExistence.nonatomic_prod}
+\leanok
+If $\mu$ is a nonatomic finite measure and $\nu$ is a finite measure, then $\mu \otimes \nu$ is nonatomic.
+\end{lemma}
+\begin{proof}
+\leanok
+For a measurable $s$ with $(\mu\otimes\nu)(s)>0$, the first marginal $m(A) = (\mu\otimes\nu)(s \cap A\times Y)$ is
+absolutely continuous with respect to $\mu$, hence nonatomic; a set $A$ with $0<m(A)<m(X)$ gives the strictly
+smaller positive subset $s\cap (A\times Y)$.
+\end{proof}
+
+\begin{theorem}[Witness on the unit square]
+\label{thm:aumann_square_witness}
+\lean{Econ.DistExistence.square_uTilt_endowSplit_core}
+\leanok
+\uses{thm:aumann_population, lem:nonatomic_prod, thm:aumann_given_types_witness}
+With traders $(a,b) \in [0,1]^2$ under Lebesgue measure and trader $(a,b)$ of type $a$ (so each type is held by a
+continuum of traders), non-convex preferences and no trader holding both goods, the core is nonempty and equals the
+set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The population is nonatomic by Lemma~\ref{lem:nonatomic_prod}; by Fubini the mean endowment equals the one on $[0,1]$,
+which is positive.
+\end{proof}
+

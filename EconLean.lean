@@ -109,6 +109,7 @@ public import EconLean.GE.DistributionalRealization
 public import EconLean.GE.AggregateEndowment
 public import EconLean.GE.AggregateRealization
 public import EconLean.GE.AumannGivenTypes
+public import EconLean.GE.AumannPopulation
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
