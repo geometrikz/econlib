@@ -960,3 +960,79 @@ mean endowment of the type economy is $\int \omega_{\tau(a)} \, da = \int \omega
 variables, and Aumann's theorem applies as in Theorem~\ref{thm:type_economy_core_equiv}.
 \end{proof}
 
+\section{Aumann's existence theorem for a given assignment of types (type-space case)}
+\label{sec:aumann_given_types}
+
+\begin{lemma}[Weak separation in finite dimension]
+\label{lem:weak_separation}
+\lean{Econ.Barycenter.exists_ne_zero_le_of_notMem}
+\leanok
+In a finite-dimensional real normed space, a point $c$ outside a nonempty convex set $S$ admits a nonzero continuous
+linear functional $\ell$ with $\ell(x) \le \ell(c)$ for all $x \in S$.
+\end{lemma}
+\begin{proof}
+\leanok
+If $S$ has nonempty interior, separate $c$ from the open convex set $\operatorname{int} S$ (Hahn--Banach) and pass to
+the closure, which contains $S$. Otherwise the affine span of $S$ is a proper subspace, so a nonzero functional is
+constant on $S$; take it or its negative.
+\end{proof}
+
+\begin{theorem}[Barycenter of a convex-valued function]
+\label{thm:barycenter}
+\lean{Econ.Barycenter.integral_mem_of_ae_mem}
+\leanok
+\uses{lem:weak_separation}
+In finite dimension, if $f$ is integrable for a probability measure and $f \in S$ almost everywhere with $S$ convex
+(not necessarily closed), then $\int f \in S$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on dimension. If $c = \int f \notin S$, take $\ell$ from Lemma~\ref{lem:weak_separation}. Then
+$\ell(c) - \ell(f) \ge 0$ almost everywhere with integral $0$, so $f - c \in \ker \ell$ almost everywhere. Project onto
+$\ker \ell$, of smaller dimension, and apply the induction hypothesis to $f - c$ and $\{v : c + v \in S\}$: the integral
+$0$ lies in it, so $c \in S$.
+\end{proof}
+
+\begin{theorem}[Aumann 1966, type-space case, for a given type assignment]
+\label{thm:aumann_given_types}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_typeEconomy, Econ.DistExistence.typeEconomy_core}
+\leanok
+\uses{thm:agg_existence, thm:barycenter, thm:aumann_core, def:type_economy}
+Let types range over a compact metric space with jointly continuous strongly monotone utilities and continuous
+endowments $\omega_t \ge 0$. For every measurable $\tau : [0,1] \to K$ with $\int_0^1 \omega_{\tau(a)} \, da \gg 0$,
+the type economy has a Walrasian equilibrium with $p \gg 0$; its core is nonempty and equals the set of Walrasian
+allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\nu$ be the law of $\tau$ and $(p, \rho)$ an equilibrium distribution (Theorem~\ref{thm:agg_existence}).
+Disintegrate $\rho = \nu \otimes \kappa$ and write $\kappa_t$ as the law of $g(t, \cdot)$ under Lebesgue measure on
+$[0,1]$, with $g$ jointly measurable. For almost every $u$, $a \mapsto g(\tau(a), u)$ is a selection of the demand
+correspondence $a \mapsto D_{\tau(a)}(p)$, so its integral $v(u)$ lies in the set of integrals of selections, which is
+convex by Lyapunov's theorem (no convexity of demand needed). By Theorem~\ref{thm:barycenter}, $\int v(u) \, du$ lies
+in that set too, and by Fubini and the disintegration it equals $\int x \, d\rho = \int \omega \, d\nu =
+\int_0^1 \omega_{\tau(a)} \, da$. A selection with this integral is a Walrasian allocation. Core equivalence is
+Theorem~\ref{thm:agg_realization_core}(i).
+\end{proof}
+
+\begin{theorem}[Witness: every trader a different non-convex type]
+\label{thm:aumann_given_types_witness}
+\lean{Econ.DistExistence.idType, Econ.DistExistence.measurable_idType, Econ.DistExistence.idType_injOn,
+  Econ.DistExistence.map_idType, Econ.DistExistence.idType_uTilt_endowSplit_core}
+\leanok
+\uses{thm:aumann_given_types, thm:agg_realization_core}
+Trader $a \in [0,1]$ has utility $x_0^2 + x_1^2 + a x_0$ and endowment $(\max(0, 1 - 2a), \max(0, 2a - 1))$. An
+equilibrium exists and the core is nonempty and Walrasian, although each type is held by one trader of measure zero.
+\end{theorem}
+\begin{proof}
+\leanok
+The identity assignment is injective on $[0,1]$ and pushes Lebesgue measure to the uniform distribution, so the mean
+endowment is positive; apply Theorem~\ref{thm:aumann_given_types}.
+\end{proof}
+
+\begin{remark}[Scope]
+Aumann (1966) assumes only measurability of preferences and endowments in the trader, integrable (possibly unbounded)
+endowments and any atomless measure space of traders; here characteristics come from a compact metric type space with
+continuous dependence, preferences are strongly monotone and given by utilities, and traders form $[0,1]$ with
+Lebesgue measure. This is the type-space special case.
+\end{remark}

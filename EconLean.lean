@@ -95,6 +95,7 @@ public import EconLean.GE.ExistenceAggregateDisposal
 public import EconLean.Foundations.Measure.Sierpinski
 public import EconLean.Foundations.Measure.Lyapunov
 public import EconLean.Foundations.Measure.LyapunovIntegral
+public import EconLean.Foundations.Measure.Barycenter
 public import EconLean.Foundations.ConvexifiedCorrespondence
 public import EconLean.Foundations.MonotoneCS
 public import EconLean.Foundations.MonotoneCSJoint
@@ -107,6 +108,7 @@ public import EconLean.GE.DistributionalExistence
 public import EconLean.GE.DistributionalRealization
 public import EconLean.GE.AggregateEndowment
 public import EconLean.GE.AggregateRealization
+public import EconLean.GE.AumannGivenTypes
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
