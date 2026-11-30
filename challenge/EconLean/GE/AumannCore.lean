@@ -3,6 +3,7 @@ module
 
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.Foundations.Measure.LyapunovIntegral
+public import EconLean.Preferences.ContinuousUtility
 public import Mathlib.Analysis.LocallyConvex.Separation
 
 @[expose] public section
@@ -25,7 +26,7 @@ variable {E}
 theorem InCore.not_integral_neg [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.InCore x)
     [IsFiniteMeasure E.μ]
     (htrans : ∀ᵐ a ∂E.μ, ∀ {u v w}, E.pref a u v → E.pref a v w → E.pref a u w)
-    (hmono : ∀ᵐ a ∂E.μ, StronglyMonotone (E.pref a))
+    (hmono : ∀ᵐ a ∂E.μ, MonotonePref (E.pref a))
     (hmeas : ∀ y : Ω → ι → ℝ, AEStronglyMeasurable y E.μ →
       NullMeasurableSet {a | P (E.pref a) (y a) (x a)} E.μ)
     {g : Ω → ι → ℝ} (hg : Integrable g E.μ) (hgG : ∀ᵐ a ∂E.μ, g a ∈ E.improve x a) :
@@ -35,7 +36,7 @@ theorem InCore.not_integral_neg [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.In
 theorem InCore.exists_price [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.InCore x)
     [IsFiniteMeasure E.μ] (hμ : Nonatomic E.μ)
     (htrans : ∀ᵐ a ∂E.μ, ∀ {u v w}, E.pref a u v → E.pref a v w → E.pref a u w)
-    (hmono : ∀ᵐ a ∂E.μ, StronglyMonotone (E.pref a))
+    (hmono : ∀ᵐ a ∂E.μ, MonotonePref (E.pref a))
     (hmeas : ∀ y : Ω → ι → ℝ, AEStronglyMeasurable y E.μ →
       NullMeasurableSet {a | P (E.pref a) (y a) (x a)} E.μ) :
     ∃ p : ι → ℝ, (∀ i, 0 ≤ p i) ∧ 0 < ∑ i, p i ∧

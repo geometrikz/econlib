@@ -101,6 +101,9 @@ public import EconLean.GE.IntegrableAllocation
 public import EconLean.Preferences.ContinuousUtility
 public import EconLean.GE.AumannRelations
 public import EconLean.GE.AumannFiniteTypes
+public import EconLean.GE.AumannInterior
+public import EconLean.GE.FreeGoodDemand
+public import EconLean.GE.AumannInteriorExistence
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

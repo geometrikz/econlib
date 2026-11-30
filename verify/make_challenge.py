@@ -42,7 +42,10 @@ def theorem_names(text):
                 continue  # private names are mangled and not part of the public API
             n = re.search(r'\b(?:theorem|lemma)\s+(\S+)', line).group(1)
             ns = [s for k, s in stack if k == 'namespace' and s]
-            names.append('.'.join(ns + [n]))
+            if n.startswith('_root_.'):
+                names.append(n[len('_root_.'):])  # explicit root name ignores the namespace
+            else:
+                names.append('.'.join(ns + [n]))
     return names
 
 def main():

@@ -58,6 +58,7 @@ module
 
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.Foundations.Measure.LyapunovIntegral
+public import EconLean.Preferences.ContinuousUtility
 public import Mathlib.Analysis.LocallyConvex.Separation
 
 @[expose] public section
@@ -86,7 +87,7 @@ could spread the surplus evenly and block. -/
 theorem InCore.not_integral_neg [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.InCore x)
     [IsFiniteMeasure E.μ]
     (htrans : ∀ᵐ a ∂E.μ, ∀ {u v w}, E.pref a u v → E.pref a v w → E.pref a u w)
-    (hmono : ∀ᵐ a ∂E.μ, StronglyMonotone (E.pref a))
+    (hmono : ∀ᵐ a ∂E.μ, MonotonePref (E.pref a))
     (hmeas : ∀ y : Ω → ι → ℝ, AEStronglyMeasurable y E.μ →
       NullMeasurableSet {a | P (E.pref a) (y a) (x a)} E.μ)
     {g : Ω → ι → ℝ} (hg : Integrable g E.μ) (hgG : ∀ᵐ a ∂E.μ, g a ∈ E.improve x a) :
@@ -128,15 +129,10 @@ theorem InCore.not_integral_neg [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.In
   · exact ((hg.add E.endow_integrable).add (integrable_const w)).integrableOn
   · filter_upwards [hmemS, htrans, hmono] with a hmem htr hmo haS
     obtain ⟨h0, hP⟩ := hmem.1 haS
-    have hle : g a + E.endow a ≤ g a + E.endow a + w := fun i => by
+    have hlt : ∀ i, (g a + E.endow a) i < (g a + E.endow a + w) i := fun i => by
       simp only [Pi.add_apply]; linarith [hwpos i]
-    have hne : g a + E.endow a ≠ g a + E.endow a + w := by
-      obtain ⟨i⟩ := ‹Nonempty ι›
-      intro h
-      have := congrFun h i
-      simp only [Pi.add_apply] at this
-      linarith [hwpos i]
-    exact ⟨h0.trans hle, P_trans (R := E.pref a) (fun h1 h2 => htr h1 h2) (hmo (g a + E.endow a) (g a + E.endow a + w) h0 hle hne) hP⟩
+    exact ⟨h0.trans fun i => (hlt i).le,
+      P_trans (R := E.pref a) (fun h1 h2 => htr h1 h2) (hmo _ _ h0 hlt) hP⟩
   · rw [integral_add (f := fun a => g a + E.endow a) (hg.add E.endow_integrable).integrableOn
       (integrable_const w).integrableOn,
       integral_add hg.integrableOn E.endow_integrable.integrableOn, hvS, setIntegral_const, hw,
@@ -151,7 +147,7 @@ orthant (`InCore.not_integral_neg`); separate them by Hahn–Banach. -/
 theorem InCore.exists_price [Nonempty ι] {x : Ω → ι → ℝ} (hx : E.InCore x)
     [IsFiniteMeasure E.μ] (hμ : Nonatomic E.μ)
     (htrans : ∀ᵐ a ∂E.μ, ∀ {u v w}, E.pref a u v → E.pref a v w → E.pref a u w)
-    (hmono : ∀ᵐ a ∂E.μ, StronglyMonotone (E.pref a))
+    (hmono : ∀ᵐ a ∂E.μ, MonotonePref (E.pref a))
     (hmeas : ∀ y : Ω → ι → ℝ, AEStronglyMeasurable y E.μ →
       NullMeasurableSet {a | P (E.pref a) (y a) (x a)} E.μ) :
     ∃ p : ι → ℝ, (∀ i, 0 ≤ p i) ∧ 0 < ∑ i, p i ∧
@@ -386,7 +382,8 @@ theorem InCore.isWalrasianEquilibrium [Nonempty ι] {x : Ω → ι → ℝ} (hx 
   classical
   have htrans : ∀ᵐ a ∂E.μ, ∀ {u v w}, E.pref a u v → E.pref a v w → E.pref a u w :=
     hrat.mono fun a h => h.trans
-  obtain ⟨p, hp0, hc, hp⟩ := hx.exists_price hμ htrans hmono hmeas
+  obtain ⟨p, hp0, hc, hp⟩ :=
+    hx.exists_price hμ htrans (hmono.mono fun a h => h.monotonePref) hmeas
   have hsupp := ae_price_support hmeas hcont hp
   have hxnn : ∀ᵐ a ∂E.μ, 0 ≤ x a := hx.1.2.1
   have hxi : Integrable x E.μ := hx.1.1

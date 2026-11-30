@@ -29,7 +29,19 @@ theorem exists_isWalrasianEquilibrium_charEconomyOn_prob [Nonempty ι] [Decidabl
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
     [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
-    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, MonotonePref (prefOf (U t)))
+    (hfree : ∀ t, FreeGoodImproves (U t))
+    {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
+    (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :
+    ∃ p x, PositivePrices p ∧ (charEconomyOn μ U hc0 hint).IsWalrasianEquilibrium p x := by
+  sorry
+
+theorem exists_isWalrasianEquilibrium_charEconomyOn_of_monotone [Nonempty ι] [DecidableEq ι]
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (hμ : Lyapunov.Nonatomic μ) {K : Type*}
+    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, MonotonePref (prefOf (U t)))
+    (hfree : ∀ t, FreeGoodImproves (U t))
     {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
     (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :
     ∃ p x, PositivePrices p ∧ (charEconomyOn μ U hc0 hint).IsWalrasianEquilibrium p x := by
