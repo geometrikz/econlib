@@ -531,6 +531,8 @@ public import EconLean.Macro.Open.Overborrowing
 public import EconLean.Audit.Statements.MacroBatch40
 public import EconLean.Macro.Growth.ParetoIdeas
 public import EconLean.Audit.Statements.MacroBatch41
+public import EconLean.Macro.OLG.CassCriterion
+public import EconLean.Audit.Statements.MacroBatch42
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
