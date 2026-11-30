@@ -1,0 +1,71 @@
+% Lean: EconLean/Macro/Growth/Malthus.lean, EconLean/Macro/Growth/Kremer.lean
+\chapter{Malthusian Dynamics}
+\label{chap:malthusian}
+
+Sources: Malthus (1798); Kremer (1993); Ashraf--Galor (2011); Galor, \emph{Unified Growth Theory}, ch.~3.
+
+\section{The Malthusian trap}
+
+\begin{definition}[Malthusian economy]
+\label{def:malthus}
+\lean{Econ.Malthus.Params, Econ.Malthus.Params.x, Econ.Malthus.Params.IsPath, Econ.Malthus.Params.xstar}
+\leanok
+Log income \(x_t=a_t-\alpha\ell_t\) with land share \(\alpha\in(0,1)\); \(a_{t+1}=a_t+g\), \(\ell_{t+1}=\ell_t+\theta(x_t-\log\bar y)\), \(0<\theta\alpha<1\). Long-run log income \(x^*=\log\bar y+g/(\alpha\theta)\).
+\end{definition}
+
+\begin{theorem}[Convergence and the trap]
+\label{thm:malthus}
+\uses{def:malthus}
+\lean{Econ.Malthus.Params.income_law, Econ.Malthus.Params.income_closed, Econ.Malthus.Params.rate_mem, Econ.Malthus.Params.tendsto_income, Econ.Malthus.Params.malthusian_trap, Econ.Malthus.Params.population_absorbs, Econ.Malthus.Params.better_technology, Econ.Malthus.Params.pop_growth_rate, Econ.Malthus.Params.xstar_gt, Econ.Malthus.Params.growth_raises_income, Econ.Malthus.Params.exists_path}
+\leanok
+\(x_{t+1}-x^*=(1-\alpha\theta)(x_t-x^*)\), so income converges to \(x^*\) from any start. With \(g=0\) income converges to subsistence and log population to \((a_0-\log\bar y)/\alpha\): better technology yields more people, not higher income. Population growth converges to \(g/\alpha\); with \(g>0\) long-run income exceeds subsistence and rises with \(g\).
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute the two laws of motion into \(x_{t+1}\); iterate the contraction with rate in \([0,1)\). Population limits follow from \(\ell_t=(a_t-x_t)/\alpha\) and \(\ell_{t+1}-\ell_t=\theta(x_t-\log\bar y)\).
+\end{proof}
+
+\section{Kremer's hyperbolic growth}
+
+\begin{definition}[Kremer economy]
+\label{def:kremer}
+\lean{Econ.Kremer.Params, Econ.Kremer.Params.pop, Econ.Kremer.Params.IsPath, Econ.Kremer.Params.Tstar, Econ.Kremer.Params.path}
+\leanok
+Land \(R\), income \(A(L/R)^{-\alpha}=\bar y\) so \(L=R(A/\bar y)^{1/\alpha}\); \(\dot A=gLA\) on \([0,T)\). Explosion date \(T^*=\alpha/(gL_0)\).
+\end{definition}
+
+\begin{theorem}[Population dynamics]
+\label{thm:kremer_dyn}
+\uses{def:kremer}
+\lean{Econ.Kremer.Params.income_subsistence, Econ.Kremer.Params.pop_pos, Econ.Kremer.Params.tech_of_pop, Econ.Kremer.Params.pop_growth, Econ.Kremer.Params.growth_rate, Econ.Kremer.Params.tech_growth, Econ.Kremer.Params.pop_closed}
+\leanok
+\(\dot L=(g/\alpha)L^2\): the population growth rate is proportional to population, and \(1/L(t)=1/L(0)-(g/\alpha)t\).
+\end{theorem}
+\begin{proof}
+\leanok
+Chain rule on \(L=R(A/\bar y)^{1/\alpha}\); then \(1/L+(g/\alpha)t\) has zero derivative on \([0,T)\) and is constant.
+\end{proof}
+
+\begin{theorem}[Finite-time explosion]
+\label{thm:kremer_explosion}
+\uses{thm:kremer_dyn}
+\lean{Econ.Kremer.Params.Tstar_pos, Econ.Kremer.Params.finite_time, Econ.Kremer.Params.den_pos, Econ.Kremer.Params.pop_path, Econ.Kremer.Params.exists_path, Econ.Kremer.Params.path_unique, Econ.Kremer.Params.tendsto_atTop}
+\leanok
+No path lasts beyond \(T^*\); the hyperbolic path exists on \([0,T^*)\), every path equals it, and population tends to infinity as \(t\to T^{*-}\).
+\end{theorem}
+\begin{proof}
+\leanok
+At \(T^*\) the closed form would give \(1/L=0\). The explicit path is checked by differentiation; uniqueness by inverting \(L\mapsto A\).
+\end{proof}
+
+\begin{theorem}[Separated regions]
+\label{thm:kremer_regions}
+\uses{thm:kremer_dyn}
+\lean{Econ.Kremer.Params.larger_region}
+\leanok
+With equal initial technology and \(R<R'\), the larger region has a larger population and faster technological progress at every date, and higher technology at every \(t>0\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(1/L=1/(Rq)-(g/\alpha)t\) with \(q=(A_0/\bar y)^{1/\alpha}\); and \(R/L=1/q-(g/\alpha)Rt\) decreases in \(R\) for \(t>0\), so density and \(A=\bar y(L/R)^\alpha\) are higher.
+\end{proof}

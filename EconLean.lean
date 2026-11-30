@@ -499,6 +499,9 @@ public import EconLean.Audit.Statements.MacroBatch35
 public import EconLean.Macro.Consumption.LucasCost
 public import EconLean.Macro.Consumption.EquityPremiumPuzzle
 public import EconLean.Audit.Statements.MacroBatch36
+public import EconLean.Macro.Growth.Malthus
+public import EconLean.Macro.Growth.Kremer
+public import EconLean.Audit.Statements.MacroBatch37
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
