@@ -711,3 +711,27 @@ profile cannot be strictly dominated by any lottery. The pure dominators used in
 Theorem~\ref{thm:supermodular-isd} are degenerate lotteries, so the same induction bounds the mixed survivors.
 Rationalizable strategies survive pure-strategy deletion, so they inherit the bounds of Theorem~\ref{thm:supermodular-isd}.
 \end{proof}
+
+\begin{theorem}[Equilibria of a supermodular game form a complete lattice; Zhou 1994]
+\label{thm:nash-lattice}
+\lean{Econ.isBestResponse_update_iff, Econ.update_le_update, Econ.isBestResponse_max, Econ.isBestResponse_min, Econ.mem_bestResponses, Econ.exists_least_nash_above, Econ.exists_greatest_nash_below, Econ.nash_isLeast_upperBounds, Econ.nash_isGreatest_lowerBounds, Econ.nashCompleteLattice, Econ.nashCompleteLattice_le_iff, Econ.nashCompleteLattice_sSup_isLeast, Econ.nashCompleteLattice_sInf_isGreatest, Econ.isNash_sup, Econ.isNash_inf, Econ.isNash_sup_inf_of_twoPlayers, Econ.zhouGame, Econ.zhouGame_complements, Econ.zhouGame_isNash_010, Econ.zhouGame_isNash_100, Econ.zhouGame_isNash_111, Econ.zhouGame_not_isNash_110, Econ.zhouGame_sup_not_nash, Econ.zhouGame_join, Econ.zhouGame_nashCompleteLattice_sup}
+\leanok
+\uses{thm:supermodular}
+In a game with finitely many players, finite chains of strategies and increasing differences, every set of pure
+equilibria has a least upper bound and a greatest lower bound within the set of pure equilibria, so the
+equilibria form a complete lattice in the componentwise order. With at most two players the componentwise maximum
+and minimum of two equilibria are equilibria, but with three players they need not be: in a $\{0,1\}^3$ example
+the equilibria $(0,1,0)$ and $(1,0,0)$ have componentwise maximum $(1,1,0)$, which is not an equilibrium, and
+their join among equilibria is $(1,1,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Strong set order: if $t\in BR_i(y)$, $t'\in BR_i(y')$ and $y_{-i}\le y'_{-i}$, increasing differences give
+$\max(t,t')\in BR_i(y')$ and $\min(t,t')\in BR_i(y)$. Let $\bar x$ be the componentwise maximum of $E$ (and the
+bottom profile). Each $e\in E$ satisfies $e_i\le \overline{BR}_i(e)\le\overline{BR}_i(\bar x)$, so
+$\bar x\le\overline{BR}(\bar x)$ and above $\bar x$ every $y$ has a best response $\ge\bar x_i$. The map sending $y\ge\bar x$
+to the least such best response is monotone by the strong set order, and its least fixed point (Tarski, iterating
+from $\bar x$) is the least equilibrium above $\bar x$, the join of $E$. Meets are dual. With two players each
+opponent profile of $s\vee s'$ equals that of $s$ or $s'$, and the strong set order applies.
+\end{proof}
+
