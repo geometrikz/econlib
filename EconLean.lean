@@ -550,5 +550,7 @@ public import EconLean.Networks.Contagion
 public import EconLean.Audit.Statements.BehavioralXXXIX
 public import EconLean.Networks.ContagionLarge
 public import EconLean.Audit.Statements.BehavioralXL
+public import EconLean.Networks.ContagionRingLarge
+public import EconLean.Audit.Statements.BehavioralXLI
 
 @[expose] public section

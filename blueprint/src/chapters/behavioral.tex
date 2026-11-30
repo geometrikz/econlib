@@ -1724,3 +1724,24 @@ $M\le c_0+nM/(n+1)$, so $M\le(n+1)c_0<y$, and the smallest $m$ is below $y$, hen
 $m\ge(n+1)c_0$. Conversely the stated vector clears by direct computation.
 \end{proof}
 
+\begin{theorem}[Large shocks equalize the ring and the complete network]
+\label{thm:aot-large-equalize}
+\lean{Econ.Contagion.ringLargeVec, Econ.Contagion.sum_comp_sub_one, Econ.Contagion.ring_large_unique, Econ.Contagion.ring_large_all_default, Econ.Contagion.large_shock_equalizes}
+\leanok
+\uses{thm:aot-ring-complete, thm:aot-phase-transition}
+In the ring with $m=n+2$ banks, $y>(n+1)c_0$ and a shock $\varepsilon>(n+2)c_0$ to bank $0$, the clearing vector is unique:
+bank $k$ pays $kc_0<y$, so every bank defaults. Hence with $m\ge3$ banks and $(m-1)c_0<y$: a moderate shock
+$2c_0<\varepsilon\le mc_0$ leaves one default in the complete network and at least two in the ring (greatest clearing
+vectors), while after a shock $\varepsilon'>mc_0$ both networks have clearing vectors and in every one of them all banks
+default. Fragility is measured by the number of defaults; AOT's weakly connected networks are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Each bank's payment goes entirely to the next bank, so total inflow equals total payments. If bank $0$ paid a positive
+amount, every bank would pay at most buffer plus inflow, and summing gives $0\le(n+2)c_0-\varepsilon$, a contradiction.
+With $x_0=0$, induction along the ring gives $x_k=\min(y,c_0+(k-1)c_0)=kc_0$. The comparison combines this with
+Theorems~\ref{thm:aot-ring-complete} and~\ref{thm:aot-phase-transition}.
+\end{proof}
+
+
+
