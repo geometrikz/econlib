@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/NK/TaylorPerils.lean, EconLean/Macro/Monetary/KrugmanTrap.lean
+\chapter{The Zero Lower Bound}
+\label{chap:zlb}
+
+Sources: Benhabib--Schmitt-Groh\'e--Uribe (2001, 2002); Krugman (1998); Eggertsson--Woodford (2003); Woodford, \emph{Interest and Prices}, ch.~2.
+
+\section{The perils of Taylor rules}
+
+\begin{definition}[Reduced-form ZLB economy]
+\label{def:bsgu}
+\lean{Econ.TaylorPerils.Params, Econ.TaylorPerils.Params.rule, Econ.TaylorPerils.Params.f, Econ.TaylorPerils.Params.IsSteady, Econ.TaylorPerils.Params.IsEqPath}
+\leanok
+Fisher equation \(i_t=r+\pi_{t+1}\) and rule \(i(\pi)=\max(0,r+\pi^*+\phi(\pi-\pi^*))\), \(\phi>1\), \(\pi^*>-r\). No money-demand, transversality or fiscal block.
+\end{definition}
+
+\begin{theorem}[Two steady states and global indeterminacy]
+\label{thm:bsgu}
+\uses{def:bsgu}
+\lean{Econ.TaylorPerils.Params.rule_trap, Econ.TaylorPerils.Params.rule_target, Econ.TaylorPerils.Params.steady_iff, Econ.TaylorPerils.Params.isEqPath_iff, Econ.TaylorPerils.Params.exists_path, Econ.TaylorPerils.Params.f_ge, Econ.TaylorPerils.Params.f_lt_of_lt, Econ.TaylorPerils.Params.f_le_self, Econ.TaylorPerils.Params.continuous_f, Econ.TaylorPerils.Params.tendsto_trap, Econ.TaylorPerils.Params.f_trap, Econ.TaylorPerils.Params.hits_trap, Econ.TaylorPerils.Params.indeterminacy, Econ.TaylorPerils.Params.diverge_above, Econ.TaylorPerils.Params.local_determinacy, Econ.TaylorPerils.Params.target_unique}
+\leanok
+The steady states are exactly \(\pi^*\) and the liquidity trap \(-r\) (with \(i=0\)). Every path starting below \(\pi^*\) reaches the trap in finite time; paths above diverge as \(\pi_t-\pi^*=\phi^t(\pi_0-\pi^*)\). The target is locally determinate.
+\end{theorem}
+\begin{proof}
+\leanok
+Off the kink \((\phi-1)(\pi-\pi^*)=0\); on it \(\pi=-r\). Below the target the gap grows by \(\phi\) until the rule hits zero, after which \(\pi=-r\) forever; otherwise \(\phi^t\) would push inflation below \(-r\), contradicting \(f\ge-r\).
+\end{proof}
+
+\section{Krugman's liquidity trap}
+
+\begin{definition}[Two-period trap economy]
+\label{def:krugtrap}
+\lean{Econ.KrugmanTrap.Params, Econ.KrugmanTrap.Params.IsEq, Econ.KrugmanTrap.Params.pTrap}
+\leanok
+\((1+i)\beta PY=M^*\), \(PY\le M\), \(i\ge0\), \(i(M-PY)=0\).
+\end{definition}
+
+\begin{theorem}[Current money is irrelevant in the trap]
+\label{thm:krugtrap}
+\uses{def:krugtrap}
+\lean{Econ.KrugmanTrap.Params.isEq_iff, Econ.KrugmanTrap.Params.trap_current_irrelevant, Econ.KrugmanTrap.Params.expected_money_effective, Econ.KrugmanTrap.Params.pTrap_strictMono, Econ.KrugmanTrap.Params.trap_expected_mono, Econ.KrugmanTrap.Params.escape_iff, Econ.KrugmanTrap.Params.normal_quantity_theory, Econ.KrugmanTrap.Params.trap_const_money, Econ.KrugmanTrap.Params.exists_eq}
+\leanok
+If \(M<M^*/\beta\) then \(P=M/Y\) and \(1+i=M^*/(\beta M)\); otherwise \(i=0\) and \(P=M^*/(\beta Y)\). In the trap current money does not affect \(P\) but expected money does; \(i>0\) iff \(M^*>\beta M\); with \(M^*=M\) a trap occurs iff \(\beta\ge1\).
+\end{theorem}
+\begin{proof}
+\leanok
+Split on \(i>0\) (money demand binds) or \(i=0\) (Euler pins \(P\)); the inequality constraints select the branch.
+\end{proof}
