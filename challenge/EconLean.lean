@@ -91,6 +91,7 @@ public import EconLean.GE.AumannExistence
 public import EconLean.GE.ApproximateEquilibrium
 public import EconLean.GE.DistributionalExistence
 public import EconLean.GE.DistributionalRealization
+public import EconLean.GE.AggregateEndowment
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

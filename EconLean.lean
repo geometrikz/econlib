@@ -105,6 +105,7 @@ public import EconLean.GE.AumannExistence
 public import EconLean.GE.ApproximateEquilibrium
 public import EconLean.GE.DistributionalExistence
 public import EconLean.GE.DistributionalRealization
+public import EconLean.GE.AggregateEndowment
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 

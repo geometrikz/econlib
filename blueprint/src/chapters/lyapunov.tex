@@ -675,11 +675,12 @@ Scaling $p$ by $c > 0$ scales both sides of the budget constraint. A zero value 
 
 \begin{lemma}[Demand explodes near a free good, uniformly in the type]
 \label{lem:dist_boundary}
-\lean{Econ.DistExistence.eventually_lt_sum_of_mem_demand}
+\lean{Econ.DistExistence.eventually_lt_sum_of_mem_demand,
+  Econ.DistExistence.eventually_lt_sum_of_mem_demand_of_cost_pos}
 \leanok
 \uses{lem:dist_prelim}
 If $p$ is in the simplex and $p_i = 0$, then for every $B$ and all prices $q$ near $p$, every type's demanded bundles
-at $q$ have total quantity above $B$.
+at $q$ have total quantity above $B$. The same holds whenever $p_i = 0$ and every type has positive wealth $p \cdot \omega_t > 0$ at $p$.
 \end{lemma}
 \begin{proof}
 \leanok
@@ -691,10 +692,10 @@ than $d_n$ for large $n$ after a small rescaling into the budget, contradicting 
 
 \begin{lemma}[Closed demand graph]
 \label{lem:dist_closed_graph}
-\lean{Econ.DistExistence.isClosed_demand_graph}
+\lean{Econ.DistExistence.isClosed_demand_graph, Econ.DistExistence.isClosed_demand_graph_of_nonneg}
 \leanok
 On a closed set $P$ of strictly positive prices, the set of $(q, t, x)$ with $q \in P$ and $x$ demanded by type $t$ at
-$q$ is closed.
+$q$ is closed. This holds for nonnegative endowments, including zero wealth (where the budget set is $\{0\}$).
 \end{lemma}
 \begin{proof}
 \leanok
@@ -866,3 +867,71 @@ given measurable assignment of non-convex preferences needs a purification step 
 stronger than Aumann's: every endowment is strictly positive (not only the mean), every type is strongly monotone, and
 utilities are jointly continuous in the type.
 \end{remark}
+
+\section{Only the mean endowment positive}
+\label{sec:aggregate_endowment}
+
+Aumann (1966) and Hildenbrand (1974, ch.~2) require only that the mean endowment be strictly positive; individual
+traders may own nothing of some goods.
+
+\begin{lemma}[Perturbed endowments and normalized prices]
+\label{lem:agg_prelim}
+\lean{Econ.DistExistence.pertEndow, Econ.DistExistence.continuous_pertEndow, Econ.DistExistence.pertEndow_nonneg,
+  Econ.DistExistence.pertEndow_zero, Econ.DistExistence.exists_mem_priceSimplex_demand_eq}
+\leanok
+\uses{lem:dist_prelim}
+The perturbed endowment $\omega_t + s \mathbf{1}$, $s \in [0,1]$, is continuous in $(t, s)$, nonnegative, and equals
+$\omega_t$ at $s = 0$. Strictly positive prices can be normalized into the simplex without changing demand at
+endowment wealth.
+\end{lemma}
+\begin{proof}
+\leanok
+Direct; normalization is Lemma~\ref{lem:dist_prelim}.
+\end{proof}
+
+\begin{theorem}[Existence with only the mean endowment positive]
+\label{thm:agg_existence}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_integral_pos}
+\leanok
+\uses{thm:dist_existence, lem:agg_prelim, lem:dist_boundary, lem:dist_closed_graph}
+Let types range over a compact metric space with jointly continuous strongly monotone utilities and continuous
+endowments $\omega_t \ge 0$ with $\int \omega \, d\nu \gg 0$. Then there is an equilibrium distribution at some
+$p \gg 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+For $s_k = 1/(k+1)$ the perturbed economy with endowments $\omega_t + s_k \mathbf{1} \gg 0$ has an equilibrium
+distribution $(P_k, \rho_k)$ with $P_k$ in the simplex (Theorem~\ref{thm:dist_existence}); pass to a subsequence with
+$P_k \to p$. If $p_i = 0$, then since $\int p \cdot \omega \, d\nu = p \cdot \int \omega \, d\nu > 0$ the closed set
+$A = \{t : p \cdot \omega_t \ge \eta\}$ has positive mass for some $\eta > 0$. On the compact set $A \times [0,1]$ of
+perturbed types wealth at $p$ is positive, so demand explodes near $p$ (Lemma~\ref{lem:dist_boundary}): for large $k$,
+almost every pair over $A$ has total quantity above $B$, and the mean total demand is at least $B \nu(A)$. But it
+equals the mean perturbed endowment, at most $\sum_i \int \omega_i \, d\nu + L$; taking $B$ large is a contradiction.
+So $p \gg 0$, prices eventually stay above $\min_i p_i / 2$, and demanded bundles lie in a fixed box. Prokhorov,
+convergence of the marginal and the mean, and the portmanteau argument conclude as in Theorem~\ref{thm:dist_existence},
+with the perturbation level as an extra coordinate of the closed demand graph (Lemma~\ref{lem:dist_closed_graph}),
+which tends to $0$.
+\end{proof}
+
+\begin{theorem}[Witness: a trader owning none of a good]
+\label{thm:agg_existence_witness}
+\lean{Econ.DistExistence.endowOneT, Econ.DistExistence.continuous_endowOneT, Econ.DistExistence.endowOneT_nonneg,
+  Econ.DistExistence.not_positivePrices_endowOneT_zero, Econ.DistExistence.integral_endowOneT_pos,
+  Econ.DistExistence.uTilt_endowOneT_exists_equilibriumDistribution}
+\leanok
+\uses{thm:agg_existence, thm:dist_existence_witness}
+Types $t \in [0,1]$ uniformly distributed, utility $x_0^2 + x_1^2 + t x_0$, endowment $(1, t)$. Type $0$ owns none of
+good $1$, so Theorem~\ref{thm:dist_existence} does not apply, but the mean endowment $(1, 1/2)$ is positive and an
+equilibrium distribution exists.
+\end{theorem}
+\begin{proof}
+\leanok
+The second coordinate's integral is positive because $t > 0$ off the null set $\{0\}$. Apply
+Theorem~\ref{thm:agg_existence}.
+\end{proof}
+
+\begin{remark}[Scope]
+Still narrower than Aumann (1966): compact metric type space, utilities jointly continuous in the type, endowments
+continuous in the type, and strong monotonicity.
+\end{remark}
+

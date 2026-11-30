@@ -109,14 +109,11 @@ theorem cost_pos_of_mem_priceSimplex {p v : ι → ℝ} (hp : p ∈ priceSimplex
 variable {K : Type*} [TopologicalSpace K]
 
 /-- **Demand explodes near a free good, uniformly over a compact set of
-types.** Utilities `U t` depend jointly continuously on the type `t` and the
-bundle, are strongly monotone, and endowments `ω t ≫ 0` depend continuously on
-`t`. If good `i` is free at `p` in the simplex, then for prices near `p` every
-type's demanded bundles have total quantity above any given `B`. -/
-theorem eventually_lt_sum_of_mem_demand [CompactSpace K] [DecidableEq ι]
+types**, assuming only that every type has positive wealth at `p`. -/
+theorem eventually_lt_sum_of_mem_demand_of_cost_pos [CompactSpace K] [DecidableEq ι]
     {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
     (hmono : ∀ t, StronglyMonotone (prefOf (U t))) {ω : K → ι → ℝ} (hω : Continuous ω)
-    (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ} (hp : p ∈ priceSimplex ι) {i : ι}
+    {p : ι → ℝ} (hwpos : ∀ t, 0 < cost p (ω t)) {i : ι}
     (hpi : p i = 0) (B : ℝ) :
     ∀ᶠ q in 𝓝 p, ∀ t d, d ∈ demand (prefOf (U t)) q (cost q (ω t)) → B < ∑ j, d j := by
   set KB : Set (ι → ℝ) := {d | 0 ≤ d ∧ ∑ j, d j ≤ B} with hKBdef
@@ -136,7 +133,7 @@ theorem eventually_lt_sum_of_mem_demand [CompactSpace K] [DecidableEq ι]
   have key : ∀ y ∈ (univ : Set K) ×ˢ KB, ∀ᶠ z : (ι → ℝ) × (K × (ι → ℝ)) in 𝓝 (p, y),
       z.2.2 ∉ demand (prefOf (U z.2.1)) z.1 (cost z.1 (ω z.2.1)) := by
     rintro ⟨t₀, d₀⟩ ⟨-, hd0, hdB⟩
-    have hw0 : 0 < cost p (ω t₀) := cost_pos_of_mem_priceSimplex hp (hωpos t₀)
+    have hw0 : 0 < cost p (ω t₀) := hwpos t₀
     by_cases hcase : cost p d₀ ≤ cost p (ω t₀)
     · set d₁ : ι → ℝ := d₀ + Pi.single i 1 with hd₁
       have he0 : (0 : ι → ℝ) ≤ Pi.single i 1 := by
@@ -200,11 +197,24 @@ theorem eventually_lt_sum_of_mem_demand [CompactSpace K] [DecidableEq ι]
   replace hle := not_lt.1 hle
   exact hq (t, d) ⟨mem_univ t, hd.1.1, hle⟩ hd
 
-/-- **The demand graph is closed jointly in prices, types and bundles** on any
-closed set `P` of strictly positive prices (no convexity needed). -/
-theorem isClosed_demand_graph [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
+/-- **Demand explodes near a free good, uniformly over a compact set of
+types.** Utilities `U t` depend jointly continuously on the type `t` and the
+bundle, are strongly monotone, and endowments `ω t ≫ 0` depend continuously on
+`t`. If good `i` is free at `p` in the simplex, then for prices near `p` every
+type's demanded bundles have total quantity above any given `B`. -/
+theorem eventually_lt_sum_of_mem_demand [CompactSpace K] [DecidableEq ι]
+    {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
+    (hmono : ∀ t, StronglyMonotone (prefOf (U t))) {ω : K → ι → ℝ} (hω : Continuous ω)
+    (hωpos : ∀ t, PositivePrices (ω t)) {p : ι → ℝ} (hp : p ∈ priceSimplex ι) {i : ι}
+    (hpi : p i = 0) (B : ℝ) :
+    ∀ᶠ q in 𝓝 p, ∀ t d, d ∈ demand (prefOf (U t)) q (cost q (ω t)) → B < ∑ j, d j :=
+  eventually_lt_sum_of_mem_demand_of_cost_pos hU hmono hω
+    (fun t => cost_pos_of_mem_priceSimplex hp (hωpos t)) hpi B
+
+/-- **The demand graph is closed** for nonnegative (possibly zero) endowments. -/
+theorem isClosed_demand_graph_of_nonneg [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
     (hU : Continuous (Function.uncurry U)) {ω : K → ι → ℝ} (hω : Continuous ω)
-    (hωpos : ∀ t, PositivePrices (ω t)) {P : Set (ι → ℝ)} (hP : IsClosed P)
+    (hω0 : ∀ t, 0 ≤ ω t) {P : Set (ι → ℝ)} (hP : IsClosed P)
     (hPpos : ∀ q ∈ P, PositivePrices q) :
     IsClosed {z : (ι → ℝ) × K × (ι → ℝ) |
       z.1 ∈ P ∧ z.2.2 ∈ demand (prefOf (U z.2.1)) z.1 (cost z.1 (ω z.2.1))} := by
@@ -231,8 +241,22 @@ theorem isClosed_demand_graph [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
   show U t y ≤ U t x
   by_contra hlt
   replace hlt := not_le.1 hlt
-  have hw0 : 0 < cost q (ω t) :=
-    Finset.sum_pos (fun i _ => mul_pos (hPpos q hzP i) (hωpos t i)) univ_nonempty
+  -- at zero wealth only the zero bundle is affordable
+  have hzero : ∀ v : ι → ℝ, 0 ≤ v → cost q v ≤ 0 → v = 0 := by
+    intro v hv hc
+    have hterms := (Finset.sum_eq_zero_iff_of_nonneg (s := univ) (f := fun i => q i * v i)
+      (fun i _ => mul_nonneg (hPpos q hzP i).le (hv i))).1 (le_antisymm hc
+        (Finset.sum_nonneg fun i _ => mul_nonneg (hPpos q hzP i).le (hv i)))
+    funext i
+    exact (mul_eq_zero.1 (hterms i (mem_univ i))).resolve_left (hPpos q hzP i).ne'
+  have hw0 : 0 < cost q (ω t) := by
+    rcases (Finset.sum_nonneg fun i _ => mul_nonneg (hPpos q hzP i).le (hω0 t i) :
+      0 ≤ cost q (ω t)).lt_or_eq with h | h
+    · exact h
+    · have hx' := hzero x hx0 (h ▸ hbud)
+      have hy' := hzero y hy.1 (h ▸ hy.2)
+      rw [hx', hy'] at hlt
+      exact absurd hlt (lt_irrefl _)
   have hev : ∀ᶠ s in 𝓝 (1 : ℝ), U t x < U t (s • y) := by
     have hc1 : ContinuousAt (fun s : ℝ => U t (s • y)) 1 :=
       ((hU.comp (continuous_const.prodMk (continuous_id.smul continuous_const))).continuousAt :
@@ -265,6 +289,16 @@ theorem isClosed_demand_graph [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
     · exact hU.comp ((continuous_fst.comp continuous_snd).prodMk continuous_const)
   obtain ⟨z', ⟨hz'1, hz'2⟩, hz'S⟩ := mem_closure_iff.1 hz N hNo ⟨hcy, hu⟩
   exact absurd (hz'S.2.2 (s • y) ⟨smul_nonneg hs0 hy.1, hz'1.le⟩) (not_le.2 hz'2)
+
+/-- **The demand graph is closed jointly in prices, types and bundles** on any
+closed set `P` of strictly positive prices (no convexity needed). -/
+theorem isClosed_demand_graph [Nonempty ι] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) {ω : K → ι → ℝ} (hω : Continuous ω)
+    (hωpos : ∀ t, PositivePrices (ω t)) {P : Set (ι → ℝ)} (hP : IsClosed P)
+    (hPpos : ∀ q ∈ P, PositivePrices q) :
+    IsClosed {z : (ι → ℝ) × K × (ι → ℝ) |
+      z.1 ∈ P ∧ z.2.2 ∈ demand (prefOf (U z.2.1)) z.1 (cost z.1 (ω z.2.1))} :=
+  isClosed_demand_graph_of_nonneg hU hω (fun t i => (hωpos t i).le) hP hPpos
 
 /-- **Cells of small diameter.** A compact metric space has a measurable map
 `τ` into `{0, …, N - 1}` and centres `c n` with every point within `ε` of the
