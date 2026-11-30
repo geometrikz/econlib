@@ -1,5 +1,5 @@
 % Lean: EconLean/Econometrics/{IV,GMM}.lean, Causal/{SyntheticControl,ShiftShare}.lean,
-%       Asymptotics/*.lean, TimeSeries/*.lean
+%       Asymptotics/*.lean (incl. HC0Consistency), TimeSeries/*.lean
 \chapter{Econometrics: IV, GMM, design-based identification, asymptotics and time series}
 \label{chap:econometrics2}
 
@@ -400,3 +400,66 @@ diagonal; $B_{1,ii} = B_{2,ii}M_{ii}$ gives $M_{ii}>0$ and $M_{ii}^2 = 1$, so $M
 decomposition $\Sigma = LDL^\top$ with $L$ lower triangular invertible and $D = L^{-1}\Sigma L^{-\top}\succ0$ diagonal;
 put $B = L\,\mathrm{diag}(v)$ with $v_i = \sqrt{d_i}\,|L_{ii}|/L_{ii}$, so $v_i^2 = d_i$ and $B_{ii} = \sqrt{d_i}|L_{ii}|>0$.
 \end{proof}
+
+\section{Strong consistency of White's heteroskedasticity-robust covariance estimator}
+\label{sec:hc0-consistency}
+% Lean: EconLean/Econometrics/Asymptotics/HC0Consistency.lean
+
+Setting of Theorem~\ref{thm:ols-consistent}: $y_i = x_i^\top\beta + \varepsilon_i$ with $(x_i,\varepsilon_i)$ pairwise
+independent and identically distributed, $\hat\beta_n$ OLS from the first $n$ observations, residuals
+$e_i = y_i - x_i^\top\hat\beta_n$. Write $S_n = n^{-1}\sum_{i<n}x_ix_i^\top$, $\hat\Omega_n = n^{-1}\sum_{i<n}e_i^2x_ix_i^\top$,
+$Q = E[xx^\top]$ and $\Omega = E[\varepsilon^2xx^\top]$.
+
+\begin{definition}[HC0 estimator]
+\label{def:hc0}
+\lean{Econ.Asymptotics.olsN, Econ.Asymptotics.hc0Meat, Econ.Asymptotics.sampleGram, Econ.Asymptotics.hc0Var, Econ.Asymptotics.robustMeat}
+\leanok
+\uses{thm:ols-consistent}
+The HC0 (White) estimator of the asymptotic variance of $\sqrt n(\hat\beta_n - \beta)$ is $S_n^{-1}\hat\Omega_nS_n^{-1}$.
+\end{definition}
+
+\begin{lemma}[Expansion of the HC0 meat]
+\label{lem:hc0-expand}
+\lean{Econ.Asymptotics.slln_pair, Econ.Asymptotics.resid_sq_expand, Econ.Asymptotics.hc0Meat_eq}
+\leanok
+\uses{def:hc0}
+With $d = \hat\beta_n - \beta$,
+\[\hat\Omega_{n,ab} = \tfrac1n\textstyle\sum_i\varepsilon_i^2x_{ia}x_{ib} - 2\sum_c d_c\,\tfrac1n\sum_i\varepsilon_ix_{ia}x_{ib}x_{ic}
++ \sum_{c,c'}d_cd_{c'}\,\tfrac1n\sum_i x_{ia}x_{ib}x_{ic}x_{ic'}.\]
+Also, Etemadi's strong law applies to any integrable measurable function of the i.i.d.\ pairs.
+\end{lemma}
+\begin{proof}
+\leanok
+$e_i = \varepsilon_i - x_i^\top d$; expand the square and exchange the finite sums.
+\end{proof}
+
+\begin{theorem}[Strong consistency of the HC0 meat and sandwich]
+\label{thm:hc0-consistent}
+\lean{Econ.Asymptotics.hc0Meat_consistent, Econ.Asymptotics.sampleGram_tendsto, Econ.Asymptotics.hc0Var_consistent}
+\leanok
+\uses{thm:ols-consistent, lem:hc0-expand}
+Under the hypotheses of Theorem~\ref{thm:ols-consistent} and $E|\varepsilon^2x_ax_b|$, $E|\varepsilon x_ax_bx_c|$,
+$E|x_ax_bx_cx_d| < \infty$: $\hat\Omega_n\to\Omega$ and $S_n^{-1}\hat\Omega_nS_n^{-1}\to Q^{-1}\Omega Q^{-1}$ almost surely
+(White 1980; Hayashi Prop.~2.4, i.i.d.\ case; White also allows non-identically distributed data). No homoskedasticity is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+By the strong law the three families of sample moments in Lemma~\ref{lem:hc0-expand} converge a.s., and $d\to0$ a.s.\ by
+Theorem~\ref{thm:ols-consistent}; so $\hat\Omega_n\to\Omega$. Also $S_n\to Q$ a.s., matrix inversion is continuous at the
+nonsingular $Q$, and matrix multiplication is continuous.
+\end{proof}
+
+\begin{theorem}[Example: an i.i.d.\ Gaussian sample]
+\label{thm:hc0-witness}
+\lean{Econ.Asymptotics.gaussSeq, Econ.Asymptotics.map_eval_gaussSeq, Econ.Asymptotics.integrable_pow_gaussSeq, Econ.Asymptotics.hc0_witness}
+\leanok
+\uses{thm:hc0-consistent}
+On the infinite product of $N(0,1)$ laws let $\varepsilon_i$ be the $i$-th coordinate and $x_i = 1$. Every hypothesis holds,
+$Q = \Omega = 1$, and the HC0 sandwich converges to $1$ almost surely. (This example is homoskedastic with $k = 1$, so it shows the hypotheses are jointly satisfiable but not a case with $\Omega\ne\sigma^2Q$; see Theorem~\ref{thm:hc0-hetero-witness}.)
+\end{theorem}
+\begin{proof}
+\leanok
+Coordinates of an infinite product measure are independent with the factor laws; the Gaussian has all moments,
+$E[\varepsilon] = 0$ and $E[\varepsilon^2] = 1$.
+\end{proof}
+
