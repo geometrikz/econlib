@@ -293,6 +293,7 @@ public import EconLean.Matching.ContractsRural
 public import EconLean.Matching.ContractsRuralAgent
 public import EconLean.Matching.StableImpossibility
 public import EconLean.Matching.StableImpossibilityGeneral
+public import EconLean.Matching.StableLattice
 public import EconLean.Partial.Externalities
 public import EconLean.Partial.PublicGoods
 public import EconLean.Partial.Oligopoly

@@ -164,6 +164,32 @@ Hence matched men under $\nu$ are matched under $\mu$, and matched women under $
 under $\nu$. Each matching matches equally many men and women, so
 $|W_\nu|=|M_\nu|\le|M_\mu|=|W_\mu|\le|W_\nu|$ and both inclusions are equalities.
 \end{proof}
+
+
+\begin{theorem}[Lattice of stable matchings (Conway; Knuth 1976)]
+\label{thm:stable-lattice}
+\lean{Econ.menJoin_isStable, Econ.menMeet_isStable, Econ.MenPrefers, Econ.menJoin, Econ.menMeet, Econ.knuth_lemma_gen, Econ.knuth_lemma, Econ.prefSetM, Econ.prefSetW, Econ.prefSetM_maps, Econ.prefSetW_back, Econ.stable_decomposition, Econ.menJoin_spec, Econ.menMeet_spec, Econ.menJoin_ge_left, Econ.menJoin_ge_right, Econ.menJoin_le, Econ.MenPrefers_antisymm, Econ.menMeet_le_left, Econ.menMeet_le_right, Econ.le_menMeet, Econ.exists_partner_of_stable, Econ.menJoin_isMatching, Econ.menMeet_comm, Econ.menMeet_isMatching, Econ.menMeet_aux, Econ.latMen, Econ.latWomen, Econ.latNu₁, Econ.latNu₂, Econ.latBot, Econ.latTop, Econ.latMen_injective, Econ.latWomen_injective, Econ.latEx_stable_iff, Econ.latNu₁_stable, Econ.latNu₂_stable, Econ.latEx_menMeet, Econ.latBot_stable, Econ.latEx_stable_iff_four, Econ.latEx_menJoin}
+\leanok
+\uses{thm:rural-hospitals}
+With strict preferences and everybody acceptable, let $\mu,\nu$ be stable. Giving every man the better
+(resp.\ worse) of his two partners yields a stable matching $\mu\vee\nu$ (resp.\ $\mu\wedge\nu$). These are the
+least upper and greatest lower bounds of $\mu,\nu$ in the men's pointwise order, which is a partial order;
+hence the stable matchings form a lattice. In a $4\times4$ market with exactly four stable matchings, the meet
+and the join of two stable matchings are two further stable matchings.
+\end{theorem}
+\begin{proof}
+\leanok
+Knuth's lemma: if $\nu$ is stable and $m$ strictly prefers $w$ to $\nu(m)$, then $w$ strictly prefers $\nu(w)$ to $m$,
+else $(m,w)$ blocks $\nu$. Decomposition lemma: let $A$ be the men preferring $\mu$ and $B$ the women preferring $\nu$.
+Knuth's lemma shows $\mu(A)\subseteq B$; with rural hospitals it shows every $w\in B$ is $\nu(m)$ for some $m\in A$.
+Both maps are injective, so $|A|=|B|$ and $\mu,\nu$ are bijections $A\to B$. If two men got the same woman in the join,
+one through $\mu$ and one through $\nu$, the decomposition lemma would put both in $A$ and force them equal. A pair
+blocking the join or meet is traced, using Knuth's lemma in both matchings, to a pair blocking $\mu$ or $\nu$. The
+bound properties are pointwise. The example's claims are checked by computation.
+\end{proof}
+
+
+\end{proof}
 \section{Assortative matching}
 
 \begin{theorem}[Becker 1973]
