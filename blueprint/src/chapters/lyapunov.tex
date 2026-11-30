@@ -1357,3 +1357,52 @@ good: equilibrium exists and the core equals the Walrasian allocations.
 \leanok
 The graph is closed by continuity of $(a,x)\mapsto\tilde u_a(x)$.
 \end{proof}
+
+\section{Finitely many preference types}
+\label{sec:aumann_finite_types}
+
+\begin{lemma}[Closed graph from per-type continuity]
+\label{lem:closed_graph_finite}
+\lean{Econ.DistExistence.isClosed_orthant_graph, Econ.DistExistence.isClosed_graph_of_finite}
+\leanok
+\uses{thm:continuous_utility}
+If $\succsim$ is rational, monotone and continuous, $\{(x,y):x,y\ge0,\ x\succsim y\}$ is closed. Hence for a finite
+$T_1$ type space $K$ with each $\succsim_t$ rational, monotone and continuous, the family graph
+$\{(t,x,y):x,y\ge0,\ x\succsim_t y\}$ is closed.
+\end{lemma}
+\begin{proof}
+\leanok
+By MWG 3.C.1, $\succsim$ agrees on the orthant with a continuous utility $u$, so the set is
+$\{x\ge0\}\cap\{y\ge0\}\cap\{u(y)\le u(x)\}$. The family graph is the finite union of the closed sets $\{t\}\times G_t$.
+\end{proof}
+
+\begin{theorem}[Aumann with finitely many types]
+\label{thm:aumann_finite_types}
+\lean{Econ.DistExistence.relEconomyOn_core_of_finite}
+\leanok
+\uses{lem:closed_graph_finite, thm:aumann_relations}
+Let $K$ be a finite metric space of types, each $\succsim_t$ rational, strongly monotone and continuous (no convexity).
+On a finite nonatomic population with measurable characteristics $a\mapsto(t(a),e(a))$, $e\ge0$ integrable and
+$\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty and equals the set of Walrasian
+allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+$K$ is compact, and Lemma~\ref{lem:closed_graph_finite} gives the closed graph; apply
+Theorem~\ref{thm:aumann_relations}.
+\end{proof}
+
+\begin{theorem}[Witness: two types]
+\label{thm:aumann_two_types}
+\lean{Econ.DistExistence.twoType, Econ.DistExistence.twoChar, Econ.DistExistence.twoRel,
+  Econ.DistExistence.twoTypes_core}
+\leanok
+\uses{thm:aumann_finite_types}
+Traders $a\in[0,1]$ have the non-convex preference $\tilde u_0$ if $a\le\frac12$ and $\tilde u_1$ otherwise, and $-\log a$
+of each good: equilibrium exists and the core equals the Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Each $\tilde u_t$ is continuous and strongly monotone, and $\int_0^1-\log a\,da=1$.
+\end{proof}
+
