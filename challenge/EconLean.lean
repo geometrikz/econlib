@@ -387,6 +387,8 @@ public import EconLean.Macro.NK.TaylorPerils
 public import EconLean.Macro.Monetary.KrugmanTrap
 public import EconLean.Macro.Growth.Uzawa
 public import EconLean.Macro.Growth.SemiEndogenous
+public import EconLean.Macro.NK.MenuCosts
+public import EconLean.Macro.NK.CaplinSpulber
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

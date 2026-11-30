@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/NK/MenuCosts.lean, EconLean/Macro/NK/CaplinSpulber.lean
+\chapter{Menu Costs and State-Dependent Pricing}
+\label{chap:menu_costs}
+
+Sources: Mankiw (1985); Akerlof--Yellen (1985); Caplin--Spulber (1987); Romer, \emph{Advanced Macroeconomics}.
+
+\section{Small menu costs, large welfare losses}
+
+\begin{definition}[Menu-cost monopolist]
+\label{def:mankiw_menu}
+\lean{Econ.MenuCosts.Params, Econ.MenuCosts.Params.profit, Econ.MenuCosts.Params.w, Econ.MenuCosts.Params.output, Econ.MenuCosts.Params.rstar, Econ.MenuCosts.Params.pstar, Econ.MenuCosts.Params.μ, Econ.MenuCosts.Params.rel, Econ.MenuCosts.Params.η, Econ.MenuCosts.Params.Contraction, Econ.MenuCosts.Params.privateGain, Econ.MenuCosts.Params.socialGain, Econ.MenuCosts.Params.Adjusts, Econ.MenuCosts.Params.mOf}
+\leanok
+Real demand \(q=1-p/m\), nominal cost \(\kappa m\); real profit \((r-\kappa)(1-r)\) at relative price \(r=p/m\); flexible \(r^*=(1+\kappa)/2\). After a contraction the sticky relative price is \(r^*+\eta\), \(\eta=r^*(m_0/m-1)\).
+\end{definition}
+
+\begin{theorem}[Mankiw]
+\label{thm:mankiw_menu}
+\uses{def:mankiw_menu}
+\lean{Econ.MenuCosts.Params.μ_eq, Econ.MenuCosts.Params.μ_pos, Econ.MenuCosts.Params.rstar_pos, Econ.MenuCosts.Params.flex_neutral, Econ.MenuCosts.Params.profit_gap, Econ.MenuCosts.Params.rstar_unique, Econ.MenuCosts.Params.η_eq, Econ.MenuCosts.Params.η_mem, Econ.MenuCosts.Params.private_gain, Econ.MenuCosts.Params.social_gain, Econ.MenuCosts.Params.sticky_iff, Econ.MenuCosts.Params.output_gap, Econ.MenuCosts.Params.η_pos, Econ.MenuCosts.Params.tendsto_η, Econ.MenuCosts.Params.ratio_tendsto, Econ.MenuCosts.Params.η_mOf, Econ.MenuCosts.Params.mOf_contraction, Econ.MenuCosts.Params.paym}
+\leanok
+Money is neutral with flexible prices. The private gain from adjusting is \(\eta^2\), the social gain \(\mu\eta+\eta^2/2\); their ratio diverges as \(m\to m_0^-\). For any \(K\), small enough menu costs admit a contraction the firm does not respond to although the social loss exceeds \(Kz\).
+\end{theorem}
+\begin{proof}
+\leanok
+Profit is a concave quadratic in \(r\) with peak \(r^*\); surplus has slope \(-(r-\kappa)\), so its loss is first order since \(r^*>\kappa\). Take \(\eta=\sqrt z/2\).
+\end{proof}
+
+\section{Caplin--Spulber neutrality}
+
+\begin{definition}[One-sided \((s,S)\) economy]
+\label{def:caplin_ss}
+\lean{Econ.CaplinSpulber.Params, Econ.CaplinSpulber.Params.S, Econ.CaplinSpulber.Params.ssStep, Econ.CaplinSpulber.Params.IsGrid, Econ.CaplinSpulber.Params.stepK, Econ.CaplinSpulber.Params.path, Econ.CaplinSpulber.Params.money, Econ.CaplinSpulber.Params.priceLevel, Econ.CaplinSpulber.Params.output}
+\leanok
+Relative prices on the grid \(\{s+\delta,\dots,s+N\delta\}\); each money step lowers them by \(\delta\), and a firm that would reach \(s\) resets to \(S=s+N\delta\).
+\end{definition}
+
+\begin{theorem}[Neutrality with sticky prices]
+\label{thm:caplin_neutral}
+\uses{def:caplin_ss}
+\lean{Econ.CaplinSpulber.Params.grid_step, Econ.CaplinSpulber.Params.grid_stepK, Econ.CaplinSpulber.Params.grid_path, Econ.CaplinSpulber.Params.sum_grid, Econ.CaplinSpulber.Params.neutrality, Econ.CaplinSpulber.Params.sticky_or_reset}
+\leanok
+The uniform cross-section is invariant, so for every nondecreasing money path the price level moves one-for-one with money and output is constant; yet at each step exactly one firm changes its price, by \(N\delta\).
+\end{theorem}
+\begin{proof}
+\leanok
+Each step rotates the grid positions; the average is \(s+\delta(N+1)/2\).
+\end{proof}
