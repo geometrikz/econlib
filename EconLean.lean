@@ -112,6 +112,7 @@ public import EconLean.GE.AumannGivenTypes
 public import EconLean.GE.AumannPopulation
 public import EconLean.GE.IntegrableEndowment
 public import EconLean.GE.IntegrableAllocation
+public import EconLean.Preferences.ContinuousUtility
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
