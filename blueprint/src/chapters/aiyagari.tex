@@ -1506,3 +1506,70 @@ at date $T+1$, their midpoint is feasible (concavity of $k^\alpha$), and by conc
 average by at least $\beta^T(\log\frac{c_T+c'_T}{2}-\frac{\log c_T+\log c'_T}{2})>0$, contradicting the optimal value.
 \end{proof}
 
+\section{Recursive competitive equilibrium and exact aggregation}
+\label{sec:rce_growth}
+
+\begin{lemma}[Euler equation and transversality for the household]
+\label{lem:hh_euler}
+\lean{Econ.CompetitiveGrowth.hhOptimal_of_euler}
+\leanok
+\uses{def:ce_growth}
+At price sequences with $r_t\ge0$, a feasible household plan with $c_t>0$, the Euler equation
+$\beta r_{t+1}/c_{t+1}=1/c_t$ and the transversality condition $\beta^nr_na_n/c_n\to0$ is optimal.
+\end{lemma}
+\begin{proof}
+\leanok
+For a feasible plan $a'$, $\log c'_t\le\log c_t+(c'_t-c_t)/c_t$ and
+$c'_t-c_t=r_t(a'_t-a_t)-(a'_{t+1}-a_{t+1})$. With $D_t=\beta^tr_t/c_t$ the Euler equation gives
+$\beta^t/c_t=D_{t+1}$, so the linear terms telescope to $-D_n(a'_n-a_n)\le D_na_n$ for $n\ge1$ (as $a'_n\ge0$), which
+tends to $0$.
+\end{proof}
+
+\begin{definition}[Recursive competitive equilibrium]
+\label{def:rce}
+\lean{Econ.CompetitiveGrowth.aggPath, Econ.CompetitiveGrowth.indPath, Econ.CompetitiveGrowth.aggPath_succ,
+  Econ.CompetitiveGrowth.IsRCE}
+\leanok
+\uses{def:ce_growth}
+Price functions $r(K),w(K)$, a law of motion $H$ and a household policy $g(k,K)$ such that the firm's choice $(K,1)$ is
+optimal at $(r(K),w(K))$ for $K>0$, $H$ preserves $(0,\infty)$, from every $k_0\ge0$ and $K_0>0$ the plan
+$k_{t+1}=g(k_t,K_t)$, $K_{t+1}=H(K_t)$ is optimal for the household at prices $r(K_t),w(K_t)$, and $g(K,K)=H(K)$.
+\end{definition}
+
+\begin{theorem}[The Brock--Mirman recursive equilibrium]
+\label{thm:rce_bm}
+\lean{Econ.CompetitiveGrowth.aggPath_pos, Econ.CompetitiveGrowth.indPath_eq, Econ.CompetitiveGrowth.isRCE_brockMirman,
+  Econ.CompetitiveGrowth.isRCE_unique}
+\leanok
+\uses{def:rce, lem:hh_euler, lem:ce_firm, thm:ce_growth}
+Marginal-product price functions, $H(K)=\alpha\beta K^\alpha$ and the linear policy $g(k,K)=\beta r(K)k$ form a recursive
+competitive equilibrium. In every recursive competitive equilibrium $H(K)=\alpha\beta K^\alpha$ and prices are marginal
+products.
+\end{theorem}
+\begin{proof}
+\leanok
+Under $g$, $k_t=(k_0/K_0)K_t$, so with $\theta=k_0/K_0$ consumption is
+$c_t=r_tk_t+w_t-k_{t+1}=\kappa K_t^\alpha$ with $\kappa=(1-\beta)\alpha\theta+1-\alpha>0$ (using $r_tK_t=\alpha K_t^\alpha$).
+The Euler equation holds because $K_{t+1}=\alpha\beta K_t^\alpha$, and $\beta^nr_nk_n/c_n=\beta^n\alpha\theta/\kappa\to0$;
+apply Lemma~\ref{lem:hh_euler}. Consistency: $\beta r(K)K=\alpha\beta K^\alpha$. Uniqueness: along $K_{t+1}=H(K_t)$ the
+representative household's plan is $K$ itself by consistency, so $(K,r(K_t),w(K_t))$ is a sequential competitive
+equilibrium, which by Theorem~\ref{thm:ce_growth} has $K_1=\alpha\beta K_0^\alpha$.
+\end{proof}
+
+\begin{theorem}[Exact aggregation]
+\label{thm:exact_aggregation}
+\lean{Econ.CompetitiveGrowth.aggregate_capital, Econ.CompetitiveGrowth.relative_wealth_const,
+  Econ.CompetitiveGrowth.heterogeneous_equilibrium}
+\leanok
+\uses{thm:rce_bm}
+Households with weights $\mu_i\ge0$, $\sum_i\mu_i=1$, and initial capital $k_{i,0}\ge0$ with $\sum_i\mu_ik_{i,0}=K_0>0$,
+each following $k_{i,t+1}=\beta r_tk_{i,t}$ at the representative-agent prices, are each optimal; average capital equals
+$K_t$ in every period, the firm's choice is optimal and the goods market clears, so the representative-agent prices
+support an equilibrium of the heterogeneous economy whatever the initial wealth distribution (uniqueness is not
+claimed). Each household's share $k_{i,t}/K_t$ is constant.
+\end{theorem}
+\begin{proof}
+\leanok
+$k_{i,t}=(k_{i,0}/K_0)K_t$, so $\sum_i\mu_ik_{i,t}=K_t\sum_i\mu_ik_{i,0}/K_0=K_t$. Optimality is
+Theorem~\ref{thm:rce_bm} applied from $(k_{i,0},K_0)$. Goods clearing: $\sum_i\mu_ic_{i,t}=r_tK_t+w_t-K_{t+1}=K_t^\alpha-K_{t+1}$.
+\end{proof}
