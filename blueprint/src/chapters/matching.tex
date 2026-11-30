@@ -189,6 +189,25 @@ bound properties are pointwise. The example's claims are checked by computation.
 \end{proof}
 
 
+\begin{theorem}[Men's join is women's meet (Conway; Knuth 1976)]
+\label{thm:stable-lattice-dual}
+\lean{Econ.menJoin_eq_some_iff, Econ.menMeet_eq_some_iff, Econ.menJoin_comm, Econ.woman_prefers_right_of_man_prefers_left, Econ.woman_prefers_left_of_man_prefers_right, Econ.WomenPrefers, Econ.menPrefers_iff_womenPrefers, Econ.menJoin_of_worst_left, Econ.menMeet_of_best_left, Econ.latEx_menJoin_womenMeet}
+\leanok
+\uses{thm:stable-lattice}
+For stable $\mu,\nu$ (strict preferences, everybody acceptable), man $m$ is matched to $w$ in $\mu\vee\nu$ iff $m$ is
+one of $w$'s partners under $\mu$ or $\nu$ and the one she likes less; dually $\mu\wedge\nu$ gives every woman the
+partner she likes more. On stable matchings, all men weakly prefer $\mu$ to $\nu$ iff all women weakly prefer $\nu$ to $\mu$.
+\end{theorem}
+\begin{proof}
+\leanok
+If $m$ strictly prefers $\mu(m)=w$ to $\nu(m)$, Knuth's lemma and uniqueness of $w$'s $\nu$-partner show that $w$
+strictly prefers that partner to $m$. If $m$ strictly prefers $\nu(m)$ to $\mu(m)=w$, the decomposition lemma
+(applied to $\nu,\mu$) puts $w$ among the women preferring $\mu$, so her $\nu$-partner is worse for her than $m$.
+Both directions of each equivalence follow by cases on which partner the man takes, using rural hospitals to get
+both partners and the symmetry of join and meet in $\mu,\nu$.
+\end{proof}
+
+
 \end{proof}
 \section{Assortative matching}
 
