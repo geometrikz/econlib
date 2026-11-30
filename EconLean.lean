@@ -527,6 +527,8 @@ public import EconLean.Audit.Statements.MacroBatch38
 public import EconLean.Macro.Labor.Rogerson
 public import EconLean.Macro.Monetary.PolicyIneffectiveness
 public import EconLean.Audit.Statements.MacroBatch39
+public import EconLean.Macro.Open.Overborrowing
+public import EconLean.Audit.Statements.MacroBatch40
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
