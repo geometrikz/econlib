@@ -208,6 +208,26 @@ both partners and the symmetry of join and meet in $\mu,\nu$.
 \end{proof}
 
 
+\begin{theorem}[Stable strategy-proof matching exists iff one side has at most two agents]
+\label{thm:stable-sp-small}
+\lean{Econ.exists_stable_strategyproof_iff, Econ.daMatching_women_strategyproof_of_card_le_two, Econ.daMatching_isMatchingStrategyProof_of_card_le_two, Econ.womenDA, Econ.isStableMatchingMechanism_womenDA, Econ.womenDA_isMatchingStrategyProof_of_card_le_two, Econ.transposeMatching, Econ.transposeMatching_eq_some_iff, Econ.isStableMatching_transpose, Econ.improves_transpose, Econ.wImproves_transpose, Econ.injective_of_agree, Econ.not_wImproves_self, Econ.eq_or_eq_of_card_le_two, Econ.daMatching_menPrefers, Econ.daMatching_eq_tops, Econ.exists_partner_of_commonTop, Econ.partner_best_of_commonTop, Econ.isStable_of_change_of_commonTop}
+\leanok
+\uses{thm:roth-impossibility-general, thm:stable-lattice}
+With strict preferences, everybody acceptable and reports that are strict rankings, a stable matching mechanism
+that is strategy-proof for both sides exists if and only if there are at most two men or at most two women.
+With at most two men, men-proposing deferred acceptance is such a mechanism. With at most two women,
+women-proposing deferred acceptance is such a mechanism. (This converse to Roth's impossibility is proved here
+for the no-truncation model.)
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: Theorem~\ref{thm:roth-impossibility-general}. If: DA is strategy-proof for proposers (Dubins--Freedman).
+Suppose there are at most two men and a woman $w$ misreports. If the men's favourite women differ, every stable
+matching, so DA under any reports, gives each man his favourite. Otherwise both men rank some $w_0$ first. In
+every stable matching $w_0$ is matched to her favourite man, so $w_0$ cannot gain. For $w\ne w_0$, changing
+$w$'s ranking preserves stability: a blocking pair $(m,w)$ would have $m$ not matched to $w_0$, and $w$ unmatched,
+so it blocks under the true ranking too. Hence the truthful and the manipulated DA outcomes are men-optimal for
+the same set of stable matchings and coincide by antisymmetry. The women-proposing case follows by transposing.
 \end{proof}
 \section{Assortative matching}
 

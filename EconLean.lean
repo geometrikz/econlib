@@ -343,6 +343,7 @@ public import EconLean.Matching.StableImpossibility
 public import EconLean.Matching.StableImpossibilityGeneral
 public import EconLean.Matching.StableLattice
 public import EconLean.Matching.StableLatticeDual
+public import EconLean.Matching.StableStrategyProofSmall
 public import EconLean.Partial.Externalities
 public import EconLean.Partial.PublicGoods
 public import EconLean.Partial.Oligopoly
@@ -390,6 +391,7 @@ public import EconLean.Audit.Statements.Batch34
 public import EconLean.Audit.Statements.Batch35
 public import EconLean.Audit.Statements.Batch36
 public import EconLean.Audit.Statements.Batch37
+public import EconLean.Audit.Statements.Batch38
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
