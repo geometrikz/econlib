@@ -110,6 +110,23 @@ the same payment, hence earn the same expected revenue under any type distributi
 Both payments equal $\theta q(\theta) - U(a) - \int_a^\theta q$.
 \end{proof}
 
+\begin{theorem}[Revenue equivalence for auctions; Myerson 1981; Riley--Samuelson 1981]
+\label{thm:auction-revenue-equivalence}
+\lean{Econ.prodExpect, Econ.interimQ, Econ.interimP, Econ.IsAuctionBIC, Econ.expectedRevenue, Econ.weight_update, Econ.prodExpect_resample, Econ.interimP_eq, Econ.auction_revenue_equivalence, Econ.IsExPostIC, Econ.isAuctionBIC_of_expostIC, Econ.spaQ, Econ.spaP, Econ.spa_isAuctionBIC}
+\leanok
+\uses{thm:revenue-equivalence}
+With independent private types drawn from finitely supported distributions on $[a,b]$, two auctions
+whose direct mechanisms are Bayesian incentive compatible at every type in $[a,b]$, with the same interim
+allocations and the same interim payoff at type $a$ for every bidder, charge every bidder the same interim
+payments and raise the same expected revenue. Ex post IC implies BIC; the second-price auction is an example.
+\end{theorem}
+\begin{proof}
+\leanok
+Each bidder's interim mechanism $(q_i,p_i)$ is IC on $[a,b]$, so Myerson's lemma pins down $p_i$ from $q_i$ and
+$U_i(a)$. By independence $\mathbb{E}[P_i(\theta)]=\mathbb{E}_{\theta_i}[p_i(\theta_i)]$: resample coordinate $i$ by the
+involution $(x,\theta)\mapsto(\theta_i,\theta[i\mapsto x])$, which preserves the product weights. Sum over bidders.
+\end{proof}
+
 \section{Optimal selling mechanism}
 \label{sec:optimal-mechanism}
 

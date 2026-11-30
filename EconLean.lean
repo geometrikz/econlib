@@ -217,6 +217,7 @@ public import EconLean.Audit.Statements.Games
 public import EconLean.Games.Repeated
 public import EconLean.Games.Reputation
 public import EconLean.Games.MinmaxFolk
+public import EconLean.Games.PerfectFolk
 public import EconLean.Information.Lemons
 public import EconLean.Information.LemonsGains
 public import EconLean.Information.Agreement
@@ -237,6 +238,7 @@ public import EconLean.Mechanism.Revelation
 public import EconLean.Mechanism.VCG
 public import EconLean.Mechanism.GreenLaffont
 public import EconLean.Mechanism.Myerson
+public import EconLean.Mechanism.AuctionRevenue
 public import EconLean.Mechanism.OptimalMechanism
 public import EconLean.Mechanism.BilateralTrade
 public import EconLean.Matching.GaleShapley
@@ -278,6 +280,7 @@ public import EconLean.Audit.Statements.Batch13
 public import EconLean.Audit.Statements.Batch14
 public import EconLean.Audit.Statements.Batch15
 public import EconLean.Audit.Statements.Batch16
+public import EconLean.Audit.Statements.Batch17
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

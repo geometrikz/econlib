@@ -378,6 +378,28 @@ after it the others play $p^i_{-i}$, so the stage payoff is at most $v_i$. The v
 the deviation payoff by $W_0=u_i(a)$. The threshold for $\delta$ is as in the Nash-reversion folk theorem.
 \end{proof}
 
+\begin{theorem}[Perfect folk theorem with mutual minmax; Fudenberg--Maskin 1986, two players]
+\label{thm:perfect-folk}
+\lean{Econ.fmState, Econ.fmProfile, Econ.fmValue, Econ.discPayoff_fmProfile, Econ.fmProfile_isSPE, Econ.perfect_folk_mutualMinmax, Econ.perfect_folk_twoPlayer}
+\leanok
+\uses{thm:minmax-folk}
+Play $a$; after any departure play the mutual punishment profile $m$ for $L$ periods, restarting
+after any departure from $m$, then return to $a$. Let $V_i(n)=(1-\delta^n)u_i(m)+\delta^n u_i(a)$. If
+$u_i(s_i,m_{-i})\le v_i$, $u_i(m)\le u_i(a)$, $(1-\delta)u_i(s_i,a_{-i})+\delta V_i(L)\le u_i(a)$ and $v_i\le V_i(L)$,
+this profile is a subgame perfect equilibrium. If $v_i<u_i(a)$ for all $i$, then for every $\delta$
+close to $1$ some $L$ works. In a finite two-player game, every pure profile above both pure
+minmax values is a subgame perfect equilibrium outcome for $\delta$ close to $1$.
+\end{theorem}
+\begin{proof}
+\leanok
+The value of following the automaton from state $n$ is $V_i(n)$, by the verification theorem applied in
+both directions. Against any deviation, $W_t=V_i(\text{state}_t)$ satisfies the one-period inequality: in the
+cooperative state by the deviation condition; in punishment state $n$ a deviation yields at most
+$(1-\delta)v_i+\delta V_i(L)\le V_i(L)\le V_i(n)$. For the limit choose the least $L$ with $\delta^L\le c$ for a fixed
+$c\in(\max_i\rho_i,1)$, $\rho_i=(v_i-u_i(m))/(u_i(a)-u_i(m))$; then $\delta^L\in(\delta c,c]$. With two players,
+let each play her part of the profile that minmaxes the other.
+\end{proof}
+
 \section{Potential games}
 \label{sec:potential}
 
