@@ -554,3 +554,20 @@ surviving profile $s \le \bar z^k$, so $t$ is deleted. The decreasing sequence $
 equilibrium, which lies below the greatest one. The lower bound is dual, and equilibria always survive.
 \end{proof}
 
+\begin{theorem}[Rationalizability and mixed dominance under strategic complements; Milgrom--Roberts 1990]
+\label{thm:supermodular-rationalizable}
+\lean{Econ.isdMixed_antitone, Econ.bestResponse_mem_isdMixed, Econ.isNash_mem_isdMixed, Econ.strictlyDominatedMixed_of_pure, Econ.isdMixed_le_upperIter, Econ.lowerIter_le_isdMixed, Econ.isdMixed_extremal_nash, Econ.isNash_rationalizable, Econ.rationalizable_extremal_nash, Econ.rationalizable_iff_of_unique_nash, Econ.isdMixed_eq_singleton_of_unique_nash, Econ.quadGame_rationalizable}
+\leanok
+\uses{thm:supermodular-isd}
+In a finite game with ordinal strategic complements, each player's least and greatest rationalizable strategies,
+and (after finitely many rounds) her least and greatest survivors of iterated deletion of strategies strictly
+dominated by mixed strategies, are her strategies in the least and greatest pure Nash equilibria. With a unique pure
+equilibrium it is the only rationalizable profile and the only survivor.
+\end{theorem}
+\begin{proof}
+\leanok
+Pure equilibrium strategies are rationalizable and survive mixed dominance, since a best response to a surviving
+profile cannot be strictly dominated by any lottery. The pure dominators used in the proof of
+Theorem~\ref{thm:supermodular-isd} are degenerate lotteries, so the same induction bounds the mixed survivors.
+Rationalizable strategies survive pure-strategy deletion, so they inherit the bounds of Theorem~\ref{thm:supermodular-isd}.
+\end{proof}
