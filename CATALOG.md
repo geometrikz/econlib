@@ -338,7 +338,7 @@ design. New foundation items, added to PLAN.md §2: **F25** uniform LLN
 | C1.1 | OLS as projection | normal equations, idempotent projections, FWL | Hayashi 1; Davidson–MacKinnon | Mathlib linear algebra | E | ME1 | ✅ |
 | C1.2 | Gauss–Markov | BLUE | Hayashi 1.3 | Mathlib | E–M | ME1 | ✅ (fixed design) |
 | C1.3 | Omitted-variable bias | OVB formula | Angrist–Pischke 3 | C1.1 | E | ME1 | ✅ |
-| C1.4 | Normal linear model | exact t/F distributions | Hayashi 1.4 | Mathlib Gaussian; χ² now defined (Asymptotics/ChiSquared: law of Gaussian idempotent quadratic forms); t/F open | M | ME1 | 🟡 |
+| C1.4 | Normal linear model | exact t/F distributions | Hayashi 1.4 | Mathlib Gaussian; χ² (Asymptotics/ChiSquared) | M | ME1 | ✅ (NormalLinear: SSR/σ² ∼ χ²(n−k), β̂ ⫫ SSR, exact t(n−k) and F(q, n−k), one-sample witness; β̂ vector law, E[s²] = σ², restricted-SSR form of F, densities open) |
 | C1.5 | GLS / Aitken | GLS is BLUE | Aitken 1935 | C1.2 | E–M | ME1 | ✅ (Aitken BLUE, GLS covariance, whitening = OLS) |
 
 ### C2. Asymptotics and extremum estimators

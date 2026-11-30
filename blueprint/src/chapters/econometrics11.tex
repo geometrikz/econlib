@@ -1,0 +1,130 @@
+% Lean: EconLean/Econometrics/NormalLinear.lean
+\chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
+\label{chap:econometrics11}
+
+Sources: Hayashi (2000) \S1.4; Greene, \emph{Econometric Analysis}, \S5.3; Davidson and MacKinnon (2004) \S4.4.
+
+The classical normal linear model is $y = X\beta + \sigma\varepsilon$ with a fixed $n\times k$ design $X$ of full column
+rank ($X^\top X$ invertible), $\sigma > 0$ and $\varepsilon\sim N(0,I_n)$. The sample space is $\mathbb R^n$ with the
+standard Gaussian measure and $\varepsilon(\omega) = \omega$. Write $\hat\beta = (X^\top X)^{-1}X^\top y$,
+$e = y - X\hat\beta$, $\mathrm{SSR} = e^\top e$ and $s^2 = \mathrm{SSR}/(n-k)$.
+
+\begin{lemma}[Linear functionals of a standard Gaussian vector]
+\label{lem:std-gaussian-linear}
+\lean{Econ.NormalLinear.stdG, Econ.NormalLinear.dot_ofLp_eq_inner, Econ.NormalLinear.cov_dot_stdGaussian, Econ.NormalLinear.map_dot_stdGaussian, Econ.NormalLinear.map_ofLp_stdG}
+\leanok
+For $\varepsilon\sim N(0,I_n)$: $\mathrm{Cov}(a^\top\varepsilon, b^\top\varepsilon) = a^\top b$ and $a^\top\varepsilon\sim N(0, a^\top a)$.
+The coordinates of $\varepsilon$ are i.i.d.\ $N(0,1)$.
+\end{lemma}
+\begin{proof}
+\leanok
+The covariance bilinear form of the standard Gaussian is the inner product. A continuous linear image of a Gaussian
+is Gaussian, so $a^\top\varepsilon$ is a real Gaussian with mean $0$ and variance $a^\top a$.
+\end{proof}
+
+\begin{theorem}[Uncorrelated linear transforms are independent]
+\label{thm:indep-uncorrelated}
+\lean{Econ.NormalLinear.indepFun_mulVec_stdGaussian}
+\leanok
+\uses{lem:std-gaussian-linear}
+If $AB^\top = 0$ then $A\varepsilon$ and $B\varepsilon$ are independent.
+\end{theorem}
+\begin{proof}
+\leanok
+$(A\varepsilon, B\varepsilon)$ is jointly Gaussian, as a linear image of $\varepsilon$, and
+$\mathrm{Cov}((A\varepsilon)_i, (B\varepsilon)_j) = (AB^\top)_{ij} = 0$; jointly Gaussian vectors with zero cross-covariance
+are independent.
+\end{proof}
+
+\begin{lemma}[OLS algebra]
+\label{lem:ols-algebra}
+\lean{Econ.NormalLinear.yObs, Econ.NormalLinear.olsCoef, Econ.NormalLinear.resid, Econ.NormalLinear.ssr, Econ.NormalLinear.olsMat, Econ.NormalLinear.residMaker, Econ.NormalLinear.gram_transpose, Econ.NormalLinear.gramInv_transpose, Econ.NormalLinear.olsMat_mul_self, Econ.NormalLinear.olsMat_mul_transpose, Econ.NormalLinear.residMaker_transpose, Econ.NormalLinear.olsMat_mul_residMaker, Econ.NormalLinear.residMaker_idem, Econ.NormalLinear.le_of_isUnit_gram, Econ.NormalLinear.trace_residMaker, Econ.NormalLinear.olsCoef_yObs, Econ.NormalLinear.resid_yObs, Econ.NormalLinear.ssr_yObs, Econ.NormalLinear.measurable_olsCoef_yObs, Econ.NormalLinear.measurable_ssr_yObs}
+\leanok
+With $A = (X^\top X)^{-1}X^\top$ and $M = I - XA$: $\hat\beta = \beta + \sigma A\varepsilon$, $e = \sigma M\varepsilon$ and
+$\mathrm{SSR} = \sigma^2\varepsilon^\top M\varepsilon$; $AX = I$, $AA^\top = (X^\top X)^{-1}$, $M$ is symmetric and idempotent with
+$\operatorname{tr} M = n-k$ (full column rank forces $k\le n$), and $AM = 0$.
+\end{lemma}
+\begin{proof}
+\leanok
+Direct matrix algebra; $\operatorname{tr}(XA) = \operatorname{tr}(AX) = k$. For $k\le n$:
+$k = \operatorname{rank}(X^\top X)\le\operatorname{rank}X\le n$.
+\end{proof}
+
+\begin{theorem}[$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, independent of $\hat\beta$]
+\label{thm:ssr-chi-squared}
+\lean{Econ.NormalLinear.map_ssr_div, Econ.NormalLinear.indepFun_ols_ssr}
+\leanok
+\uses{lem:ols-algebra, thm:indep-uncorrelated, thm:cochran}
+$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, and $\hat\beta$ and $\mathrm{SSR}$ are independent.
+\end{theorem}
+\begin{proof}
+\leanok
+$\mathrm{SSR}/\sigma^2 = \varepsilon^\top M\varepsilon$ with $M$ symmetric idempotent of trace $n-k$, so it is
+$\chi^2(n-k)$ by Theorem~\ref{thm:cochran}. $\hat\beta$ is a function of $A\varepsilon$ and $\mathrm{SSR}$ of $M\varepsilon$, and
+$AM^\top = AM = 0$, so Theorem~\ref{thm:indep-uncorrelated} applies.
+\end{proof}
+
+\begin{theorem}[Standardized coefficient]
+\label{thm:ols-dot-normal}
+\lean{Econ.NormalLinear.map_ols_dot}
+\leanok
+\uses{lem:ols-algebra, lem:std-gaussian-linear}
+If $v = r^\top(X^\top X)^{-1}r > 0$ then $r^\top(\hat\beta-\beta)/(\sigma\sqrt v)\sim N(0,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$r^\top(\hat\beta-\beta) = \sigma(A^\top r)^\top\varepsilon$ and $(A^\top r)^\top(A^\top r) = r^\top AA^\top r = v$; rescale.
+\end{proof}
+
+\begin{definition}[Student $t$ and $F$ distributions]
+\label{def:student-t-f}
+\lean{Econ.NormalLinear.studentT, Econ.NormalLinear.fisherF}
+\leanok
+\uses{def:chi-squared}
+$t(m)$ is the law of $Z/\sqrt{C/m}$ and $F(q,m)$ the law of $(C_1/q)/(C_2/m)$, for independent $Z\sim N(0,1)$,
+$C\sim\chi^2(m)$, $C_1\sim\chi^2(q)$, $C_2\sim\chi^2(m)$.
+\end{definition}
+
+\begin{theorem}[Exact $t$ test]
+\label{thm:exact-t}
+\lean{Econ.NormalLinear.tStatNL, Econ.NormalLinear.map_tStatNL}
+\leanok
+\uses{thm:ssr-chi-squared, thm:ols-dot-normal, def:student-t-f}
+Under $H_0: r^\top\beta = c$ with $r^\top(X^\top X)^{-1}r > 0$,
+$t = (r^\top\hat\beta - c)/\sqrt{s^2\,r^\top(X^\top X)^{-1}r}\sim t(n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$t = Z/\sqrt{C/(n-k)}$ with $Z = r^\top(\hat\beta-\beta)/(\sigma\sqrt v)\sim N(0,1)$ and $C = \mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$,
+independent as functions of $\hat\beta$ and $\mathrm{SSR}$. The joint law of $(Z,C)$ is therefore the product, and $t$ is its
+image under $(z,c)\mapsto z/\sqrt{c/(n-k)}$.
+\end{proof}
+
+\begin{theorem}[Exact $F$ test]
+\label{thm:exact-f}
+\lean{Econ.NormalLinear.fStatNL, Econ.NormalLinear.map_fStatNL}
+\leanok
+\uses{thm:ssr-chi-squared, def:student-t-f, thm:cochran}
+For $q$ restrictions $H_0: R\beta = c$ with $K = R(X^\top X)^{-1}R^\top$ invertible,
+$F = [(R\hat\beta-c)^\top K^{-1}(R\hat\beta-c)/q]/s^2\sim F(q,n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Under $H_0$, $R\hat\beta - c = \sigma B\varepsilon$ with $B = RA$, so the numerator quadratic form over $\sigma^2$ is
+$\varepsilon^\top Q\varepsilon$ with $Q = B^\top K^{-1}B$. Since $BB^\top = K$, $Q$ is symmetric and idempotent with
+$\operatorname{tr}Q = \operatorname{tr}(K^{-1}K) = q$, so it is $\chi^2(q)$. It is a function of $\hat\beta$, hence independent of
+$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, and $F$ is the image of the pair under $(a,b)\mapsto(a/q)/(b/(n-k))$.
+\end{proof}
+
+\begin{theorem}[Example: one-sample $t$ and $F$ tests]
+\label{thm:one-sample-witness}
+\lean{Econ.NormalLinear.one_sample_witness}
+\leanok
+\uses{thm:ssr-chi-squared, thm:exact-t, thm:exact-f}
+With $n = 3$, $X = (1,1,1)^\top$, $\beta = 0$, $\sigma = 1$: $X^\top X = 3$; $\mathrm{SSR}\sim\chi^2(2)$, independent of
+$\hat\beta = \bar y$; the $t$ statistic for $\beta = 0$ is $t(2)$ and the $F$ statistic is $F(1,2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+All hypotheses are checked directly ($r^\top(X^\top X)^{-1}r = 1/3$).
+\end{proof}
