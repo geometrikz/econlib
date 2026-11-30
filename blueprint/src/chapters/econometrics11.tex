@@ -514,3 +514,69 @@ $T(x) = x$ satisfies the hypotheses and $\operatorname{Var}_\theta(T) = v$, so t
 The Gaussian mean is $t$ and the variance is $v$.
 \end{proof}
 
+\section{The Cramér--Rao bound for an i.i.d.\ Gaussian sample}
+\label{sec:cramer-rao-sample}
+% Lean: EconLean/Econometrics/CramerRaoSample.lean
+
+\begin{lemma}[Likelihood ratio of the Gaussian sample]
+\label{lem:sample-lr}
+\lean{Econ.Estimation.gaussianReal_shift_eq_withDensity, Econ.Estimation.sampleLR,
+  Econ.Estimation.measurable_gaussLR, Econ.Estimation.gaussLR_nonneg, Econ.Estimation.pi_gaussianReal_shift,
+  Econ.Estimation.integral_pi_gaussianReal_shift, Econ.Estimation.integrable_sampleLR, Econ.Estimation.sampleLR_sq,
+  Econ.Estimation.integrable_sampleLR_sq, Econ.Estimation.memLp_sampleLR, Econ.Estimation.integral_sampleLR,
+  Econ.Estimation.integral_sampleLR_sq}
+\leanok
+\uses{lem:gauss-lr}
+For $n$ i.i.d.\ draws, the law $N(\theta+h,v)^{\otimes n}$ has density $\Lambda_h(x) = \prod_{i}L_h(x_i)$ with respect to
+$N(\theta,v)^{\otimes n}$. Hence $E_{\theta+h}[F] = E_\theta[\Lambda_hF]$ for every $F$, $E_\theta[\Lambda_h] = 1$ and
+$E_\theta[\Lambda_h^2] = e^{nh^2/v}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Check the density on boxes $\prod_i s_i$: the indicator of a box times $\Lambda_h$ is a product of one-coordinate functions,
+which are independent under the product measure, so the integral factorises into $\prod_i N(\theta+h,v)(s_i)$. Boxes
+determine a product measure. The moments factorise in the same way, by Fubini.
+\end{proof}
+
+\begin{theorem}[Hammersley--Chapman--Robbins, abstract form]
+\label{thm:hcr-abstract}
+\lean{Econ.Estimation.hcr_of_change_of_measure}
+\leanok
+Let $N$ be a probability measure, $L\in L^2(N)$ with $E[L]=1$ and $E[L^2]=K>1$, and $T\in L^2(N)$ with $E[T]=\theta$ and
+$E[LT] = \theta+h$. Then $h^2\le\operatorname{Var}(T)(K-1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+As in Theorem~\ref{thm:hcr-gaussian}: with $f = T-\theta$, $g = L-1$ and $C = K-1>0$,
+$0\le E[(Cf-hg)^2] = C(C\operatorname{Var}T - h^2)$.
+\end{proof}
+
+\begin{theorem}[Cramér--Rao bound for the mean of a Gaussian sample]
+\label{thm:cramer-rao-sample}
+\lean{Econ.Estimation.cramerRao_gaussian_sample}
+\leanok
+\uses{lem:sample-lr, thm:hcr-abstract, thm:cramer-rao-gaussian}
+Let $n\ge1$ and let $T$ be any function of the sample $(X_1,\dots,X_n)$, $X_i$ i.i.d.\ $N(\theta,v)$, $v>0$, that is unbiased for
+the mean under every $N(t,v)^{\otimes n}$ and square-integrable at $\theta$. Then $\operatorname{Var}_\theta(T)\ge v/n$, the inverse
+Fisher information of the sample (Lehmann--Casella \S2.5; Casella--Berger Thm.~7.3.9 and Cor.~7.3.10, special case
+$\tau(\theta)=\theta$). No regularity of $T$ is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:sample-lr} and Theorem~\ref{thm:hcr-abstract} with $K = e^{nh^2/v} = e^{h^2/(v/n)}$,
+$\operatorname{Var}_\theta T\ge h^2/(e^{h^2/(v/n)}-1)$ for every $h\ne0$; let $h\to0$ as in Theorem~\ref{thm:cramer-rao-gaussian}
+with $v/n$ in place of $v$.
+\end{proof}
+
+\begin{theorem}[Example: the sample mean is efficient]
+\label{thm:sample-mean-witness}
+\lean{Econ.Estimation.sampleMean, Econ.Estimation.memLp_eval_gaussian, Econ.Estimation.sampleMean_witness}
+\leanok
+\uses{thm:cramer-rao-sample}
+The sample mean $\bar X_n$ is square-integrable and unbiased for every $t$, and $\operatorname{Var}_\theta(\bar X_n) = v/n$, so the bound is attained.
+\end{theorem}
+\begin{proof}
+\leanok
+$E_t\bar X_n = t$ by linearity, and the variance of a sum of independent coordinates is the sum of the variances.
+\end{proof}
+
