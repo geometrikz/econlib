@@ -622,6 +622,26 @@ surviving profile $s \le \bar z^k$, so $t$ is deleted. The decreasing sequence $
 equilibrium, which lies below the greatest one. The lower bound is dual, and equilibria always survive.
 \end{proof}
 
+\begin{theorem}[Adaptive learning in supermodular games; Milgrom--Roberts 1990, Thm.~8]
+\label{thm:adaptive-learning-supermodular}
+\lean{Econ.UndominatedAgainst, Econ.playedBetween, Econ.orderHull, Econ.subset_orderHull, Econ.UndominatedAgainst.mono, Econ.IsAdaptive, Econ.IsAdaptiveHull, Econ.IsAdaptive.isAdaptiveHull, Econ.isAdaptive_of_cournot, Econ.lt_greatestBR_of_lt, Econ.lt_leastBR_of_lt, Econ.adaptive_le_upperIter, Econ.lowerIter_le_adaptive, Econ.adaptive_between_extremal_nash, Econ.exists_adaptive_between_extremal_nash, Econ.adaptive_eventually_eq_of_unique_nash, Econ.cournot_eventually_eq_of_unique_nash, Econ.greatestCournot, Econ.greatestCournot_isAdaptive, Econ.quadBRDynamics, Econ.quadBRDynamics_isAdaptive, Econ.quadBRDynamics_eventually_eq, Econ.coordGame, Econ.coordCycle, Econ.coordGame_isNash, Econ.coordCycle_isAdaptive, Econ.coordCycle_not_eventually_const}
+\leanok
+\uses{thm:supermodular-isd}
+A sequence of play is an adaptive dynamic process if for every date $T$ there is $T'$ such that for $t \ge T'$ each
+player's action is not strictly dominated (by a pure strategy) against the order interval spanned by the profiles
+played in $[T, t)$; best-response (Cournot) dynamics are an example. In a finite game with ordinal strategic
+complements, every adaptive process eventually lies between the least and the greatest pure Nash equilibrium; with a
+unique equilibrium it reaches it in finite time. Bounds need not mean convergence: in pure coordination, alternating
+between the two equilibria is adaptive.
+\end{theorem}
+\begin{proof}
+\leanok
+By induction on $k$, play is eventually below the $k$-th upper best-response iterate $z_k$: once all recent play is
+below $z_k$, so is its order interval, and by single crossing any action above the greatest best response to $z_k$ is
+strictly beaten by it against every profile below $z_k$. Some iterate is the greatest equilibrium. Symmetrically
+from below.
+\end{proof}
+
 \begin{theorem}[Rationalizability and mixed dominance under strategic complements; Milgrom--Roberts 1990]
 \label{thm:supermodular-rationalizable}
 \lean{Econ.isdMixed_antitone, Econ.bestResponse_mem_isdMixed, Econ.isNash_mem_isdMixed, Econ.strictlyDominatedMixed_of_pure, Econ.isdMixed_le_upperIter, Econ.lowerIter_le_isdMixed, Econ.isdMixed_extremal_nash, Econ.isNash_rationalizable, Econ.rationalizable_extremal_nash, Econ.rationalizable_iff_of_unique_nash, Econ.isdMixed_eq_singleton_of_unique_nash, Econ.quadGame_rationalizable}

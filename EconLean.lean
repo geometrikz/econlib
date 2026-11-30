@@ -247,6 +247,7 @@ public import EconLean.Games.Supermodular
 public import EconLean.Games.SupermodularCS
 public import EconLean.Games.OrdinalSupermodular
 public import EconLean.Games.SupermodularISD
+public import EconLean.Games.AdaptiveLearning
 public import EconLean.Games.SupermodularRationalizable
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
@@ -336,6 +337,7 @@ public import EconLean.Audit.Statements.Batch22
 public import EconLean.Audit.Statements.Batch23
 public import EconLean.Audit.Statements.Batch24
 public import EconLean.Audit.Statements.Batch25
+public import EconLean.Audit.Statements.Batch26
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

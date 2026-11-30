@@ -208,6 +208,7 @@ public import EconLean.Games.Supermodular
 public import EconLean.Games.SupermodularCS
 public import EconLean.Games.OrdinalSupermodular
 public import EconLean.Games.SupermodularISD
+public import EconLean.Games.AdaptiveLearning
 public import EconLean.Games.SupermodularRationalizable
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
