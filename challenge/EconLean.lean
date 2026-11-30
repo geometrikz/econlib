@@ -355,6 +355,8 @@ public import EconLean.Macro.Monetary.Cagan
 public import EconLean.Macro.Labor.EndogenousSeparation
 public import EconLean.Macro.Monetary.Rogoff
 public import EconLean.Macro.Monetary.Poole
+public import EconLean.Macro.NK.PriceDispersion
+public import EconLean.Macro.Labor.DiamondCoconut
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
