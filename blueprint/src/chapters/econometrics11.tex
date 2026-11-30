@@ -196,3 +196,61 @@ With $n = 3$, intercept only, $\beta = 0$, $\sigma = 1$: $\hat\beta\sim N(0,1/3)
 Direct instantiation.
 \end{proof}
 
+\section{Restricted least squares and the SSR form of \texorpdfstring{$F$}{F}}
+\label{sec:restricted-ls}
+
+Let $K = R(X^\top X)^{-1}R^\top$ be invertible and write $\mathrm{SSE}(b) = \|y-Xb\|^2$, so $\mathrm{SSR}_U = \mathrm{SSE}(\hat\beta)$.
+
+\begin{definition}[Restricted least squares]
+\label{def:restricted-ls}
+\lean{Econ.NormalLinear.sse, Econ.NormalLinear.restrictedCoef, Econ.NormalLinear.dot_mulVec_symm, Econ.NormalLinear.mulVec_dot_eq, Econ.NormalLinear.olsCoef_normal_equations, Econ.NormalLinear.gram_quad_nonneg, Econ.NormalLinear.restricted_gap}
+\leanok
+\uses{lem:ols-algebra}
+$\tilde\beta = \hat\beta - (X^\top X)^{-1}R^\top K^{-1}(R\hat\beta - c)$. The normal equations $X^\top(y - X\hat\beta) = 0$ hold.
+\end{definition}
+
+\begin{theorem}[Restricted least squares]
+\label{thm:restricted-ls}
+\lean{Econ.NormalLinear.mulVec_restrictedCoef, Econ.NormalLinear.sse_eq_ssr_add, Econ.NormalLinear.sse_restrictedCoef_le, Econ.NormalLinear.sse_restrictedCoef_sub}
+\leanok
+\uses{def:restricted-ls}
+(i) $R\tilde\beta = c$. (ii) For every $b$, $\mathrm{SSE}(b) = \mathrm{SSR}_U + (b-\hat\beta)^\top X^\top X(b-\hat\beta)$.
+(iii) $\tilde\beta$ minimises $\mathrm{SSE}$ over $\{b : Rb = c\}$. (iv)
+$\mathrm{SSR}_R - \mathrm{SSR}_U = (R\hat\beta-c)^\top K^{-1}(R\hat\beta-c)$ with $\mathrm{SSR}_R = \mathrm{SSE}(\tilde\beta)$.
+\end{theorem}
+\begin{proof}
+\leanok
+(i) $R\tilde\beta = R\hat\beta - KK^{-1}(R\hat\beta-c) = c$. (ii) $y - Xb = e - X(b-\hat\beta)$ and $X^\top e = 0$.
+(iii) Write $b-\hat\beta = d+\delta$ with $d = b-\tilde\beta$, $\delta = \tilde\beta-\hat\beta$. Then $Rd = 0$ and
+$X^\top X\delta = -R^\top K^{-1}(R\hat\beta-c)$, so the cross term $d^\top X^\top X\delta = -(Rd)^\top K^{-1}(R\hat\beta - c)$ vanishes and
+$\mathrm{SSE}(b) = \mathrm{SSE}(\tilde\beta) + \|Xd\|^2$. (iv) $\delta^\top X^\top X\delta = w^\top Kw$ with $w = K^{-1}(R\hat\beta-c)$, which is
+$(R\hat\beta-c)^\top K^{-1}(R\hat\beta - c)$.
+\end{proof}
+
+\begin{theorem}[$F$ in SSR form]
+\label{thm:f-ssr}
+\lean{Econ.NormalLinear.fStatNL_eq_ssr, Econ.NormalLinear.map_fStat_ssr}
+\leanok
+\uses{thm:restricted-ls, thm:exact-f}
+$F = ((\mathrm{SSR}_R-\mathrm{SSR}_U)/q)/(\mathrm{SSR}_U/(n-k))$, which in the normal linear model is $F(q,n-k)$ under $H_0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute (iv) of Theorem~\ref{thm:restricted-ls} into the definition of $F$, then apply Theorem~\ref{thm:exact-f}.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:restricted-witness}
+\lean{Econ.NormalLinear.restricted_witness, Econ.NormalLinear.restricted_slope_witness}
+\leanok
+\uses{thm:restricted-ls, thm:f-ssr}
+Intercept only with $n = 3$, testing $\beta = 0$: $\tilde\beta = 0$, it minimises SSE under the restriction, and with
+$\beta = 0$, $\sigma = 1$ the SSR-form $F$ statistic is $F(1,2)$. With intercept and slope,
+$X = [(1,0),(1,1),(1,2)]$, testing slope $= 0$ (a line of feasible $b$): $\tilde\beta$ satisfies the restriction, minimises SSE over
+it, and the SSR-form $F$ statistic is $F(1,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$X^\top X = 3$ and $K = 1/3$ are invertible; apply Theorems~\ref{thm:restricted-ls} and~\ref{thm:f-ssr}.
+\end{proof}
+
