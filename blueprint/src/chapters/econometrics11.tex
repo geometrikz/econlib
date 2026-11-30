@@ -310,3 +310,84 @@ $E[\chi^2((1,0))] = 3$.
 Direct instantiation.
 \end{proof}
 
+\section{Variance of \texorpdfstring{$s^2$}{s squared}, the \texorpdfstring{$\chi^2$}{chi-squared} interval for \texorpdfstring{$\sigma^2$}{sigma squared}, and symmetry of \texorpdfstring{$t$}{t}}
+\label{sec:normal-linear-variance}
+
+\begin{lemma}[Gaussian fourth moment]
+\label{lem:gaussian-fourth-moment}
+\lean{Econ.NormalLinear.integral_pow_four_gaussianReal, Econ.NormalLinear.integral_sq_gaussianReal, Econ.NormalLinear.memLp_sq_gaussianReal, Econ.NormalLinear.variance_sq_gaussianReal}
+\leanok
+For $Z\sim N(0,1)$: $E[Z^2] = 1$, $E[Z^4] = 3$, $Z^2\in L^2$ and $\mathrm{Var}(Z^2) = 2$.
+\end{lemma}
+\begin{proof}
+\leanok
+The moment generating function is $M(t) = e^{t^2/2}$, finite everywhere, so $E[Z^4] = M^{(4)}(0)$. Differentiating,
+$M' = t e^{t^2/2}$, $M'' = (1+t^2)e^{t^2/2}$, $M''' = (3t+t^3)e^{t^2/2}$, $M^{(4)}(0) = 3$. Then
+$\mathrm{Var}(Z^2) = E[Z^4] - (E[Z^2])^2 = 2$.
+\end{proof}
+
+\begin{theorem}[Variance of $\chi^2$]
+\label{thm:chi-squared-variance}
+\lean{Econ.NormalLinear.variance_chiSq}
+\leanok
+\uses{def:chi-squared, lem:gaussian-fourth-moment}
+$\mathrm{Var}(\chi^2(r)) = 2r$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\chi^2(r)$ is the law of $\sum_{i\le r} Z_i^2$ with independent $Z_i$; variances of independent summands add, each being $2$.
+\end{proof}
+
+\begin{theorem}[Variance of $s^2$]
+\label{thm:s2-variance}
+\lean{Econ.NormalLinear.variance_ssr_div}
+\leanok
+\uses{thm:ssr-chi-squared, thm:chi-squared-variance}
+If $X^\top X$ is invertible, $n > k$ and $\sigma\ne 0$, $\mathrm{Var}(s^2) = 2\sigma^4/(n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$s^2 = \frac{\sigma^2}{n-k}\cdot\mathrm{SSR}/\sigma^2$ with $\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, so
+$\mathrm{Var}(s^2) = \frac{\sigma^4}{(n-k)^2}\cdot 2(n-k)$.
+\end{proof}
+
+\begin{theorem}[Exact $\chi^2$ interval for $\sigma^2$]
+\label{thm:sigma-sq-interval}
+\lean{Econ.NormalLinear.sigma_sq_interval_coverage}
+\leanok
+\uses{thm:ssr-chi-squared}
+For $X^\top X$ invertible, $\sigma\ne 0$, $a > 0$, $b > 0$: $P(\mathrm{SSR}/b\le\sigma^2\le\mathrm{SSR}/a) = P(a\le\chi^2(n-k)\le b)$. With $a, b$ the
+$\alpha/2$ and $1-\alpha/2$ quantiles of $\chi^2(n-k)$ this is the textbook $1-\alpha$ interval (quantiles are not
+constructed in Lean).
+\end{theorem}
+\begin{proof}
+\leanok
+Since $a, b, \sigma^2 > 0$, $\mathrm{SSR}/b\le\sigma^2\le\mathrm{SSR}/a$ iff $a\le\mathrm{SSR}/\sigma^2\le b$, an event of
+probability $\chi^2(n-k)([a,b])$ by Theorem~\ref{thm:ssr-chi-squared}.
+\end{proof}
+
+\begin{theorem}[Symmetry of Student's $t$]
+\label{thm:student-t-symmetric}
+\lean{Econ.NormalLinear.studentT_map_neg, Econ.NormalLinear.studentT_Iio_neg}
+\leanok
+\uses{def:student-t-f}
+If $T\sim t(m)$ then $-T\sim t(m)$; in particular $P(T < -a) = P(T > a)$ for every $a$.
+\end{theorem}
+\begin{proof}
+\leanok
+$-Z/\sqrt{V/m} = (-Z)/\sqrt{V/m}$ and $(-Z, V)$ has the same law as $(Z, V)$ because $-Z\sim N(0,1)$ and the joint law is a
+product.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:variance-witness}
+\lean{Econ.NormalLinear.variance_witness}
+\leanok
+\uses{thm:chi-squared-variance, thm:s2-variance, thm:sigma-sq-interval, thm:student-t-symmetric, thm:one-sample-moments-witness}
+$\mathrm{Var}(\chi^2(3)) = 6$; in the one-sample model with three observations, $\beta = 0$, $\sigma = 1$:
+$\mathrm{Var}(s^2) = 1$ and $P(\mathrm{SSR}/6\le 1\le\mathrm{SSR}) = P(1\le\chi^2(2)\le 6)$; and $P(t(2) < -1) = P(t(2) > 1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct instantiation.
+\end{proof}
