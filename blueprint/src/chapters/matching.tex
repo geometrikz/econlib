@@ -108,6 +108,27 @@ lemma some pair $(m_0,w)$ blocks $\mu'$ under the true preferences with $m_0$ no
 $m_0$ reports truthfully; then $(m_0,w)$ also blocks $\mu'$ under the reports, a contradiction.
 \end{proof}
 
+\begin{theorem}[No stable mechanism is strategy-proof; Roth 1982]
+\label{thm:roth-impossibility}
+\lean{Econ.WImproves, Econ.IsStableMatchingMechanism, Econ.IsMatchingStrategyProof, Econ.isStableMatchingMechanism_daMatching, Econ.isMatchingStrategyProof_const, Econ.StableNat, Econ.isStableMatching_natCast_iff, Econ.rothMen, Econ.rothWomen, Econ.rothWomen', Econ.rothMen', Econ.rothMenOpt, Econ.rothWomenOpt, Econ.stableMatchings_rothEx, Econ.not_stable_strategyproof, Econ.daMatching_rothEx, Econ.daMatching_women_manipulable, Econ.not_matchingStrategyProof_daMatching}
+\leanok
+\uses{thm:da-strategyproof}
+A mechanism maps reported strict preferences to a matching; it is stable if its outcome is always stable for the
+reports, and strategy-proof if no man or woman can obtain a partner they truly prefer by unilaterally misreporting.
+Men-proposing deferred acceptance is a stable mechanism and constant mechanisms are strategy-proof, but no stable mechanism on $3\times 3$ markets is
+strategy-proof. In particular a woman can profitably manipulate men-proposing deferred acceptance by permuting her
+ranking.
+\end{theorem}
+\begin{proof}
+\leanok
+In the market with men's rankings $m_0: w_1\succ w_0\succ w_2$, $m_1,m_2: w_0\succ w_1\succ w_2$ and women's
+rankings $w_0,w_2: m_0\succ m_2\succ m_1$, $w_1: m_2\succ m_0\succ m_1$, exhaustive checking of all $64$ assignments
+shows the stable matchings are exactly $\mu_M=\{m_0w_1,m_1w_2,m_2w_0\}$ and $\mu_W=\{m_0w_0,m_1w_2,m_2w_1\}$. If
+$w_0$ reports $m_0\succ m_1\succ m_2$ only $\mu_W$ is stable; if $m_0$ reports $w_1\succ w_2\succ w_0$ only $\mu_M$ is
+stable. A stable mechanism choosing $\mu_W$ is manipulated by $m_0$, one choosing $\mu_M$ by $w_0$. Deferred
+acceptance is men-optimal, so it chooses $\mu_M$.
+\end{proof}
+
 
 \begin{theorem}[Men-optimal is women-pessimal; rural hospitals (Knuth 1976; McVitie--Wilson 1970; Roth 1984)]
 \label{thm:rural-hospitals}
