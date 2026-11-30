@@ -1,0 +1,86 @@
+% Lean: EconLean/Macro/Credit/KMPersistence.lean, EconLean/Macro/Information/AngeletosLian.lean
+\chapter{Endogenous Persistence and Dispersed Information}
+\label{chap:propagation_information}
+
+Sources: Kiyotaki--Moore (1997, \S2); Angeletos--Lian (2018, 2023); Morris--Shin (2002); Angeletos--Pavan (2007).
+
+\section{Kiyotaki--Moore persistence}
+
+\begin{definition}[Farmers' block]
+\label{def:kmp_block}
+\lean{Econ.KMPersistence.Params, Econ.KMPersistence.Params.Binding, Econ.KMPersistence.Params.Budget, Econ.KMPersistence.Params.userCost, Econ.KMPersistence.Params.Clearing, Econ.KMPersistence.Params.lam}
+\leanok
+Binding collateral $Rb_t=q_{t+1}k_t$; budget $q_tk_t-b_t=(a+q_t)k_{t-1}-Rb_{t-1}$;
+land-market clearing $q_t-q_{t+1}/R=u(k_t)=a(k_t/k^*)^{1/\eta}$; $\lambda=\eta/(1+\eta)$.
+\end{definition}
+
+\begin{theorem}[Only output finances the down payment]
+\label{thm:kmp_holdings}
+\lean{Econ.KMPersistence.Params.holdings_law, Econ.KMPersistence.Params.steady_state, Econ.KMPersistence.Params.steady_path}
+\leanok
+\uses{def:kmp_block}
+$(q_t-q_{t+1}/R)k_t=ak_{t-1}$, and $k\equiv k^*$, $q\equiv Ra/(R-1)$ is a steady state.
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute both binding constraints into the budget.
+\end{proof}
+
+\begin{theorem}[Derived persistence]
+\label{thm:kmp_persistence}
+\lean{Econ.KMPersistence.Params.lam_mem, Econ.KMPersistence.Params.log_law, Econ.KMPersistence.Params.log_path, Econ.KMPersistence.Params.lam_strictMono, Econ.KMPersistence.Params.tendsto_kstar, Econ.KMPersistence.Params.holdingsEq_bridge}
+\leanok
+\uses{thm:kmp_holdings}
+$\log(k_{t+1}/k^*)=\lambda\log(k_t/k^*)$ exactly, with $\lambda\in(0,1)$ increasing in $\eta$;
+holdings converge to $k^*$; the log path satisfies the dynamic model's law of motion with persistence $\lambda$.
+\end{theorem}
+\begin{proof}
+\leanok
+With $y=k_{t+1}/k^*$, clearing gives $y^{1/\eta}y=k_t/k^*$; take logs.
+\end{proof}
+
+\begin{theorem}[Non-vacuity]
+\label{thm:kmp_exists}
+\lean{Econ.KMPersistence.Params.kPath, Econ.KMPersistence.Params.qPath, Econ.KMPersistence.Params.userCost_kPath, Econ.KMPersistence.Params.exists_path}
+\leanok
+\uses{thm:kmp_holdings}
+From any $k_0>0$ there is a path satisfying all three conditions.
+\end{theorem}
+\begin{proof}
+\leanok
+Take $k_t=k^*\exp(\lambda^t\log(k_0/k^*))$, prices by forward recursion of clearing, debt from the binding constraint.
+\end{proof}
+
+\section{Angeletos--Lian dampening}
+
+\begin{definition}[Beauty contest with GE feedback]
+\label{def:al_model}
+\lean{Econ.AngeletosLian.Params, Econ.AngeletosLian.Params.lam, Econ.AngeletosLian.Params.IsEq, Econ.AngeletosLian.Params.kappa, Econ.AngeletosLian.Params.fullInfo, Econ.AngeletosLian.Params.ratio, Econ.AngeletosLian.Params.avgExp}
+\leanok
+$a_i=\varphi E_i\theta+\gamma E_i\bar a$, $\gamma<1$, $E_i\theta=\lambda x_i$ with $\lambda=\beta/(\alpha+\beta)$.
+\end{definition}
+
+\begin{theorem}[Unique equilibrium and the belief hierarchy]
+\label{thm:al_eq}
+\lean{Econ.AngeletosLian.Params.lam_pos, Econ.AngeletosLian.Params.lam_lt_one, Econ.AngeletosLian.Params.one_sub_gl_pos, Econ.AngeletosLian.Params.isEq_iff, Econ.AngeletosLian.Params.kappa_isEq, Econ.AngeletosLian.Params.kappa_eq_fullInfo, Econ.AngeletosLian.Params.ge_dampened, Econ.AngeletosLian.Params.avgExp_succ, Econ.AngeletosLian.Params.hasSum_higherOrder}
+\leanok
+\uses{def:al_model}
+$\kappa=\varphi\lambda/(1-\gamma\lambda)=\sum_h\varphi\gamma^h\lambda^{h+1}$: GE feedback $\gamma$ is discounted to $\gamma\lambda$, $|\gamma\lambda|<|\gamma|$.
+\end{theorem}
+\begin{proof}
+\leanok
+Solve the linear fixed point; expand the geometric series in $\gamma\lambda$.
+\end{proof}
+
+\begin{theorem}[Attenuation]
+\label{thm:al_attenuation}
+\lean{Econ.AngeletosLian.Params.attenuation, Econ.AngeletosLian.Params.full_info_limit, Econ.AngeletosLian.Params.kappa_eq_ratio, Econ.AngeletosLian.Params.kappa_div_fullInfo, Econ.AngeletosLian.Params.ratio_lt_iff, Econ.AngeletosLian.Params.one_lt_ratio_iff, Econ.AngeletosLian.Params.ratio_strictAnti, Econ.AngeletosLian.Params.attenuation_strictMono_lam, Econ.AngeletosLian.Params.ratio_strictAnti_lam, Econ.AngeletosLian.Params.ratio_strictMono_lam}
+\leanok
+\uses{thm:al_eq}
+$0<\kappa<\varphi/(1-\gamma)$, with equality in the limit $\beta\to\infty$. $\kappa/(\lambda\kappa^*)<1$ iff $\gamma>0$;
+the attenuation $\kappa/\kappa^*$ falls in $\gamma$ and rises in $\lambda$.
+\end{theorem}
+\begin{proof}
+\leanok
+Cross-multiply the closed forms; the limit uses $\beta/(\alpha+\beta)\to1$.
+\end{proof}

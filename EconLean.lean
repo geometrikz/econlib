@@ -361,6 +361,9 @@ public import EconLean.Audit.Statements.MacroBatch19
 public import EconLean.Macro.Spatial.RosenRoback
 public import EconLean.Macro.Spatial.AgglomerationCongestion
 public import EconLean.Audit.Statements.MacroBatch20
+public import EconLean.Macro.Credit.KMPersistence
+public import EconLean.Macro.Information.AngeletosLian
+public import EconLean.Audit.Statements.MacroBatch21
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
