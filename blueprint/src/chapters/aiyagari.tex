@@ -1350,3 +1350,40 @@ Under acyclicality $v(g,e)=\kappa_0(e)q^{RA}(g)$, so $q(g)=\max_e\kappa_0(e)\cdo
 largest share every ratio $s(e')/s(e)\le1$, so $(s(e')/s(e))^{-\sigma}\ge1$ and $\kappa_0\ge1$ there. The cyclical bound
 compares the valuation of the household maximising $\kappa_0$ term by term.
 \end{proof}
+
+\section{Discrete-time mean field games: Lasry--Lions uniqueness}
+\label{sec:lasry_lions}
+
+\begin{definition}[Finite-state mean field game]
+\label{def:mfg}
+\lean{Econ.MFG.IsDist, Econ.MFG.Game, Econ.MFG.Policy, Econ.MFG.Policy.Admissible, Econ.MFG.Game.flow,
+  Econ.MFG.Game.flow_isDist, Econ.MFG.Game.controlCost, Econ.MFG.Game.envCost, Econ.MFG.Game.cost,
+  Econ.MFG.Game.IsEquilibrium, Econ.MFG.Game.Monotone', Econ.MFG.Game.StrictMonotone'}
+\leanok
+A continuum of agents moves on a finite state space over dates $0,\dots,T$ from the initial distribution $m_0$. A
+Markov policy $\beta$ assigns next-state probabilities $\beta_t(x,\cdot)$; it induces the flow
+$\mu^\beta_{t+1}(x')=\sum_x\mu^\beta_t(x)\beta_t(x,x')$. Facing a distribution path $m$, the population's expected cost is
+$\sum_{t<T}\sum_x\mu^\beta_t(x)[L_t(x,\beta_t(x,\cdot))+F_t(m_t)(x)]+\sum_x\mu^\beta_T(x)G(m_T)(x)$. An equilibrium is a
+policy $\alpha$ and a path $m=\mu^\alpha$ such that $\alpha$ minimises this cost against $m$. $F$ is (strictly) monotone if
+$\sum_x(F(m)(x)-F(m')(x))(m(x)-m'(x))\ge0$ ($>0$ for $m\ne m'$) on probability vectors.
+\end{definition}
+
+\begin{theorem}[Lasry--Lions uniqueness]
+\label{thm:lasry_lions}
+\lean{Econ.MFG.Game.envCost_congr, Econ.MFG.Game.lasryLions_sum_nonpos, Econ.MFG.Game.lasryLions,
+  Econ.MFG.Game.lasryLions_terminal, Econ.MFG.Game.lasryLions_common_path, Econ.MFG.example₁, Econ.MFG.stay,
+  Econ.MFG.stay_admissible, Econ.MFG.example₁_flow_stay, Econ.MFG.example₁_equilibrium}
+\leanok
+\uses{def:mfg}
+For two equilibria $(\alpha,m)$, $(\alpha',m')$:
+$\sum_{t<T}\sum_x(F_t(m_t)-F_t(m'_t))(m_t-m'_t)+\sum_x(G(m_T)-G(m'_T))(m_T-m'_T)\le0$. Hence if every $F_t$ is strictly
+monotone ($t<T$) and $G$ monotone, $m_t=m'_t$ for $t<T$; with $G$ strictly monotone also $m_T=m'_T$, and then every
+equilibrium policy is a best response to the common path, so policy uniqueness reduces to uniqueness of that best
+response.
+\end{theorem}
+\begin{proof}
+\leanok
+The cost is the control cost of $\beta$ plus a term bilinear in the flow $\mu^\beta$ and the environment $m$. Add the
+optimality of $\alpha$ against $m$ (versus $\alpha'$) and of $\alpha'$ against $m'$ (versus $\alpha$): the control costs
+cancel and what remains is the displayed sum. Each term is nonnegative by monotonicity, so all vanish.
+\end{proof}
