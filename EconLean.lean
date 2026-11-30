@@ -195,6 +195,8 @@ public import EconLean.Macro.DP.MarkovBrockMirman
 public import EconLean.Audit.Statements.MarkovBrockMirman
 public import EconLean.Macro.Firms.Hopenhayn
 public import EconLean.Audit.Statements.Hopenhayn
+public import EconLean.Bridges.Representative.Constantinides
+public import EconLean.Audit.Statements.Constantinides
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
