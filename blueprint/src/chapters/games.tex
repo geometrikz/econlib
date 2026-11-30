@@ -735,3 +735,23 @@ from $\bar x$) is the least equilibrium above $\bar x$, the join of $E$. Meets a
 opponent profile of $s\vee s'$ equals that of $s$ or $s'$, and the strong set order applies.
 \end{proof}
 
+\begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
+\label{thm:sequential-br}
+\lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}
+\leanok
+\uses{thm:supermodular}
+In a game with strategic complements on finite chains, let players revise one at a time, each switching to her
+least best response, along a schedule in which every player revises infinitely often. Started from a profile below
+its least best responses (e.g.\ the bottom), the path rises and is eventually constant at the least equilibrium above
+the start (from the bottom: the least equilibrium). Dually for greatest best responses from above. In the
+coordination game simultaneous best responses from $(0,1)$ cycle while alternating updates reach $(1,1)$; in a
+constant game greatest-best-response updating from the bottom ends at the top, so the selection matters.
+\end{theorem}
+\begin{proof}
+\leanok
+By induction the path stays below its least best responses: the reviser moves up to her least best response, and
+least best responses are monotone, so everyone's least best response weakly rises. Hence the path rises. If
+$x_n\le s$ for an equilibrium $s$, the reviser's new strategy is $\underline{BR}_i(x_n)\le\underline{BR}_i(s)\le s_i$.
+A rising sequence in a finite order is eventually constant; at a later step where player $i$ revises, constancy
+says $x_i=\underline{BR}_i(x)$, so the limit is an equilibrium, which lies below every equilibrium above the start.
+\end{proof}
