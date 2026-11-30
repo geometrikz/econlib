@@ -1,4 +1,4 @@
-% Lean: EconLean/Games/{Strategic,Mixed,ZeroSum,Correlated,Rationalizability,Bayesian,Extensive}.lean
+% Lean: EconLean/Games/{Strategic,Mixed,ZeroSum,Correlated,Rationalizability,Pearce,Bayesian,Extensive}.lean
 \chapter{Game Theory}
 \label{chap:games}
 
@@ -216,8 +216,44 @@ inclusion induct on $n$: if $t \in R_i$ were dominated by $t'$ relative to $\mat
 profile $s$ with $P_\sigma(s) > 0$ has $(t, s_{-i}) \in \mathrm{isd}_n$, so $u_i(t, s_{-i}) < u_i(t', s_{-i})$;
 averaging with \texttt{pureDev\_eq\_sum\_update} gives $\mathrm{dev}_i(t) < \mathrm{dev}_i(t')$, contradicting
 best response. With a mixed dominator $\tau$ the same averaging gives
-$\mathrm{dev}_i(t) < \sum_x \tau(x)\mathrm{dev}_i(x) \le \mathrm{dev}_i(t)$. The converse inclusion (two players,
-mixed dominance) is not formalized.
+$\mathrm{dev}_i(t) < \sum_x \tau(x)\mathrm{dev}_i(x) \le \mathrm{dev}_i(t)$. For the converse with correlated beliefs see
+Theorem~\ref{thm:corr-rationalizable}.
+\end{proof}
+
+\begin{theorem}[Pearce's lemma; Pearce 1984, Osborne--Rubinstein Lemma~60.1]
+\label{thm:pearce-lemma}
+\lean{Econ.extendZero, Econ.sum_extendZero_mul, Econ.extendZero_mem, Econ.extendZero_supp, Econ.matrixPayoff_degen_col, Econ.matrixPayoff_degen_row, Econ.exists_pos_of_lottery, Econ.pearce_lemma, Econ.pearceU, Econ.pearceU_never_best, Econ.pearceU_mixed_dominated, Econ.pearceU_not_pure_dominated}
+\leanok
+\uses{thm:minimax}
+Let $U(x,c)$ be payoffs of choices $x$ in states $c$, $D$ a finite set of alternatives and $K$ a nonempty finite set of
+states. A choice $t$ is a best response among $D$ to some belief on $K$ iff no lottery on $D$ strictly beats $t$ in
+every state of $K$. In the game with payoffs $A=(3,0)$, $B=(0,3)$, $C=(1,1)$, $C$ is never a best response and is
+dominated by $\tfrac12 A + \tfrac12 B$ but by no pure strategy.
+\end{theorem}
+\begin{proof}
+\leanok
+If $\mu$ makes $t$ a best response and $\tau$ dominated it, averaging gives $E_\mu U(t) < \sum_x \tau_x E_\mu U(x)
+\le E_\mu U(t)$. Conversely apply the minimax theorem to the matrix game $U(x,c) - U(t,c)$ on $D \times K$: a positive
+value gives a dominating lottery, a nonpositive value gives a belief against which $t$ is a best response.
+\end{proof}
+
+\begin{theorem}[Correlated rationalizability equals iterated mixed dominance; Pearce 1984]
+\label{thm:corr-rationalizable}
+\lean{Econ.corrDev, Econ.IsCorrBRSet, Econ.CorrRationalizable, Econ.IsBRSet.isCorrBRSet, Econ.Rationalizable.corrRationalizable, Econ.corrDev_lt_of_dominated, Econ.not_strictlyDominatedMixed_of_corrBR, Econ.IsCorrBRSet.subset_isdMixed, Econ.corrBR_mem_isdMixed, Econ.exists_corrBR, Econ.isdMixed_nonempty, Econ.exists_isdMixed_stable, Econ.corrRationalizable_iff_isdMixed, Econ.corrRationalizable_iff_forall}
+\leanok
+\uses{thm:pearce-lemma}
+In a finite game, a strategy is rationalizable with correlated beliefs iff it survives every round of iterated deletion
+of strategies strictly dominated by mixed strategies; the surviving sets stabilize after finitely many rounds and
+never become empty. Rationalizability with independent beliefs implies correlated rationalizability.
+\end{theorem}
+\begin{proof}
+\leanok
+A best response to a belief on surviving profiles is never dominated, so best-response sets survive every round. The
+surviving sets decrease in a finite lattice, hence stabilize at some $R^*$. For $t \in R^*_i$, Pearce's lemma gives a
+belief on $R^*$ against which $t$ is best among $R^*_i$; a best response $b$ over all of $S_i$ to that belief survives,
+so $b \in R^*_i$ and $t$ is a best response over all of $S_i$. Thus $R^*$ is a correlated best-response set.
+\end{proof}
+
 \end{proof}
 
 \section{Bayesian games}
