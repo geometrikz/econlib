@@ -238,6 +238,8 @@ public import EconLean.Bridges.Behavioral.Becker
 public import EconLean.Audit.Statements.Becker
 public import EconLean.Macro.MFG.ExistenceWeak
 public import EconLean.Audit.Statements.MFGExistenceWeak
+public import EconLean.Macro.MFG.NPlayer
+public import EconLean.Audit.Statements.MFGNPlayer
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

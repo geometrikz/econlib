@@ -1771,3 +1771,47 @@ evaluated at distributions (rows of admissible policies and the flow), where the
 original ones. So population costs and individual costs-to-go coincide, and equilibria and Bellman-optimal
 equilibria of the modified game are those of the original game. Uniqueness of the path is Lasry--Lions.
 \end{proof}
+
+\section{Mean field equilibria as approximate equilibria of large games}
+\label{sec:mfg_nplayer}
+
+In the $N$-player game, players start i.i.d.\ from $m_0$ and follow Markov policies independently, so the law of the
+state profile at each date is the product of the individual flows. Player $i$ pays $L_t$, $F_t(\hat\mu^{-i}_t)(x^i_t)$
+and $G(\hat\mu^{-i}_T)(x^i_T)$, where $\hat\mu^{-i}$ is the empirical distribution of the other $N-1$ players' states.
+
+\begin{lemma}[Law of large numbers for empirical distributions]
+\label{lem:mfg_lln}
+\lean{Econ.MFG.iidMean_prod, Econ.MFG.iidMean_ind, Econ.MFG.iidMean_ind_ind, Econ.MFG.iidMean_cov,
+  Econ.MFG.iidMean_emp_sq, Econ.MFG.iidMean_sqDist_le, Econ.MFG.emp_isDist, Econ.MFG.iidMean_sqrt_le,
+  Econ.MFG.abs_iidMean_sub_le}
+\leanok
+For $n$ i.i.d.\ draws from $m$, $\mathbb E\sum_x(\hat\mu(x)-m(x))^2=(1-\sum_xm(x)^2)/n\le1/n$. Hence if $F$ is
+$K$-Lipschitz on distributions in the Euclidean norm, $|\mathbb EF(\hat\mu)(x)-F(m)(x)|\le K/\sqrt n$.
+\end{lemma}
+\begin{proof}
+\leanok
+Write $\hat\mu(x)-m(x)=\frac1n\sum_j(\mathbf 1\{z_j=x\}-m(x))$. By independence the centred indicators have covariance
+$m(x)-m(x)^2$ when $j=k$ and $0$ otherwise. Then $|\mathbb EF(\hat\mu)-F(m)|\le K\,\mathbb E\|\hat\mu-m\|\le
+K\sqrt{\mathbb E\|\hat\mu-m\|^2}$ by Jensen (Cauchy--Schwarz).
+\end{proof}
+
+\begin{theorem}[Mean field equilibria are $\varepsilon$-Nash in large games]
+\label{thm:mfg_nplayer}
+\lean{Econ.MFG.Game.profLaw_succ, Econ.MFG.Game.cost_eq_costAgainst, Econ.MFG.Game.abs_costAgainst_sub_le,
+  Econ.MFG.Game.sum_profile_split, Econ.MFG.Game.costN_eq_costAgainst, Econ.MFG.Game.card_others,
+  Econ.MFG.Game.isEpsNash_of_isEquilibrium, Econ.MFG.Game.tendsto_epsNash_bound}
+\leanok
+\uses{lem:mfg_lln, thm:lasry_lions}
+Let $(\alpha,m)$ be a mean field equilibrium and $F_t$ ($t<T$), $G$ be $K$-Lipschitz on distributions. With $N\ge2$
+players, all playing $\alpha$ is an $\varepsilon_N$-Nash equilibrium against deviations to Markov policies, with
+$\varepsilon_N=2(T+1)K/\sqrt{N-1}\to0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Splitting the profile into player $i$ and the others, when the others play $\alpha$ player $i$ faces a single-agent
+problem against the expected costs $\bar F_t=\mathbb EF_t(\hat\mu^{-i}_t)$, with the others i.i.d.\ from
+$m_t$. By the lemma $\bar F_t$ and $\bar G$ are within $\delta=K/\sqrt{N-1}$ of $F_t(m_t)$, $G(m_T)$, so any policy's
+cost against them moves by at most $(T+1)\delta$. Mean field optimality of $\alpha$ against $m$ then gives the bound
+$2(T+1)\delta$.
+\end{proof}
+
