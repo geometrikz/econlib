@@ -183,6 +183,7 @@ public import EconLean.Econometrics.NormalLinearCI
 public import EconLean.Econometrics.NormalLinearVariance
 public import EconLean.Econometrics.NoncentralChiSq
 public import EconLean.Econometrics.Asymptotics.HC0Consistency
+public import EconLean.Econometrics.Asymptotics.HC0Heteroskedastic
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure

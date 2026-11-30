@@ -463,3 +463,28 @@ Coordinates of an infinite product measure are independent with the factor laws;
 $E[\varepsilon] = 0$ and $E[\varepsilon^2] = 1$.
 \end{proof}
 
+\begin{theorem}[Example: heteroskedastic errors]
+\label{thm:hc0-hetero-witness}
+\lean{Econ.Asymptotics.cell, Econ.Asymptotics.zOf, Econ.Asymptotics.ηOf, Econ.Asymptotics.cellSeq, Econ.Asymptotics.cell_real_singleton, Econ.Asymptotics.integral_cell, Econ.Asymptotics.map_eval_cellSeq, Econ.Asymptotics.integral_cellSeq, Econ.Asymptotics.integrable_cellSeq, Econ.Asymptotics.heteroQ, Econ.Asymptotics.heteroΩ, Econ.Asymptotics.heteroQ_inv, Econ.Asymptotics.hetero_meat_ne, Econ.Asymptotics.hc0_hetero_witness}
+\leanok
+\uses{thm:hc0-consistent}
+Let the observations be i.i.d. Each draws $z\in\{0,1\}$ (Bernoulli$(1/2)$) and an independent sign $\eta\in\{\pm1\}$. Put
+$x = (1,z)$ and $\varepsilon = z\eta$. Then $E[\varepsilon\mid z] = 0$ and $\operatorname{Var}(\varepsilon\mid z) = z$, so the
+errors are heteroskedastic.
+
+Every hypothesis of Theorem~\ref{thm:hc0-consistent} holds, with
+\[Q = \begin{pmatrix}1&\tfrac12\\ \tfrac12&\tfrac12\end{pmatrix},\qquad
+\Omega = \begin{pmatrix}\tfrac12&\tfrac12\\ \tfrac12&\tfrac12\end{pmatrix},\qquad
+\sigma^2 = E[\varepsilon^2] = \tfrac12 .\]
+So $\Omega \ne \sigma^2 Q$.
+
+The HC0 sandwich converges almost surely to
+$Q^{-1}\Omega Q^{-1} = \begin{pmatrix}0&0\\0&2\end{pmatrix}$. The classical formula gives
+$\sigma^2Q^{-1} = \begin{pmatrix}1&-1\\-1&2\end{pmatrix}$ instead.
+\end{theorem}
+\begin{proof}
+\leanok
+Realise the observations as the coordinates of an infinite product of the uniform law on four cells, so they are
+independent. All moments reduce to averages over the four cells. Then compute $Q^{-1}$ from $QQ^{-1} = I$ and
+multiply out the $2\times2$ matrices.
+\end{proof}
