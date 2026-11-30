@@ -333,6 +333,8 @@ public import EconLean.Macro.NK.ForwardGuidance
 public import EconLean.Macro.NK.THANKRisk
 public import EconLean.Macro.Labor.ShimerPuzzle
 public import EconLean.Macro.Monetary.BaumolTobin
+public import EconLean.Macro.Investment.TobinQ
+public import EconLean.Macro.Monetary.UnpleasantArithmetic
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
