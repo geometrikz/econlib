@@ -1852,3 +1852,98 @@ of large numbers $|\mathbb EF(\hat\mu)-F(m)|\le\eta+2B/(\delta^2n)$ (Chebyshev).
 finitely many dates and states, choose $\eta=\varepsilon/(4(T+1))$ and $N_0$ so that the second term is at most $\eta$,
 and conclude as in Theorem~\ref{thm:mfg_nplayer}.
 \end{proof}
+
+\section{Partial versus general equilibrium}
+\label{sec:pe_ge}
+
+A linearized model in sequence space: the response $u\in E$ of the aggregate paths ($E$ a Banach space, e.g.\
+$\ell^\infty$) to a shock solves $u = b + Au$, where $b$ is the partial-equilibrium (PE) impulse, the response holding
+aggregates that enter the feedback fixed, and $A\in\mathcal L(E)$ is that feedback (Auclert, Bardóczy, Rognlie and Straub
+2021; Auclert, Rognlie and Straub 2024). The split into $b$ and $A$ is a modelling choice. In the intertemporal Keynesian
+cross, $b = dG - M\,dT$ and $A = M$.
+
+\begin{definition}[GE response]
+\label{def:pe_ge}
+\lean{Econ.PEGE.IsGE, Econ.PEGE.IsPositive}
+\leanok
+$u$ is the GE response to $b$ under $A$ if $u = b + Au$. $A$ is positive if $v\ge0\Rightarrow Av\ge0$.
+\end{definition}
+
+\begin{theorem}[GE as PE plus feedback]
+\label{thm:pe_ge}
+\lean{Econ.PEGE.existsUnique_isGE, Econ.PEGE.isGE_iff_eq_tsum, Econ.PEGE.isGE_tsum, Econ.PEGE.isGE_unique,
+  Econ.PEGE.isGE_iff, Econ.PEGE.isGE_eq_self_iff, Econ.PEGE.isGE_self_of_map_eq_zero,
+  Econ.PEGE.existsUnique_isGE_of_isUnit, Econ.PEGE.smul_isGE}
+\leanok
+\uses{def:pe_ge}
+If $1-A$ is invertible the GE response exists and is unique. If $\|A\|<1$ it equals $\sum_{n\ge0}A^nb$: the PE impulse
+plus all rounds of feedback. PE and GE coincide iff $Au=0$; if $Ab=0$ then $b$ is a GE response (the unique one when
+$1-A$ is invertible). With scalar feedback $A=\mu I$,
+$\mu\ne1$, $u = b/(1-\mu)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\mathcal L(E)$ is a Banach algebra, so $S=\sum A^n$ converges and $(1-A)S=1$, i.e.\ $S = 1 + AS$; apply at $b$.
+Uniqueness: a difference $d$ of two responses satisfies $d = Ad$, so $\|d\|\le\|A\|\|d\|$ and $d=0$.
+\end{proof}
+
+\begin{theorem}[How far PE is from GE]
+\label{thm:pe_ge_bounds}
+\lean{Econ.PEGE.norm_le_of_isGE, Econ.PEGE.norm_pe_le_of_isGE, Econ.PEGE.norm_sub_le_of_isGE}
+\leanok
+\uses{def:pe_ge}
+Always $\|b\|\le(1+\|A\|)\|u\|$. If $\|A\|<1$ then $\|u\|\le\|b\|/(1-\|A\|)$ and $\|u-b\|\le\|A\|\|b\|/(1-\|A\|)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\|u\|\le\|b\|+\|A\|\|u\|$, $b = u - Au$, and $u - b = Au$.
+\end{proof}
+
+\begin{theorem}[Amplification under complementarity]
+\label{thm:pe_ge_order}
+\lean{Econ.PEGE.le_of_isGE, Econ.PEGE.isGE_mono, Econ.PEGE.IsPositive.pow, Econ.PEGE.isPositive_smul}
+\leanok
+\uses{thm:pe_ge}
+In an ordered Banach space with closed order, if $A$ is positive and $\|A\|<1$: $b\ge0$ implies $u\ge b$, and
+$b\le b'$ implies $u\le u'$.
+\end{theorem}
+\begin{proof}
+\leanok
+Every term $A^nb$ of the Neumann series is nonnegative, so the sum is at least its first term $b$; apply this to $b'-b$.
+\end{proof}
+
+\begin{theorem}[Invariance rules out contraction]
+\label{thm:pe_ge_invariant}
+\lean{Econ.PEGE.one_le_norm_of_invariant, Econ.PEGE.map_pe_eq_zero_of_invariant,
+  Econ.PEGE.not_isUnit_one_sub_of_invariant}
+\leanok
+\uses{thm:pe_ge}
+If a nonzero continuous functional satisfies $\varphi\circ A = \varphi$, then $\|A\|\ge1$. In particular the household
+present-value budget $q^\top M = q^\top$ of the intertemporal Keynesian cross puts the full iMPC matrix outside the
+contraction results. Moreover under such invariance a GE response exists only if $\varphi(b)=0$ (the government's
+present-value budget), so for $\varphi\ne0$, $1-A$ is not invertible either. Static MPCs $0\le\mu<1$ satisfy the contraction results;
+truncated iMPC matrices typically have $1-M$ invertible but need not have $\|M\|<1$ in the sup norm.
+\end{theorem}
+\begin{proof}
+\leanok
+If $u = b + Au$ then $\varphi(u) = \varphi(b) + \varphi(u)$, so $\varphi(b) = 0$. If $\|A\|<1$, every $b$ has a GE
+response, so $\varphi = 0$.
+\end{proof}
+
+\begin{theorem}[Missing intercept]
+\label{thm:missing_intercept}
+\lean{Econ.PEGE.mean, Econ.PEGE.cov, Econ.PEGE.slope, Econ.PEGE.response, Econ.PEGE.crossSection_diff,
+  Econ.PEGE.crossSection_slope, Econ.PEGE.mean_response, Econ.PEGE.crossSection_not_identified}
+\leanok
+Let unit responses be $x_j = \varepsilon z_j + \gamma Z$. Cross-sectional differences equal $\varepsilon(z_i-z_j)$ and
+the OLS slope of $x$ on $z$ is $\varepsilon$ whenever $z$ varies, whatever $\gamma$; the mean response is
+$\varepsilon\bar z + \gamma Z$. Hence for $Z\ne0$ every aggregate effect $T$ is consistent with the same
+cross-sectional differences (data after time fixed effects). Relative estimates alone do not determine the aggregate
+effect; a model of the GE term or further aggregate evidence is needed (Nakamura and Steinsson 2014, 2018; Wolf 2023, AER).
+The model assumes a common elasticity and a GE term common to all units.
+\end{theorem}
+\begin{proof}
+\leanok
+The common term cancels from differences and from the covariance; choose $\gamma' = (T - \varepsilon\bar z)/Z$.
+\end{proof}
+
