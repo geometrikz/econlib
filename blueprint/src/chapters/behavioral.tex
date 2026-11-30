@@ -1637,6 +1637,22 @@ inequality for $r<n-1$ when $2a<n\delta^2$; $n\,h(n-1)$ is the star's value. If 
 more links than non-roots.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky: the empty network is efficient for high costs]
+\label{thm:jw-empty-efficient}
+\lean{Econ.JacksonWolinsky.term_nonpos, Econ.JacksonWolinsky.term_neg, Econ.JacksonWolinsky.reachCount_le_real, Econ.JacksonWolinsky.value_le_terms, Econ.JacksonWolinsky.value_le_bot, Econ.JacksonWolinsky.value_lt_bot}
+\leanok
+\uses{thm:jw-star-efficient}
+Let $0\le\delta\le1$. If $c\ge\delta+(n-2)\delta^2/2$, no network has positive value, so the empty network is efficient;
+if $c>\delta+(n-2)\delta^2/2$, every nonempty network has negative value, so the empty network is the unique efficient
+network (JW Proposition 1(iii)).
+\end{theorem}
+\begin{proof}
+\leanok
+By the proof of Theorem~\ref{thm:jw-star-efficient}, $v(G)\le\sum_i r_i\bigl(\delta^2-2a/(r_i+1)\bigr)$ with $a=c+\delta^2-\delta$.
+Since $r_i+1\le n$ and $n\delta^2\le2a$, each term is at most $0$, and negative when $r_i\ge1$ and $n\delta^2<2a$; a
+nonempty network has an agent with $r_i\ge1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

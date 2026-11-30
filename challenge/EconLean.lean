@@ -458,5 +458,6 @@ public import EconLean.Networks.ContagionIslands
 public import EconLean.Networks.ContagionDelta
 public import EconLean.Networks.JacksonWolinskyUnique
 public import EconLean.Networks.JacksonWolinskyEfficiency
+public import EconLean.Networks.JacksonWolinskyHighCost
 
 @[expose] public section
