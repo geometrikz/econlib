@@ -447,6 +447,9 @@ public import EconLean.Audit.Statements.MacroBatch26
 public import EconLean.Macro.NK.PriceDispersion
 public import EconLean.Macro.Labor.DiamondCoconut
 public import EconLean.Audit.Statements.MacroBatch27
+public import EconLean.Macro.Monetary.LafferDynamics
+public import EconLean.Macro.Monetary.SeigniorageSteady
+public import EconLean.Audit.Statements.MacroBatch28
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

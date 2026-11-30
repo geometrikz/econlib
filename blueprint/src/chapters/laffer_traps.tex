@@ -1,0 +1,76 @@
+% Lean: EconLean/Macro/Monetary/LafferDynamics.lean, EconLean/Macro/Monetary/SeigniorageSteady.lean
+\chapter{Deficit Finance and the Inflation Laffer Curve}
+\label{chap:laffer_traps}
+
+Sources: Sargent--Wallace (1981, 1987); Ljungqvist--Sargent, \emph{Recursive Macroeconomic Theory}; Cagan (1956); Blanchard--Fischer, ch.~4.
+
+\section{Perfect-foresight dynamics}
+
+\begin{definition}[Laffer economy]
+\label{def:laffer_dyn}
+\lean{Econ.LafferDynamics.Params, Econ.LafferDynamics.Params.b, Econ.LafferDynamics.Params.disc, Econ.LafferDynamics.Params.F, Econ.LafferDynamics.Params.πL, Econ.LafferDynamics.Params.πH, Econ.LafferDynamics.Params.IsEq, Econ.LafferDynamics.Params.orbit}
+\leanok
+Money demand \(m_t=\gamma_1-\gamma_2\pi_t\), deficit \(g\) with \(m_t-m_{t-1}/\pi_{t-1}=g\), so \(\pi_{t+1}=F(\pi_t)=(\gamma_1+\gamma_2-g-\gamma_1/\pi_t)/\gamma_2\). Assume \(0<g<\gamma_1-\gamma_2\) and \(4\gamma_1\gamma_2<(\gamma_1+\gamma_2-g)^2\). An equilibrium has \(\pi_t>0\), \(m_t>g\) (i.e.\ \(\gamma_2\pi_t<\gamma_1-g\), a positive price level in the date-\(t\) budget) and follows \(F\).
+\end{definition}
+
+\begin{theorem}[Two steady states]
+\label{thm:laffer_fixed}
+\lean{Econ.LafferDynamics.Params.γ1_pos, Econ.LafferDynamics.Params.b_pos, Econ.LafferDynamics.Params.disc_pos, Econ.LafferDynamics.Params.sqrt_sq, Econ.LafferDynamics.Params.sqrt_pos, Econ.LafferDynamics.Params.sqrt_lt_b, Econ.LafferDynamics.Params.πL_lt_πH, Econ.LafferDynamics.Params.πL_pos, Econ.LafferDynamics.Params.πH_pos, Econ.LafferDynamics.Params.sum_roots, Econ.LafferDynamics.Params.prod_roots, Econ.LafferDynamics.Params.one_lt_πL, Econ.LafferDynamics.Params.πH_lt, Econ.LafferDynamics.Params.πH_lt', Econ.LafferDynamics.Params.sub_eq, Econ.LafferDynamics.Params.fixed_iff, Econ.LafferDynamics.Params.F_πL, Econ.LafferDynamics.Params.F_πH, Econ.LafferDynamics.Params.πL_eq}
+\leanok
+\uses{def:laffer_dyn}
+\(F(\pi)-\pi=-(\pi-\pi_L)(\pi-\pi_H)/\pi\), so the positive steady states are exactly \(1<\pi_L<\pi_H\), and \(\gamma_2\pi_H<\gamma_1-g\).
+\end{theorem}
+\begin{proof}
+\leanok
+Vieta: \(\pi_L+\pi_H=b/\gamma_2\), \(\pi_L\pi_H=\gamma_1/\gamma_2\) with \(b=\gamma_1+\gamma_2-g\). \(\pi_L>1\) iff \(b-2\gamma_2>\sqrt{b^2-4\gamma_1\gamma_2}\), which reduces to \(g>0\) given \(b-2\gamma_2=\gamma_1-\gamma_2-g>0\). Then \(\gamma_2\pi_H=\gamma_1/\pi_L<\gamma_1\), and the quadratic at \(\pi_H\) turns this into \(\gamma_2\pi_H<\gamma_1-g\).
+\end{proof}
+
+\begin{theorem}[Stability]
+\label{thm:laffer_stab}
+\lean{Econ.LafferDynamics.Params.F_strictMonoOn, Econ.LafferDynamics.Params.hasDerivAt_F, Econ.LafferDynamics.Params.deriv_F, Econ.LafferDynamics.Params.continuousAt_F}
+\leanok
+\uses{thm:laffer_fixed}
+\(F\) is increasing with \(F'(\pi)=\gamma_1/(\gamma_2\pi^2)\); \(F'(\pi_L)=\pi_H/\pi_L>1\), \(F'(\pi_H)=\pi_L/\pi_H<1\).
+\end{theorem}
+\begin{proof}
+\leanok
+Differentiate and substitute \(\gamma_1=\gamma_2\pi_L\pi_H\).
+\end{proof}
+
+\begin{theorem}[Equilibria converge to high inflation]
+\label{thm:laffer_eq}
+\lean{Econ.LafferDynamics.Params.limit_fixed, Econ.LafferDynamics.Params.orbit_low, Econ.LafferDynamics.Params.orbit_high, Econ.LafferDynamics.Params.orbit_πL, Econ.LafferDynamics.Params.isEq_orbit, Econ.LafferDynamics.Params.πL_le_of_isEq, Econ.LafferDynamics.Params.isEq_iff, Econ.LafferDynamics.Params.isEq_orbit_of, Econ.LafferDynamics.Params.orbit_injective, Econ.LafferDynamics.Params.tendsto_πH}
+\leanok
+\uses{thm:laffer_fixed, thm:laffer_stab}
+Equilibria are exactly the orbits from \(\pi_0\in[\pi_L,(\gamma_1-g)/\gamma_2)\), distinct for distinct \(\pi_0\); all with \(\pi_0\ne\pi_L\) converge to \(\pi_H\).
+\end{theorem}
+\begin{proof}
+\leanok
+On \((\pi_L,\pi_H]\) the orbit is increasing and bounded by \(\pi_H\); above \(\pi_H\) it is decreasing and bounded below by \(\pi_H\). The limit is positive, hence a fixed point by continuity, hence \(\pi_H\). Below \(\pi_L\) the orbit decreases; positivity of \(\pi_{t+1}\) forces \(\pi_t>\gamma_1/b\), so it would converge to a positive fixed point below \(\pi_L\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Comparative statics]
+\label{thm:laffer_cs}
+\lean{Econ.LafferDynamics.comparative_statics}
+\leanok
+\uses{thm:laffer_fixed}
+A larger deficit raises \(\pi_L\) and lowers \(\pi_H\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(b\) and the discriminant fall with \(g\); \(\pi_H=(b+\sqrt{\cdot})/(2\gamma_2)\) falls and \(\pi_L=2\gamma_1/(b+\sqrt{\cdot})\) rises.
+\end{proof}
+
+\section{Steady-state seigniorage}
+
+\begin{theorem}[Seigniorage steady states]
+\label{thm:seign_steady}
+\lean{Econ.SeigniorageSteady.seign_nonpos, Econ.SeigniorageSteady.seign_le_two_div, Econ.SeigniorageSteady.seign_pos, Econ.SeigniorageSteady.two_steady_states, Econ.SeigniorageSteady.no_steady_state, Econ.SeigniorageSteady.unique_at_peak, Econ.SeigniorageSteady.low_side_mono, Econ.SeigniorageSteady.high_side_anti}
+\leanok
+\uses{thm:cagan_laffer}
+With \(s(\mu)=\mu e^{-\alpha\mu}\): for \(0<d<1/(\alpha e)\) exactly two rates \(0<\mu_L<1/\alpha<\mu_H\) finance \(d\); none for \(d>1/(\alpha e)\). More revenue needs faster growth on the good side, slower on the wrong side.
+\end{theorem}
+\begin{proof}
+\leanok
+\(e^x\ge x^2/2\) gives \(s(\mu)\le2/(\alpha^2\mu)\to0\). Apply the intermediate value theorem on \([0,1/\alpha]\) and on \([1/\alpha,M]\) with \(s(M)<d\); uniqueness on each side from strict monotonicity.
+\end{proof}
