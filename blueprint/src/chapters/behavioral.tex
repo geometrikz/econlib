@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1688,6 +1688,24 @@ If $i$ and $j$ are unconnected, $i$ can link to $j$ and gain at least $1-c>0$. I
 dropping its link to $j$, it reaches everyone it reached before and saves $c>0$. In the star the center reaches at
 most $k+1$ agents with $k$ links, and $k+1-ck\le n-c(n-1)$ when $c\le1$; a peripheral agent already reaches all $n$ at no
 cost. In the empty network a deviation to $k$ links reaches at most $k+1$ agents, and $k+1-ck\le1$ when $c\ge1$.
+\end{proof}
+
+\begin{theorem}[Bala--Goyal: strict Nash networks and the periphery-sponsored star]
+\label{thm:bg-strict}
+\lean{Econ.BalaGoyal.IsStrictNash, Econ.BalaGoyal.IsStrictNash.isNash, Econ.BalaGoyal.centerStar_strict, Econ.BalaGoyal.empty_strict, Econ.BalaGoyal.periStar, Econ.BalaGoyal.reach_periStar, Econ.BalaGoyal.reach_periStar_isolated, Econ.BalaGoyal.periStar_nash}
+\leanok
+\uses{thm:bg-two-way}
+In the two-way flow model, the center-sponsored star is a strict Nash network for $0<c<1$ and the empty network is a
+strict Nash network for $c>1$ (existence only). The periphery-sponsored star, where every other agent links to the
+center, is a Nash network for $0\le c\le n-1$.
+\end{theorem}
+\begin{proof}
+\leanok
+A center keeping $k<n-1$ links reaches at most $k+1$ agents, and $k+1-ck<n-c(n-1)$ when $c<1$; keeping all links plus a
+self-link costs $c>0$ more. Any nonempty deviation of a peripheral agent costs at least $c>0$ and cannot raise its
+reach $n$. In the empty network a deviation to $k\ge1$ links reaches at most $k+1$ agents and $k+1-ck<1$ when $c>1$. In
+the periphery-sponsored star a leaf linking to someone else gets at most $n-c$, and otherwise it is isolated and gets
+at most $1\le n-c$; the center reaches everyone at no cost.
 \end{proof}
 
 \section{Information design: the number of messages}

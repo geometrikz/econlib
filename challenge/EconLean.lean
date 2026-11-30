@@ -480,5 +480,6 @@ public import EconLean.Networks.JacksonWolinskyEfficiency
 public import EconLean.Networks.JacksonWolinskyHighCost
 public import EconLean.Networks.JacksonWolinskyStar
 public import EconLean.Networks.BalaGoyal
+public import EconLean.Networks.BalaGoyalStrict
 
 @[expose] public section

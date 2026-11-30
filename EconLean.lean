@@ -643,5 +643,7 @@ public import EconLean.Networks.JacksonWolinskyStar
 public import EconLean.Audit.Statements.BehavioralXLVII
 public import EconLean.Networks.BalaGoyal
 public import EconLean.Audit.Statements.BehavioralXLVIII
+public import EconLean.Networks.BalaGoyalStrict
+public import EconLean.Audit.Statements.BehavioralXLIX
 
 @[expose] public section
