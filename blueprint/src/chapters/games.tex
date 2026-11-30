@@ -271,6 +271,21 @@ belief supported on the same sets. Hence correlated best-response sets are best-
 from Theorem~\ref{thm:corr-rationalizable}.
 \end{proof}
 
+\begin{theorem}[Three players: correlated rationalizability is strictly weaker]
+\label{thm:rationalizable-three-player}
+\lean{Econ.isZero, Econ.threeV, Econ.threeGame, Econ.not_atMostTwoPlayers_fin_three, Econ.sum_profileProb_mul_two, Econ.sum_isZero, Econ.sum_one_sub_isZero, Econ.pureDev_threeGame, Econ.threeGame_B_not_bestResponse, Econ.threeGame_B_not_rationalizable, Econ.halfHalf, Econ.sum_halfHalf_mul, Econ.halfHalf_mem, Econ.threeGame_B_corrRationalizable, Econ.exists_corrRationalizable_not_rationalizable, Econ.threeGame_B_mem_isdMixed, Econ.exists_isdMixed_not_rationalizable}
+\leanok
+\uses{thm:corr-rationalizable, thm:rationalizable-two-player}
+There is a three-player finite game in which a strategy of player 3 is rationalizable with correlated beliefs (so it
+survives every round of iterated deletion of mixed-dominated strategies) but is not rationalizable with independent
+beliefs. Players 1 and 2 are indifferent; player 3 chooses among $A$ ($8$ if both others play $0$), $B$ ($4$ if both
+play $0$ or both play something else), $C$ ($8$ if both play something else) and $D$ ($3$).
+\end{theorem}
+\begin{proof}
+\leanok
+Against the correlated belief putting $\tfrac12$ on each coordinated cell, $A$, $B$, $C$ give $4$ and $D$ gives $3$.
+Against independent beliefs with $p, q$ the probabilities of $0$, $B = 4pq + 4(1-p)(1-q) = (A + C)/2$, so $B \ge
+\max(A, C)$ forces $pq = (1-p)(1-q)$, i.e.\ $p + q = 1$, and then $B = 8pq \le 2 < 3 = D$.
 \end{proof}
 
 \section{Bayesian games}

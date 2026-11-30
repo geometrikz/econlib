@@ -240,6 +240,7 @@ public import EconLean.Games.Correlated
 public import EconLean.Games.Rationalizability
 public import EconLean.Games.Pearce
 public import EconLean.Games.RationalizableTwoPlayer
+public import EconLean.Games.RationalizableThreePlayer
 public import EconLean.Games.Bayesian
 public import EconLean.Games.Extensive
 public import EconLean.Audit.Statements.Games
@@ -320,6 +321,7 @@ public import EconLean.Audit.Statements.Batch21
 public import EconLean.Audit.Statements.Batch22
 public import EconLean.Audit.Statements.Batch23
 public import EconLean.Audit.Statements.Batch24
+public import EconLean.Audit.Statements.Batch25
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
