@@ -128,14 +128,15 @@ theorem relEconomyOn_core [Nonempty ι] [DecidableEq ι]
         (relEconomyOn μ R hc0 hint).IsWalrasianEquilibrium p x := by
   have hcp := continuousPref_of_isClosed_graph hcl
   set U : K → (ι → ℝ) → ℝ := fun t x => diagUtility (R t) (posVec x) with hUdef
-  have hU : Continuous (Function.uncurry U) := continuous_diagUtility_family hrat hmono hcl
+  have hU : Continuous (Function.uncurry U) :=
+    continuous_diagUtility_family hrat (fun t => (hmono t).monotonePref) hcl
   have hmU : ∀ t, StronglyMonotone (prefOf (U t)) := fun t =>
     stronglyMonotone_prefOf_diagUtility (hrat t) (hmono t) (hcp t)
   have hagree : ∀ a x y, 0 ≤ x → 0 ≤ y →
       (prefOf (U (c a).1) x y ↔ R (c a).1 x y) := by
     intro a x y hx hy
     simp only [hUdef, prefOf, posVec_of_nonneg hx, posVec_of_nonneg hy]
-    exact (R_iff_diagUtility_le (hrat _) (hmono _) (hcp _) hx hy).symm
+    exact (R_iff_diagUtility_le (hrat _) (hmono _).monotonePref (hcp _) hx hy).symm
   have hWE := fun p x => isWalrasianEquilibrium_iff_of_pref_orthant (μ := μ)
     (e := fun a => (c a).2) (he0 := hc0) (hei := hint) hagree p x
   have hCore := fun x => inCore_iff_of_pref_orthant (μ := μ)
