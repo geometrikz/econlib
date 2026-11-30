@@ -283,3 +283,20 @@ With $Y^*$ from the greatest fixed point $(X_D^*,X_H^*)$ and $(X_D,X_H)$ the fix
 $Y\subseteq Y^*\cup Y\subseteq X_H$ with $C_H(X_H)=Y$; IRC gives $C_H(Y^*\cup Y)=Y$. Then by LAD,
 $|Y|=|C_D(Y)|\le|C_D(Y^*\cup Y)|=|Y^*|$ and $|Y^*|=|C_H(Y^*)|\le|C_H(Y^*\cup Y)|=|Y|$.
 \end{proof}
+
+\begin{theorem}[Rural hospitals theorem, agent by agent; Hatfield--Milgrom 2005, Thm.~8]
+\label{thm:hm-rural-agent}
+\lean{Econ.ChoiceFn.LADFor, Econ.sum_ncard_fiber, Econ.ChoiceFn.LADFor.lad, Econ.stable_ncard_fiber_eq, Econ.exists_mem_iff_ncard_pos, Econ.stable_employed_iff, Econ.ChoiceFn.all_ladFor, Econ.ChoiceFn.ladFor_const_iff, Econ.ChoiceFn.unitDemand, Econ.ChoiceFn.unitDemand_substitutes, Econ.ChoiceFn.exists_top, Econ.ChoiceFn.unitDemand_irc, Econ.ChoiceFn.unitDemand_ladFor, Econ.rhDoctorRank, Econ.rhHospRank, Econ.rhMarket_spec}
+\leanok
+\uses{thm:hm-rural}
+With finitely many contracts, substitutes and IRC on both sides, and the law of aggregate demand for each agent on
+both sides, every hospital and every doctor signs the same number of contracts in every stable allocation; in
+particular the same agents are employed. Unit-demand choice satisfies all hypotheses, and a two-doctor,
+two-hospital market has two distinct stable allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $Y^*$ be the doctor-optimal, hospital-pessimal stable allocation. By the law of aggregate demand each doctor signs at
+least as many contracts in $Y^*$ as in a stable $Y$, and each hospital at most as many. Summing over doctors gives
+$|Y| \le |Y^*|$, summing over hospitals $|Y^*| \le |Y|$, so every per-agent inequality is an equality.
+\end{proof}

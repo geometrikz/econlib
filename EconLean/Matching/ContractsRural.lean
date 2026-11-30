@@ -18,8 +18,8 @@ With unit-demand doctors (which satisfy LAD automatically) and hospitals satisfy
 the aggregate content of Hatfield–Milgrom's rural hospitals theorem. (With finitely many
 contracts, substitutes and LAD already imply IRC, Aygün–Sönmez 2013; IRC is kept as a
 hypothesis to match the rest of the development.) The per-agent statement (each hospital signs
-the same number of contracts, each doctor is employed in every stable allocation or in none)
-needs per-agent choice functions, which this abstract setting does not encode.
+the same number of contracts, each doctor is employed in every stable allocation or in none) is
+in `Matching/ContractsRuralAgent`.
 -/
 module
 

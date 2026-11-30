@@ -305,6 +305,7 @@ public import EconLean.Matching.HousingMarket
 public import EconLean.Matching.Contracts
 public import EconLean.Matching.ContractsLattice
 public import EconLean.Matching.ContractsRural
+public import EconLean.Matching.ContractsRuralAgent
 public import EconLean.Partial.Externalities
 public import EconLean.Partial.PublicGoods
 public import EconLean.Partial.Oligopoly
@@ -344,6 +345,7 @@ public import EconLean.Audit.Statements.Batch26
 public import EconLean.Audit.Statements.Batch27
 public import EconLean.Audit.Statements.Batch28
 public import EconLean.Audit.Statements.Batch29
+public import EconLean.Audit.Statements.Batch30
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
