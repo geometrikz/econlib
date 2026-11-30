@@ -611,5 +611,7 @@ public import EconLean.Networks.JacksonWolinskyEfficiency
 public import EconLean.Audit.Statements.BehavioralXLV
 public import EconLean.Networks.JacksonWolinskyHighCost
 public import EconLean.Audit.Statements.BehavioralXLVI
+public import EconLean.Networks.JacksonWolinskyStar
+public import EconLean.Audit.Statements.BehavioralXLVII
 
 @[expose] public section

@@ -1653,6 +1653,24 @@ Since $r_i+1\le n$ and $n\delta^2\le2a$, each term is at most $0$, and negative 
 nonempty network has an agent with $r_i\ge1$.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky: the star is the unique efficient network]
+\label{thm:jw-star-unique}
+\lean{Econ.JacksonWolinsky.utility_slack, Econ.JacksonWolinsky.efficient_common_neighbour, Econ.JacksonWolinsky.not_bridge, Econ.JacksonWolinsky.sym2_ne, Econ.JacksonWolinsky.del_adj, Econ.JacksonWolinsky.star_of_tree, Econ.JacksonWolinsky.efficient_is_star, Econ.JacksonWolinsky.efficient_iff_star}
+\leanok
+\uses{thm:jw-star-efficient}
+Let $0\le\delta<1$, $n\ge1$ and $\delta-\delta^2<c<\delta+(n-2)\delta^2/2$. A network is efficient iff it is a star
+(JW Proposition 1(ii)). An acyclic network in which any two unlinked agents have a common neighbour is a star.
+\end{theorem}
+\begin{proof}
+\leanok
+The bound of Theorem~\ref{thm:jw-star-efficient} loses $\delta^2-\delta^{d(i,j)}$ for each unlinked pair, so in an efficient
+network every unlinked pair is at distance $2$ (as $\delta<1$); by Theorem~\ref{thm:jw-star-efficient} it is also connected
+with $n-1$ links, hence a tree. In such a tree let $o$ have maximal degree. If $v\ne o$ were not linked to $o$, with
+common neighbour $w$, then $w$ and hence $o$ have degree at least $2$; a second neighbour $u$ of $o$ yields a walk
+$o,u,(x,)v,w$ avoiding the link $ow$, contradicting that every link of a tree is a bridge. A link $uv$ with
+$u,v\ne o$ is avoided by the walk $u,o,v$. So the network is the star at $o$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
