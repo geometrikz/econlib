@@ -502,6 +502,9 @@ public import EconLean.Audit.Statements.MacroBatch36
 public import EconLean.Macro.Growth.Malthus
 public import EconLean.Macro.Growth.Kremer
 public import EconLean.Audit.Statements.MacroBatch37
+public import EconLean.Macro.Growth.MankiwRomerWeil
+public import EconLean.Macro.Growth.SigmaConvergence
+public import EconLean.Audit.Statements.MacroBatch38
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
