@@ -1,0 +1,75 @@
+% Lean: EconLean/Macro/NK/ForwardGuidance.lean, EconLean/Macro/NK/THANKRisk.lean
+\chapter{Forward Guidance and Heterogeneity}
+\label{chap:forward_guidance}
+
+Sources: Del Negro--Giannoni--Patterson (2023); McKay--Nakamura--Steinsson (2016, 2017); Bilbiie (2020, 2025).
+
+\section{The forward-guidance puzzle}
+
+\begin{definition}[Demand block and news]
+\label{def:fg_block}
+\lean{Econ.ForwardGuidance.IsSol, Econ.ForwardGuidance.IsSolConv, Econ.ForwardGuidance.news, Econ.ForwardGuidance.response}
+\leanok
+$c_t=Mc_{t+1}-\sigma r_t$ with $r_t=r\,\mathbf 1[t=T]$; $c$ eventually zero (\texttt{IsSol}) or $c_t\to0$ (\texttt{IsSolConv}).
+\end{definition}
+
+\begin{theorem}[Response to news]
+\label{thm:fg_response}
+\lean{Econ.ForwardGuidance.response_isSol, Econ.ForwardGuidance.isSol_news_iff, Econ.ForwardGuidance.response_tendsto, Econ.ForwardGuidance.isSolConv_news_iff, Econ.ForwardGuidance.indeterminate, Econ.ForwardGuidance.impact}
+\leanok
+\uses{def:fg_block}
+The eventually-zero solution is $c_t=-\sigma rM^{T-t}$ ($t\le T$), $0$ after; for $|M|\le1$ it is also the unique convergent one,
+while for $M>1$ every $c+kM^{-t}$ converges.
+\end{theorem}
+\begin{proof}
+\leanok
+Forward from $T$ the path is zero; backward induction before $T$. Differences satisfy $d_s=M^nd_{s+n}$, so $|d_s|\le|d_{s+n}|\to0$.
+\end{proof}
+
+\begin{theorem}[Puzzle and discounting]
+\label{thm:fg_puzzle}
+\lean{Econ.ForwardGuidance.puzzle, Econ.ForwardGuidance.cumulative_puzzle, Econ.ForwardGuidance.cumulative_unbounded, Econ.ForwardGuidance.cumulative_discounted, Econ.ForwardGuidance.cumulative_tendsto, Econ.ForwardGuidance.impact_strictAnti, Econ.ForwardGuidance.impact_strictMono, Econ.ForwardGuidance.impact_tendsto_zero}
+\leanok
+\uses{thm:fg_response}
+With $M=1$ the impact is $-\sigma r$ for every $T$ and the cumulative response is unbounded; with $|M|<1$ the impact shrinks to $0$ in $T$
+and the cumulative response tends to $-\sigma r/(1-M)$; with $M>1$ the impact grows.
+\end{theorem}
+\begin{proof}
+\leanok
+Closed form and geometric sums.
+\end{proof}
+
+\section{THANK with idiosyncratic risk}
+
+\begin{definition}[THANK]
+\label{def:thank_risk}
+\lean{Econ.THANKRisk.Params, Econ.THANKRisk.Params.IsEq, Econ.THANKRisk.Params.δ, Econ.THANKRisk.Params.σ'}
+\leanok
+$c^H=\chi y$, $y=\lambda c^H+(1-\lambda)c^S$, $c^S_t=sc^S_{t+1}+(1-s)c^H_{t+1}-\sigma r_t$.
+\end{definition}
+
+\begin{theorem}[Aggregate Euler equation]
+\label{thm:thank_is}
+\lean{Econ.THANKRisk.Params.one_sub_pos, Econ.THANKRisk.Params.σ'_pos, Econ.THANKRisk.Params.cS_eq, Econ.THANKRisk.Params.δ_mul, Econ.THANKRisk.Params.σ'_mul, Econ.THANKRisk.Params.aggregate_IS, Econ.THANKRisk.Params.δ_eq, Econ.THANKRisk.Params.δ_no_risk, Econ.THANKRisk.Params.δ_pos, Econ.THANKRisk.Params.δ_le_one, Econ.THANKRisk.Params.compounding_iff, Econ.THANKRisk.Params.discounting_iff, Econ.THANKRisk.Params.σ'_gt_iff}
+\leanok
+\uses{def:thank_risk}
+$y_t=\delta y_{t+1}-\sigma'r_t$ with $\delta=1+(\chi-1)(1-s)/(1-\lambda\chi)$, $\sigma'=\sigma(1-\lambda)/(1-\lambda\chi)$;
+with $s<1$, $\delta>1$ iff $\chi>1$; $\sigma'>\sigma$ iff $\chi>1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute $c^S=(1-\lambda\chi)y/(1-\lambda)$ and $c^H=\chi y$ into the savers' Euler equation.
+\end{proof}
+
+\begin{theorem}[Forward guidance with heterogeneity]
+\label{thm:thank_fg}
+\lean{Econ.THANKRisk.Params.isSol_forwardGuidance, Econ.THANKRisk.Params.fg_impact, Econ.THANKRisk.Params.fg_aggravated, Econ.THANKRisk.Params.fg_resolved, Econ.THANKRisk.Params.conv_unique, Econ.THANKRisk.Params.indeterminate_of_compounding, Econ.THANKRisk.Params.exists_eq}
+\leanok
+\uses{thm:thank_is, thm:fg_puzzle}
+$y_0=-\sigma'r\delta^T$. With $0\le\chi<1$ the impact shrinks with the horizon and the convergent equilibrium is unique;
+with $\chi>1$ it grows along the eventually-zero solution, but convergent equilibria are indeterminate.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the forward-guidance results with $M=\delta$.
+\end{proof}

@@ -370,6 +370,9 @@ public import EconLean.Audit.Statements.MacroBatch20
 public import EconLean.Macro.Credit.KMPersistence
 public import EconLean.Macro.Information.AngeletosLian
 public import EconLean.Audit.Statements.MacroBatch21
+public import EconLean.Macro.NK.ForwardGuidance
+public import EconLean.Macro.NK.THANKRisk
+public import EconLean.Audit.Statements.MacroBatch22
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

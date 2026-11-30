@@ -306,6 +306,8 @@ public import EconLean.Macro.Spatial.RosenRoback
 public import EconLean.Macro.Spatial.AgglomerationCongestion
 public import EconLean.Macro.Credit.KMPersistence
 public import EconLean.Macro.Information.AngeletosLian
+public import EconLean.Macro.NK.ForwardGuidance
+public import EconLean.Macro.NK.THANKRisk
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
