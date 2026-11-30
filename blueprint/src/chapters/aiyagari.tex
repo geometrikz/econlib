@@ -2247,3 +2247,61 @@ The best response is affine with slope $r\beta/(\alpha+\beta)$ and fixed point $
 Theorem~\ref{thm:efficient_use}.
 \end{proof}
 
+\section{Ramsey versus Mirrlees}
+\label{sec:ramsey_mirrlees}
+
+Ramsey taxation (linear taxes) and Mirrleesian taxation (any schedule subject to incentive compatibility) study the same
+planner with nested instrument sets; compare Theorems~\ref{thm:ramsey_tax} and~\ref{thm:mirrlees2}.
+
+\begin{definition}[Menus, implementation and incentive compatibility]
+\label{def:ramsey_mirrlees}
+\lean{Econ.RamseyMirrlees.IsIC, Econ.RamseyMirrlees.ImplementedBy, Econ.RamseyMirrlees.menuOf,
+  Econ.RamseyMirrlees.linearMenu}
+\leanok
+An allocation $a:\Theta\to X$ is incentive compatible if $U_\theta(a(\theta'))\le U_\theta(a(\theta))$ for all
+$\theta,\theta'$; a menu $M$ implements $a$ if each $a(\theta)\in M$ is optimal for $\theta$ in $M$. A tax schedule $T$
+gives the menu $\{(c,y): c\le y-T(y)\}$; the linear (Ramsey) menu is $T(y)=\tau y-L$.
+\end{definition}
+
+\begin{theorem}[Taxation principle and nesting]
+\label{thm:ramsey_mirrlees}
+\lean{Econ.RamseyMirrlees.taxation_principle, Econ.RamseyMirrlees.isIC_of_schedule, Econ.RamseyMirrlees.punishment_of_schedule,
+  Econ.RamseyMirrlees.cons_eq_of_income_eq, Econ.RamseyMirrlees.taxation_principle_schedule,
+  Econ.RamseyMirrlees.linearMenu_eq, Econ.RamseyMirrlees.isIC_of_linear,
+  Econ.RamseyMirrlees.ramsey_subset_mirrlees, Econ.RamseyMirrlees.ramsey_mem_mirrlees, Econ.RamseyMirrlees.ramsey_value_le}
+\leanok
+\uses{def:ramsey_mirrlees}
+An allocation is implementable by some menu iff it is incentive compatible. If utility strictly increases in
+consumption and every income admits a punishing consumption level, every IC allocation is implemented by a nonlinear
+income-tax schedule (Hammond 1979; Rochet 1985; Guesnerie 1995); conversely schedule-implemented allocations are IC and
+satisfy the punishment condition. Linear tax systems are particular
+schedules, so every feasible Ramsey allocation is a feasible schedule-implementable allocation, and the supremum of
+welfare over the former is at most that over the latter.
+\end{theorem}
+\begin{proof}
+\leanok
+If $M$ implements $a$, each $a(\theta')\in M$, so type $\theta$ weakly prefers $a(\theta)$; conversely the range of an
+IC allocation implements it. For schedules, IC and strict monotonicity force equal consumption at equal income; tax
+each chosen income at the implied consumption and other incomes at the punishing level.
+\end{proof}
+
+\begin{theorem}[A strict gap: the excess burden of Ramsey taxation]
+\label{thm:ramsey_gap}
+\lean{Econ.RamseyMirrlees.util, Econ.RamseyMirrlees.Feasible, Econ.RamseyMirrlees.ramsey_allocation,
+  Econ.RamseyMirrlees.ramsey_implemented, Econ.RamseyMirrlees.ramsey_feasible_iff, Econ.RamseyMirrlees.ramsey_exists,
+  Econ.RamseyMirrlees.ramsey_welfare_eq, Econ.RamseyMirrlees.ramsey_welfare_le, Econ.RamseyMirrlees.lumpSum_implemented,
+  Econ.RamseyMirrlees.linear_lumpSum, Econ.RamseyMirrlees.mirrlees_gt_ramsey}
+\leanok
+\uses{thm:ramsey_mirrlees}
+One type, wage $1$, utility $c-y^2/2$, revenue requirement $g>0$ ($c+g\le y$). Under a linear tax $\tau$ without
+lump-sum component the allocation is $y=1-\tau$, $c=(1-\tau)^2$, with utility $\tfrac12-\tau(1-\tau)-\tau^2/2$
+(revenue plus excess burden $\tau^2/2$); it is feasible iff $g\le\tau(1-\tau)$, so feasible Ramsey allocations exist iff
+$g\le\tfrac14$; a feasible one has utility at most $\tfrac12-g-\tau^2/2$. The lump-sum
+schedule $T\equiv g$ implements the feasible allocation $(1-g,1)$ with utility $\tfrac12-g$, which beats every feasible
+no-lump-sum Ramsey allocation by at least $g^2/2$. A linear system with lump-sum component $L=-g$ reaches the same
+allocation, so the gap comes entirely from banning lump-sum taxes.
+\end{theorem}
+\begin{proof}
+\leanok
+The type maximizes $(1-\tau)y-y^2/2$; feasibility gives $0<g\le\tau(1-\tau)\le\tau$, so $\tau^2\ge g^2$.
+\end{proof}
