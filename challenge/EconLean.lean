@@ -186,6 +186,7 @@ public import EconLean.Games.Rationalizability
 public import EconLean.Games.Bayesian
 public import EconLean.Games.Extensive
 public import EconLean.Games.Repeated
+public import EconLean.Games.OneShotDeviation
 public import EconLean.Games.Reputation
 public import EconLean.Games.MinmaxFolk
 public import EconLean.Games.PerfectFolk
@@ -225,6 +226,7 @@ public import EconLean.Matching.Boston
 public import EconLean.Matching.HousingMarket
 public import EconLean.Matching.Contracts
 public import EconLean.Matching.ContractsLattice
+public import EconLean.Matching.ContractsRural
 public import EconLean.Partial.Externalities
 public import EconLean.Partial.PublicGoods
 public import EconLean.Partial.Oligopoly

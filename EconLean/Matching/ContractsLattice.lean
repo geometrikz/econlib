@@ -19,9 +19,9 @@ irrelevance of rejected contracts (IRC).
   proof, from the least fixed point).
 
 The existing witness `choiceFn_top_spec` shows the hypotheses are consistent; it has a unique
-stable allocation, so it does not separate the two optima. Not formalized: the lattice structure of the full set of stable allocations, opposition of
-interests (the doctor-optimal allocation is the worst stable one for hospitals), and the rural
-hospitals theorem.
+stable allocation, so it does not separate the two optima. Opposition of interests and the rural
+hospitals theorem are in `Matching/ContractsRural`. Not formalized: the lattice structure of
+the full set of stable allocations.
 -/
 module
 

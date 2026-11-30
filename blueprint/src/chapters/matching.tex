@@ -1,4 +1,4 @@
-% Lean: EconLean/Matching/{GaleShapley,StrategyProof,GroupStrategyProof,RuralHospitals}.lean
+% Lean: EconLean/Matching/{GaleShapley,StrategyProof,GroupStrategyProof,RuralHospitals,Contracts,ContractsLattice,ContractsRural}.lean
 \chapter{Matching}
 \label{chap:matching}
 
@@ -266,4 +266,20 @@ singletons shows that a contract outside $Y$ that doctors accept from $Y \cup \{
 fixed-point equations follow by cases. For doctor-optimality take $Y^*$ from the greatest fixed point: the fixed point
 of $Y$ lies below it, so $Y \cup Y^* \subseteq X_D^*$, and IRC gives $C_D(Y^* \cup Y) = C_D(X_D^*) = Y^*$. The least
 fixed point is hospital-optimal in the same way.
+\end{proof}
+
+\begin{theorem}[Opposition of interests; rural hospitals under the law of aggregate demand (Hatfield--Milgrom 2005)]
+\label{thm:hm-rural}
+\lean{Econ.doctor_optimal_hospital_pessimal, Econ.hospital_optimal_doctor_pessimal, Econ.ChoiceFn.LAD, Econ.stable_ncard_eq}
+\leanok
+\uses{thm:hm-optimal}
+The doctor-optimal stable $Y^*$ is hospital-pessimal: for every stable $Y$, $C_D(Y^*\cup Y)=Y^*$ and $C_H(Y^*\cup Y)=Y$
+(and symmetrically). If moreover both choice functions satisfy the law of aggregate demand
+($Y\subseteq Z\Rightarrow|C(Y)|\le|C(Z)|$) and there are finitely many contracts, all stable allocations have the same size.
+\end{theorem}
+\begin{proof}
+\leanok
+With $Y^*$ from the greatest fixed point $(X_D^*,X_H^*)$ and $(X_D,X_H)$ the fixed point of $Y$, $X_H^*\subseteq X_H$, so
+$Y\subseteq Y^*\cup Y\subseteq X_H$ with $C_H(X_H)=Y$; IRC gives $C_H(Y^*\cup Y)=Y$. Then by LAD,
+$|Y|=|C_D(Y)|\le|C_D(Y^*\cup Y)|=|Y^*|$ and $|Y^*|=|C_H(Y^*)|\le|C_H(Y^*\cup Y)|=|Y|$.
 \end{proof}

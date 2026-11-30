@@ -322,6 +322,24 @@ If $|W_t| \le B$ and $(1-\delta)g_t + \delta W_{t+1} \le W_t$ for all $t$, then 
 By induction $(1-\delta)\sum_{s<T}\delta^s g_s + \delta^T W_T \le W_0$; let $T \to \infty$ using $\delta^T W_T \to 0$.
 \end{proof}
 
+\begin{theorem}[One-shot deviation principle; Mailath--Samuelson Prop.~2.2.1]
+\label{thm:osdp}
+\lean{Econ.histFrom_succ_eq, Econ.discPayoff_recursion, Econ.oneShot, Econ.discPayoff_oneShot, Econ.isRepeatedSPE_iff_oneShot}
+\leanok
+\uses{thm:bellman-verification}
+With bounded stage payoffs and $\delta\in[0,1)$, continuation values satisfy
+$V_i(h)=(1-\delta)u_i(\sigma(h))+\delta V_i(\sigma(h)::h)$, and a pure profile is subgame perfect iff after every history
+no player gains from deviating in the current period only:
+$(1-\delta)u_i(s_i,\sigma_{-i}(h))+\delta V_i((s_i,\sigma_{-i}(h))::h)\le V_i(h)$.
+\end{theorem}
+\begin{proof}
+\leanok
+A one-shot deviation is a strategy, and after the deviation period histories are longer than $h$, so play follows
+$\sigma$; this gives necessity. For sufficiency, along the path of any deviation let $W_t=V_i(H_t)$; the one-shot
+condition at $H_t$ is exactly $(1-\delta)g_t+\delta W_{t+1}\le W_t$, and $|W_t|\le M$, so the verification theorem bounds
+the deviation payoff by $W_0=V_i(h)$.
+\end{proof}
+
 \begin{theorem}[Grim trigger and the Nash-reversion folk theorem; Friedman 1971]
 \label{thm:folk}
 \lean{Econ.IsClean, Econ.grimTrigger, Econ.isClean_cons, Econ.grimTrigger_apply_clean, Econ.grimTrigger_apply_dirty, Econ.grimTrigger_path, Econ.discPayoff_grimTrigger, Econ.grimTrigger_isSPE, Econ.nashReversion_folk}

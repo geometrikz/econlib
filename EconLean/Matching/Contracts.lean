@@ -31,8 +31,8 @@ Main results:
   are not formalized.
 
 The converse half of the fixed-point theorem and the doctor- and hospital-optimal stable
-allocations are in `Matching/ContractsLattice`. Not formalized: the law of aggregate demand
-results.
+allocations are in `Matching/ContractsLattice`; opposition of interests and the rural
+hospitals theorem under the law of aggregate demand are in `Matching/ContractsRural`.
 -/
 module
 
