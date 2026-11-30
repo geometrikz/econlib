@@ -2048,3 +2048,68 @@ $m$ (split on $\|\hat\mu-m\|<\delta$ and use Chebyshev's inequality with the var
 Theorem~\ref{thm:mfg_limit_finite} applies with this bound. In the limit, $J(a,m^a)\le J(\beta,m^a)+2(T+1)\eta$ for all
 $\eta>0$.
 \end{proof}
+
+\section{Bounded rationality and general-equilibrium feedback}
+\label{sec:bounded_ge}
+
+In the linear system $u = b + Au$ of Section~\ref{sec:pe_ge}, reduced-form behavioral departures act on different
+objects.
+
+\begin{definition}[Finite rounds of feedback and attenuated feedback]
+\label{def:bounded_ge}
+\lean{Econ.PEGE.levelK, Econ.PEGE.attnGE}
+\leanok
+\uses{def:pe_ge}
+$u_0 = b$ and $u_{k+1} = b + Au_k$: $u_k$ contains $k$ rounds of feedback (the level-$(k+1)$ outcome when level-$0$
+beliefs are the steady state, as in García-Schmidt and Woodford 2019 and Farhi and Werning 2019, reading $A$ as the
+expectational feedback). Uniform attenuation: $u^\theta = \sum_n (\theta A)^n b$, the response when agents act as if the
+feedback were $\theta A$ (in the spirit of Gabaix 2020 and Angeletos and Lian 2018; Gabaix's horizon-dependent
+discounting is not formalized).
+\end{definition}
+
+\begin{theorem}[Finite rounds of feedback]
+\label{thm:levelk}
+\lean{Econ.PEGE.levelK_succ, Econ.PEGE.levelK_eq_sum, Econ.PEGE.norm_sub_levelK_le, Econ.PEGE.tendsto_levelK,
+  Econ.PEGE.levelK_not_tendsto_of_isGE, Econ.PEGE.levelK_invariant, Econ.PEGE.levelK_mono, Econ.PEGE.levelK_le_ge}
+\leanok
+\uses{def:bounded_ge, thm:pe_ge, thm:pe_ge_order, thm:pe_ge_invariant}
+$u_k = \sum_{n\le k}A^nb$. If $\|A\|<1$ and $u$ is the GE response, $\|u-u_k\|\le\|A\|^{k+1}\|b\|/(1-\|A\|)$, so
+$u_k\to u$. Without contraction this can fail even when a GE response exists: on $\mathbb R$ with $A=2$, $b=1$, the
+GE response is $u=-1$ but $u_k = 2^{k+1}-1$ diverges. Separately, if $\varphi\circ A=\varphi$ then
+$\varphi(u_k) = (k+1)\varphi(b)$; when $\varphi(b)\ne0$ no GE response exists (Theorem~\ref{thm:pe_ge_invariant}). With
+$A$ order-preserving, $\|A\|<1$ and $b\ge0$: $u_k$ increases in $k$ and $b\le u_k\le u$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction; $u - u_{k+1} = A(u-u_k)$; the Neumann series has nonnegative terms.
+\end{proof}
+
+\begin{theorem}[Attention to feedback amplifies monotonically]
+\label{thm:cog_discount}
+\lean{Econ.PEGE.norm_smul_lt, Econ.PEGE.isGE_attnGE, Econ.PEGE.attnGE_zero, Econ.PEGE.attnGE_one,
+  Econ.PEGE.attnGE_mono}
+\leanok
+\uses{def:bounded_ge, thm:pe_ge, thm:pe_ge_order}
+If $\|A\|<1$ and $0\le\theta\le1$, $u^\theta$ is the GE response under feedback $\theta A$; $u^0 = b$ and $u^1 = u$. In
+an ordered vector space with $A$ order-preserving and $b\ge0$, $\theta\mapsto u^\theta$ is monotone.
+\end{theorem}
+\begin{proof}
+\leanok
+Compare the Neumann series term by term: $\theta^nA^nb\le\theta'^nA^nb$.
+\end{proof}
+
+\begin{theorem}[Additive biases: exact offsets cancel, common biases pass through the multiplier]
+\label{thm:bias_agg}
+\lean{Econ.PEGE.isGE_add, Econ.PEGE.isGE_sub, Econ.PEGE.isGE_smul, Econ.PEGE.isGE_of_mean_zero_bias,
+  Econ.PEGE.bias_amplified}
+\leanok
+\uses{def:pe_ge, thm:pe_ge_order}
+GE responses are linear in the impulse. With a common feedback, additive biases $e_i$ with $\sum_i w_ie_i=0$
+($\sum w_i = 1$) leave the aggregate response unchanged (an accounting identity); a common bias $c$ moves it by exactly
+the GE response to $c$, which is at least $c$ when $c\ge0$, $A$ is order-preserving and $\|A\|<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Linearity of $u\mapsto u - Au$, and Theorem~\ref{thm:pe_ge_order}.
+\end{proof}
+
