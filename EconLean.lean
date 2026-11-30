@@ -542,5 +542,7 @@ public import EconLean.Behavioral.CPERiskAttitudes
 public import EconLean.Audit.Statements.BehavioralXXXV
 public import EconLean.Networks.EisenbergNoe
 public import EconLean.Audit.Statements.BehavioralXXXVI
+public import EconLean.Behavioral.CPEGeneral
+public import EconLean.Audit.Statements.BehavioralXXXVII
 
 @[expose] public section

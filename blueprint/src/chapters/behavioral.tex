@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -329,6 +329,27 @@ $0<p<1-1/(\eta(\lambda-1))$, violating first-order stochastic dominance. Only bi
 \leanok
 Expand $U(F\mid F)=\sum_{i,j}F_iF_j\,[x_i+\mu(x_i-x_j)]$: the cross terms contribute $p(1-p)[\eta(H-L)-\eta\lambda(H-L)]$.
 Then $V(p')-V(p)=(p'-p)(H-L)\bigl(1-\eta(\lambda-1)(1-p-p')\bigr)$.
+\end{proof}
+
+\begin{theorem}[CPE over general money lotteries]
+\label{thm:beh-kr-cpe-general}
+\lean{Econ.ReferenceDependence.moneyBundle, Econ.ReferenceDependence.cpeU, Econ.ReferenceDependence.μLin_add_neg, Econ.ReferenceDependence.double_sum_left, Econ.ReferenceDependence.double_sum_right, Econ.ReferenceDependence.cpeU_eq, Econ.ReferenceDependence.cpeU_const, Econ.ReferenceDependence.cpeU_le_mean, Econ.ReferenceDependence.cpeU_mono, Econ.ReferenceDependence.cpeV_eq_cpeU, Econ.ReferenceDependence.cpeU_mono_iff}
+\leanok
+\uses{thm:beh-kr-cpe-risk}
+For a finite money lottery with outcomes $x_i$ and probabilities $p_i$, and $k=\eta(\lambda-1)$,
+$U(F\mid F)=\sum_ip_ix_i-\frac k2\sum_{i,j}p_ip_j|x_i-x_j|$ (mean minus $k/2$ times the mean absolute difference;
+see also Masatlioglu--Raymond 2016). A sure amount is worth itself, and if $k\ge0$ the sure mean is weakly preferred.
+If $\eta\ge0$, $\lambda\ge1$ and $k\le1$, raising outcomes state by state (same probabilities) weakly raises the
+CPE value; for two-outcome lotteries this monotonicity holds for every probability vector iff $k\le1$. The reduction
+of general first-order stochastic dominance to state-by-state increases is not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+For each pair, $\mu(d)+\mu(-d)=-k|d|$, and symmetrizing the double sum gives the formula. If $x\le x'$ with
+$d=x'-x\ge0$, then $|x'_i-x'_j|\le|x_i-x_j|+d_i+d_j$, so the penalty rises by at most $\frac k2\sum_{i,j}p_ip_j(d_i+d_j)
+=k\sum_ip_id_i$ while the mean rises by $\sum_ip_id_i$. The converse uses Theorem~\ref{thm:beh-kr-cpe-risk}.
+\end{proof}
+
 \end{proof}
 
 \section{Temptation}

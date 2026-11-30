@@ -417,5 +417,6 @@ public import EconLean.Behavioral.ShroudedEducation
 public import EconLean.Behavioral.RabinCalibration
 public import EconLean.Behavioral.CPERiskAttitudes
 public import EconLean.Networks.EisenbergNoe
+public import EconLean.Behavioral.CPEGeneral
 
 @[expose] public section
