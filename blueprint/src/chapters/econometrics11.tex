@@ -1,4 +1,4 @@
-% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean
+% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean, CramerRaoGaussian.lean, CramerRaoSample.lean, CramerRaoVariance.lean
 \chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
 \label{chap:econometrics11}
 
@@ -451,3 +451,66 @@ $\chi^2((3,4)) = \chi^2((5,0))$, and its variance is $2\cdot 2 + 4\cdot 25 = 104
 \leanok
 Both mean vectors have squared norm $25$.
 \end{proof}
+
+\section{The Cramér--Rao bound for the Gaussian mean}
+\label{sec:cramer-rao-gaussian}
+% Lean: EconLean/Econometrics/CramerRaoGaussian.lean
+
+\begin{lemma}[Gaussian likelihood ratio and change of measure]
+\label{lem:gauss-lr}
+\lean{Econ.Estimation.gaussLR, Econ.Estimation.gaussianPDFReal_shift, Econ.Estimation.integral_gaussianReal_shift,
+  Econ.Estimation.gaussLR_eq, Econ.Estimation.gaussLR_sq_eq, Econ.Estimation.integrable_gaussLR,
+  Econ.Estimation.integrable_gaussLR_sq, Econ.Estimation.memLp_gaussLR, Econ.Estimation.integral_gaussLR,
+  Econ.Estimation.integral_gaussLR_sq}
+\leanok
+Let $v>0$ and $L_h(x) = \exp\bigl((h(x-\theta) - h^2/2)/v\bigr)$. Then the density of $N(\theta+h,v)$ is that of $N(\theta,v)$ times
+$L_h$, so $E_{\theta+h}[f] = E_\theta[L_hf]$ for every $f$. Moreover $E_\theta[L_h] = 1$ and $E_\theta[L_h^2] = e^{h^2/v}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Expand the square in the Gaussian exponent. $L_h(x)$ is a constant times $e^{(h/v)x}$, and $L_h^2$ a constant times $e^{(2h/v)x}$,
+so both moments follow from the Gaussian moment generating function $E_\theta[e^{tX}] = e^{\theta t + vt^2/2}$.
+\end{proof}
+
+\begin{theorem}[Hammersley--Chapman--Robbins bound]
+\label{thm:hcr-gaussian}
+\lean{Econ.Estimation.hcr_gaussian}
+\leanok
+\uses{lem:gauss-lr}
+Let $T\in L^2(N(\theta,v))$ with $E_\theta T = \theta$ and $E_{\theta+h}T = \theta+h$. Then
+$h^2 \le \operatorname{Var}_\theta(T)\,(e^{h^2/v}-1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $f = T-\theta$ and $g = L_h-1$. By the change of measure, $E_\theta[fg] = E_{\theta+h}T - E_\theta T - \theta E_\theta L_h + \theta = h$,
+and $E_\theta[g^2] = e^{h^2/v}-1 =: C$. Expanding $0\le E_\theta[(Cf-hg)^2] = C(C\operatorname{Var}_\theta T - h^2)$ and dividing by
+$C>0$ (for $h\ne0$) gives the bound; for $h=0$ it is trivial.
+\end{proof}
+
+\begin{theorem}[Cramér--Rao bound for the Gaussian mean]
+\label{thm:cramer-rao-gaussian}
+\lean{Econ.Estimation.cramerRao_gaussian, Econ.Estimation.tendsto_hcr_bound}
+\leanok
+\uses{thm:hcr-gaussian}
+If $T$ is unbiased for the mean under every $N(t,v)$ and $T\in L^2(N(\theta,v))$, then $\operatorname{Var}_\theta(T)\ge v = I(\theta)^{-1}$,
+the inverse Fisher information of one observation (Lehmann--Casella \S2.5; Casella--Berger Thm.~7.3.9, special case $\tau(\theta)=\theta$).
+No differentiability of $T$ or interchange of derivative and integral is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:hcr-gaussian}, $\operatorname{Var}_\theta T\ge h^2/(e^{h^2/v}-1)$ for every $h\ne0$. As $h\to0$, with $u = h^2/v\to0$,
+$h^2/(e^u-1) = v\cdot u/(e^u-1)\to v$, because $(e^u-1)/u\to\exp'(0) = 1$.
+\end{proof}
+
+\begin{theorem}[Example: the observation is efficient]
+\label{thm:cramer-rao-witness}
+\lean{Econ.Estimation.cramerRao_witness}
+\leanok
+\uses{thm:cramer-rao-gaussian}
+$T(x) = x$ satisfies the hypotheses and $\operatorname{Var}_\theta(T) = v$, so the bound is attained.
+\end{theorem}
+\begin{proof}
+\leanok
+The Gaussian mean is $t$ and the variance is $v$.
+\end{proof}
+
