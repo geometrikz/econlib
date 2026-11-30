@@ -254,6 +254,23 @@ belief on $R^*$ against which $t$ is best among $R^*_i$; a best response $b$ ove
 so $b \in R^*_i$ and $t$ is a best response over all of $S_i$. Thus $R^*$ is a correlated best-response set.
 \end{proof}
 
+\begin{theorem}[Two players: rationalizability equals iterated mixed dominance; MWG \S8.C]
+\label{thm:rationalizable-two-player}
+\lean{Econ.AtMostTwoPlayers, Econ.atMostTwoPlayers_bool, Econ.margOf, Econ.sum_mul_eval_eq, Econ.margOf_mem, Econ.exists_of_margOf_pos, Econ.margOf_profileProb, Econ.sum_eq_of_twoPlayers, Econ.IsCorrBRSet.isBRSet_of_twoPlayers, Econ.rationalizable_iff_corr_of_twoPlayers, Econ.rationalizable_iff_isdMixed_of_twoPlayers, Econ.rationalizable_iff_forall_isdMixed_of_twoPlayers, Econ.pearceGame, Econ.pearceGame_C_not_rationalizable, Econ.pearceGame_A_rationalizable}
+\leanok
+\uses{thm:corr-rationalizable}
+In a finite game with at most two players, a strategy is rationalizable (with independent beliefs) iff it is
+rationalizable with correlated beliefs, iff it survives every round of iterated deletion of strategies strictly
+dominated by mixed strategies. In the two-player version of the Pearce example, $C$ is not rationalizable and $A$ is.
+\end{theorem}
+\begin{proof}
+\leanok
+With one opponent $j$, the payoff of $i$ from $t$ depends on a profile only through $s_j$, so the expected payoff under
+a correlated belief $\mu$ equals the expected payoff under the product of its marginals, which is an independent
+belief supported on the same sets. Hence correlated best-response sets are best-response sets, and the claim follows
+from Theorem~\ref{thm:corr-rationalizable}.
+\end{proof}
+
 \end{proof}
 
 \section{Bayesian games}

@@ -204,6 +204,7 @@ public import EconLean.Games.ZeroSum
 public import EconLean.Games.Correlated
 public import EconLean.Games.Rationalizability
 public import EconLean.Games.Pearce
+public import EconLean.Games.RationalizableTwoPlayer
 public import EconLean.Games.Bayesian
 public import EconLean.Games.Extensive
 public import EconLean.Games.Repeated
