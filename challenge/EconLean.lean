@@ -349,5 +349,6 @@ public import EconLean.Behavioral.GumbelLogit
 public import EconLean.Behavioral.LevelKForwardGuidance
 public import EconLean.Behavioral.DeGroot
 public import EconLean.Networks.JacksonWolinsky
+public import EconLean.Information.PersuasionMessages
 
 @[expose] public section

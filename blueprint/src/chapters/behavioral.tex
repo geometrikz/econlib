@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1500,6 +1500,29 @@ provides a path of length 2. For stability, compute the change in the deviating 
 the complete network gives $\delta^2-\delta+c$; adding a link to the empty network gives $\delta-c$ to both ends;
 in the star the center loses $\delta-c$ by cutting, a leaf loses $(\delta-c)+(n-2)\delta^2$, and two leaves gain
 $\delta-c-\delta^2$ by linking. Unreachability is shown by exhibiting a set closed under adjacency.
+\end{proof}
+
+\section{Information design: the number of messages}
+
+\begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
+\label{thm:beh-kg-messages}
+\lean{Econ.Persuasion.beliefDir, Econ.Persuasion.mem_beliefDir, Econ.Persuasion.finrank_beliefDir_le, Econ.Persuasion.exists_splitting_of_comb, Econ.Persuasion.exists_optimal_splitting_card, Econ.Persuasion.exists_optimal_signal_card, Econ.Persuasion.prosecutor_two_messages}
+\leanok
+\uses{thm:info-exist}
+If the sender's indirect value $\hat v$ is upper semicontinuous on $\Delta(\Omega)$ and $\mu_0\in\Delta(\Omega)$, the value
+$V(\mu_0)$ of Bayesian persuasion is attained by a Bayes-plausible splitting with exactly $|\Omega|$ posteriors (some
+possibly with zero weight), hence by a signal with $|\Omega|$ messages. In the prosecutor example two messages give the
+optimal value $3/5$. (Kamenica--Gentzkow 2011, Proposition 4, the $|\Omega|$ part; upper semicontinuity stands in for
+sender-preferred tie-breaking.)
+\end{theorem}
+\begin{proof}
+\leanok
+Take an optimal splitting and write $(\mu_0,V(\mu_0))=\sum_iw_iz_i$ with $w_i>0$ and affinely independent
+$z_i=(\nu_i,\hat v(\nu_i))$ (Carathéodory). The $z_i$ lie in the hyperplane $\{(\nu,t):\sum_\omega\nu_\omega=1\}$, whose
+direction has dimension $|\Omega|$, so there are at most $|\Omega|+1$. If there were $|\Omega|+1$, their vector span would
+be that whole direction and contain $(0,1)$: $(0,1)=\sum_ic_iz_i$ with $\sum_ic_i=0$. Then $w+\varepsilon c$ is a valid weight
+vector for small $\varepsilon>0$ and gives a splitting of $\mu_0$ with value $V(\mu_0)+\varepsilon$, a contradiction. Pad
+with zero-weight posteriors.
 \end{proof}
 
 \section{Naive social learning}

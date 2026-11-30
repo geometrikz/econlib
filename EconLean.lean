@@ -437,5 +437,7 @@ public import EconLean.Behavioral.DeGroot
 public import EconLean.Audit.Statements.BehavioralXXX
 public import EconLean.Networks.JacksonWolinsky
 public import EconLean.Audit.Statements.BehavioralXXXI
+public import EconLean.Information.PersuasionMessages
+public import EconLean.Audit.Statements.BehavioralXXXII
 
 @[expose] public section
