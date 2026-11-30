@@ -87,6 +87,7 @@ public import EconLean.GE.AumannCore
 public import EconLean.GE.ContinuumExistence
 public import EconLean.GE.AumannExistence
 public import EconLean.GE.ApproximateEquilibrium
+public import EconLean.GE.DistributionalExistence
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

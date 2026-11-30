@@ -643,3 +643,143 @@ types; Starr's bound, via Shapley--Folkman, depends only on the number of goods 
 holds for arbitrary finite economies. That general form is not formalized. The allocation optimizes exactly but need not
 be feasible; Starr's quasi-equilibrium is feasible with at most $L$ agents off their demand.
 \end{remark}
+
+\section{Equilibrium distributions with infinitely many types}
+\label{sec:distributional_existence}
+
+Following Hildenbrand (1974, ch.~2) and Hart, Hildenbrand and Kohlberg (1974), describe a large economy by the
+distribution of its agents' characteristics. Types $t$ range over a compact metric space $K$; type $t$ has a utility
+$U_t$, jointly continuous in $(t, x)$ and strongly monotone but not necessarily quasiconcave, and an endowment
+$\omega_t \gg 0$, continuous in $t$. The economy is a Borel probability measure $\nu$ on $K$; it may have a continuum
+of distinct types.
+
+\begin{definition}[Equilibrium distribution]
+\label{def:equilibrium_distribution}
+\leanok
+An equilibrium distribution is a price $p \gg 0$ and a probability measure $\rho$ on $K \times \mathbb{R}^L$ such that
+the type marginal of $\rho$ is $\nu$, $\rho$-almost every $(t, x)$ has $x$ demanded by type $t$ at $p$, the bundle
+coordinate is $\rho$-integrable, and $\int x \, d\rho = \int \omega_t \, d\nu(t)$.
+\end{definition}
+
+\begin{lemma}[Preliminaries]
+\label{lem:dist_prelim}
+\lean{Econ.DistExistence.demand_smul, Econ.DistExistence.cost_pos_of_mem_priceSimplex}
+\leanok
+Demand with wealth $p \cdot \omega$ is homogeneous of degree zero in $p$; at prices in the simplex a strictly positive
+bundle has positive value.
+\end{lemma}
+\begin{proof}
+\leanok
+Scaling $p$ by $c > 0$ scales both sides of the budget constraint. A zero value would force every price to vanish.
+\end{proof}
+
+\begin{lemma}[Demand explodes near a free good, uniformly in the type]
+\label{lem:dist_boundary}
+\lean{Econ.DistExistence.eventually_lt_sum_of_mem_demand}
+\leanok
+\uses{lem:dist_prelim}
+If $p$ is in the simplex and $p_i = 0$, then for every $B$ and all prices $q$ near $p$, every type's demanded bundles
+at $q$ have total quantity above $B$.
+\end{lemma}
+\begin{proof}
+\leanok
+Otherwise there are $q_n \to p$, types $t_n$ and demanded bundles $d_n$ in the compact box of total $\le B$. Pass to a
+convergent subsequence $(t_n, d_n) \to (t, d)$. The bundle $d + e_i$ is affordable at $q_n$ up to an error that
+vanishes, is strictly better for type $t$ by strong monotonicity, and by joint continuity is strictly better for $t_n$
+than $d_n$ for large $n$ after a small rescaling into the budget, contradicting optimality.
+\end{proof}
+
+\begin{lemma}[Closed demand graph]
+\label{lem:dist_closed_graph}
+\lean{Econ.DistExistence.isClosed_demand_graph}
+\leanok
+On a closed set $P$ of strictly positive prices, the set of $(q, t, x)$ with $q \in P$ and $x$ demanded by type $t$ at
+$q$ is closed.
+\end{lemma}
+\begin{proof}
+\leanok
+Berge's argument: budget sets vary continuously at strictly positive prices with positive wealth, and the utility is
+jointly continuous, so a limit of optimal choices is optimal.
+\end{proof}
+
+\begin{lemma}[Finite cells]
+\label{lem:dist_cells}
+\lean{Econ.DistExistence.exists_cells}
+\leanok
+For $\varepsilon > 0$ there are finitely many centers $c_0, \dots, c_{N-1}$ and a measurable map $\tau : K \to
+\{0, \dots, N-1\}$ with $d(t, c_{\tau(t)}) < \varepsilon$ for all $t$.
+\end{lemma}
+\begin{proof}
+\leanok
+Cover $K$ by finitely many $\varepsilon$-balls and let $\tau(t)$ be the first ball containing $t$.
+\end{proof}
+
+\begin{lemma}[Approximation stage]
+\label{lem:dist_stage}
+\lean{Econ.DistExistence.exists_stage}
+\leanok
+\uses{lem:dist_cells, thm:convexified_equilibrium, lem:dist_prelim}
+For $\varepsilon > 0$ there are prices $p$ in the simplex, bounded below by a fixed $\pi > 0$, and a measure $\rho$ on
+$K \times \mathbb{R}^L$ with type marginal $\nu$, concentrated on pairs $(t, x)$ with $x$ demanded by some type within
+$\varepsilon$ of $t$, whose mean equals $\int \omega' \, d\nu$ for an endowment map $\omega'$ with each $\omega'(t)$ equal
+to $\omega(t')$ for some $t'$ within $\varepsilon$ of $t$.
+\end{lemma}
+\begin{proof}
+\leanok
+Replace each cell by its center, with mass the $\nu$-measure of the cell, and take a convexified equilibrium of the
+finite-type economy (Theorem~\ref{thm:convexified_equilibrium}): each center's average bundle is a finite convex
+combination of demanded bundles. Normalize prices into the simplex (Lemma~\ref{lem:dist_prelim}). Let $\rho$ be the
+sum over cells of $\nu$ restricted to the cell, product with the mixture of Dirac masses at those bundles. The lower
+bound $\pi$ on prices comes from Lemma~\ref{lem:dist_boundary} and compactness of $K$ and the simplex: let
+$B = \max_t \sum_i \omega_{t,i}$; any price at which some type demands a bundle of total quantity at most $B$ has every
+coordinate at least $\pi$, and the stage price is such a price because aggregate demand equals an average of
+endowments.
+\end{proof}
+
+\begin{theorem}[Existence of an equilibrium distribution]
+\label{thm:dist_existence}
+\lean{Econ.DistExistence.exists_equilibriumDistribution}
+\leanok
+\uses{def:equilibrium_distribution, lem:dist_stage, lem:dist_boundary, lem:dist_closed_graph}
+Every such economy has an equilibrium distribution. No convexity of preferences is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+Take stages with $\varepsilon_k = 1/(k+1)$. Prices lie in the compact set of the simplex bounded below by $\pi$, so
+demanded bundles lie in a fixed box and every stage measure is a probability measure on the compact set
+$K \times [0, R]^L$. By Prokhorov's theorem a subsequence of prices and stage measures converges, weakly for the
+measures. The type marginal passes to the limit by continuity of push-forward. The mean passes to the limit because the
+coordinate functions agree on the box with bounded continuous functions, and the stage endowments converge uniformly
+to $\omega$. For the support, for $\delta > 0$ let $G_\delta$ be the closed set of $(t, x)$ with $x$ demanded at some
+price within $\delta$ of the limit $p$ by some type within $\delta$ of $t$ (closed by Lemma~\ref{lem:dist_closed_graph}
+and projection along a compact factor). Eventually every stage measure gives $G_\delta$ full mass, so by the portmanteau
+theorem the limit does too. Intersecting over $\delta = 1/(m+1)$ and using that the demand graph is closed gives the
+support condition at $p$.
+\end{proof}
+
+\begin{theorem}[Witness: a continuum of distinct non-convex types]
+\label{thm:dist_existence_witness}
+\lean{Econ.DistExistence.uTilt, Econ.DistExistence.continuous_uTilt, Econ.DistExistence.stronglyMonotone_uTilt,
+  Econ.DistExistence.not_quasiconcaveOn_uTilt, Econ.DistExistence.prefOf_uTilt_injective,
+  Econ.DistExistence.uTilt_exists_equilibriumDistribution}
+\leanok
+\uses{thm:dist_existence}
+Types $t \in [0,1]$ are uniformly distributed (no atoms), with utility $x_0^2 + x_1^2 + t x_0$ and endowment $(1,1)$.
+The types have pairwise distinct preferences, each strongly monotone and not quasiconcave, and an equilibrium distribution exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Joint continuity and strong monotonicity are direct; at $(2,0)$, $(0,2)$ and their midpoint the utility is
+$4 + 2t$, $4$ and $2 + t < 4$, so upper contour sets are not convex. If $t < t'$, the bundles $(1,0)$ and
+$(0, \sqrt{m})$ with $m = 1 + (t + t')/2$ are ranked oppositely by the two types. Apply
+Theorem~\ref{thm:dist_existence}.
+\end{proof}
+
+\begin{remark}[Scope]
+This is the distributional form of existence, under stronger hypotheses than Hildenbrand's: a compact metric type
+space, utilities jointly continuous in the type, strongly monotone preferences, and strictly positive endowments
+continuous in the type; Hildenbrand needs only a positive mean endowment. Realizing an equilibrium distribution as an individual allocation on an
+atomless population (Hildenbrand 1974, ch.~2, via a measurable selection) is not formalized. Core equivalence for general
+measurable populations, including infinitely many types, is Aumann's theorem (Section~\ref{sec:aumann_core}).
+\end{remark}
+
