@@ -500,5 +500,7 @@ public import EconLean.Behavioral.ShroudedEducation
 public import EconLean.Audit.Statements.BehavioralXXXIII
 public import EconLean.Behavioral.RabinCalibration
 public import EconLean.Audit.Statements.BehavioralXXXIV
+public import EconLean.Behavioral.CPERiskAttitudes
+public import EconLean.Audit.Statements.BehavioralXXXV
 
 @[expose] public section

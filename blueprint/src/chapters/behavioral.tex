@@ -313,6 +313,24 @@ and selling iff $p\ge v(1+\eta)/(1+\eta\lambda)$.
 Compute the two utilities in each comparison and solve the linear inequality in $p$.
 \end{proof}
 
+\begin{theorem}[K\H{o}szegi--Rabin 2007: risk attitudes under CPE]
+\label{thm:beh-kr-cpe-risk}
+\lean{Econ.ReferenceDependence.money, Econ.ReferenceDependence.binBundle, Econ.ReferenceDependence.lot, Econ.ReferenceDependence.cpeV, Econ.ReferenceDependence.cpe_value, Econ.ReferenceDependence.cpe_sure, Econ.ReferenceDependence.cpe_rejects_scaled, Econ.ReferenceDependence.cpe_accepts_of_eta_zero, Econ.ReferenceDependence.cpe_fosd_violation, Econ.ReferenceDependence.cpe_fosd_iff, Econ.ReferenceDependence.example_violation}
+\leanok
+With money valued linearly and gain--loss slopes $\eta$ (gains) and $\eta\lambda$ (losses), the CPE value of a binary
+lottery paying $H$ with probability $p$ and $L\le H$ otherwise is $L+p(H-L)-\eta(\lambda-1)p(1-p)(H-L)$.
+(i) First-order risk aversion: if $g-\ell<\eta(\lambda-1)(g+\ell)/2$, the sure $w$ beats the 50-50 bet $w-\varepsilon\ell$ /
+$w+\varepsilon g$ at every scale $\varepsilon>0$; with $\eta=0$ every bet with $g>\ell$ is accepted.
+(ii) With $\eta\ge0$, $\lambda\ge1$ and $L<H$, CPE values of binary lotteries increase with the probability of $H$ iff
+$\eta(\lambda-1)\le1$; if $\eta(\lambda-1)>1$ the sure $L$ beats any lottery giving $H$ with probability
+$0<p<1-1/(\eta(\lambda-1))$, violating first-order stochastic dominance. Only binary lotteries are covered.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand $U(F\mid F)=\sum_{i,j}F_iF_j\,[x_i+\mu(x_i-x_j)]$: the cross terms contribute $p(1-p)[\eta(H-L)-\eta\lambda(H-L)]$.
+Then $V(p')-V(p)=(p'-p)(H-L)\bigl(1-\eta(\lambda-1)(1-p-p')\bigr)$.
+\end{proof}
+
 \section{Temptation}
 \label{sec:beh-gp}
 
