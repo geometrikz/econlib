@@ -1450,3 +1450,59 @@ spells run wealth below it) gives monotonicity and splitting; apply Theorem~\ref
 $f(a,z)=a\in[0,\bar k]$, and use market clearing $\int a\,d\pi=Lk(r)$.
 \end{proof}
 
+\section{Competitive equilibrium in the Brock--Mirman economy}
+\label{sec:ce_growth}
+
+\begin{definition}[Firms, household and competitive equilibrium]
+\label{def:ce_growth}
+\lean{Econ.CompetitiveGrowth.output, Econ.CompetitiveGrowth.IsFirmOptimal, Econ.CompetitiveGrowth.rental,
+  Econ.CompetitiveGrowth.wage, Econ.CompetitiveGrowth.HHFeasible, Econ.CompetitiveGrowth.hhPayoff,
+  Econ.CompetitiveGrowth.HHOptimal, Econ.CompetitiveGrowth.IsCE}
+\leanok
+A firm rents capital $K\ge0$ and labour $L\ge0$ at prices $(r,w)$ and produces $K^\alpha L^{1-\alpha}$; its choice
+$(k,1)$ is optimal if it maximises profit. The household owns capital and one unit of labour; its budget is
+$c_t+a_{t+1}=r_ta_t+w_t$ with $c_t>0$ and $a_{t+1}\ge0$, and it maximises $\sum_t\beta^t\log c_t$ in the partial-sum
+sense of the sequence problem. A competitive equilibrium from $k_0$ is $(k,r,w)$ with $k_t>0$, $(k_t,1)$ optimal for the
+firm at $(r_t,w_t)$, and $k$ optimal for the household at $(r,w)$.
+\end{definition}
+
+\begin{lemma}[Firm optimality is marginal-product pricing]
+\label{lem:ce_firm}
+\lean{Econ.CompetitiveGrowth.rental_mul_add_wage, Econ.CompetitiveGrowth.output_le,
+  Econ.CompetitiveGrowth.isFirmOptimal_iff, Econ.CompetitiveGrowth.goods_clearing}
+\leanok
+\uses{def:ce_growth}
+For $k>0$: $(k,1)$ is optimal at $(r,w)$ iff $r=\alpha k^{\alpha-1}$ and $w=(1-\alpha)k^\alpha$. Then $rk+w=k^\alpha$, so in
+equilibrium $c_t+k_{t+1}=k_t^\alpha$.
+\end{lemma}
+\begin{proof}
+\leanok
+At marginal-product prices, weighted AM--GM gives
+$K^\alpha L^{1-\alpha}=k^\alpha(K/k)^\alpha L^{1-\alpha}\le k^\alpha(\alpha K/k+(1-\alpha)L)=rK+wL$, while profit at
+$(k,1)$ is $0$. Conversely, $k$ maximises $K^\alpha-rK$ (interior), so $r=\alpha k^{\alpha-1}$; profit at $(tk,t)$ is $t$
+times profit at $(k,1)$, and comparing $t=0$ with $t=2$ shows that profit is $0$, so $w=k^\alpha-rk=(1-\alpha)k^\alpha$.
+\end{proof}
+
+\begin{theorem}[Welfare theorems and equivalence]
+\label{thm:ce_growth}
+\lean{Econ.CompetitiveGrowth.planner_isCE, Econ.CompetitiveGrowth.isCE_optimal,
+  Econ.CompetitiveGrowth.optimal_plan_unique, Econ.CompetitiveGrowth.isCE_iff}
+\leanok
+\uses{lem:ce_firm, thm:brockMirman_value}
+(Second welfare theorem) the planner's plan $k_{t+1}=\alpha\beta k_t^\alpha$ with marginal-product prices is a
+competitive equilibrium. (First welfare theorem) in every competitive equilibrium the capital path is optimal for the
+planner and attains $V(k_0)$. The planner's optimal plan is unique. Hence $(k,r,w)$ is a competitive equilibrium iff $k$ is
+the planner's plan and prices are marginal products.
+\end{theorem}
+\begin{proof}
+\leanok
+Second welfare theorem: along the planner's plan $c_t=(1-\alpha\beta)k_t^\alpha$ and the household's Euler equation
+$\beta r_{t+1}/c_{t+1}=1/c_t$ holds. For any feasible household plan $a$, $\log c'_t\le\log c_t+(c'_t-c_t)/c_t$; with
+$D_t=\beta^tr_t/c_t$ the linear terms telescope to $-D_n(a_n-k_n)\le D_nk_n=\beta^n\alpha/(1-\alpha\beta)\to0$ (using
+$a_n\ge0$). First welfare theorem: by the tangent-plane inequality, every planner-feasible plan $x$ satisfies
+$x_t^\alpha\le r_tx_t+w_t$, so it is affordable for the household with at least the planner's consumption; household
+optimality of $k$ then bounds the planner's payoff of $x$ by that of $k$. Uniqueness: if two optimal plans differ, first
+at date $T+1$, their midpoint is feasible (concavity of $k^\alpha$), and by concavity of $\log$ its payoff exceeds the
+average by at least $\beta^T(\log\frac{c_T+c'_T}{2}-\frac{\log c_T+\log c'_T}{2})>0$, contradicting the optimal value.
+\end{proof}
+

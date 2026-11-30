@@ -213,6 +213,8 @@ public import EconLean.Audit.Statements.LasryLions
 public import EconLean.Macro.DP.MonotoneConvergence
 public import EconLean.Macro.HA.StationaryConvergence
 public import EconLean.Audit.Statements.MonotoneConvergence
+public import EconLean.Macro.DP.CompetitiveGrowth
+public import EconLean.Audit.Statements.CompetitiveGrowth
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
