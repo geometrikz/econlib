@@ -1,0 +1,83 @@
+% Lean: EconLean/Macro/Monetary/Cagan.lean, EconLean/Macro/Labor/EndogenousSeparation.lean
+\chapter{Hyperinflation and Job Destruction}
+\label{chap:cagan_mp}
+
+Sources: Cagan (1956); Sargent--Wallace (1973); Obstfeld--Rogoff \S8.2; Mortensen--Pissarides (1994); Pissarides (2000, ch.~2).
+
+\section{The Cagan model}
+
+\begin{definition}[Cagan equilibrium]
+\label{def:cagan_eq}
+\lean{Econ.Cagan.IsEq, Econ.Cagan.lam, Econ.Cagan.seign}
+\leanok
+$m_t-p_t=-\alpha(p_{t+1}-p_t)$, $\lambda=\alpha/(1+\alpha)$; seigniorage $\mu e^{-\alpha\mu}$.
+\end{definition}
+
+\begin{theorem}[Forward solution and bubbles]
+\label{thm:cagan_forward}
+\lean{Econ.Cagan.lam_pos, Econ.Cagan.lam_lt_one, Econ.Cagan.one_sub_lam, Econ.Cagan.step, Econ.Cagan.iterate, Econ.Cagan.hasSum_forward, Econ.Cagan.unique_tv, Econ.Cagan.summable_of_bounded, Econ.Cagan.tv_of_bounded, Econ.Cagan.hasSum_forward_bounded, Econ.Cagan.bubble, Econ.Cagan.bubble_unbounded, Econ.Cagan.bubble_converse, Econ.Cagan.bubble_not_bounded}
+\leanok
+\uses{def:cagan_eq}
+Under transversality $p_t=(1-\lambda)\sum_k\lambda^km_{t+k}$, uniquely; all other solutions add $c\lambda^{-t}$, which explodes.
+\end{theorem}
+\begin{proof}
+\leanok
+Iterate $p_t=(1-\lambda)m_t+\lambda p_{t+1}$ forward.
+\end{proof}
+
+\begin{theorem}[Money growth and announcements]
+\label{thm:cagan_growth}
+\lean{Econ.Cagan.constant_growth, Econ.Cagan.constant_growth_fundamental, Econ.Cagan.real_balances, Econ.Cagan.announcement}
+\leanok
+\uses{thm:cagan_forward}
+With $m_t=m_0+\mu t$ the fundamental solution is $p_t=m_t+\alpha\mu$. Announced future money raises prices today.
+\end{theorem}
+\begin{proof}
+\leanok
+Sum the geometric and arithmetic-geometric series; compare forward sums termwise.
+\end{proof}
+
+\begin{theorem}[Seigniorage Laffer curve]
+\label{thm:cagan_laffer}
+\lean{Econ.Cagan.seign_le, Econ.Cagan.seign_lt, Econ.Cagan.seign_peak, Econ.Cagan.hasDerivAt_seign, Econ.Cagan.continuous_seign, Econ.Cagan.seign_strictMonoOn, Econ.Cagan.seign_strictAntiOn}
+\leanok
+\uses{def:cagan_eq}
+$\mu e^{-\alpha\mu}$ rises to $\mu=1/\alpha$, falls after, with peak $1/(\alpha e)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$e^{x-1}\ge x$ with equality only at $x=1$; the derivative is $e^{-\alpha\mu}(1-\alpha\mu)$.
+\end{proof}
+
+\section{Endogenous job destruction}
+
+\begin{definition}[Mortensen--Pissarides with uniform shocks]
+\label{def:mp_model}
+\lean{Econ.MPSeparation.Params, Econ.MPSeparation.Params.fillRate, Econ.MPSeparation.Params.findRate, Econ.MPSeparation.Params.JC, Econ.MPSeparation.Params.JD, Econ.MPSeparation.Params.IsEq, Econ.MPSeparation.Params.K, Econ.MPSeparation.Params.thetaJC, Econ.MPSeparation.Params.gap, Econ.MPSeparation.Params.unemp}
+\leanok
+JC $(1-\beta)(1-R)/(r+\lambda)=c/q(\theta)$; JD $R-b+\lambda(1-R)^2/(2(r+\lambda))=\beta c\theta/(1-\beta)$.
+\end{definition}
+
+\begin{theorem}[Unique equilibrium]
+\label{thm:mp_unique}
+\lean{Econ.MPSeparation.Params.K_pos, Econ.MPSeparation.Params.thetaJC_pos, Econ.MPSeparation.Params.jc_iff, Econ.MPSeparation.Params.thetaJC_strictAntiOn, Econ.MPSeparation.Params.thetaJC_antitoneOn, Econ.MPSeparation.Params.thetaJC_one, Econ.MPSeparation.Params.gap_strictMonoOn, Econ.MPSeparation.Params.continuousOn_gap, Econ.MPSeparation.Params.gap_one, Econ.MPSeparation.Params.isEq_iff, Econ.MPSeparation.Params.existsUnique_gap, Econ.MPSeparation.Params.existsUnique_eq, Econ.MPSeparation.Params.no_interior_of, Econ.MPSeparation.Params.gap_zero_neg_of}
+\leanok
+\uses{def:mp_model}
+JC gives $\theta=(K(1-R))^{1/\eta}$; substituting into JD yields a strictly increasing gap, so there is a unique interior equilibrium when the gap is negative at 0 and $b<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Intermediate value theorem and strict monotonicity.
+\end{proof}
+
+\begin{theorem}[Benefits and productivity]
+\label{thm:mp_statics}
+\lean{Econ.MPSeparation.Params.benefits_raise_destruction, Econ.MPSeparation.Params.benefits_flows, Econ.MPSeparation.Params.benefits_raise_unemployment, Econ.MPSeparation.Params.productivity_lowers_destruction}
+\leanok
+\uses{thm:mp_unique}
+Higher $b$ raises $R$ and separations, lowers $\theta$ and job finding, and raises unemployment; higher productivity does the opposite.
+\end{theorem}
+\begin{proof}
+\leanok
+Raising $b$ shifts the gap down; strict monotonicity moves the root right.
+\end{proof}
