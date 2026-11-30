@@ -783,3 +783,86 @@ atomless population (Hildenbrand 1974, ch.~2, via a measurable selection) is not
 measurable populations, including infinitely many types, is Aumann's theorem (Section~\ref{sec:aumann_core}).
 \end{remark}
 
+\section{Realization on Aumann's population}
+\label{sec:distributional_realization}
+
+Hildenbrand (1974, ch.~2) represents a distributional economy by an economy with a nonatomic measure space of named
+traders. Here the traders are the points of $[0,1]$ with Lebesgue measure, as in Aumann (1964).
+
+\begin{definition}[Type economy]
+\label{def:type_economy}
+\lean{Econ.DistExistence.typeEconomy}
+\leanok
+Given a measurable type assignment $\tau : [0,1] \to K$, trader $a$ has utility $U_{\tau(a)}$ and endowment
+$\omega_{\tau(a)}$. The endowment map is integrable because $\omega$ is continuous on the compact $K$.
+\end{definition}
+
+\begin{lemma}[Hypotheses of core equivalence]
+\label{lem:type_economy_core_hyps}
+\lean{Econ.DistExistence.nonatomic_typeEconomy, Econ.DistExistence.measurableSet_P_typeEconomy,
+  Econ.DistExistence.integral_endow_pos_typeEconomy}
+\leanok
+\uses{def:type_economy}
+The population is nonatomic, the strict preference is a measurable relation in (trader, bundle, bundle), and if every
+endowment is strictly positive so is the mean endowment.
+\end{lemma}
+\begin{proof}
+\leanok
+Lebesgue measure on $[0,1]$ is nonatomic. The strict preference is $U_{\tau(a)}(y) < U_{\tau(a)}(x)$, a comparison of
+measurable functions. A strictly positive function has a strictly positive integral over a set of positive measure.
+\end{proof}
+
+\begin{theorem}[Core equivalence in the type economy]
+\label{thm:type_economy_core_equiv}
+\lean{Econ.DistExistence.inCore_iff_typeEconomy}
+\leanok
+\uses{lem:type_economy_core_hyps, thm:aumann_core}
+With jointly continuous strongly monotone utilities and strictly positive endowments, the core of the type economy is
+the set of Walrasian allocations (at prices $p \gg 0$).
+\end{theorem}
+\begin{proof}
+\leanok
+Aumann's core equivalence theorem, with the hypotheses of Lemma~\ref{lem:type_economy_core_hyps}.
+\end{proof}
+
+\begin{theorem}[Realization of an equilibrium distribution]
+\label{thm:dist_realization}
+\lean{Econ.DistExistence.exists_realization, Econ.DistExistence.exists_typeEconomy_isWalrasianEquilibrium}
+\leanok
+\uses{thm:dist_existence, def:type_economy}
+If $(p, \rho)$ is an equilibrium distribution, there are measurable $\tau : [0,1] \to K$ and $x : [0,1] \to
+\mathbb{R}^L$ whose joint law under Lebesgue measure is exactly $\rho$, and $(p, x)$ is a Walrasian equilibrium of the
+type economy. Hence, under the hypotheses of Theorem~\ref{thm:dist_existence}, every type distribution $\nu$ is the
+image of Lebesgue measure under some measurable $\tau$ whose type economy has a Walrasian equilibrium with $p \gg 0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\rho$ be an equilibrium distribution. Since $K \times \mathbb{R}^L$ is standard Borel, there is a measurable
+$f : [0,1] \to K \times \mathbb{R}^L$ with $f_*\lambda = \rho$ (Kallenberg, Lemma~4.22). Set $\tau = \pi_1 \circ f$
+and $x = \pi_2 \circ f$. The type distribution is $\pi_{1*}\rho = \nu$; almost every trader's bundle is demanded because
+almost every point of $\rho$ is a demand pair; and $\int x \, d\lambda = \int z_2 \, d\rho = \int \omega \, d\nu =
+\int \omega_{\tau(a)} \, d\lambda(a)$.
+\end{proof}
+
+\begin{theorem}[Nonempty core equal to the Walrasian allocations]
+\label{thm:dist_realization_core}
+\lean{Econ.DistExistence.exists_typeEconomy_core, Econ.DistExistence.uTilt_exists_typeEconomy_core}
+\leanok
+\uses{thm:dist_realization, thm:type_economy_core_equiv, thm:dist_existence_witness}
+For every such distribution of types there is an economy on Aumann's population with that type distribution whose core
+is nonempty and equals the set of Walrasian allocations (the equality holds for every type assignment; only
+nonemptiness uses the constructed one). In particular this holds for the continuum of non-convex types
+$x_0^2 + x_1^2 + t x_0$, $t \in [0,1]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Walrasian allocations are in the core, and Theorem~\ref{thm:dist_realization} provides one; the converse is
+Theorem~\ref{thm:type_economy_core_equiv}.
+\end{proof}
+
+\begin{remark}[Scope]
+The type assignment $\tau$ is constructed. Aumann's (1966) existence theorem for an arbitrary nonatomic population with a
+given measurable assignment of non-convex preferences needs a purification step and is not formalized. The hypotheses are
+stronger than Aumann's: every endowment is strictly positive (not only the mean), every type is strongly monotone, and
+utilities are jointly continuous in the type.
+\end{remark}
