@@ -232,6 +232,7 @@ public import EconLean.Games.Potential
 public import EconLean.Games.Supermodular
 public import EconLean.Games.SupermodularCS
 public import EconLean.Games.OrdinalSupermodular
+public import EconLean.Games.SupermodularISD
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
 public import EconLean.Games.Correlated
@@ -312,6 +313,7 @@ public import EconLean.Audit.Statements.Batch17
 public import EconLean.Audit.Statements.Batch18
 public import EconLean.Audit.Statements.Batch19
 public import EconLean.Audit.Statements.Batch20
+public import EconLean.Audit.Statements.Batch21
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
