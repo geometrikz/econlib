@@ -267,6 +267,8 @@ public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Audit.Statements.IKCLink
 public import EconLean.Bridges.Behavioral.BoundedGE
 public import EconLean.Audit.Statements.BoundedGE
+public import EconLean.Bridges.Welfare.ConsumptionEquivalent
+public import EconLean.Audit.Statements.CEWelfare
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

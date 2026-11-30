@@ -2113,3 +2113,78 @@ the GE response to $c$, which is at least $c$ when $c\ge0$, $A$ is order-preserv
 Linearity of $u\mapsto u - Au$, and Theorem~\ref{thm:pe_ge_order}.
 \end{proof}
 
+\section{Consumption-equivalent welfare across fields}
+\label{sec:ce_welfare}
+
+Macroeconomists measure welfare by the consumption equivalent (Lucas 1987; the total cost of Alvarez and Jermann 2004), microeconomists by
+Pareto, behavioral welfare economics by unambiguous choice (Bernheim and Rangel 2009). This section proves when they agree.
+
+\begin{definition}[Consumption equivalent]
+\label{def:ce_welfare}
+\lean{Econ.CEWelfare.IsCE, Econ.CEWelfare.ParetoImproves}
+\leanok
+Let $w(\lambda)$ be an agent's utility of the status quo with consumption scaled by $1+\lambda$, $\lambda>-1$, and $v$ the
+utility of an alternative. $\lambda$ is the consumption-equivalent gain if $\lambda>-1$ and $w(\lambda)=v$: a
+proportional, quantity-based analogue of equivalent variation.
+\end{definition}
+
+\begin{theorem}[Existence, uniqueness, sign and ordinality]
+\label{thm:ce_basic}
+\lean{Econ.CEWelfare.isCE_unique, Econ.CEWelfare.exists_isCE, Econ.CEWelfare.isCE_nonneg_iff,
+  Econ.CEWelfare.isCE_pos_iff, Econ.CEWelfare.isCE_comp_iff}
+\leanok
+\uses{def:ce_welfare}
+If $w$ is strictly increasing on $(-1,\infty)$ the CE is unique; if $w$ is continuous and $w(a)\le v\le w(b)$ with
+$-1<a\le b$ it exists in $[a,b]$. The CE is nonnegative (positive) iff the alternative is weakly (strictly) better, and it
+is unchanged by any transformation of utility injective on the relevant utility values (in particular any strictly increasing one there).
+\end{theorem}
+\begin{proof}
+\leanok
+Injectivity of a strictly monotone function; the intermediate value theorem; compare $w(\lambda)$ with $w(0)$.
+\end{proof}
+
+\begin{theorem}[Pareto and CE gains]
+\label{thm:ce_pareto}
+\lean{Econ.CEWelfare.pareto_iff_ce, Econ.CEWelfare.welfare_criteria_disagree}
+\leanok
+\uses{thm:ce_basic}
+An alternative Pareto-improves on the status quo iff every agent's CE gain is nonnegative and some agent's is positive.
+Beyond unanimity the criteria disagree: with CE gains $1$ and $-\tfrac12$, the utilitarian sum of utility gains is
+positive in one representation and negative after the increasing transform $t\mapsto t/4$ of agent $0$'s utility, while
+the CE gains are unchanged; and the sum of CE gains is positive without a Pareto improvement.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:ce_basic} agent by agent; the example is checked by arithmetic.
+\end{proof}
+
+\begin{theorem}[CE under log and power utility]
+\label{thm:ce_formulas}
+\lean{Econ.CEWelfare.logUtility_scale, Econ.CEWelfare.strictMonoOn_log, Econ.CEWelfare.isCE_log,
+  Econ.CEWelfare.isCE_logUtility, Econ.CEWelfare.crraUtility_scale, Econ.CEWelfare.strictMonoOn_crra,
+  Econ.CEWelfare.isCE_crra, Econ.CEWelfare.isCE_crraUtility}
+\leanok
+\uses{def:ce_welfare}
+With positive consumption over a finite horizon, scaling consumption by $1+\lambda$ adds $B\log(1+\lambda)$ to $\sum_t\beta_t\log c_t$ ($B=\sum_t\beta_t$) and multiplies
+$\sum_t a_tc_t^k$ by $(1+\lambda)^k$. Hence the CE is $e^{(v-w(0))/B}-1$ under log utility ($B>0$) and
+$(v/w(0))^{1/k}-1$ under power utility ($k\ne0$, $v/w(0)>0$); power utility increases in the scaling when $k\,w(0)>0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\log((1+\lambda)c)=\log(1+\lambda)+\log c$ and $((1+\lambda)c)^k=(1+\lambda)^kc^k$; solve.
+\end{proof}
+
+\begin{theorem}[Unambiguous choice and CE gains]
+\label{thm:ce_br}
+\lean{Econ.CEWelfare.pstar_iff_ce, Econ.CEWelfare.pstar_status_quo_iff}
+\leanok
+\uses{thm:ce_basic, thm:beh-br}
+In the standard special case of Bernheim--Rangel's framework, where frame-independent choices maximize $u$ on a rich domain and $s(\mu)$ is the status quo scaled by $1+\mu$, then $y$ is
+unambiguously chosen over $s(\mu)$ iff $\mu$ is below the CE gain of $y$; in particular $y\,P^*\,s(0)$ iff the CE gain is
+positive.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:beh-br} gives $y\,P^*\,s(\mu)\iff u(s(\mu))<u(y)=u(s(\lambda))$, and $u\circ s$ is strictly increasing.
+\end{proof}
+

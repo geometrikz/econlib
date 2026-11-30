@@ -221,6 +221,7 @@ public import EconLean.Macro.MFG.NPlayerLimit
 public import EconLean.Macro.MFG.NPlayerLimitCont
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Bridges.Behavioral.BoundedGE
+public import EconLean.Bridges.Welfare.ConsumptionEquivalent
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
 public import EconLean.Bridges.Aggregation.SMD
