@@ -1671,6 +1671,25 @@ $o,u,(x,)v,w$ avoiding the link $ow$, contradicting that every link of a tree is
 $u,v\ne o$ is avoided by the walk $u,o,v$. So the network is the star at $o$.
 \end{proof}
 
+\begin{theorem}[Bala--Goyal: Nash networks in the two-way flow model]
+\label{thm:bg-two-way}
+\lean{Econ.BalaGoyal.Profile, Econ.BalaGoyal.net, Econ.BalaGoyal.net_adj, Econ.BalaGoyal.reach, Econ.BalaGoyal.payoff, Econ.BalaGoyal.IsNash, Econ.BalaGoyal.net_mono, Econ.BalaGoyal.reach_mono, Econ.BalaGoyal.reach_le, Econ.BalaGoyal.reach_le_solo, Econ.BalaGoyal.connected_of_nash, Econ.BalaGoyal.not_nash_of_redundant, Econ.BalaGoyal.bridge_of_nash, Econ.BalaGoyal.no_double_link, Econ.BalaGoyal.nash_forest, Econ.BalaGoyal.nash_tree, Econ.BalaGoyal.centerStar, Econ.BalaGoyal.reach_centerStar, Econ.BalaGoyal.centerStar_nash, Econ.BalaGoyal.empty_nash_iff}
+\leanok
+Each agent chooses whom to link to and pays $c$ per sponsored link; links carry information both ways, and an agent's
+payoff is the number of agents it is connected to (itself included) minus its link costs. In a Nash network:
+if $c<1$ all agents are connected; if $c>0$ no agent can drop a sponsored link and stay connected to its target, so
+every link is a bridge, the network is a forest and no link is paid for by both ends; hence for $0<c<1$ every Nash
+network is a tree. For $0\le c\le1$ the center-sponsored star is Nash, and with $n\ge2$ the empty network is Nash iff
+$c\ge1$ (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+If $i$ and $j$ are unconnected, $i$ can link to $j$ and gain at least $1-c>0$. If $i$ stays connected to $j$ after
+dropping its link to $j$, it reaches everyone it reached before and saves $c>0$. In the star the center reaches at
+most $k+1$ agents with $k$ links, and $k+1-ck\le n-c(n-1)$ when $c\le1$; a peripheral agent already reaches all $n$ at no
+cost. In the empty network a deviation to $k$ links reaches at most $k+1$ agents, and $k+1-ck\le1$ when $c\ge1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
