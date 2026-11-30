@@ -1,0 +1,88 @@
+% Lean: EconLean/Macro/Labor/ShimerPuzzle.lean, EconLean/Macro/Monetary/BaumolTobin.lean
+\chapter{Unemployment Volatility and Money Demand}
+\label{chap:volatility_money_demand}
+
+Sources: Shimer (2005); Hagedorn--Manovskii (2008); Hall (2005); Ljungqvist--Sargent (2017); Baumol (1952); Tobin (1956).
+
+\section{The Shimer puzzle and the fundamental surplus}
+
+\begin{definition}[Productivity locus and elasticity]
+\label{def:shimer_locus}
+\lean{Econ.DMP.Economy.ylocus, Econ.DMP.Economy.jc', Econ.DMP.Economy.elasticity, Econ.DMP.Economy.Υ, Econ.DMP.Economy.ylocusRigid}
+\leanok
+$y(\theta)=b+\mathrm{jc}(\theta)/(1-\beta)$; $\varepsilon=y/(\theta\,y'(\theta))$;
+$\Upsilon=(r+s+\beta f)/(\eta(r+s)+\beta f)$.
+\end{definition}
+
+\begin{theorem}[The locus]
+\label{thm:shimer_locus}
+\lean{Econ.DMP.Economy.isEquilibrium_iff, Econ.DMP.Economy.hasDerivAt_jc, Econ.DMP.Economy.hasDerivAt_ylocus, Econ.DMP.Economy.jc'_pos, Econ.DMP.Economy.ylocus_strictMonoOn, Econ.DMP.Economy.findRate_pos, Econ.DMP.Economy.theta_jc', Econ.DMP.Economy.jc_eq', Econ.DMP.Economy.hasDerivAt_unemp}
+\leanok
+\uses{def:shimer_locus}
+$\theta$ is an equilibrium iff $y=y(\theta)$; the locus is strictly increasing with slope $\mathrm{jc}'/(1-\beta)$.
+Along the Beveridge curve $\theta u'/u=-(1-\eta)(1-u)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Rearrange the job-creation condition; differentiate the power functions.
+\end{proof}
+
+\begin{theorem}[Fundamental-surplus decomposition]
+\label{thm:shimer_decomp}
+\lean{Econ.DMP.Economy.elasticity_eq, Econ.DMP.Economy.one_lt_Υ, Econ.DMP.Economy.Υ_le, Econ.DMP.Economy.Υ_zero, Econ.DMP.Economy.elasticity_bounds, Econ.DMP.Economy.shimer_puzzle, Econ.DMP.Economy.shimer_calibrated, Econ.DMP.Economy.hm_volatility}
+\leanok
+\uses{thm:shimer_locus}
+$\varepsilon=\frac{y}{y-b}\Upsilon$ with $1<\Upsilon\le1/\eta$. At Shimer's calibration $1.7<\varepsilon<1.75$;
+with $b\ge0.955y$, $\varepsilon>22$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $\mathrm{jc}$ and $\theta\,\mathrm{jc}'$ as $c\theta^\eta/A$ times $r+s+\beta f$ and $\eta(r+s)+\beta f$.
+\end{proof}
+
+\begin{theorem}[Rigid wages]
+\label{thm:shimer_rigid}
+\lean{Econ.DMP.Economy.rigid_elasticity, Econ.DMP.Economy.rigid_gt}
+\leanok
+\uses{thm:shimer_decomp}
+With a fixed wage $w$, $\varepsilon=y/(\eta(y-w))$, which exceeds the bargaining elasticity when $b<w$.
+\end{theorem}
+\begin{proof}
+\leanok
+Differentiate the rigid-wage locus; compare with the upper bound.
+\end{proof}
+
+\section{Baumol--Tobin}
+
+\begin{definition}[Cash management]
+\label{def:bt_cost}
+\lean{Econ.BaumolTobin.Params, Econ.BaumolTobin.Params.cost, Econ.BaumolTobin.Params.Nstar, Econ.BaumolTobin.Params.M}
+\leanok
+$\mathrm{cost}(N)=bN+iY/(2N)$, $N^*=\sqrt{iY/(2b)}$, $M=\sqrt{bY/(2i)}$.
+\end{definition}
+
+\begin{theorem}[Square-root rule]
+\label{thm:bt_sqrt}
+\lean{Econ.BaumolTobin.Params.Nstar_pos, Econ.BaumolTobin.Params.Nstar_sq, Econ.BaumolTobin.Params.cost_eq, Econ.BaumolTobin.Params.cost_min, Econ.BaumolTobin.Params.cost_lt, Econ.BaumolTobin.Params.cost_star, Econ.BaumolTobin.Params.money_demand}
+\leanok
+\uses{def:bt_cost}
+$\mathrm{cost}(N)=\mathrm{cost}(N^*)+b(N-N^*)^2/N$, so $N^*$ is the unique minimizer, with cost $\sqrt{2biY}$
+and average holdings $Y/(2N^*)=M$.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete the square using $b{N^*}^2=iY/2$.
+\end{proof}
+
+\begin{theorem}[Elasticities]
+\label{thm:bt_elasticities}
+\lean{Econ.BaumolTobin.Params.income_homogeneity, Econ.BaumolTobin.Params.interest_homogeneity, Econ.BaumolTobin.Params.M_sq, Econ.BaumolTobin.Params.M_pos, Econ.BaumolTobin.Params.income_elasticity, Econ.BaumolTobin.Params.interest_elasticity, Econ.BaumolTobin.Params.income_elasticity_eq, Econ.BaumolTobin.Params.interest_elasticity_eq, Econ.BaumolTobin.Params.price_homogeneity, Econ.BaumolTobin.Params.velocity, Econ.BaumolTobin.Params.velocity_strictMonoOn}
+\leanok
+\uses{thm:bt_sqrt}
+Income and interest elasticities are $1/2$ and $-1/2$; money demand is proportional to the price level;
+velocity $\sqrt{2iY/b}$ rises with $i$.
+\end{theorem}
+\begin{proof}
+\leanok
+Differentiate the square root.
+\end{proof}
