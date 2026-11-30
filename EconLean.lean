@@ -250,6 +250,8 @@ public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Audit.Statements.AssetBoundUniform
 public import EconLean.Bridges.Equilibrium.PartialGeneral
 public import EconLean.Audit.Statements.PartialGeneral
+public import EconLean.Macro.MFG.NPlayerLimit
+public import EconLean.Audit.Statements.MFGNPlayerLimit
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Audit.Statements.IKCLink
 public import EconLean.Audit.Statements.HAStochastic

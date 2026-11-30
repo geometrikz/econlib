@@ -1968,3 +1968,62 @@ The model assumes a common elasticity and a GE term common to all units.
 The common term cancels from differences and from the covariance; choose $\gamma' = (T - \varepsilon\bar z)/Z$.
 \end{proof}
 
+\section{Limits of large-game equilibria}
+\label{sec:mfg_limit}
+
+The converse of Theorem~\ref{thm:mfg_nplayer}: every limit point of symmetric approximate Nash equilibria of large
+finite games is a mean field equilibrium (cf.\ Lacker 2016 for open-loop equilibria; Fischer 2017; Carmona and Delarue
+2018, vol.~II ch.~6). Asymmetric or closed-loop equilibria, whose limits may be randomized or fail to be mean field
+equilibria, are not covered.
+
+\begin{theorem}[Finite-$N$ converse]
+\label{thm:mfg_limit_finite}
+\lean{Econ.MFG.Game.cost_le_of_isEpsNash}
+\leanok
+\uses{thm:mfg_nplayer}
+If the profile in which all $N\ge2$ players use the admissible policy $\alpha$ is an $\varepsilon$-Nash equilibrium and $F$, $G$ are
+$K$-Lipschitz on distributions, then for every admissible $\beta$,
+$J(\alpha, m^\alpha) \le J(\beta, m^\alpha) + \varepsilon + 2(T+1)K/\sqrt{N-1}$, where $m^\alpha$ is the flow of $\alpha$.
+\end{theorem}
+\begin{proof}
+\leanok
+Player $i$'s costs in the $N$-player game, playing $\alpha$ or deviating to $\beta$, are single-agent costs against the
+expected congestion under i.i.d.\ draws of the others from $m^\alpha$, which are within $K/\sqrt{N-1}$ of the mean field
+costs at every date. Combine with the $\varepsilon$-Nash inequality.
+\end{proof}
+
+\begin{theorem}[Limit theorem]
+\label{thm:mfg_limit}
+\lean{Econ.MFG.Game.isEquilibrium_of_tendsto, Econ.MFG.Game.isEquilibrium_of_tendsto_all,
+  Econ.MFG.Game.isEquilibrium_of_tendsto_of_admissible,
+  Econ.MFG.Game.admissible_of_tendsto, Econ.MFG.Game.tendsto_flow, Econ.MFG.Game.tendsto_of_lipschitz,
+  Econ.MFG.Game.tendsto_costAgainst, Econ.MFG.Game.trunc, Econ.MFG.Game.trunc_of_lt,
+  Econ.MFG.Game.trunc_admissible, Econ.MFG.Game.flow_congr, Econ.MFG.Game.cost_congr,
+  Econ.MFG.Game.cost_congr_env}
+\leanok
+\uses{thm:mfg_limit_finite}
+Let $|P_n|\to\infty$, let symmetric profiles $\alpha_n$ be $\varepsilon_n$-Nash with $\varepsilon_n\to0$, and let
+$\alpha_n(t)\to a(t)$ pointwise for $t<T$. If $F$, $G$ are Lipschitz and each $L_t(x,\cdot)$ is continuous on
+distributions, then $a$ continued after $T$ by staying put, and its flow, form a mean field equilibrium; if $a$ is
+admissible, $a$ itself is one.
+\end{theorem}
+\begin{proof}
+\leanok
+Policies after $T$ affect no cost, so modify them to converge. Flows depend continuously on policies, costs are
+continuous in the policy and the flow, and the error $\varepsilon_n + 2(T+1)K/\sqrt{|P_n|-1}\to0$; pass to the limit in
+Theorem~\ref{thm:mfg_limit_finite}.
+\end{proof}
+
+\begin{corollary}[Limit points exist]
+\label{cor:mfg_limit_exists}
+\lean{Econ.MFG.Game.exists_isEquilibrium_of_isEpsNash}
+\leanok
+\uses{thm:mfg_limit}
+Under the same hypotheses on the games, a subsequence of $(\alpha_n(t))_{t<T}$ converges, and its limit (continued
+after $T$) is a mean field equilibrium.
+\end{corollary}
+\begin{proof}
+\leanok
+Policies at dates $t<T$ live in a compact product of simplices; extract a convergent subsequence.
+\end{proof}
+

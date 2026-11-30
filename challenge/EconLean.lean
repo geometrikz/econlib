@@ -208,6 +208,7 @@ public import EconLean.Macro.MFG.NPlayer
 public import EconLean.Macro.MFG.NPlayerCont
 public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Bridges.Equilibrium.PartialGeneral
+public import EconLean.Macro.MFG.NPlayerLimit
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
