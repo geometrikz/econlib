@@ -210,6 +210,9 @@ public import EconLean.Bridges.Representative.Werning
 public import EconLean.Audit.Statements.Werning
 public import EconLean.Macro.MFG.LasryLions
 public import EconLean.Audit.Statements.LasryLions
+public import EconLean.Macro.DP.MonotoneConvergence
+public import EconLean.Macro.HA.StationaryConvergence
+public import EconLean.Audit.Statements.MonotoneConvergence
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

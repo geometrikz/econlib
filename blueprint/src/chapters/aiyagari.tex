@@ -1387,3 +1387,66 @@ The cost is the control cost of $\beta$ plus a term bilinear in the flow $\mu^\b
 optimality of $\alpha$ against $m$ (versus $\alpha'$) and of $\alpha'$ against $m'$ (versus $\alpha$): the control costs
 cancel and what remains is the displayed sum. Each term is nonnegative by monotonicity, so all vanish.
 \end{proof}
+
+\section{Convergence to the stationary distribution: Hopenhayn--Prescott}
+\label{sec:hp_convergence}
+
+\begin{lemma}[Monotone kernels in the upper-set distance]
+\label{lem:upper_dist_step}
+\lean{Econ.upperDist_comp_le, Econ.upperDist_comp_le_of_splitting, Econ.upperDist_iterComp_le}
+\leanok
+\uses{lem:monotone_kernel, lem:fosd_upper}
+Let $K$ be a monotone Markov kernel and suppose $|\mu(U)-\nu(U)|\le D$ for every measurable upper set $U$. If
+$x\mapsto K(x,U)$ takes values in $[m,m+l]$, then $|(K\mu)(U)-(K\nu)(U)|\le lD$. If from every state $K$ puts
+probability at least $\delta$ on $\{x\le c\}$ and on $\{x\ge c\}$, then $|(K\mu)(U)-(K\nu)(U)|\le(1-\delta)D$ for every
+measurable upper set $U$; iterating, if $\pi$ is $K$-invariant then $|(\mu K^b)(U)-\pi(U)|\le(1-\delta)^b$.
+\end{lemma}
+\begin{proof}
+\leanok
+$(K\mu)(U)=\int K(x,U)\,d\mu$ and $x\mapsto K(x,U)$ is increasing, so the first claim is the bound on integrals of
+increasing functions by the upper-set distance (layer cake). If $c\in U$ then $K(x,U)\ge K(x,\{x\ge c\})\ge\delta$, so
+$K(\cdot,U)$ ranges in $[\delta,1]$; if $c\notin U$ then $U$ is disjoint from $\{x\le c\}$, so $K(x,U)\le1-\delta$. Either
+way the range has length $1-\delta$. For the iteration, $\pi=K\pi$ and the distance starts at most $1$.
+\end{proof}
+
+\begin{theorem}[Hopenhayn--Prescott convergence]
+\label{thm:hp_convergence}
+\lean{Econ.monotone_convergence, Econ.monotone_convergence_integral, Econ.tendsto_pow_div_of_splitting,
+  Econ.tendsto_of_monotone_mixing}
+\leanok
+\uses{lem:upper_dist_step, thm:unique_splitting}
+Let $\kappa$ be a monotone Markov kernel with the splitting condition: from every state, after $N$ steps the state is
+$\le c$ with probability at least $\delta$ and $\ge c$ with probability at least $\delta$. If $\pi$ is
+$\kappa$-invariant, then for every initial distribution $\mu$, every $n$ and every measurable upper set $U$,
+$|(\mu\kappa^n)(U)-\pi(U)|\le(1-\delta)^{\lfloor n/N\rfloor}$, and for measurable increasing $f$ with values in $[m,m+l]$,
+$|\int f\,d(\mu\kappa^n)-\int f\,d\pi|\le l(1-\delta)^{\lfloor n/N\rfloor}$. If $N>0$ and $\delta>0$, then
+$(\mu\kappa^n)(U)\to\pi(U)$ and $\int f\,d(\mu\kappa^n)\to\int f\,d\pi$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $n=a+Nb$ with $a=n\bmod N$. Then $\mu\kappa^n=(\mu\kappa^a)(\kappa^N)^b$, $\kappa^N$ is monotone with the splitting
+property for one step, and $\pi$ is $\kappa^N$-invariant, so Lemma~\ref{lem:upper_dist_step} gives the bound with
+$b=\lfloor n/N\rfloor$. The integral bound follows from the layer-cake bound, and convergence from
+$(1-\delta)^{\lfloor n/N\rfloor}\to0$.
+\end{proof}
+
+\begin{theorem}[Stability of the stationary wealth distribution in the Aiyagari example]
+\label{thm:slack_convergence}
+\lean{Econ.AiyagariEconomy.slack_mixing, Econ.AiyagariEconomy.measurableSet_Iic_prod, Econ.AiyagariEconomy.slack_convergence,
+  Econ.AiyagariEconomy.slack_equilibrium_stable}
+\leanok
+\uses{thm:hp_convergence, thm:slack_unique}
+In the economy of Theorem~\ref{thm:slack_unique}, at every $r\in[r_{lo},r_{hi}]$ the optimal policy's transition kernel
+is monotone and splits with $N=321$, $\delta=(9/10)^{321}$. Hence from every initial distribution $\mu$ of wealth and
+employment, every measurable upper set has probability within $(1-\delta)^{\lfloor n/321\rfloor}$ of its stationary
+value after $n$ periods, and aggregate wealth is within $\bar k(1-\delta)^{\lfloor n/321\rfloor}$ of its stationary
+level. At the equilibrium interest rate, aggregate household wealth converges to the capital demand $Lk(r)$ from every
+initial distribution (prices held fixed).
+\end{theorem}
+\begin{proof}
+\leanok
+The splitting argument of Theorem~\ref{thm:slack_unique} (employed households save at least $k_h/100$; long unemployment
+spells run wealth below it) gives monotonicity and splitting; apply Theorem~\ref{thm:hp_convergence} with
+$f(a,z)=a\in[0,\bar k]$, and use market clearing $\int a\,d\pi=Lk(r)$.
+\end{proof}
+

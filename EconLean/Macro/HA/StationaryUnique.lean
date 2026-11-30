@@ -38,7 +38,8 @@ distribution at its interest rate.
 **Scope.** Income is i.i.d.; Markov income needs `Q` monotone (first-order
 stochastic dominance in `z`) and a policy increasing in `z`, which is not
 formalized. Convergence of the distribution from any initial condition (the
-other half of Hopenhayn–Prescott) is not formalized. Uniqueness of the
+other half of Hopenhayn–Prescott) is in `StationaryConvergence`, from the
+splitting facts `slack_mixing`. Uniqueness of the
 equilibrium *interest rate* is a different (and in general false) claim and is
 not addressed.
 -/
@@ -259,15 +260,18 @@ theorem slack_bounds : slackEconomy.kbar ≤ 4000 ∧ 4 / 49 ≤ CDFirm.tenth.kO
     rw [Real.rpow_two] at this
     linarith
 
-/-- **The stationary distribution is unique at every interest rate** of the
-bracket in `slackEconomy`: for every `r ∈ [r_lo, r_hi]`, the optimal policy's
-transition kernel has at most one invariant probability measure. -/
-theorem slack_stationary_unique (r : Icc slackEconomy.rlo slackEconomy.rhi)
+/-- **Monotone mixing in the Aiyagari example**: for every `r ∈ [r_lo, r_hi]`,
+the optimal policy's transition kernel in `slackEconomy` is monotone and
+satisfies the splitting condition with `N = 321`, `δ = (9/10)^321` at a state
+`c`: from every state, after `321` periods the state is `≤ c` with probability
+at least `δ` and `≥ c` with probability at least `δ`. -/
+theorem slack_mixing (r : Icc slackEconomy.rlo slackEconomy.rhi)
     (g : slackEconomy.household.S × Fin 2 → slackEconomy.household.S) (hg : Measurable g)
-    (hpol : ∀ s, (slackEconomy.household.slice r).toStochDynProg.policy s = {g s})
-    (π π' : ProbabilityMeasure (slackEconomy.household.S × Fin 2))
-    (hπ : Kernel.Invariant (policyKernel slackEconomy.Q g hg) π)
-    (hπ' : Kernel.Invariant (policyKernel slackEconomy.Q g hg) π') : π' = π := by
+    (hpol : ∀ s, (slackEconomy.household.slice r).toStochDynProg.policy s = {g s}) :
+    IsMonotoneKernel (policyKernel slackEconomy.Q g hg) ∧
+    ∃ c : slackEconomy.household.S × Fin 2,
+      (∀ x, (9 / 10 : ℝ) ^ 321 ≤ ((policyKernel slackEconomy.Q g hg ^ 321) x).real (Iic c)) ∧
+      (∀ x, (9 / 10 : ℝ) ^ 321 ≤ ((policyKernel slackEconomy.Q g hg ^ 321) x).real (Ici c)) := by
   let M := slackEconomy.household.slice r
   set K := policyKernel M.Q g hg with hKdef
   have hK : IsMarkovKernel K := isMarkovKernel_policyKernel M.Q_nonneg M.Q_sum g hg
@@ -339,9 +343,8 @@ theorem slack_stationary_unique (r : Icc slackEconomy.rlo slackEconomy.rhi)
   have hkb' : k / 100 ≤ kb := by linarith [slack_kh_le]
   let astar : M.S := ⟨k / 100, by positivity, hkb'⟩
   let c : M.S × Fin 2 := (astar, 0)
-  have hδ : (0 : ℝ) < (9 / 10) ^ 321 := by positivity
-  refine ProbabilityMeasure.toMeasure_injective (StochSavings.unique_stationary_of_splitting
-    (M := M) hpol hg (fun _ _ _ => rfl) hmono (N := 321) (c := c) hδ ?_ ?_ hπ hπ')
+  refine ⟨isMonotoneKernel_policyKernel M.Q_nonneg (fun _ _ _ => rfl) hg
+    (StochSavings.policy_monotone hpol (fun _ _ _ => rfl) hmono), c, ?_, ?_⟩
   · intro x
     have hsub : A 320 ⊆ Iic c := by
       rintro p ⟨hp1, hp2⟩
@@ -397,6 +400,32 @@ theorem slack_stationary_unique (r : Icc slackEconomy.rlo slackEconomy.rhi)
         (by norm_num)
     have := isMarkovKernel_pow K 321
     exact hnum.trans (step2.trans (measureReal_mono hsub (measure_ne_top _ _)))
+
+/-- In `S × Z` with the product order, the lower set `Iic c` is measurable. -/
+theorem measurableSet_Iic_prod {S Z : Type*} [TopologicalSpace S] [LinearOrder S]
+    [OrderClosedTopology S] [MeasurableSpace S] [OpensMeasurableSpace S] [Finite Z]
+    [Preorder Z] [MeasurableSpace Z] [MeasurableSingletonClass Z] (c : S × Z) :
+    MeasurableSet (Iic c) := by
+  have : Iic c = Prod.fst ⁻¹' Iic c.1 ∩ Prod.snd ⁻¹' Iic c.2 := by
+    ext p; exact Prod.le_def
+  rw [this]
+  exact (measurable_fst measurableSet_Iic).inter (measurable_snd (toFinite _).measurableSet)
+
+/-- **The stationary distribution is unique at every interest rate** of the
+bracket in `slackEconomy`: for every `r ∈ [r_lo, r_hi]`, the optimal policy's
+transition kernel has at most one invariant probability measure. -/
+theorem slack_stationary_unique (r : Icc slackEconomy.rlo slackEconomy.rhi)
+    (g : slackEconomy.household.S × Fin 2 → slackEconomy.household.S) (hg : Measurable g)
+    (hpol : ∀ s, (slackEconomy.household.slice r).toStochDynProg.policy s = {g s})
+    (π π' : ProbabilityMeasure (slackEconomy.household.S × Fin 2))
+    (hπ : Kernel.Invariant (policyKernel slackEconomy.Q g hg) π)
+    (hπ' : Kernel.Invariant (policyKernel slackEconomy.Q g hg) π') : π' = π := by
+  let M := slackEconomy.household.slice r
+  have : IsMarkovKernel (policyKernel slackEconomy.Q g hg) :=
+    isMarkovKernel_policyKernel M.Q_nonneg M.Q_sum g hg
+  obtain ⟨hmk, c, hlo, hhi⟩ := slack_mixing r g hg hpol
+  exact ProbabilityMeasure.toMeasure_injective (unique_invariant_of_splitting hmk
+    generateFrom_upperSets_prod (by positivity) (measurableSet_Iic_prod c) hlo hhi hπ hπ')
 
 /-- **At its interest rate, the Aiyagari example's equilibrium has a unique
 stationary distribution** (uniqueness of the equilibrium rate is not claimed): there are an interest rate `-δ < r < 0`, the optimal policy
