@@ -1724,6 +1724,24 @@ Walking along the wheel reaches every agent. Agent $i$'s payoff is $n-c$. With n
 $n-1-c$. If it links to $i+1$ and to someone else, it pays at least $2c$ for at most $n$.
 \end{proof}
 
+\begin{theorem}[Bala--Goyal: strict Nash networks are stars or empty]
+\label{thm:bg-characterize}
+\lean{Econ.BalaGoyal.reach_switch, Econ.BalaGoyal.strict_target_leaf, Econ.BalaGoyal.no_self_link, Econ.BalaGoyal.sponsor_not_target, Econ.BalaGoyal.strict_iff_centerStar, Econ.BalaGoyal.strict_iff_empty}
+\leanok
+\uses{thm:bg-strict}
+In the two-way flow model, for $0<c<1$ and $n\ge2$ a profile is a strict Nash network iff it is a center-sponsored
+star; for $c>1$ it is a strict Nash network iff it is the empty network (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+If $i$ pays for a link to $j$ and $j$ has another neighbour $l\ne i$, moving the link to $l$ keeps every agent $i$
+reached (each was reached through $i$ or through $j$, and $j$ is now reached through $l$) at no extra cost; so in a
+strict Nash network every link's target is a leaf. Self-links cost $c>0$ for nothing, and a sponsor that is also a
+target would be a leaf with a link paid twice, so sponsors are not targets. For $c<1$ the network is connected, so
+the closed set $\{o\}\cup g_o$ around any sponsor $o$ is everyone, and nobody else sponsors. For $c>1$ a sponsor
+dropping a link to a leaf loses one contact and saves $c>1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

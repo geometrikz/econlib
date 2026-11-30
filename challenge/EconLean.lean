@@ -482,5 +482,6 @@ public import EconLean.Networks.JacksonWolinskyStar
 public import EconLean.Networks.BalaGoyal
 public import EconLean.Networks.BalaGoyalStrict
 public import EconLean.Networks.BalaGoyalOneWay
+public import EconLean.Networks.BalaGoyalCharacterize
 
 @[expose] public section
