@@ -112,6 +112,8 @@ public import EconLean.GE.AumannGivenTypes
 public import EconLean.GE.AumannPopulation
 public import EconLean.GE.IntegrableEndowment
 public import EconLean.GE.IntegrableAllocation
+public import EconLean.Preferences.ContinuousUtility
+public import EconLean.GE.AumannRelations
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
@@ -184,6 +186,7 @@ public import EconLean.Econometrics.NormalLinearVariance
 public import EconLean.Econometrics.NoncentralChiSq
 public import EconLean.Econometrics.Asymptotics.HC0Consistency
 public import EconLean.Econometrics.Asymptotics.HC0Heteroskedastic
+public import EconLean.Econometrics.Asymptotics.OLSAsymptoticNormal
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure
@@ -235,6 +238,12 @@ public import EconLean.Bridges.Behavioral.Becker
 public import EconLean.Audit.Statements.Becker
 public import EconLean.Macro.MFG.ExistenceWeak
 public import EconLean.Audit.Statements.MFGExistenceWeak
+public import EconLean.Macro.MFG.NPlayer
+public import EconLean.Audit.Statements.MFGNPlayer
+public import EconLean.Macro.MFG.NPlayerCont
+public import EconLean.Audit.Statements.MFGNPlayerCont
+public import EconLean.Macro.HA.AssetBoundUniform
+public import EconLean.Audit.Statements.AssetBoundUniform
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
@@ -548,5 +557,9 @@ public import EconLean.Behavioral.CPEDominance
 public import EconLean.Audit.Statements.BehavioralXXXVIII
 public import EconLean.Networks.Contagion
 public import EconLean.Audit.Statements.BehavioralXXXIX
+public import EconLean.Networks.ContagionLarge
+public import EconLean.Audit.Statements.BehavioralXL
+public import EconLean.Networks.ContagionRingLarge
+public import EconLean.Audit.Statements.BehavioralXLI
 
 @[expose] public section

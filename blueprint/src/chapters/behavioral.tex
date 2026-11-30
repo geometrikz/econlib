@@ -1704,3 +1704,44 @@ $s_k=\max(0,s_0-kc_0)$, $s_{k+1}=\max(0,s_k-c_0)$ and $\min(y,\max(0,c_0+y-s_k))
 cycle. Any clearing vector is bounded by the candidate by induction along the ring, starting from bank $0$.
 \end{proof}
 
+\begin{theorem}[Phase transition in the complete network]
+\label{thm:aot-phase-transition}
+\lean{Econ.Contagion.largeVec, Econ.Contagion.sum_largeVec, Econ.Contagion.sum_shocked, Econ.Contagion.complete_large_unique, Econ.Contagion.complete_large_all_default, Econ.Contagion.complete_phase_transition}
+\leanok
+\uses{thm:aot-ring-complete}
+In the complete network with $m=n+2$ banks, buffer $c_0>0$ and interbank debts $y>(n+1)c_0$: if bank $0$ is hit by
+$\varepsilon>(n+2)c_0$, the clearing vector is unique, bank $0$ pays nothing and every other bank pays $(n+1)c_0<y$, so
+every bank defaults. A shock $c_0<\varepsilon\le(n+2)c_0$ leaves only bank $0$ in default (Theorem~\ref{thm:aot-ring-complete}).
+Thus the outcome jumps from one default to systemic default at $\varepsilon=(n+2)c_0$, even without liquidation costs.
+Cross-network comparisons for large shocks (AOT) are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+If bank $0$ paid a positive amount, every bank would pay at most its buffer plus inflow; summing, and using that total
+inflow equals total payments, gives $0\le(n+2)c_0-\varepsilon$, a contradiction. With $x_0=0$, bank $i\ne0$ receives
+$(S-x_i)/(n+1)$ where $S\le(n+1)\max_jx_j$ and $S\ge(n+1)\min_jx_j$; the largest payment $M$ satisfies
+$M\le c_0+nM/(n+1)$, so $M\le(n+1)c_0<y$, and the smallest $m$ is below $y$, hence uncapped, so $m\ge c_0+nm/(n+1)$, i.e.\
+$m\ge(n+1)c_0$. Conversely the stated vector clears by direct computation.
+\end{proof}
+
+\begin{theorem}[Large shocks equalize the ring and the complete network]
+\label{thm:aot-large-equalize}
+\lean{Econ.Contagion.ringLargeVec, Econ.Contagion.sum_comp_sub_one, Econ.Contagion.ring_large_unique, Econ.Contagion.ring_large_all_default, Econ.Contagion.large_shock_equalizes}
+\leanok
+\uses{thm:aot-ring-complete, thm:aot-phase-transition}
+In the ring with $m=n+2$ banks, $y>(n+1)c_0$ and a shock $\varepsilon>(n+2)c_0$ to bank $0$, the clearing vector is unique:
+bank $k$ pays $kc_0<y$, so every bank defaults. Hence with $m\ge3$ banks and $(m-1)c_0<y$: a moderate shock
+$2c_0<\varepsilon\le mc_0$ leaves one default in the complete network and at least two in the ring (greatest clearing
+vectors), while after a shock $\varepsilon'>mc_0$ both networks have clearing vectors and in every one of them all banks
+default. Fragility is measured by the number of defaults; AOT's weakly connected networks are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Each bank's payment goes entirely to the next bank, so total inflow equals total payments. If bank $0$ paid a positive
+amount, every bank would pay at most buffer plus inflow, and summing gives $0\le(n+2)c_0-\varepsilon$, a contradiction.
+With $x_0=0$, induction along the ring gives $x_k=\min(y,c_0+(k-1)c_0)=kc_0$. The comparison combines this with
+Theorems~\ref{thm:aot-ring-complete} and~\ref{thm:aot-phase-transition}.
+\end{proof}
+
+
+
