@@ -483,6 +483,23 @@ payoff. In matching pennies the matcher's two pure replies earn $2q-1$ and $1-2q
 equality at $q = \tfrac12$.
 \end{proof}
 
+\begin{theorem}[Correlated minmax values]
+\label{thm:correlated-minmax}
+\lean{Econ.bestCorrDev, Econ.corrMinmax, Econ.continuous_corrDev, Econ.continuous_bestCorrDev, Econ.exists_corrMinmax_attained, Econ.bestCorrDev_profileProb, Econ.corrMinmax_le_mixedMinmax, Econ.corrMinmax_eq_mixedMinmax_of_twoPlayers, Econ.punishV, Econ.punishGame, Econ.punishGame_corrMinmax_le, Econ.punishGame_corrMinmax, Econ.punishGame_bestPureDev_pos, Econ.punishGame_mixedMinmax_pos, Econ.exists_corrMinmax_lt_mixedMinmax}
+\leanok
+\uses{thm:mixed-minmax, thm:rationalizable-two-player}
+The correlated minmax $w_i = \min_{\mu \in \Delta(S)} \max_{s_i} E_\mu u_i(s_i, s_{-i})$ (punishers correlating through
+a device $i$ does not observe) is attained and satisfies $w_i \le v_i$, with equality when there are at most two
+players. In a three-player game the inequality is strict: $w_2 = 0 < v_2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Product distributions are correlated distributions. With one opponent, a distribution and the product of its marginals
+give the same deviation payoffs. In the witness, the punishers' $\tfrac12$--$\tfrac12$ mix of $(0,0)$ and $(1,1)$
+makes all four actions of player 2 earn $0$, while against independent mixtures with $p, q$ the probabilities of $0$
+the best reply earns $\max(p(1-q), (1-p)q, |p+q-1|) > 0$.
+\end{proof}
+
 \begin{theorem}[Perfect folk theorem with mutual minmax; Fudenberg--Maskin 1986, two players]
 \label{thm:perfect-folk}
 \lean{Econ.fmState, Econ.fmProfile, Econ.fmValue, Econ.discPayoff_fmProfile, Econ.fmProfile_isSPE, Econ.perfect_folk_mutualMinmax, Econ.perfect_folk_twoPlayer}
