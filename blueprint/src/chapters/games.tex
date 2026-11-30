@@ -464,6 +464,25 @@ after it the others play $p^i_{-i}$, so the stage payoff is at most $v_i$. The v
 the deviation payoff by $W_0=u_i(a)$. The threshold for $\delta$ is as in the Nash-reversion folk theorem.
 \end{proof}
 
+\begin{theorem}[Mixed-strategy minmax values; Fudenberg--Tirole \S5.1.1]
+\label{thm:mixed-minmax}
+\lean{Econ.bestPureDev, Econ.mixedMinmax, Econ.isCompact_setOf_isMixedProfile, Econ.pureProfile_isMixed, Econ.continuous_bestPureDev, Econ.exists_mixedMinmax_attained, Econ.mixedMinmax_le_bestPureDev, Econ.isGreatest_bestPureDev, Econ.mixedMinmax_congr, Econ.pureMinmax_congr, Econ.bestPureDev_pureProfile, Econ.mixedMinmax_le_pureMinmax, Econ.mixedMinmax_le_of_isMixedNash, Econ.pennies_pureDev_sum, Econ.pennies_mixedMinmax, Econ.pennies_pureMinmax, Econ.pennyStag, Econ.exists_strictlyIR_mixed_not_pure, Econ.exists_mixedMinmax_lt_pureMinmax}
+\leanok
+\uses{thm:minmax-folk}
+Player $i$'s mixed minmax value $v_i = \min_{\sigma_{-i}} \max_{s_i} u_i(s_i, \sigma_{-i})$ (others mixing
+independently) is attained, the best pure reply is a best mixed reply, $v_i$ is at most the pure minmax, and every
+mixed Nash equilibrium gives $i$ at least $v_i$. In matching pennies the matcher's pure minmax is $1$ and her mixed
+minmax is $0$; in a non-zero-sum variant a pure profile is strictly individually rational for the mixed minmax but
+not for the pure one.
+\end{theorem}
+\begin{proof}
+\leanok
+Mixed profiles form a compact set and $\sigma \mapsto \max_{s_i} u_i(s_i, \sigma_{-i})$ is continuous, so the minimum
+is attained; pure profiles are mixed profiles; in equilibrium every pure deviation earns at most the equilibrium
+payoff. In matching pennies the matcher's two pure replies earn $2q-1$ and $1-2q$, whose maximum is at least $0$, with
+equality at $q = \tfrac12$.
+\end{proof}
+
 \begin{theorem}[Perfect folk theorem with mutual minmax; Fudenberg--Maskin 1986, two players]
 \label{thm:perfect-folk}
 \lean{Econ.fmState, Econ.fmProfile, Econ.fmValue, Econ.discPayoff_fmProfile, Econ.fmProfile_isSPE, Econ.perfect_folk_mutualMinmax, Econ.perfect_folk_twoPlayer}
