@@ -227,6 +227,8 @@ public import EconLean.Macro.DP.CompetitiveGrowth
 public import EconLean.Audit.Statements.CompetitiveGrowth
 public import EconLean.Macro.DP.RecursiveCompetitive
 public import EconLean.Audit.Statements.RecursiveCompetitive
+public import EconLean.Macro.MFG.Existence
+public import EconLean.Audit.Statements.MFGExistence
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

@@ -1573,3 +1573,77 @@ claimed). Each household's share $k_{i,t}/K_t$ is constant.
 $k_{i,t}=(k_{i,0}/K_0)K_t$, so $\sum_i\mu_ik_{i,t}=K_t\sum_i\mu_ik_{i,0}/K_0=K_t$. Optimality is
 Theorem~\ref{thm:rce_bm} applied from $(k_{i,0},K_0)$. Goods clearing: $\sum_i\mu_ic_{i,t}=r_tK_t+w_t-K_{t+1}=K_t^\alpha-K_{t+1}$.
 \end{proof}
+
+\section{Existence of a mean field equilibrium}
+\label{sec:mfg_existence}
+
+\begin{definition}[Occupation measures and the lifted cost]
+\label{def:mfg_occupation}
+\lean{Econ.MFG.Game.distSet, Econ.MFG.Game.Occ, Econ.MFG.Game.occ, Econ.MFG.Game.marg, Econ.MFG.Game.OccSet,
+  Econ.MFG.Game.persp, Econ.MFG.Game.liftCost, Econ.MFG.Game.occOf, Econ.MFG.Game.polOf, Econ.MFG.Game.ctrl,
+  Econ.MFG.Game.bestReply}
+\leanok
+\uses{def:mfg}
+An occupation measure is an array $\rho_t(x,y)\ge0$, $t<T$, whose rows sum to the marginal $\mu_t(x)$, where
+$\mu_0=m_0$ and $\mu_{t+1}(y)=\sum_x\rho_t(x,y)$. Its cost against a path $m$ is
+$J(\rho;m)=\sum_{t<T}\sum_x\mu_t(x)L_t(x,\rho_t(x,\cdot)/\mu_t(x))+\sum_{t<T}\sum_x\mu_t(x)F_t(m_t)(x)+\sum_x\mu_T(x)G(m_T)(x)$,
+with the control term $0$ where $\mu_t(x)=0$. A policy $\beta$ has occupation measure $\mu^\beta_t(x)\beta_t(x,y)$; an
+occupation measure has policy $\rho_t(x,\cdot)/\mu_t(x)$ (staying put where the mass is $0$).
+\end{definition}
+
+\begin{lemma}[Properties of the lift]
+\label{lem:mfg_lift}
+\lean{Econ.MFG.Game.isCompact_distSet, Econ.MFG.Game.occ_fin, Econ.MFG.Game.marg_succ_fin,
+  Econ.MFG.Game.continuous_occ, Econ.MFG.Game.continuous_marg, Econ.MFG.Game.marg_combo,
+  Econ.MFG.Game.marg_nonneg, Econ.MFG.Game.marg_sum, Econ.MFG.Game.row_zero, Econ.MFG.Game.convex_occSet,
+  Econ.MFG.Game.isClosed_occSet, Econ.MFG.Game.le_one_of_mem, Econ.MFG.Game.isCompact_occSet,
+  Econ.MFG.Game.marg_occOf, Econ.MFG.Game.occOf_mem, Econ.MFG.Game.polOf_admissible,
+  Econ.MFG.Game.marg_mul_polOf, Econ.MFG.Game.flow_polOf, Econ.MFG.Game.occOf_polOf,
+  Econ.MFG.Game.liftCost_occOf, Econ.MFG.Game.row_mem_simplex, Econ.MFG.Game.envCost_combo,
+  Econ.MFG.Game.occSet_nonempty}
+\leanok
+\uses{def:mfg_occupation}
+The occupation measures form a nonempty compact convex polytope; marginals are affine and continuous in $\rho$. A
+policy's occupation measure lies in it and has the policy's flow as marginal, and its lifted cost is the policy's cost.
+The policy recovered from $\rho$ is admissible, has flow $\mu(\rho)$, and its occupation measure is $\rho$.
+\end{lemma}
+\begin{proof}
+\leanok
+Marginals by induction on $t$; boundedness because $\rho_t(x,y)\le\mu_t(x)\le\sum_x\mu_t(x)=1$. A row with zero mass is
+zero, which makes $\mu_t(x)\cdot\rho_t(x,y)/\mu_t(x)=\rho_t(x,y)$ hold in all cases.
+\end{proof}
+
+\begin{lemma}[Convexity and continuity of the lifted cost]
+\label{lem:mfg_convex}
+\lean{Econ.MFG.Game.convexOn_ctrl, Econ.MFG.Game.continuousOn_ctrl, Econ.MFG.Game.convexOn_liftCost,
+  Econ.MFG.Game.continuousOn_liftCost}
+\leanok
+\uses{lem:mfg_lift}
+If each $L_t(x,\cdot)$ is convex on the simplex, $J(\cdot;m)$ is convex on the polytope; if each $L_t(x,\cdot)$ is
+continuous on the simplex and $F_t$, $G$ are continuous, $(\bar\rho,\rho)\mapsto J(\rho;\mu(\bar\rho))$ is continuous on
+the product of polytopes.
+\end{lemma}
+\begin{proof}
+\leanok
+The control term is the perspective $aL(q/a)$: for a combination with total mass $S=\lambda A+(1-\lambda)B>0$,
+$(\lambda q+(1-\lambda)r)/S$ is the convex combination of $q/A$ and $r/B$ with weights $\lambda A/S$, $(1-\lambda)B/S$
+(if $A=0$ then $q=0$, and symmetrically). Continuity: where $\mu_t(x)>0$ the term is a composition of continuous maps
+into the simplex; where $\mu_t(x)=0$ it is bounded by $|\mu_t(x)|\sup|L|\to0$. The environment terms are continuous.
+\end{proof}
+
+\begin{theorem}[Existence of a mean field equilibrium]
+\label{thm:mfg_existence}
+\lean{Econ.MFG.Game.exists_equilibrium, Econ.MFG.Game.exists_unique_path}
+\leanok
+\uses{lem:mfg_convex, thm:lasry_lions}
+If each $L_t(x,\cdot)$ is convex and continuous on the simplex and $F_t$, $G$ are continuous, an equilibrium exists. If
+moreover every $F_t$ ($t<T$) and $G$ are strictly monotone, every equilibrium has the same distribution path.
+\end{theorem}
+\begin{proof}
+\leanok
+The best reply $\bar\rho\mapsto\arg\min_\rho J(\rho;\mu(\bar\rho))$ has nonempty (compactness, continuity) convex
+(convexity) values and a closed graph (joint continuity), so Kakutani gives $\rho^*$ with $\rho^*$ a best reply to
+itself. The recovered policy $\alpha$ has flow $\mu(\rho^*)$ and cost $J(\rho^*;\cdot)$, while every admissible $\beta$
+has cost $J(\mathrm{occ}(\beta);\cdot)\ge J(\rho^*;\cdot)$. Uniqueness of the path is Lasry--Lions.
+\end{proof}
+
