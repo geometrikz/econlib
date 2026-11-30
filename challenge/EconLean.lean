@@ -485,5 +485,6 @@ public import EconLean.Networks.BalaGoyalOneWay
 public import EconLean.Networks.BalaGoyalCharacterize
 public import EconLean.Networks.BalaGoyalOneWayNash
 public import EconLean.Networks.BalaGoyalOneWayStrict
+public import EconLean.Networks.PublicGoods
 
 @[expose] public section

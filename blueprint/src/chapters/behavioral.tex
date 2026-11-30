@@ -1783,6 +1783,25 @@ $\sigma(i)$ is $i$'s), and for $c\ge n-1$ dropping one's link is weakly profitab
 Theorem~\ref{thm:bg-oneway-nash}.
 \end{proof}
 
+\begin{theorem}[Bramoull\'e--Kranton: public goods in networks]
+\label{thm:bk-specialized}
+\lean{Econ.PublicGoodsNetwork.isNash_iff, Econ.PublicGoodsNetwork.spec_isNash_iff, Econ.PublicGoodsNetwork.exists_maximalIndep, Econ.PublicGoodsNetwork.exists_spec_nash, Econ.PublicGoodsNetwork.complete_isNash_iff, Econ.PublicGoodsNetwork.quadratic_singlePeaked}
+\leanok
+Agents on a finite simple graph choose efforts $x_i\ge0$ with payoff $b(x_i+s_i)-cx_i$, $s_i=\sum_{j\in N(i)}x_j$, where
+$f(y)=b(y)-cy$ is single-peaked at $e$. Then $x$ is a Nash equilibrium iff $x_i=\max(0,e-s_i)$ for all $i$. For $e>0$, a
+specialized profile ($x_i=e$ on $S$, $0$ elsewhere) is Nash iff $S$ is a maximal independent set, so a Nash equilibrium
+always exists; in the complete network with at least one agent, $x$ is Nash iff $x\ge0$ and $\sum_i x_i=e$
+(Bramoull\'e and Kranton 2007, Theorem 1).
+\end{theorem}
+\begin{proof}
+\leanok
+The payoff is $f(x_i+s_i)+cs_i$, and over $z=x_i+s_i\ge s_i\ge0$ the single-peaked $f$ has the unique maximizer
+$\max(s_i,e)$, i.e.\ $x_i=\max(0,e-s_i)$. For a specialized profile $s_i=e\,|N(i)\cap S|$: a specialist needs
+$s_i=0$ (no neighbour in $S$), a non-specialist needs $s_i\ge e$ (some neighbour in $S$). An independent set of maximum
+size is maximal. In the complete network $s_i=\sum_jx_j-x_i$; some $x_i>0$ gives $\sum_jx_j=e$, and $x=0$ is impossible
+since then $0=\max(0,e)=e$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
