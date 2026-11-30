@@ -389,5 +389,6 @@ public import EconLean.Behavioral.LevelKForwardGuidance
 public import EconLean.Behavioral.DeGroot
 public import EconLean.Networks.JacksonWolinsky
 public import EconLean.Information.PersuasionMessages
+public import EconLean.Behavioral.ShroudedEducation
 
 @[expose] public section

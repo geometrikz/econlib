@@ -496,5 +496,7 @@ public import EconLean.Networks.JacksonWolinsky
 public import EconLean.Audit.Statements.BehavioralXXXI
 public import EconLean.Information.PersuasionMessages
 public import EconLean.Audit.Statements.BehavioralXXXII
+public import EconLean.Behavioral.ShroudedEducation
+public import EconLean.Audit.Statements.BehavioralXXXIII
 
 @[expose] public section

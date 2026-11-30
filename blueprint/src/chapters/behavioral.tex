@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -819,6 +819,23 @@ $\alpha(\hat v-\hat c)<e-\hat c$, unshrouding is profitable.
 \leanok
 An educated consumer pays $p+\min(\hat p,e)\le p^*+e$; the firm earns $p-c$ plus $\hat p-\hat c$ if $\hat p\le e$, at most
 $e-\hat c-\alpha(\hat v-\hat c)$ or $p^*-c$.
+\end{proof}
+
+\begin{theorem}[Gabaix--Laibson: curse of debiasing for any education rate]
+\label{thm:beh-gl-education}
+\lean{Econ.Shrouding.Market.profitEducate, Econ.Shrouding.Market.profitEducate_one, Econ.Shrouding.Market.profitEducate_zero, Econ.Shrouding.Market.profitEducate_nonpos, Econ.Shrouding.Market.profitEducate_pos, Econ.Shrouding.Market.shrouded_equilibrium_iff, Econ.Shrouding.Market.example_market, Econ.Shrouding.Market.example_shrouded, Econ.Shrouding.Market.example_unshrouded}
+\leanok
+\uses{thm:beh-gl}
+Suppose unshrouding educates only a share $\lambda\in[0,1]$ of the myopes. With $\alpha\in[0,1]$ and $\hat c\le e\le\hat v$,
+the shrouded prices $(p^*,\hat v)$ admit no profitable single-firm deviation (shrouded, or unshrouding with rate
+$\lambda$, add-on price at most $\hat v$) iff $e-\hat c\le\alpha(\hat v-\hat c)$. The condition does not involve $\lambda$.
+The cases $\lambda=1$ and $\lambda=0$ are the unshrouded and shrouded deviations of Theorem~\ref{thm:beh-gl}.
+\end{theorem}
+\begin{proof}
+\leanok
+If the deviator serves everyone with $\hat p\le e$, its margin is at most $p^*-c+e-\hat c=e-\hat c-\alpha(\hat v-\hat c)$.
+If $\hat p>e$ and $p\le p^*$, its profit is $(p-c)+\alpha(1-\lambda)(\hat p-\hat c)\le p-p^*-\alpha\lambda(\hat v-\hat c)\le0$.
+Conversely, unshrouding at $(p^*,e)$ earns exactly $e-\hat c-\alpha(\hat v-\hat c)$.
 \end{proof}
 
 \begin{theorem}[DellaVigna--Malmendier: contracts for present-biased consumers]

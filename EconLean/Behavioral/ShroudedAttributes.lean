@@ -17,7 +17,8 @@ profit, base price `p* = c − α(v̂ − ĉ)`: the base good is a loss leader
 financed by the myopes' add-on purchases.
 
 **Modelling choices (review 2026-11-23).** Unshrouding educates *all*
-myopes (GL's `λ = 1`; their general case `λ ∈ (0, 1]` is not covered). A
+myopes (GL's `λ = 1`; the general case `λ ∈ [0, 1]` is in
+`ShroudedEducation.lean`). A
 deviator that weakly undercuts captures a whole segment instead of sharing
 it `1/n`, which is conservative for the no-deviation results. The
 equilibrium interpretation of `pStar` and `zero_profit` presumes
