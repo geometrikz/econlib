@@ -242,6 +242,8 @@ public import EconLean.Macro.MFG.NPlayer
 public import EconLean.Audit.Statements.MFGNPlayer
 public import EconLean.Macro.MFG.NPlayerCont
 public import EconLean.Audit.Statements.MFGNPlayerCont
+public import EconLean.Macro.HA.AssetBoundUniform
+public import EconLean.Audit.Statements.AssetBoundUniform
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

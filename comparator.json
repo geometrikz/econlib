@@ -3834,6 +3834,8 @@
     "Econ.StochSavings.riskyHousehold_assetBound",
     "Econ.AiyagariEconomy.household_cap_slack",
     "Econ.AiyagariEconomy.risky_cap_slack",
+    "Econ.AiyagariEconomy.risky_cap_slack_uniform",
+    "Econ.AiyagariEconomy.risky_cap_slack_uniform_exists",
     "Econ.CDFirm.one_sub_\u03b1_pos",
     "Econ.CDFirm.kOfR_pos",
     "Econ.CDFirm.wage_pos",

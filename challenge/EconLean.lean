@@ -202,6 +202,7 @@ public import EconLean.Bridges.Behavioral.Becker
 public import EconLean.Macro.MFG.ExistenceWeak
 public import EconLean.Macro.MFG.NPlayer
 public import EconLean.Macro.MFG.NPlayerCont
+public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
 public import EconLean.Bridges.Aggregation.SMD

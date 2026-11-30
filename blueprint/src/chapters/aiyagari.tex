@@ -695,6 +695,26 @@ Instantiate Theorem~\ref{thm:asset_bound} with Lemma~\ref{lem:sqrt_euler_gap}: $
 $\tfrac52<\tfrac{279}{400}\cdot4$; $(R-1)A = C^*$ in both cases.
 \end{proof}
 
+\begin{theorem}[Uniform asset bound across interest rates]
+\label{thm:asset_bound_uniform}
+\lean{Econ.AiyagariEconomy.risky_cap_slack_uniform, Econ.AiyagariEconomy.risky_cap_slack_uniform_exists}
+\leanok
+\uses{thm:asset_bound_examples, thm:asset_bound, lem:sqrt_euler_gap}
+In the Aiyagari economy of Theorem~\ref{thm:asset_bound_examples}(2), the single bound $A = 40$ works at every
+$r\in[1/10,1/5]$: for any continuous optimal policy $g$ at $r$, assets $a\ge 40$ fall, $g<50$, and every stationary
+distribution lives on $[0,40]$. Moreover at each such $r$ a continuous optimal policy and a stationary distribution
+exist. This is a partial-equilibrium statement: the interval contains no market-clearing rate of this economy (numerically,
+aggregate saving is far below firm capital demand there), and since $\beta(1+r)\le 3/5$ the bound $A=40$ is loose.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $w(r) = 1/(4(r+1/10))\le 5/4$, so $\bar y = 2w(r)\le 5/2$, and $\beta(1+r)\le 3/5$, so
+$1-(\beta(1+r))^2\ge 16/25$ and $\bar y < \tfrac{16}{25}\cdot 4$ gives the Euler gap above $C^*=4$ by
+Lemma~\ref{lem:sqrt_euler_gap}. Also $\bar y/(1+r)\le 40$, $C^* = 4\le r\cdot 40$ and $40<50$, so
+Theorem~\ref{thm:asset_bound} applies; existence of the policy and of a stationary distribution is the existence result
+for the household slice used in Theorem~\ref{thm:asset_bound_examples}.
+\end{proof}
+
 \noindent\emph{Not covered.} $r\le0$; persistent (Markov) income; and a general-equilibrium witness in which both
 boundary conditions of Theorem~\ref{thm:aiyagari_ge} are derived \emph{and} the cap is slack (this needs the
 divergence of supply as $\beta(1+r)\uparrow1$).

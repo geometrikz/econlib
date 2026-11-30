@@ -47,8 +47,8 @@ gives a contradiction.
   Log and CRRA with `σ ≥ 1`, used by Aiyagari, are excluded.
 * The borrowing limit is `0`.
 * `household_cap_slack` holds at one `r`; `A` depends on `r` (through
-  `C*/r`), and no uniform bound over `[r_lo, r_hi]` or location of the
-  equilibrium `r` is given.
+  `C*/r`). A bound uniform over `[r_lo, r_hi]` for `riskyEconomy` is in
+  `Macro/HA/AssetBoundUniform`; the location of the equilibrium `r` is not given.
 * `R > 1` (`r > 0`) is needed: the bound `C* / (R - 1)` blows up as `r ↓ 0`.
   The case `r ≤ 0` is not covered (for `R < 1` a cruder bound `ȳ / (1 - R)`
   is immediate; `R = 1` is open here).
