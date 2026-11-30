@@ -488,3 +488,57 @@ Realise the observations as the coordinates of an infinite product of the unifor
 independent. All moments reduce to averages over the four cells. Then compute $Q^{-1}$ from $QQ^{-1} = I$ and
 multiply out the $2\times2$ matrices.
 \end{proof}
+
+\section{Asymptotic normality of OLS from the central limit theorem}
+\label{sec:ols-asymptotic-normal}
+% Lean: EconLean/Econometrics/Asymptotics/OLSAsymptoticNormal.lean
+
+\begin{lemma}[Scalar OLS and its error decomposition]
+\label{lem:ols-scalar-decomp}
+\lean{Econ.Asymptotics.olsScalar, Econ.Asymptotics.sqrt_mul_olsScalar_sub}
+\leanok
+With one regressor and no intercept, $\hat\beta_n = \sum_{i<n}x_iy_i/\sum_{i<n}x_i^2$. If $y_i = x_i\beta + \varepsilon_i$,
+$n\ne0$ and $\sum x_i^2\ne0$, then
+$\sqrt n(\hat\beta_n-\beta) = \bigl(n^{-1}\sum x_i^2\bigr)^{-1}\bigl(n^{-1/2}\sum x_i\varepsilon_i\bigr)$.
+\end{lemma}
+\begin{proof}
+\leanok
+$\sum x_iy_i = \beta\sum x_i^2 + \sum x_i\varepsilon_i$; then use $n = \sqrt n\cdot\sqrt n$.
+\end{proof}
+
+\begin{theorem}[Asymptotic normality of OLS, one regressor, i.i.d.]
+\label{thm:ols-scalar-asymptotic-normal}
+\lean{Econ.Asymptotics.ols_scalar_asymptotic_normal, Econ.Asymptotics.ols_scalar_limit_law}
+\leanok
+\uses{lem:ols-scalar-decomp}
+Let $(x_i,\varepsilon_i)$ be independent and identically distributed, with $q = E[x^2] > 0$ finite, $E[x\varepsilon] = 0$ and
+$x\varepsilon\in L^2$. Let $Y\sim N(0,\operatorname{Var}(x\varepsilon))$. Then $\sqrt n(\hat\beta_n - \beta)\to_d q^{-1}Y$, whose law
+is $N(0, E[x^2\varepsilon^2]/q^2)$ (Hayashi Prop.~2.1(b), i.i.d.\ case). Errors may be heteroskedastic. No law of large
+numbers or CLT is assumed: both are proved, from Mathlib's strong law and central limit theorem.
+\end{theorem}
+\begin{proof}
+\leanok
+The products $x_i\varepsilon_i$ are i.i.d.\ with mean $0$, so by the central limit theorem
+$n^{-1/2}\sum x_i\varepsilon_i\to_d Y$. By the strong law, $n^{-1}\sum x_i^2\to q$ almost surely, hence
+$(n^{-1}\sum x_i^2)^{-1}\to q^{-1}$ almost surely and so in probability. Slutsky's theorem gives convergence of the
+product to $q^{-1}Y$.
+
+Almost surely $\sum x_i^2>0$ eventually. So the difference between $\sqrt n(\hat\beta_n-\beta)$ and the product is
+eventually $0$ almost surely, and a second application of Slutsky's theorem transfers the limit. The law of $q^{-1}Y$
+is the image of a centred Gaussian under scaling.
+\end{proof}
+
+\begin{theorem}[Example: heteroskedastic errors]
+\label{thm:ols-scalar-witness}
+\lean{Econ.Asymptotics.xCell, Econ.Asymptotics.ols_scalar_witness}
+\leanok
+\uses{thm:ols-scalar-asymptotic-normal, thm:hc0-hetero-witness}
+Draw cells uniformly and independently. In each cell $x\in\{1,2\}$, $\eta\in\{\pm1\}$ is an independent Rademacher sign,
+and $\varepsilon = x\eta$. Then $q = 5/2$ and $\operatorname{Var}(x\varepsilon) = 17/2$, so
+$\sqrt n(\hat\beta_n-\beta)\to_d N(0, 34/25)$. The classical $\sigma^2/q$ with $\sigma^2 = E[\varepsilon^2] = 5/2$ would
+give $1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Every moment is an average over the four cells. Independence comes from the infinite product measure.
+\end{proof}
