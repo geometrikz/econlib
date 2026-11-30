@@ -254,3 +254,59 @@ it, and the SSR-form $F$ statistic is $F(1,1)$.
 $X^\top X = 3$ and $K = 1/3$ are invertible; apply Theorems~\ref{thm:restricted-ls} and~\ref{thm:f-ssr}.
 \end{proof}
 
+\section{Exact confidence intervals and the noncentral \texorpdfstring{$\chi^2$}{chi-squared} mean}
+\label{sec:normal-linear-ci}
+
+\begin{lemma}[Positive SSR]
+\label{lem:ssr-pos-ae}
+\lean{Econ.NormalLinear.ssr_ne_zero_ae}
+\leanok
+\uses{thm:ssr-chi-squared, lem:chi-squared-props}
+If $n > k$ and $\sigma\ne0$ then $\mathrm{SSR}\ne0$ almost surely.
+\end{lemma}
+\begin{proof}
+\leanok
+$\mathrm{SSR}/\sigma^2\sim\chi^2(n-k)$, which has no atom at $0$.
+\end{proof}
+
+\begin{theorem}[Exact coverage of the $t$ interval]
+\label{thm:t-interval}
+\lean{Econ.NormalLinear.t_interval_coverage}
+\leanok
+\uses{thm:exact-t, lem:ssr-pos-ae}
+Let $n > k$, $\sigma > 0$, $v = r^\top(X^\top X)^{-1}r > 0$ and $\mathrm{se} = \sqrt{s^2v}$. For every $a$,
+$P\bigl(r^\top\beta\in[r^\top\hat\beta - a\,\mathrm{se},\ r^\top\hat\beta + a\,\mathrm{se}]\bigr) = P(|T|\le a)$ with $T\sim t(n-k)$.
+\end{theorem}
+\begin{proof}
+\leanok
+On the almost sure event $\mathrm{SSR} > 0$ we have $\mathrm{se} > 0$, and the interval contains $r^\top\beta$ iff
+$|r^\top\hat\beta - r^\top\beta|/\mathrm{se}\le a$, i.e.\ iff $|t|\le a$ for the $t$ statistic at $c = r^\top\beta$, which is
+$t(n-k)$ by Theorem~\ref{thm:exact-t}.
+\end{proof}
+
+\begin{theorem}[Mean of the noncentral $\chi^2$]
+\label{thm:nc-chi-squared-mean}
+\lean{Econ.NormalLinear.integral_add_sq_gaussian, Econ.NormalLinear.integral_ncChiSq, Econ.NormalLinear.integral_ncChiSq_whitened}
+\leanok
+\uses{def:nc-chi-squared, thm:wald-local-ncchi}
+$E[\chi^2(\mu)] = |\iota| + \|\mu\|^2$. In particular the local Wald limit $\chi^2(M^{-1/2}h)$ has mean $q + h^\top M^{-1}h$.
+\end{theorem}
+\begin{proof}
+\leanok
+$E[(Z+a)^2] = E[Z^2] + 2aE[Z] + a^2 = 1 + a^2$; sum over coordinates. The noncentrality identity
+$\|M^{-1/2}h\|^2 = h^\top M^{-1}h$ is Theorem~\ref{thm:wald-local-ncchi}.
+\end{proof}
+
+\begin{theorem}[Example]
+\label{thm:ci-witness}
+\lean{Econ.NormalLinear.ci_witness}
+\leanok
+\uses{thm:t-interval, thm:nc-chi-squared-mean, thm:one-sample-moments-witness}
+In the one-sample model with $n = 3$ the $t$ interval covers $\beta$ with probability $P(|t(2)|\le a)$; and
+$E[\chi^2((1,0))] = 3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct instantiation.
+\end{proof}
+

@@ -172,6 +172,7 @@ public import EconLean.Econometrics.Asymptotics.LocalPower
 public import EconLean.Econometrics.NormalLinear
 public import EconLean.Econometrics.NormalLinearMoments
 public import EconLean.Econometrics.RestrictedLS
+public import EconLean.Econometrics.NormalLinearCI
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure
