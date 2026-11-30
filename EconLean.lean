@@ -544,5 +544,7 @@ public import EconLean.Networks.EisenbergNoe
 public import EconLean.Audit.Statements.BehavioralXXXVI
 public import EconLean.Behavioral.CPEGeneral
 public import EconLean.Audit.Statements.BehavioralXXXVII
+public import EconLean.Behavioral.CPEDominance
+public import EconLean.Audit.Statements.BehavioralXXXVIII
 
 @[expose] public section

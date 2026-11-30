@@ -350,6 +350,24 @@ $d=x'-x\ge0$, then $|x'_i-x'_j|\le|x_i-x_j|+d_i+d_j$, so the penalty rises by at
 =k\sum_ip_id_i$ while the mean rises by $\sum_ip_id_i$. The converse uses Theorem~\ref{thm:beh-kr-cpe-risk}.
 \end{proof}
 
+\begin{theorem}[CPE respects first-order stochastic dominance iff $\eta(\lambda-1)\le1$]
+\label{thm:beh-kr-cpe-fosd}
+\lean{Econ.ReferenceDependence.ind, Econ.ReferenceDependence.survival, Econ.ReferenceDependence.layerG, Econ.ReferenceDependence.ind_nonneg, Econ.ReferenceDependence.ind_le_one, Econ.ReferenceDependence.ind_antitone, Econ.ReferenceDependence.ind_mono_left, Econ.ReferenceDependence.ind_mul, Econ.ReferenceDependence.integral_ind, Econ.ReferenceDependence.survival_nonneg, Econ.ReferenceDependence.survival_le_one, Econ.ReferenceDependence.survival_antitone, Econ.ReferenceDependence.layerG_mono, Econ.ReferenceDependence.cpeU_eq_integral, Econ.ReferenceDependence.cpeU_fosd, Econ.ReferenceDependence.cpeU_fosd_iff}
+\leanok
+\uses{thm:beh-kr-cpe-general}
+Let $k=\eta(\lambda-1)$ and $S(t)=P(X>t)$. If all outcomes of a finite money lottery lie in $[a,b]$, then
+$U(F\mid F)=a+\int_a^bG(S(t))\,dt$ with $G(s)=s-ks(1-s)$. Hence, if $\eta\ge0$, $\lambda\ge1$ and $k\le1$, a lottery
+that first-order stochastically dominates another ($P(X>t)\le P(Y>t)$ for all $t$) has weakly higher CPE value, for
+lotteries on arbitrary finite outcome sets. Conversely, CPE respects FOSD for all finite lotteries only if $k\le1$
+(Kőszegi--Rabin 2007; Masatlioglu--Raymond 2016).
+\end{theorem}
+\begin{proof}
+\leanok
+With $\psi_c(t)=\mathbf 1[t<c]$, $\int_a^b\psi_c=c-a$ and $\psi_c\psi_d=\psi_{\min(c,d)}$. Expanding
+$G(S)=S-kS+kS^2$ as a double sum and integrating gives $E[X]-k\sum_{i,j}p_ip_j(x_i-\min(x_i,x_j))+$const, and
+symmetrizing gives the mean-absolute-difference form of Theorem~\ref{thm:beh-kr-cpe-general}. $G'(s)=1-k+2ks\ge0$ on
+$[0,1]$ when $0\le k\le1$, and $S$ is antitone, so the integrands are integrable and ordered pointwise. For the converse,
+state-by-state increases are FOSD, so Theorem~\ref{thm:beh-kr-cpe-general} applies.
 \end{proof}
 
 \section{Temptation}

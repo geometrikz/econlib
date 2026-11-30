@@ -418,5 +418,6 @@ public import EconLean.Behavioral.RabinCalibration
 public import EconLean.Behavioral.CPERiskAttitudes
 public import EconLean.Networks.EisenbergNoe
 public import EconLean.Behavioral.CPEGeneral
+public import EconLean.Behavioral.CPEDominance
 
 @[expose] public section
