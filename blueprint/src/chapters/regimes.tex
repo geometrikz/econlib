@@ -1,0 +1,59 @@
+% Lean: EconLean/Macro/Open/MundellFleming.lean, EconLean/Macro/Open/SpeculativeAttack.lean
+\chapter{Exchange-Rate Regimes}
+\label{chap:regimes}
+
+Sources: Mundell (1963); Fleming (1962); Krugman (1979); Flood--Garber (1984); Obstfeld--Rogoff, \S8.4, \S9.1.
+
+\section{Mundell--Fleming}
+
+\begin{definition}[Mundell--Fleming equilibrium]
+\label{def:mflem}
+\lean{Econ.MundellFleming.IsEq}
+\leanok
+\(y=-ai+be+g\), \(m=y-ci\), \(i=i^*\); floating: \(m\) given; peg: \(e=\bar e\) given.
+\end{definition}
+
+\begin{theorem}[Policy effectiveness]
+\label{thm:mflem}
+\uses{def:mflem}
+\lean{Econ.MundellFleming.floating_iff, Econ.MundellFleming.floating_fiscal_ineffective, Econ.MundellFleming.floating_monetary, Econ.MundellFleming.fixed_iff, Econ.MundellFleming.fixed_fiscal, Econ.MundellFleming.peg_credit_offset, Econ.MundellFleming.floating_fiscal_appreciates, Econ.MundellFleming.floating_monetary_depreciates}
+\leanok
+Floating: \(y=m+ci^*\), so fiscal policy only appreciates the currency and money raises output one for one. Peg: fiscal policy raises output one for one; a credit expansion with \(m=d+R\) is fully offset by reserves and leaves output unchanged.
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute \(i=i^*\) and solve the two linear equations in the two endogenous variables of each regime; difference across policies.
+\end{proof}
+
+\section{Speculative attacks}
+
+\begin{definition}[Krugman--Flood--Garber economy]
+\label{def:spattack}
+\lean{Econ.SpeculativeAttack.Params, Econ.SpeculativeAttack.Params.credit, Econ.SpeculativeAttack.Params.shadow, Econ.SpeculativeAttack.Params.attackTime, Econ.SpeculativeAttack.Params.exhaustion, Econ.SpeculativeAttack.Params.sPath, Econ.SpeculativeAttack.Params.rPath}
+\leanok
+\(m-s=-\alpha\dot s\), \(m=d+r\), \(d=d_0+\mu t\); peg \(\bar s\) until \(\tau\), then float with \(r=0\). Shadow rate \(\tilde s=d+\alpha\mu\); \(T=(\bar s-d_0-\alpha\mu)/\mu\).
+\end{definition}
+
+\begin{theorem}[Shadow rate]
+\label{thm:spattack_shadow}
+\uses{def:spattack}
+\lean{Econ.SpeculativeAttack.Params.hasDerivAt_shadow, Econ.SpeculativeAttack.Params.shadow_ode, Econ.SpeculativeAttack.Params.eq_shadow_add_bubble, Econ.SpeculativeAttack.Params.bubble_free, Econ.SpeculativeAttack.Params.eq_shadow_add_bubble_after, Econ.SpeculativeAttack.Params.bubble_free_after}
+\leanok
+Floating solutions are \(\tilde s+Ke^{t/\alpha}\); the only one with \(s-d\) bounded is \(\tilde s\). The same holds on the post-collapse half-line \(t>\tau\) alone.
+\end{theorem}
+\begin{proof}
+\leanok
+\(u=s-\tilde s\) satisfies \(u'=u/\alpha\), so \(ue^{-t/\alpha}\) has zero derivative and is constant. If \(K\ne0\), \(|K|e^{t/\alpha}\) is unbounded.
+\end{proof}
+
+\begin{theorem}[Timing of the attack]
+\label{thm:spattack_timing}
+\uses{thm:spattack_shadow}
+\lean{Econ.SpeculativeAttack.Params.attackTime_pos, Econ.SpeculativeAttack.Params.path_clears, Econ.SpeculativeAttack.Params.jump_eq, Econ.SpeculativeAttack.Params.jump_up_of_late, Econ.SpeculativeAttack.Params.jump_down_of_early, Econ.SpeculativeAttack.Params.continuousAt_iff, Econ.SpeculativeAttack.Params.IsEqPath, Econ.SpeculativeAttack.Params.isEqPath_iff, Econ.SpeculativeAttack.Params.attack_before_exhaustion, Econ.SpeculativeAttack.Params.reserve_loss, Econ.SpeculativeAttack.Params.money_demand_drop, Econ.SpeculativeAttack.Params.attackTime_anti, Econ.SpeculativeAttack.Params.attackTime_mono_reserves}
+\leanok
+The collapse-at-\(\tau\) path clears the money market away from \(\tau\) and jumps by \(\mu(\tau-T)\); upward if \(\tau>T\) and downward if \(\tau<T\); it is continuous iff \(\tau=T\). An equilibrium collapse path (market clears off \(\tau\), no anticipated jump, nonnegative reserves) exists iff \(\tau=T\). The attack comes \(\alpha\) periods before exhaustion, reserves fall from \(\alpha\mu\) to \(0\), and money demand drops by the same amount. Faster credit growth advances the attack; more reserves delay it.
+\end{theorem}
+\begin{proof}
+\leanok
+Locally the path equals the constant \(\bar s\) or \(\tilde s\). \(\tilde s(\tau)-\bar s=\mu(\tau-T)\). Continuity forces the left limit \(\bar s\) to equal \(\tilde s(\tau)\); conversely glue the one-sided limits. The remaining claims are direct computations.
+\end{proof}
