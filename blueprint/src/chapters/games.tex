@@ -493,3 +493,25 @@ $s$ would by increasing differences also beat it at $s'$, contradicting maximali
 joint greatest best response (and to the least best response in the dual order): an equilibrium $s$ satisfies
 $s \le \overline{BR}(s)$, so it lies below the fixed point.
 \end{proof}
+
+\begin{theorem}[Monotone extremal equilibria; Milgrom--Roberts 1990, Thm.~6]
+\label{thm:supermodular-cs}
+\lean{Econ.HasParamComplements, Econ.greatestBR_mono_param, Econ.leastBR_mono_param, Econ.nash_le_greatest_nash, Econ.least_nash_le_nash, Econ.greatest_nash_mono, Econ.least_nash_mono, Econ.exists_monotone_greatest_nash, Econ.exists_monotone_least_nash, Econ.coordBonus, Econ.coordBonus_complements, Econ.coordBonus_param}
+\leanok
+\uses{thm:supermodular, lem:tarski-finite}
+Let $(u_\tau)_{\tau \in T}$ be games as in Theorem~\ref{thm:supermodular}, with increasing differences between each
+player's own strategy and the parameter $\tau$. If $\tau \le \tau'$ and $u_{\tau'}$ has strategic complements, every
+pure equilibrium of $u_\tau$ lies below the greatest pure equilibrium of $u_{\tau'}$; if $u_\tau$ has strategic
+complements, the least pure equilibrium of $u_\tau$ lies below every pure equilibrium of $u_{\tau'}$. Hence the greatest
+and least equilibria are nondecreasing in $\tau$; with strategic complements at every $\tau$, the maps from $\tau$ to
+the greatest and to the least equilibrium are monotone. A two-player coordination game with a bonus $\tau$ for playing $1$
+satisfies all hypotheses.
+\end{theorem}
+\begin{proof}
+\leanok
+As in Topkis's theorem, the greatest (least) best response rises with $\tau$. For an equilibrium $s$ of $u_\tau$,
+$s_i \le \overline{BR}_{\tau,i}(s) \le \overline{BR}_{\tau',i}(s)$, so $s \le \overline{BR}_{\tau'}(s)$. The
+iteration lemma gives a fixed point $x$ of $\overline{BR}_{\tau'}$ above $s$; $x$ is an equilibrium of $u_{\tau'}$,
+hence below the greatest one. The least case is dual.
+\end{proof}
+

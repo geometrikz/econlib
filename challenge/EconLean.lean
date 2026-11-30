@@ -82,6 +82,7 @@ public import EconLean.Foundations.Measure.Sierpinski
 public import EconLean.Foundations.Measure.Lyapunov
 public import EconLean.Foundations.Measure.LyapunovIntegral
 public import EconLean.Foundations.ConvexifiedCorrespondence
+public import EconLean.Foundations.MonotoneCS
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.GE.AumannCore
 public import EconLean.GE.ContinuumExistence
@@ -181,6 +182,7 @@ public import EconLean.Bridges.Aggregation.SMDStandard
 public import EconLean.Games.Strategic
 public import EconLean.Games.Potential
 public import EconLean.Games.Supermodular
+public import EconLean.Games.SupermodularCS
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
 public import EconLean.Games.Correlated

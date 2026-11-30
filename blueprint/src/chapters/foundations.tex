@@ -401,3 +401,49 @@ $p \neq 0$ with $p \cdot x \le p \cdot c$ for all $c \in C$.
 Take $f$ from Theorem~\ref{thm:linearMap_support} and write it as $p \cdot (\,\cdot\,)$ with $p \neq 0$ by
 Lemma~\ref{lem:cost_eq_linearMap}.
 \end{proof}
+
+\section{Monotone comparative statics}
+
+\begin{definition}[Single crossing, increasing differences, strong set order]
+\label{def:single-crossing}
+\lean{Econ.SingleCrossing, Econ.IncreasingDiff, Econ.StrongSetLE, Econ.argmaxOn, Econ.mem_argmaxOn, Econ.argmaxOn_nonempty}
+\leanok
+Let $X$ be a chain and $T$ a preordered set. $f : X \times T \to \R$ has \emph{single crossing} if for $x \le x'$
+and $t \le t'$, $f(x,t) \le f(x',t)$ implies $f(x,t') \le f(x',t')$ and $f(x,t) < f(x',t)$ implies
+$f(x,t') < f(x',t')$. It has \emph{increasing differences} if $f(x',t) - f(x,t) \le f(x',t') - f(x,t')$. For finite
+$A, B \subseteq X$, $A \le_s B$ (Veinott's strong set order) if $\min(a,b) \in A$ and $\max(a,b) \in B$ for all
+$a \in A$, $b \in B$. $\arg\max_S f(\cdot,t)$ is the set of maximizers on a finite $S$; it is nonempty when $S$ is.
+\end{definition}
+
+\begin{theorem}[Increasing differences imply single crossing; Milgrom--Shannon 1994]
+\label{thm:id-sc}
+\lean{Econ.singleCrossing_of_increasingDiff}
+\leanok
+\uses{def:single-crossing}
+Increasing differences imply single crossing. The converse fails: $f(x,\mathrm{false}) = 2x$,
+$f(x,\mathrm{true}) = x$ has single crossing but not increasing differences.
+\end{theorem}
+\begin{proof}
+\leanok
+$f(x',t') - f(x,t') \ge f(x',t) - f(x,t)$, so the sign (weak or strict) carries over.
+\end{proof}
+
+\begin{theorem}[Milgrom--Shannon theorem on a chain, parameter half]
+\label{thm:milgrom-shannon}
+\lean{Econ.milgrom_shannon, Econ.greatest_argmax_mono, Econ.least_argmax_mono}
+\leanok
+\uses{def:single-crossing}
+$f$ has single crossing iff for every finite $S \subseteq X$ and $t \le t'$,
+$\arg\max_S f(\cdot,t) \le_s \arg\max_S f(\cdot,t')$. Consequently the greatest and the least maximizers are
+nondecreasing in $t$.
+\end{theorem}
+\begin{proof}
+\leanok
+($\Rightarrow$) Let $a$ maximize at $t$ and $b$ at $t'$. If $a \le b$ there is nothing to show. If $b < a$, then
+$f(b,t) \le f(a,t)$, so by single crossing $f(b,t') \le f(a,t')$ and $a$ maximizes at $t'$. And $f(a,t) \le f(b,t)$:
+otherwise strict single crossing gives $f(b,t') < f(a,t')$, contradicting that $b$ maximizes at $t'$. So $b$
+maximizes at $t$. ($\Leftarrow$) Take $S = \{x, x'\}$. If $x'$ maximizes at $t$, then $\max(x', b) = x'$ maximizes at
+$t'$ for any maximizer $b$ at $t'$. If $x'$ is strictly better at $t$ but $x$ maximizes at $t'$, then
+$\min(x', x) = x$ maximizes at $t$, a contradiction. The extremal maximizers follow by taking $a$, $b$ extremal.
+\end{proof}
+
