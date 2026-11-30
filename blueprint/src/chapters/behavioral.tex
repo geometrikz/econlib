@@ -1708,6 +1708,22 @@ the periphery-sponsored star a leaf linking to someone else gets at most $n-c$, 
 at most $1\le n-c$; the center reaches everyone at no cost.
 \end{proof}
 
+\begin{theorem}[Bala--Goyal: the wheel in the one-way flow model]
+\label{thm:bg-wheel}
+\lean{Econ.BalaGoyalOneWay.Profile, Econ.BalaGoyalOneWay.Observes, Econ.BalaGoyalOneWay.reach, Econ.BalaGoyalOneWay.payoff, Econ.BalaGoyalOneWay.IsStrictNash, Econ.BalaGoyalOneWay.wheel, Econ.BalaGoyalOneWay.reach_le, Econ.BalaGoyalOneWay.observes_wheel, Econ.BalaGoyalOneWay.reach_wheel, Econ.BalaGoyalOneWay.reach_update_empty, Econ.BalaGoyalOneWay.not_observes_next, Econ.BalaGoyalOneWay.wheel_strict}
+\leanok
+\uses{thm:bg-two-way}
+With one-way flow (agent $i$ observes $j$ if a chain of links $i\to\cdots\to j$, each paid by its tail, leads from $i$ to
+$j$) and payoff equal to the number of agents observed minus $c$ per own link, the wheel ($k$ links to $k+1$) lets
+everyone observe everyone and is a strict Nash network for $0<c<n-1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Walking along the wheel reaches every agent. Agent $i$'s payoff is $n-c$. With no links it observes only itself
+($1<n-c$). If it does not link to $i+1$, it cannot observe $i+1$, since only $i$ links to $i+1$, so it gets at most
+$n-1-c$. If it links to $i+1$ and to someone else, it pays at least $2c$ for at most $n$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

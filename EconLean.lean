@@ -645,5 +645,7 @@ public import EconLean.Networks.BalaGoyal
 public import EconLean.Audit.Statements.BehavioralXLVIII
 public import EconLean.Networks.BalaGoyalStrict
 public import EconLean.Audit.Statements.BehavioralXLIX
+public import EconLean.Networks.BalaGoyalOneWay
+public import EconLean.Audit.Statements.BehavioralL
 
 @[expose] public section
