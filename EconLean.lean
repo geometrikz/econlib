@@ -450,6 +450,9 @@ public import EconLean.Audit.Statements.MacroBatch27
 public import EconLean.Macro.Monetary.LafferDynamics
 public import EconLean.Macro.Monetary.SeigniorageSteady
 public import EconLean.Audit.Statements.MacroBatch28
+public import EconLean.Macro.OLG.PerpetualYouth
+public import EconLean.Macro.Climate.PricesVsQuantities
+public import EconLean.Audit.Statements.MacroBatch29
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
