@@ -502,5 +502,7 @@ public import EconLean.Behavioral.RabinCalibration
 public import EconLean.Audit.Statements.BehavioralXXXIV
 public import EconLean.Behavioral.CPERiskAttitudes
 public import EconLean.Audit.Statements.BehavioralXXXV
+public import EconLean.Networks.EisenbergNoe
+public import EconLean.Audit.Statements.BehavioralXXXVI
 
 @[expose] public section

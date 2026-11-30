@@ -392,5 +392,6 @@ public import EconLean.Information.PersuasionMessages
 public import EconLean.Behavioral.ShroudedEducation
 public import EconLean.Behavioral.RabinCalibration
 public import EconLean.Behavioral.CPERiskAttitudes
+public import EconLean.Networks.EisenbergNoe
 
 @[expose] public section

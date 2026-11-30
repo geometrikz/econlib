@@ -1604,3 +1604,41 @@ coordinate. Applying this to unit vectors gives $(T^t)_{ij}\to\pi_j$; limits of 
 and $\pi=\pi T^k$ gives positivity. Any stationary probability $\pi'$ satisfies $\pi'=\pi'T^t\to\pi$. For the
 undirected case, $\sum_i\frac{d_i}{D}\frac{g_{ij}}{d_i}=\frac{1}{D}\sum_i g_{ji}=\frac{d_j}{D}$.
 \end{proof}
+
+\section{Financial contagion: clearing payments}
+
+Source: Eisenberg and Noe (2001); the clearing model behind Acemoglu, Ozdaglar and Tahbaz-Salehi (2015).
+
+\begin{definition}[Financial network and clearing vector]
+\label{def:en-clearing}
+\lean{Econ.EisenbergNoe.Network, Econ.EisenbergNoe.Network.pbar, Econ.EisenbergNoe.Network.rel, Econ.EisenbergNoe.Network.inflow, Econ.EisenbergNoe.Network.Φ, Econ.EisenbergNoe.Network.IsClearing, Econ.EisenbergNoe.Network.equity, Econ.EisenbergNoe.Network.pbar_nonneg, Econ.EisenbergNoe.Network.rel_nonneg, Econ.EisenbergNoe.Network.sum_rel_le, Econ.EisenbergNoe.Network.sum_rel_mul, Econ.EisenbergNoe.Network.Φ_mono, Econ.EisenbergNoe.Network.Φ_nonneg, Econ.EisenbergNoe.Network.Φ_le_pbar}
+\leanok
+Banks $i\in\iota$ (finite) owe $L_{ij}\ge0$ to each other ($L_{ii}=0$) and hold external assets $e_i\ge0$. Total
+obligations are $\bar p_i=\sum_jL_{ij}$ and $\pi_{ji}=L_{ji}/\bar p_j$ (zero if $\bar p_j=0$). A clearing vector is
+$x\ge0$ with $x_i=\min\bigl(\bar p_i,\;e_i+\sum_j\pi_{ji}x_j\bigr)$ for all $i$ (limited liability and absolute
+priority). Equity is $e_i+\sum_j\pi_{ji}x_j-x_i$. There are no default costs and no outside creditors.
+\end{definition}
+
+\begin{theorem}[Eisenberg--Noe: existence, uniqueness, contagion]
+\label{thm:en-clearing}
+\lean{Econ.EisenbergNoe.Network.exists_greatest, Econ.EisenbergNoe.Network.exists_least, Econ.EisenbergNoe.Network.greatest_clearing, Econ.EisenbergNoe.Network.least_clearing, Econ.EisenbergNoe.Network.clearing_le_pbar, Econ.EisenbergNoe.Network.clearing_le_assets, Econ.EisenbergNoe.Network.clearing_eq_of_default, Econ.EisenbergNoe.Network.sum_inflow, Econ.EisenbergNoe.Network.eq_of_le_of_pos, Econ.EisenbergNoe.Network.clearing_unique, Econ.EisenbergNoe.Network.equity_nonneg, Econ.EisenbergNoe.Network.equity_eq_zero_of_default, Econ.EisenbergNoe.Network.total_equity, Econ.EisenbergNoe.Network.clearing_le_of_e_le, Econ.EisenbergNoe.mutualDebt, Econ.EisenbergNoe.mutualDebt_clearing, Econ.EisenbergNoe.mutualDebt_not_unique, Econ.EisenbergNoe.chain, Econ.EisenbergNoe.chain_clearing_iff, Econ.EisenbergNoe.chain_contagion}
+\leanok
+\uses{def:en-clearing}
+(i) A greatest and a least clearing vector exist; the greatest dominates every $y\ge0$ with $y\le\Phi(y)$.
+(ii) If $e_i>0$ for every bank, the clearing vector is unique (EN Theorem 2 under the sufficient condition $e\gg0$
+for regularity). (iii) At a clearing vector equity is nonnegative, zero for defaulting banks, and sums to
+$\sum_ie_i$. (iv) Raising external assets with the same liabilities can only raise the greatest clearing vector.
+(v) Without positive external assets uniqueness fails: two banks owing each other $1$ are cleared by every
+$(t,t)$, $t\in[0,1]$. In the chain $0\to1\to2$ with unit debts and $e=(1/2,1/4,0)$ the unique clearing vector is
+$(1/2,3/4,0)$, so bank $1$ defaults although it would be solvent if bank $0$ paid in full.
+\end{theorem}
+\begin{proof}
+\leanok
+$\Phi$ is monotone and maps $[0,\bar p]$ into itself. Let $s$ be the coordinatewise supremum of
+$A=\{x\ge0: x\le\Phi(x)\}$; then $x\le\Phi(x)\le\Phi(s)$ for $x\in A$, so $s\le\Phi(s)$, and $\Phi(s)\in A$ gives
+$\Phi(s)\le s$ (Knaster--Tarski); dually for the least. For uniqueness let $x\le g$ be clearing, $D=\{i:x_i<g_i\}\ne
+\emptyset$ and $c_j=\sum_{i\in D}\pi_{ji}\le1$. Banks in $D$ default at $x$, so $\sum_Dx=\sum_De+\sum_jc_jx_j$, while
+$\sum_Dg\le\sum_De+\sum_jc_jg_j$. Subtracting, $\sum_{j\in D}(1-c_j)(g_j-x_j)\le0$, so $c_j=1$ on $D$, and then
+$\sum_De\le\sum_Dx-\sum_{j\in D}x_j=0$, contradicting $e>0$. Total equity: each bank's payment is fully
+distributed, $\sum_i\pi_{ji}x_j=x_j$ (if $\bar p_j=0$ then $x_j=0$).
+\end{proof}
