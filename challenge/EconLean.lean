@@ -345,5 +345,6 @@ public import EconLean.Behavioral.RDUNecessity
 public import EconLean.Behavioral.GumbelLogit
 public import EconLean.Behavioral.LevelKForwardGuidance
 public import EconLean.Behavioral.DeGroot
+public import EconLean.Networks.JacksonWolinsky
 
 @[expose] public section

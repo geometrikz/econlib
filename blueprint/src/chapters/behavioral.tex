@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,ReferenceDependence,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1461,6 +1461,45 @@ The Euler equation makes $c$ flat up to $T$ and lower by $\sigma$ afterwards; su
 gives $c_0$. Under rational expectations $y_s=c_0$ on $[0,T]$, so $c_0=(1-\beta^{T+1})c_0+\sigma\beta^{T+1}$ and
 $c_0=\sigma$. For level $k$, $Y_{k+1}=(1-\beta^{T+1})Y_k+\sigma\beta^{T+1}$ with $Y_0=0$; induction gives the closed
 form, and $0<1-\beta^{T+1}<1$ gives monotonicity and the limits.
+\end{proof}
+
+\section{Network formation: the connections model}
+
+Source: Jackson and Wolinsky (1996), \S3; Jackson (2008), \S6.3.
+
+\begin{definition}[Connections model, pairwise stability]
+\label{def:jw-model}
+\lean{Econ.JacksonWolinsky.benefit, Econ.JacksonWolinsky.pay, Econ.JacksonWolinsky.utility, Econ.JacksonWolinsky.value, Econ.JacksonWolinsky.IsPairwiseStable, Econ.JacksonWolinsky.star, Econ.JacksonWolinsky.star_adj, Econ.JacksonWolinsky.reach_closed, Econ.JacksonWolinsky.pay_of_adj, Econ.JacksonWolinsky.pay_two, Econ.JacksonWolinsky.pay_unreach, Econ.JacksonWolinsky.pay_le}
+\leanok
+Agents $1,\dots,n$ form an undirected network $g$. Agent $i$ earns $u_i(g)=\sum_{j\ne i}\delta^{d(i,j)}-c\,\deg_i$, where
+$d$ is the shortest-path distance and disconnected pairs contribute $0$; total value is $v(g)=\sum_iu_i(g)$. A
+network is pairwise stable if no agent strictly gains by cutting one of its links, and for every missing link $ij$,
+if $i$ strictly gains from adding it then $j$ strictly loses.
+\end{definition}
+
+\begin{theorem}[Jackson--Wolinsky: efficiency and stability in the connections model]
+\label{thm:jw-connections}
+\lean{Econ.JacksonWolinsky.value_top, Econ.JacksonWolinsky.value_le_top, Econ.JacksonWolinsky.value_lt_top, Econ.JacksonWolinsky.cutTop, Econ.JacksonWolinsky.cutTop_adj, Econ.JacksonWolinsky.value_cutTop, Econ.JacksonWolinsky.top_efficient_iff, Econ.JacksonWolinsky.top_stable_iff, Econ.JacksonWolinsky.utility_bot, Econ.JacksonWolinsky.value_bot, Econ.JacksonWolinsky.utility_edge, Econ.JacksonWolinsky.bot_stable_iff, Econ.JacksonWolinsky.utility_star_center, Econ.JacksonWolinsky.utility_star_leaf, Econ.JacksonWolinsky.value_star, Econ.JacksonWolinsky.utility_cutStar_center, Econ.JacksonWolinsky.utility_cutStar_leaf, Econ.JacksonWolinsky.star_not_stable, Econ.JacksonWolinsky.utility_star_add, Econ.JacksonWolinsky.star_stable, Econ.JacksonWolinsky.tension, Econ.JacksonWolinsky.tension_example, Econ.JacksonWolinsky.star_stable_example, Econ.JacksonWolinsky.top_unique_example}
+\leanok
+\uses{def:jw-model}
+Let $0\le\delta\le1$ for the efficiency claims.
+(i) If $c\le\delta-\delta^2$ the complete network has maximal value, uniquely so if $c<\delta-\delta^2$; with $n\ge3$
+it is efficient iff $c\le\delta-\delta^2$.
+(ii) With $n\ge3$ the complete network is pairwise stable iff $c\le\delta-\delta^2$; with $n\ge2$ the empty network
+is pairwise stable iff $c\ge\delta$; the star is pairwise stable if $\delta-\delta^2\le c\le\delta$ and not if $c>\delta$.
+(iii) The star has value $(n-1)\bigl(2(\delta-c)+(n-2)\delta^2\bigr)$. Hence if $\delta<c<\delta+(n-2)\delta^2/2$ ($n\ge3$),
+the empty network is pairwise stable, the star is not, and the star has strictly higher value: stability and
+efficiency conflict. JW's stronger claims that the star (resp. empty network) is the unique efficient network in
+the middle (resp. high) cost range are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+For $i\ne j$, the pair contributes $\delta-c$ if linked and at most $\delta^2$ otherwise (distance $\ge2$), which
+gives (i); deleting one link of the complete network changes value by $2(\delta^2-\delta+c)$ when a third agent
+provides a path of length 2. For stability, compute the change in the deviating agent's utility: cutting a link in
+the complete network gives $\delta^2-\delta+c$; adding a link to the empty network gives $\delta-c$ to both ends;
+in the star the center loses $\delta-c$ by cutting, a leaf loses $(\delta-c)+(n-2)\delta^2$, and two leaves gain
+$\delta-c-\delta^2$ by linking. Unreachability is shown by exhibiting a set closed under adjacency.
 \end{proof}
 
 \section{Naive social learning}

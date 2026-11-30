@@ -197,7 +197,7 @@ check (PLAN.md §8.0) before it is marked ✅.
 |---|---|---|---|---|---|---|---|
 | A11.1 | Network games | NE ∝ Bonacich centrality | Ballester–Calvó-Armengol–Zenou 2006 | Mathlib matrices | E–M | M10 | 🟢 |
 | A11.2 | DeGroot learning | consensus conditions; influence vector | DeGroot 1974; Golub–Jackson 2010 | F11 | M | M10 | ✅ |
-| A11.3 | Network formation | pairwise stability vs efficiency | Jackson–Wolinsky 1996 | Mathlib | M | M10 | 🟢 |
+| A11.3 | Network formation | pairwise stability vs efficiency | Jackson–Wolinsky 1996 | Mathlib | M | M10 | ✅ |
 | A11.4 | Financial contagion | phase transition in density | Acemoglu–Ozdaglar–Tahbaz-Salehi 2015 | Mathlib | H | M11 | 🟢 |
 
 ---

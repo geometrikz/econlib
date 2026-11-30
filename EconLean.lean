@@ -430,5 +430,7 @@ public import EconLean.Behavioral.LevelKForwardGuidance
 public import EconLean.Audit.Statements.BehavioralXXIX
 public import EconLean.Behavioral.DeGroot
 public import EconLean.Audit.Statements.BehavioralXXX
+public import EconLean.Networks.JacksonWolinsky
+public import EconLean.Audit.Statements.BehavioralXXXI
 
 @[expose] public section
