@@ -1308,3 +1308,48 @@ For $x_0+x_1$ on $\mathbb{R}^2_+$ the canonical utility is $(x_0+x_1)/2$.
 From $x\sim u(x)\mathbf 1$.
 \end{proof}
 
+\section{Aumann's theorem for preference relations}
+\label{sec:aumann_relations}
+
+\begin{lemma}[Only the orthant matters]
+\label{lem:pref_orthant}
+\lean{Econ.DistExistence.demand_congr_orthant, Econ.DistExistence.isWalrasianEquilibrium_iff_of_pref_orthant,
+  Econ.DistExistence.inCore_iff_of_pref_orthant}
+\leanok
+Two continuum economies with the same traders and endowments whose preferences agree on $\mathbb{R}^\iota_+$ have the
+same demand, the same Walrasian equilibria and the same core.
+\end{lemma}
+\begin{proof}
+\leanok
+Budget sets, blocking bundles and feasible allocations all lie in the orthant.
+\end{proof}
+
+\begin{theorem}[Aumann 1964, 1966 for preference relations]
+\label{thm:aumann_relations}
+\lean{Econ.DistExistence.relEconomyOn, Econ.DistExistence.relEconomyOn_core}
+\leanok
+\uses{lem:pref_orthant, thm:continuous_utility_family, thm:integrable_allocation}
+Let $K$ be compact metric and $(\succsim_t)_{t\in K}$ rational, strongly monotone preferences with closed graph
+$\{(t,x,y):x,y\ge0,\ x\succsim_t y\}$. On a finite nonatomic population with measurable characteristics
+$a\mapsto(t(a),e(a))$, $e\ge0$ integrable and $\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is
+nonempty and equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Replace $\succsim_t$ by the jointly continuous canonical utilities (Theorem~\ref{thm:continuous_utility_family}), apply
+Theorem~\ref{thm:integrable_allocation}, and transfer back with Lemma~\ref{lem:pref_orthant}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_relations_witness}
+\lean{Econ.DistExistence.uTiltRel, Econ.DistExistence.isClosed_uTiltRel_graph,
+  Econ.DistExistence.uTiltRel_logCharC_core}
+\leanok
+\uses{thm:aumann_relations}
+Traders $[0,1]$ with the non-convex relations $x\succsim_a y\iff \tilde u_a(y)\le\tilde u_a(x)$ and $-\log a$ of each
+good: equilibrium exists and the core equals the Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The graph is closed by continuity of $(a,x)\mapsto\tilde u_a(x)$.
+\end{proof}
