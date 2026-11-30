@@ -409,6 +409,8 @@ public import EconLean.Macro.Growth.Malthus
 public import EconLean.Macro.Growth.Kremer
 public import EconLean.Macro.Growth.MankiwRomerWeil
 public import EconLean.Macro.Growth.SigmaConvergence
+public import EconLean.Macro.Labor.Rogerson
+public import EconLean.Macro.Monetary.PolicyIneffectiveness
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
