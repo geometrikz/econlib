@@ -1747,3 +1747,27 @@ Shares are bounded, hence integrable. Invariance under the transposition of $i$ 
 and they sum to $\mathbb E\sum_i\sigma_i=1$.
 \end{proof}
 
+\section{Mean field equilibrium under weakened continuity}
+\label{sec:mfg_weak}
+
+\begin{theorem}[Existence with continuity on the simplex only]
+\label{thm:mfg_weak}
+\lean{Econ.MFG.Game.convex_distSet, Econ.MFG.Game.exists_continuous_extension,
+  Econ.MFG.Game.cost_regularize, Econ.MFG.Game.J_regularize, Econ.MFG.Game.isEquilibrium_of_regularize,
+  Econ.MFG.Game.exists_equilibrium_of_simplex, Econ.MFG.Game.exists_bellman_equilibrium_of_simplex,
+  Econ.MFG.Game.exists_unique_path_of_simplex}
+\leanok
+\uses{thm:mfg_existence, thm:mfg_bellman}
+Suppose each $L_t(x,\cdot)$, $t<T$, is convex and continuous on the simplex and each $F_t$, $t<T$, and $G$ are
+continuous on the simplex. Then a mean field equilibrium exists, and a Bellman-optimal one exists. If moreover each
+$F_t$ ($t<T$) and $G$ are strictly monotone, every equilibrium has the same distribution path.
+\end{theorem}
+\begin{proof}
+\leanok
+Extend $F_t$ and $G$ continuously from the (closed) simplex to $\mathbb R^X$ by the Tietze extension theorem, one
+coordinate at a time, and set $L_t=0$ for $t\ge T$. The modified game satisfies the hypotheses of
+Theorems~\ref{thm:mfg_existence} and~\ref{thm:mfg_bellman}. Flows do not involve the costs; costs are only ever
+evaluated at distributions (rows of admissible policies and the flow), where the modified costs agree with the
+original ones. So population costs and individual costs-to-go coincide, and equilibria and Bellman-optimal
+equilibria of the modified game are those of the original game. Uniqueness of the path is Lasry--Lions.
+\end{proof}
