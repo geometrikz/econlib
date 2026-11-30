@@ -97,6 +97,7 @@ public import EconLean.GE.AggregateRealization
 public import EconLean.GE.AumannGivenTypes
 public import EconLean.GE.AumannPopulation
 public import EconLean.GE.IntegrableEndowment
+public import EconLean.GE.IntegrableAllocation
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

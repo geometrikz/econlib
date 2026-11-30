@@ -1194,3 +1194,49 @@ endowments are unbounded (no bound holds almost surely) with mean $1$, and the e
 $\int_0^1-\log a\,da=1$, and $-\log a>B$ on $(0,e^{-(|B|+1)})$.
 \end{proof}
 
+\section{Aumann's theorem with unbounded integrable endowments}
+\label{sec:integrable_allocation}
+
+\begin{definition}[Economy of characteristics]
+\label{def:char_economy_on}
+\lean{Econ.DistExistence.charEconomyOn}
+\leanok
+Given a measure space of traders $(\Omega,\mu)$ and a characteristic map $c=(c_1,c_2):\Omega\to K\times\mathbb{R}^\iota$ with
+$c_2\ge 0$ integrable, trader $a$ has utility $U(c_1(a),\cdot)$ and endowment $c_2(a)$.
+\end{definition}
+
+\begin{theorem}[Aumann 1966 with integrable endowments]
+\label{thm:integrable_allocation}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn, Econ.DistExistence.charEconomyOn_core}
+\leanok
+\uses{def:char_economy_on, thm:integrable_endowment, thm:aumann_population}
+Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ compact metric, $U$ jointly continuous with every
+$U(t,\cdot)$ strongly monotone (not necessarily quasiconcave), and $c$ measurable with $c_2\ge0$ integrable (possibly
+unbounded) and $\int c_2\,d\mu\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the
+core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:integrable_endowment}) and purify it as in
+Theorem~\ref{thm:aumann_population}: disintegrate, represent the kernel on $[0,1]$, and average the selections
+using Lyapunov convexity and the barycenter lemma. Demanded bundles of trader $a$ are bounded by
+$p\cdot c_2(a)/\min_i p_i$, an integrable function, which justifies Fubini. A finite $\mu$ is rescaled to a probability.
+Core equivalence is Aumann's theorem for continuous strongly monotone preferences.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:integrable_allocation_witness}
+\lean{Econ.DistExistence.logEndowC, Econ.DistExistence.logCharC, Econ.DistExistence.measurable_logCharC,
+  Econ.DistExistence.logCharC_nonneg, Econ.DistExistence.logEndowC_of_mem, Econ.DistExistence.integrable_logCharC,
+  Econ.DistExistence.integral_logCharC, Econ.DistExistence.not_ae_le_logCharC,
+  Econ.DistExistence.uTilt_logEndowC_core}
+\leanok
+\uses{thm:integrable_allocation}
+On traders $[0,1]$ with Lebesgue measure, trader $a$ has utility $x_0^2+x_1^2+ax_0$ and $-\log a$ of each good
+(unbounded, mean $1$). The core is nonempty and equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+As for Theorem~\ref{thm:integrable_endowment_witness}.
+\end{proof}
