@@ -249,6 +249,25 @@ Monotonicity term by term, using $F_p(k)=1-G_p(k+1)$. The EU identity splits the
 telescopes the loss part. The fair coin's CPT value is $w^+(\tfrac12)v_2+w^-(\tfrac12)v_0<0$.
 \end{proof}
 
+\section{Calibration of expected utility}
+
+\begin{theorem}[Rabin: calibration theorem]
+\label{thm:beh-rabin-calibration}
+\lean{Econ.RabinCalibration.Rejects, Econ.RabinCalibration.three_point, Econ.RabinCalibration.incr_anti, Econ.RabinCalibration.calibration, Econ.RabinCalibration.calibration_100_110, Econ.RabinCalibration.cara_concave, Econ.RabinCalibration.cara_monotone, Econ.RabinCalibration.cara_rejects, Econ.RabinCalibration.cara100_concave, Econ.RabinCalibration.cara100_monotone, Econ.RabinCalibration.cara100_rejects, Econ.RabinCalibration.cara100_calibrates}
+\leanok
+Let $u:\mathbb R\to\mathbb R$ be increasing and concave, and $0<\ell<g$. If an expected-utility maximizer with utility $u$
+(weakly) rejects the 50-50 bet ``lose $\ell$, gain $g$'' at every wealth level, then at every wealth level she rejects
+``lose $L$, gain $G$'' for every $G$ whenever $L\ge 2g\ell/(g-\ell)+\ell$. For instance, rejecting ``lose 100, gain 110''
+everywhere implies rejecting ``lose 2300, gain any amount''. The hypotheses hold for CARA utility $-e^{-x/100}$. The
+constant is cruder than Rabin's Table I; his bounded-wealth-range version is not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $h=\ell+g$ and $A_k=u(w+kh+\ell)-u(w+kh)$. Rejection at $w+kh+\ell$ and the three-point concavity inequality give
+$gA_{k+1}\le\ell A_k$ and $u(w+(k+1)h)-u(w+kh)\le2A_k$; by induction $(g-\ell)(u(w+nh)-u(w))\le2g(A_0-A_n)\le2gA_0$.
+Concavity also gives $u(w)-u(w-m\ell)\ge mA_0$. Take $n$ with $G\le nh$ and $m=\lceil 2g/(g-\ell)\rceil$.
+\end{proof}
+
 \section{Reference-dependent preferences}
 \label{sec:beh-kr}
 

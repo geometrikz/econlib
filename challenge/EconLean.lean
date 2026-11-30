@@ -390,5 +390,6 @@ public import EconLean.Behavioral.DeGroot
 public import EconLean.Networks.JacksonWolinsky
 public import EconLean.Information.PersuasionMessages
 public import EconLean.Behavioral.ShroudedEducation
+public import EconLean.Behavioral.RabinCalibration
 
 @[expose] public section
