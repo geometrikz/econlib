@@ -27,13 +27,13 @@ Main results:
   for men by `daMatching_strategyproof`, can be manipulated by a woman; in this example she
   permutes her ranking and no truncation is needed. Hence `not_matchingStrategyProof_daMatching`.
 
-With every partner acceptable no `2 × 2` market works (at the men-optimal matching each man has
-his first choice, so no reordering by a woman creates a blocking pair), which is why the
+With every partner acceptable no `2 × 2` market works (with at most two men, men-proposing DA is
+strategy-proof for women too: `daMatching_women_strategyproof_of_card_le_two`), which is why the
 example is `3 × 3`; smaller examples need truncation.
 
-Scope: markets with unacceptable partners, truncation strategies, and the extension of the
-impossibility to every market with at least three agents on each side (by adding agents that
-everyone ranks last) are not formalized.
+Scope: markets with unacceptable partners and truncation strategies are not formalized. The
+extension to every market with at least three agents on each side is
+`not_stable_strategyproof_of_card` in `Matching/StableImpossibilityGeneral.lean`.
 -/
 module
 

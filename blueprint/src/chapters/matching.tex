@@ -129,6 +129,23 @@ stable. A stable mechanism choosing $\mu_W$ is manipulated by $m_0$, one choosin
 acceptance is men-optimal, so it chooses $\mu_M$.
 \end{proof}
 
+\begin{theorem}[Roth's impossibility on larger markets]
+\label{thm:roth-impossibility-general}
+\lean{Econ.not_stable_strategyproof_of_card, Econ.extU, Econ.extU_choose_emb, Econ.extU_emb, Econ.extU_lt_of_not_emb, Econ.extU_lt_of_not_emb_left, Econ.extU_injective, Econ.extU_row, Econ.extU_restrict_stable, Econ.not_stable_strategyproof_of_embedding}
+\leanok
+\uses{thm:roth-impossibility}
+On any finite market with at least three men and three women, no stable matching mechanism is strategy-proof (everybody acceptable, strict preferences).
+\end{theorem}
+\begin{proof}
+\leanok
+Embed the $3\times3$ example: three men and three women keep its rankings and rank everyone else below each other;
+all other agents rank arbitrarily. In a stable matching every embedded man is matched to an embedded woman:
+otherwise, since at most two embedded women are held by embedded men, some embedded woman is free of embedded men
+and forms a blocking pair with him. So the embedded agents are matched among themselves, and the restriction is
+stable in the $3\times3$ market, hence one of its two stable matchings. The two deviations of the $3\times3$ proof
+change only the deviator's ranking and work verbatim.
+\end{proof}
+
 
 \begin{theorem}[Men-optimal is women-pessimal; rural hospitals (Knuth 1976; McVitie--Wilson 1970; Roth 1984)]
 \label{thm:rural-hospitals}
