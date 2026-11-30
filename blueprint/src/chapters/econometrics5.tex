@@ -217,3 +217,49 @@ combine with $\sum_j\psi_j\varepsilon_{t-j}$ term by term. The coefficient of $\
 $\psi_j - \sum_{k+1\le j}\varphi_k\psi_{j-k-1} = \theta_j$. All series converge absolutely since $\varepsilon$ is bounded.
 \end{proof}
 
+\section{Summability of AR \texorpdfstring{$\psi$}{psi}-weights from the root condition}
+\label{sec:psi-summable}
+% Lean: EconLean/Econometrics/TimeSeries/PsiSummable.lean
+
+\begin{lemma}[\texorpdfstring{$\psi$}{psi}-weights from the companion matrix]
+\label{lem:psi-companion}
+\lean{Econ.TimeSeries.ARMA.delta0, Econ.TimeSeries.ARMA.compIter, Econ.TimeSeries.ARMA.compIter_succ,
+  Econ.TimeSeries.ARMA.compIter_apply, Econ.TimeSeries.ARMA.psiW_ar_eq_companion, Econ.TimeSeries.ARMA.abs_psiW_ar_le}
+\leanok
+\uses{def:psi-weights}
+For a pure AR ($\theta = \delta_0$) with companion matrix $C$, $\psi_j = (C^je_0)_0$, and hence $|\psi_j|\le\|C^j\|$ (Hamilton \S1.2).
+\end{lemma}
+\begin{proof}
+\leanok
+By induction, $(C^je_0)_i = (C^{j-i}e_0)_0$ for $i\le j$ and $0$ otherwise, since $C$ shifts coordinates down. The first row of $C$
+then gives $(C^{j+1}e_0)_0 = \sum_{k\le j}\varphi_k(C^{j-k}e_0)_0$, which is the $\psi$-recursion; uniqueness identifies the two.
+\end{proof}
+
+\begin{theorem}[Root condition implies summable weights and a causal representation]
+\label{thm:psi-summable}
+\lean{Econ.TimeSeries.ARMA.summable_psiW_ar, Econ.TimeSeries.ARMA.summable_psiW_ar_of_roots,
+  Econ.TimeSeries.ARMA.ar_ma_isARMA_of_roots}
+\leanok
+\uses{lem:psi-companion, thm:arma-stationary, thm:psi-ma-arma}
+If every root of $\varphi(z)$ lies outside the unit circle, then $\sum_j|\psi_j|<\infty$, and for every bounded $\varepsilon$ the series
+$x_t = \sum_j\psi_j\varepsilon_{t-j}$ solves $x_t = \sum_k\varphi_kx_{t-1-k} + \varepsilon_t$.
+\end{theorem}
+\begin{proof}
+\leanok
+The root condition is equivalent to $\sum_j\|C^j\|<\infty$ (Theorem~\ref{thm:arma-stationary}); compare with Lemma~\ref{lem:psi-companion}.
+Then apply Theorem~\ref{thm:psi-ma-arma} with $\theta = \delta_0$.
+\end{proof}
+
+\begin{theorem}[Examples]
+\label{thm:psi-summable-witness}
+\lean{Econ.TimeSeries.ARMA.psiW_arma11_summable, Econ.TimeSeries.ARMA.psi_summable_witness}
+\leanok
+\uses{thm:psi-summable, thm:psi-closed-forms}
+The AR(1) with $\varphi = 1/2$ satisfies the root condition (root $z=2$). For $|a|<1$ and any $b$, the ARMA(1,1) weights are absolutely
+summable.
+\end{theorem}
+\begin{proof}
+\leanok
+Solve $1 - z/2 = 0$. For ARMA(1,1), $|\psi_{j+1}| = |a|^j|a+b|$ is geometric.
+\end{proof}
+
