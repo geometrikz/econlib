@@ -44,8 +44,8 @@ Lasry–Lions argument requires.
   one state in the last period), which is why `lasryLions_terminal` needs a
   strictly monotone `G`.
 
-**Scope.** Existence (which needs Kakutani/Brouwer on the simplex) is not
-formalised here. Finite horizon, finite states, Markov policies.
+**Scope.** Existence (via Kakutani on occupation measures) is in
+`MFG/Existence`. Finite horizon, finite states, Markov policies.
 -/
 module
 
@@ -217,7 +217,8 @@ theorem lasryLions_terminal {α α' : Policy X} {m m' : ℕ → X → ℝ} (h : 
 
 /-- **A common equilibrium path.** If every `F t` (`t < T`) and `G` are strictly
 monotone, any two equilibria have the same distribution path up to the
-horizon, and each equilibrium policy is a best response to the other's path. -/
+horizon, and the second equilibrium's policy `α'` is a best response to the
+first's path `m` (swap the two equilibria for the other direction). -/
 theorem lasryLions_common_path {α α' : Policy X} {m m' : ℕ → X → ℝ} (h : g.IsEquilibrium α m)
     (h' : g.IsEquilibrium α' m') (hF : ∀ t < g.T, StrictMonotone' (g.F t))
     (hG : StrictMonotone' g.G) :

@@ -1,0 +1,59 @@
+% Lean: EconLean/Macro/Open/Dornbusch.lean, EconLean/Macro/Open/BalassaSamuelson.lean
+\chapter{Open-Economy Macroeconomics}
+\label{chap:open_economy}
+
+Sources: Dornbusch (1976); Balassa (1964); Samuelson (1964); Obstfeld--Rogoff, \emph{Foundations of International Macroeconomics}, \S4.2, \S9.2.
+
+\section{Exchange-rate overshooting}
+
+\begin{definition}[Dornbusch gap system]
+\label{def:dornbusch}
+\lean{Econ.Dornbusch.gap, Econ.Dornbusch.IsUIP, Econ.Dornbusch.IsGoods, Econ.Dornbusch.νstar, Econ.Dornbusch.eLevel, Econ.Dornbusch.pLevel}
+\leanok
+Gaps \(x=p-\bar p\), \(z=e-\bar e\) with \(\bar p=\bar e=m\); money market gives \(i-i^*=x/\lambda\). UIP: \(\dot z=x/\lambda\). Goods: \(\dot x=\kappa[\delta(z-x)-\sigma x/\lambda]\). Paths \(c\,e^{-\nu t}\).
+\end{definition}
+
+\begin{theorem}[Saddle path]
+\label{thm:dornbusch_saddle}
+\uses{def:dornbusch}
+\lean{Econ.Dornbusch.hasDerivAt_gap, Econ.Dornbusch.uip_iff, Econ.Dornbusch.goods_iff, Econ.Dornbusch.saddle_iff, Econ.Dornbusch.νstar_pos, Econ.Dornbusch.quad_νstar, Econ.Dornbusch.eq_νstar}
+\leanok
+UIP holds iff \(z_0=-x_0/(\lambda\nu)\); then the goods market holds iff \(\lambda\nu^2-\kappa(\lambda\delta+\sigma)\nu-\kappa\delta=0\), whose unique positive root is \(\nu^*\).
+\end{theorem}
+\begin{proof}
+\leanok
+Compare derivatives at \(t=0\) and use uniqueness of derivatives; conversely substitute. The product of the roots is \(-\kappa\delta/\lambda<0\), so exactly one root is positive.
+\end{proof}
+
+\begin{theorem}[Overshooting]
+\label{thm:dornbusch_overshoot}
+\uses{thm:dornbusch_saddle}
+\lean{Econ.Dornbusch.overshooting_path, Econ.Dornbusch.equilibrium_iff, Econ.Dornbusch.equilibrium_exists, Econ.Dornbusch.overshooting, Econ.Dornbusch.appreciates}
+\leanok
+After a permanent money increase \(dm>0\) with prices stuck (\(x_0=-dm\)), the equilibrium path has \(\nu=\nu^*\), \(z_0=dm/(\lambda\nu^*)\): the exchange rate jumps by \(dm(1+1/(\lambda\nu^*))>dm\), then appreciates monotonically to \(m+dm\) while the price level rises to it.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the saddle-path characterization with \(x_0=-dm\). The level \(m+dm+z_0e^{-\nu t}\) is strictly decreasing and tends to \(m+dm\) since \(e^{-\nu t}\to0\).
+\end{proof}
+
+\section{Balassa--Samuelson}
+
+\begin{definition}[Two-sector small open economy]
+\label{def:bsam}
+\lean{Econ.BalassaSamuelson.unitCost, Econ.BalassaSamuelson.IsEq, Econ.BalassaSamuelson.kappa}
+\leanok
+Zero profit: \(1=c_\alpha(r,w)/A_T\), \(p_N=c_\beta(r,w)/A_N\), \(c_a(r,w)=r^aw^{1-a}/(a^a(1-a)^{1-a})\), with \(r,w>0\).
+\end{definition}
+
+\begin{theorem}[Balassa--Samuelson]
+\label{thm:bsam}
+\uses{def:bsam}
+\lean{Econ.BalassaSamuelson.kappa_pos, Econ.BalassaSamuelson.log_unitCost, Econ.BalassaSamuelson.log_wage, Econ.BalassaSamuelson.log_pN, Econ.BalassaSamuelson.pN_pos, Econ.BalassaSamuelson.balassa_samuelson, Econ.BalassaSamuelson.cpi_ratio, Econ.BalassaSamuelson.balassa_samuelson_cpi, Econ.BalassaSamuelson.richer_dearer}
+\leanok
+\(\log w\) depends on \(A_T\) only; \(\log(p_N/p_N^*)=\frac{1-\beta}{1-\alpha}\log(A_T/A_T^*)-\log(A_N/A_N^*)\), and the CPI ratio is \(\gamma\) times this. Higher tradable productivity raises \(p_N\) and the price level.
+\end{theorem}
+\begin{proof}
+\leanok
+Take logs of the zero-profit conditions: \(\alpha\log r+(1-\alpha)\log w=\log\kappa_\alpha+\log A_T\) gives \(\log w\); substitute into \(\log p_N=\beta\log r+(1-\beta)\log w-\log\kappa_\beta-\log A_N\) and difference across countries.
+\end{proof}

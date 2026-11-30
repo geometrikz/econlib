@@ -1,0 +1,70 @@
+% Lean: EconLean/Macro/OLG/PerpetualYouth.lean, EconLean/Macro/Climate/PricesVsQuantities.lean
+\chapter{Finite Horizons and Instrument Choice}
+\label{chap:youth_weitzman}
+
+Sources: Yaari (1965); Blanchard (1985); Blanchard--Fischer, ch.~3; Weitzman (1974).
+
+\section{Perpetual youth}
+
+\begin{theorem}[Consumption out of wealth]
+\label{thm:py_rule}
+\lean{Econ.PerpetualYouth.consumption_rule, Econ.PerpetualYouth.mpc_strictAnti}
+\leanok
+With survival probability \(\varphi\) and annuities paying \(R/\varphi\), a path \(c_0(\beta R)^k\) has present value \(W\) at \(R/\varphi\) iff \(c_0=(1-\beta\varphi)W\). The MPC \(1-\beta\varphi\) rises as \(\varphi\) falls.
+\end{theorem}
+\begin{proof}
+\leanok
+\((\varphi/R)^k(\beta R)^k=(\beta\varphi)^k\); sum the geometric series.
+\end{proof}
+
+\begin{theorem}[Blanchard non-neutrality]
+\label{thm:py_ricardian}
+\uses{thm:py_rule}
+\lean{Econ.PerpetualYouth.wealthChange, Econ.PerpetualYouth.wealth_effect, Econ.PerpetualYouth.ricardian_iff, Econ.PerpetualYouth.consumption_rises, Econ.PerpetualYouth.consumption_change, Econ.PerpetualYouth.wealth_effect_strictMono}
+\leanok
+A tax cut \(\Delta\) today repaid as \(R^T\Delta\) at \(T\) by everyone then alive (population 1) changes the human wealth of those alive today by \(\Delta(1-\varphi^T)\). This is zero iff \(\varphi=1\); otherwise consumption rises by \((1-\beta\varphi)\Delta(1-\varphi^T)>0\), more so the longer the delay.
+\end{theorem}
+\begin{proof}
+\leanok
+\(\Delta-(\varphi/R)^TR^T\Delta=\Delta(1-\varphi^T)\); \(\varphi^T=1\) with \(\varphi>0\), \(T>0\) iff \(\varphi=1\); \(\varphi^T\) is strictly decreasing in \(T\) for \(\varphi<1\).
+\end{proof}
+
+\begin{definition}[Aggregate laws]
+\label{def:py_agg}
+\lean{Econ.PerpetualYouth.AggPath}
+\leanok
+\(C_t=(1-\beta\varphi)(A_t+H_t)\), \(H_t=Y_t+(\varphi/R)H_{t+1}\), \(A_{t+1}=R(A_t+Y_t-C_t)\) (survivors earn \(R/\varphi\), newborns hold no assets).
+\end{definition}
+
+\begin{theorem}[Aggregate Euler equation]
+\label{thm:py_euler}
+\uses{def:py_agg}
+\lean{Econ.PerpetualYouth.agg_euler, Econ.PerpetualYouth.agg_euler_infinite, Econ.PerpetualYouth.steady_assets, Econ.PerpetualYouth.steady_assets_zero, Econ.PerpetualYouth.constant_path_assets}
+\leanok
+\(C_{t+1}=\beta RC_t-(1-\beta\varphi)(1-\varphi)/\varphi\cdot A_{t+1}\); with \(\varphi=1\) the standard Euler equation. In a steady state \(A^*=\varphi(\beta R-1)C^*/((1-\beta\varphi)(1-\varphi))\), so \(\beta R=1\) forces \(A^*=0\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(H_{t+1}=(R/\varphi)(H_t-Y_t)\), so \(A_{t+1}+H_{t+1}=(R/\varphi)(A_t+H_t-C_t)-((1-\varphi)/\varphi)A_{t+1}\), and \(A_t+H_t-C_t=\beta\varphi(A_t+H_t)=\beta\varphi C_t/(1-\beta\varphi)\). Multiply by \(1-\beta\varphi\).
+\end{proof}
+
+\section{Prices versus quantities}
+
+\begin{definition}[Weitzman setting]
+\label{def:weitzman}
+\lean{Econ.Weitzman.ShockDist, Econ.Weitzman.W, Econ.Weitzman.firmResponse, Econ.Weitzman.EWq, Econ.Weitzman.EWp, Econ.Weitzman.qhat}
+\leanok
+\(W(q,\theta)=b_1q-\tfrac b2q^2-(c_1+\theta)q-\tfrac c2q^2\); under a price \(p\) firms set \(q=(p-c_1-\theta)/c\).
+\end{definition}
+
+\begin{theorem}[Weitzman]
+\label{thm:weitzman}
+\uses{def:weitzman}
+\lean{Econ.Weitzman.firmResponse_mc, Econ.Weitzman.EWq_eq, Econ.Weitzman.EWp_eq, Econ.Weitzman.best_quantity, Econ.Weitzman.best_price, Econ.Weitzman.weitzman, Econ.Weitzman.prices_better_iff, Econ.Weitzman.quantities_better_iff, Econ.Weitzman.σ2_nonneg}
+\leanok
+\(\hat q=(b_1-c_1)/(b+c)\) and \(\tilde p=c_1+c\hat q\) are optimal; \(\Delta=EW(\tilde p)-EW(\hat q)=\sigma^2(c-b)/(2c^2)\), so prices win iff \(b<c\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(EW(q)=(b_1-c_1)q-\tfrac{b+c}2q^2\). With \(m=(p-c_1)/c\), \(EW(p)=(b_1-c_1)m-\tfrac{b+c}2m^2+\sigma^2/c-\tfrac{b+c}2\sigma^2/c^2\). Complete the square in \(q\) and \(m\); subtract at \(m=\hat q\).
+\end{proof}

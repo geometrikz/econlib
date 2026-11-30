@@ -27,8 +27,8 @@ dominance solvable.
 
 Dominance here is by pure strategies, as in Milgrom–Roberts' statement; the mixed-dominance and
 rationalizability versions are in `Games/SupermodularRationalizable`. Strategy sets are finite
-chains (Milgrom–Roberts allow complete lattices); their results on adaptive learning are not
-formalized.
+chains (Milgrom–Roberts allow complete lattices); their results on adaptive learning are in
+`Games/AdaptiveLearning`.
 -/
 module
 

@@ -23,8 +23,8 @@ when only one player deviates, which is all a Nash equilibrium checks).
 
 Not formalized here: subgame perfection with minmax punishments (the perfect folk theorem of
 Fudenberg–Maskin; the two-player case is in `Games/PerfectFolk.lean`, more players need rewards
-for punishers and full dimensionality); the mixed-strategy
-minmax (weakly lower than the pure one, so Fudenberg–Tirole Thm. 5.1 covers more payoffs);
+for punishers and full dimensionality); punishment with the mixed-strategy minmax (the value
+itself, weakly lower than the pure one, is in `Games/MixedMinmax`);
 and payoff vectors that are not stage payoffs of a pure profile (these need non-stationary
 paths or a randomization device).
 -/

@@ -1,0 +1,67 @@
+% Lean: EconLean/Macro/NK/PriceDispersion.lean, EconLean/Macro/Labor/DiamondCoconut.lean
+\chapter{Price Dispersion and Search Multiplicity}
+\label{chap:dispersion_coconut}
+
+Sources: Yun (1996); Gal\'i, \emph{Monetary Policy, Inflation, and the Business Cycle}, \S3.4, \S4.1; Schmitt-Groh\'e--Uribe (2007); Diamond (1982); Romer, \S6.10.
+
+\section{Price dispersion}
+
+\begin{definition}[Dispersion index]
+\label{def:pd_disp}
+\lean{Econ.PriceDispersion.IsNormalized, Econ.PriceDispersion.disp}
+\leanok
+Weights \(w_i\ge0\), \(\sum w_i=1\), relative prices \(p_i>0\) with \(\sum w_ip_i^{1-\varepsilon}=1\); \(\Delta=\sum w_ip_i^{-\varepsilon}\).
+\end{definition}
+
+\begin{theorem}[Dispersion is costly]
+\label{thm:pd_ge_one}
+\lean{Econ.PriceDispersion.rpow_eq, Econ.PriceDispersion.jensen_setup, Econ.PriceDispersion.strictConvex, Econ.PriceDispersion.one_le_disp, Econ.PriceDispersion.disp_eq_one_iff, Econ.PriceDispersion.aggregate_output, Econ.PriceDispersion.output_le, Econ.PriceDispersion.output_lt}
+\leanok
+\uses{def:pd_disp}
+\(\Delta\ge1\), with equality iff all prices with positive weight coincide. With \(y_i=An_i\) and \(y_i=p_i^{-\varepsilon}Y\), \(Y=AN/\Delta\le AN\), strictly if prices differ and \(Y>0\).
+\end{theorem}
+\begin{proof}
+\leanok
+Let \(q_i=p_i^{1-\varepsilon}\) and \(r=\varepsilon/(\varepsilon-1)>1\), so \(q_i^r=p_i^{-\varepsilon}\). Jensen for the strictly convex \(q\mapsto q^r\) gives \(1=(\sum wq)^r\le\sum wq^r=\Delta\), with equality iff the \(q_i\) (equivalently \(p_i\)) agree on the support. Summing \(w_iAn_i=w_ip_i^{-\varepsilon}Y\) gives \(AN=\Delta Y\).
+\end{proof}
+
+\begin{definition}[Calvo updating]
+\label{def:pd_calvo}
+\lean{Econ.PriceDispersion.calvoW, Econ.PriceDispersion.calvoP, Econ.PriceDispersion.calvoPath, Econ.PriceDispersion.steady, Econ.PriceDispersion.resetPrice}
+\leanok
+\uses{def:pd_disp}
+A share \(1-\theta\) resets to relative price \(x\); the rest move to \(p_i/\Pi\). From \(\Delta_0=1\), \(\Delta_{t+1}=(1-\theta)x^{-\varepsilon}+\theta\Pi^\varepsilon\Delta_t\); \(\Delta^*=(1-\theta)x^{-\varepsilon}/(1-\theta\Pi^\varepsilon)\).
+\end{definition}
+
+\begin{theorem}[Yun's law and trend inflation]
+\label{thm:pd_yun}
+\lean{Econ.PriceDispersion.calvoW_nonneg, Econ.PriceDispersion.calvoW_sum, Econ.PriceDispersion.calvoP_pos, Econ.PriceDispersion.calvo_normalized, Econ.PriceDispersion.calvo_disp, Econ.PriceDispersion.calvoPath_realized, Econ.PriceDispersion.calvo_path_one_le, Econ.PriceDispersion.calvoPath_sub, Econ.PriceDispersion.tendsto_calvo_path, Econ.PriceDispersion.steady_one_le, Econ.PriceDispersion.steady_eq_one_of_zero_inflation, Econ.PriceDispersion.reset_eq_one, Econ.PriceDispersion.resetPrice_spec, Econ.PriceDispersion.one_lt_steady}
+\leanok
+\uses{def:pd_calvo, thm:pd_ge_one}
+If \(\theta\Pi^{\varepsilon-1}<1\) the reset condition \((1-\theta)x^{1-\varepsilon}+\theta\Pi^{\varepsilon-1}=1\) has the unique solution \(x=((1-\theta\Pi^{\varepsilon-1})/(1-\theta))^{1/(1-\varepsilon)}\). Under it, updating preserves normalization and dispersion follows Yun's law. Each \(\Delta_t\ge1\); if \(\theta\Pi^\varepsilon<1\), \(\Delta_t\to\Delta^*\ge1\). With \(\Pi=1\), \(x=1\) and \(\Delta^*=1\); with \(\Pi\ne1\), \(\Delta^*>1\).
+\end{theorem}
+\begin{proof}
+\leanok
+Split the sums over resetters and non-resetters and use \((p/\Pi)^s=p^s\Pi^{-s}\). By induction each \(\Delta_t\) is the dispersion of a normalized finite distribution, so \(\Delta_t\ge1\). \(\Delta_t-\Delta^*=(\theta\Pi^\varepsilon)^t(1-\Delta^*)\to0\), so the limit is \(\ge1\). If \(\Pi\ne1\) then \(x\ne1/\Pi\) (else the reset condition forces \(\Pi^{\varepsilon-1}=1\)), so \(\Delta_1>1\) by the equality case; the affine increasing map then makes \(\Delta_t\) nondecreasing, so \(\Delta^*\ge\Delta_1>1\).
+\end{proof}
+
+\section{Diamond's coconut model}
+
+\begin{definition}[Coconut steady state]
+\label{def:coconut}
+\lean{Econ.Coconut.Params, Econ.Coconut.Params.IsSS, Econ.Coconut.Params.eH, Econ.Coconut.Params.cstar, Econ.Coconut.Params.csOf, Econ.Coconut.Params.rWu, Econ.Coconut.Params.rWe}
+\leanok
+Arrival rate \(a\), cost \(c\), output \(y>c\), discount \(r\), trading rate \(b(e)=e\). Steady state: \(e^2=a(1-e)\mathbb 1[c\le c^*]\) and \(rc^*=e(y-c^*)-a\mathbb 1[c\le c^*](c^*-c)\). \(e_H\) is the positive root of \(e^2+ae-a\); \(c^*(e)=(ey+ac)/(r+e+a)\); the reservation cost at any \(e\) is \(c^*(e)\) if \(rc\le e(y-c)\), else \(ey/(r+e)\). Flow values \(rW_u=a\max(c^*-c,0)\), \(rW_e=e(y-c^*)\).
+\end{definition}
+
+\begin{theorem}[Multiple Pareto-ranked equilibria]
+\label{thm:coconut}
+\lean{Econ.Coconut.Params.no_trade, Econ.Coconut.Params.sqrt_sq, Econ.Coconut.Params.a_lt_sqrt, Econ.Coconut.Params.sqrt_lt, Econ.Coconut.Params.eH_pos, Econ.Coconut.Params.eH_lt_one, Econ.Coconut.Params.eH_sq, Econ.Coconut.Params.eq_eH, Econ.Coconut.Params.isSS_iff, Econ.Coconut.Params.c_le_cstar_iff, Econ.Coconut.Params.active_iff, Econ.Coconut.Params.multiple, Econ.Coconut.Params.cstar_strictMonoOn, Econ.Coconut.Params.c_le_cstar_iff', Econ.Coconut.Params.produce_iff, Econ.Coconut.Params.csOf_spec, Econ.Coconut.Params.csOf_unique, Econ.Coconut.Params.isSS_cs, Econ.Coconut.Params.produce_mono, Econ.Coconut.Params.csOf_strictMonoOn, Econ.Coconut.Params.rWu_no_trade, Econ.Coconut.Params.rWe_no_trade, Econ.Coconut.Params.cstar_lt_y, Econ.Coconut.Params.active_pareto, Econ.Coconut.Params.active_better}
+\leanok
+\uses{def:coconut}
+No trade is always a steady state; the only other one is \(e=e_H\), \(c^*=c^*(e_H)\), which exists iff \(rc\le e_H(y-c)\). The reservation cost is strictly increasing in \(e\) and agents produce iff \(rc\le e(y-c)\) (strategic complementarity). The active steady state weakly Pareto-dominates no trade (employed strictly), and the unemployed strictly gain when \(rc<e_H(y-c)\).
+\end{theorem}
+\begin{proof}
+\leanok
+If \(c\le c^*\), the flow equation is \(e^2+ae-a=0\), whose only nonnegative root is \(e_H\) (factor \((e-e_H)(e+e_H+a)\)), and the value equation is linear in \(c^*\). Otherwise \(e^2=0\) and \(rc^*=0\). The condition \(c\le c^*(e_H)\) clears to \(rc\le e_H(y-c)\). Cross-multiplying, \(c^*(e_2)-c^*(e_1)\) has the sign of \((e_2-e_1)(y(r+a)-ac)>0\); \(ey/(r+e)\) is increasing too, lies below \(c\) when \(rc>e(y-c)\), and \(c^*(e)\ge c\) otherwise, so the piecewise map is increasing. \(c^*<y\) gives \(rW_e>0\).
+\end{proof}

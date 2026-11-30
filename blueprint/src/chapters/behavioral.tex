@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -329,6 +329,45 @@ $0<p<1-1/(\eta(\lambda-1))$, violating first-order stochastic dominance. Only bi
 \leanok
 Expand $U(F\mid F)=\sum_{i,j}F_iF_j\,[x_i+\mu(x_i-x_j)]$: the cross terms contribute $p(1-p)[\eta(H-L)-\eta\lambda(H-L)]$.
 Then $V(p')-V(p)=(p'-p)(H-L)\bigl(1-\eta(\lambda-1)(1-p-p')\bigr)$.
+\end{proof}
+
+\begin{theorem}[CPE over general money lotteries]
+\label{thm:beh-kr-cpe-general}
+\lean{Econ.ReferenceDependence.moneyBundle, Econ.ReferenceDependence.cpeU, Econ.ReferenceDependence.μLin_add_neg, Econ.ReferenceDependence.double_sum_left, Econ.ReferenceDependence.double_sum_right, Econ.ReferenceDependence.cpeU_eq, Econ.ReferenceDependence.cpeU_const, Econ.ReferenceDependence.cpeU_le_mean, Econ.ReferenceDependence.cpeU_mono, Econ.ReferenceDependence.cpeV_eq_cpeU, Econ.ReferenceDependence.cpeU_mono_iff}
+\leanok
+\uses{thm:beh-kr-cpe-risk}
+For a finite money lottery with outcomes $x_i$ and probabilities $p_i$, and $k=\eta(\lambda-1)$,
+$U(F\mid F)=\sum_ip_ix_i-\frac k2\sum_{i,j}p_ip_j|x_i-x_j|$ (mean minus $k/2$ times the mean absolute difference;
+see also Masatlioglu--Raymond 2016). A sure amount is worth itself, and if $k\ge0$ the sure mean is weakly preferred.
+If $\eta\ge0$, $\lambda\ge1$ and $k\le1$, raising outcomes state by state (same probabilities) weakly raises the
+CPE value; for two-outcome lotteries this monotonicity holds for every probability vector iff $k\le1$. The reduction
+of general first-order stochastic dominance to state-by-state increases is not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+For each pair, $\mu(d)+\mu(-d)=-k|d|$, and symmetrizing the double sum gives the formula. If $x\le x'$ with
+$d=x'-x\ge0$, then $|x'_i-x'_j|\le|x_i-x_j|+d_i+d_j$, so the penalty rises by at most $\frac k2\sum_{i,j}p_ip_j(d_i+d_j)
+=k\sum_ip_id_i$ while the mean rises by $\sum_ip_id_i$. The converse uses Theorem~\ref{thm:beh-kr-cpe-risk}.
+\end{proof}
+
+\begin{theorem}[CPE respects first-order stochastic dominance iff $\eta(\lambda-1)\le1$]
+\label{thm:beh-kr-cpe-fosd}
+\lean{Econ.ReferenceDependence.ind, Econ.ReferenceDependence.survival, Econ.ReferenceDependence.layerG, Econ.ReferenceDependence.ind_nonneg, Econ.ReferenceDependence.ind_le_one, Econ.ReferenceDependence.ind_antitone, Econ.ReferenceDependence.ind_mono_left, Econ.ReferenceDependence.ind_mul, Econ.ReferenceDependence.integral_ind, Econ.ReferenceDependence.survival_nonneg, Econ.ReferenceDependence.survival_le_one, Econ.ReferenceDependence.survival_antitone, Econ.ReferenceDependence.layerG_mono, Econ.ReferenceDependence.cpeU_eq_integral, Econ.ReferenceDependence.cpeU_fosd, Econ.ReferenceDependence.cpeU_fosd_iff}
+\leanok
+\uses{thm:beh-kr-cpe-general}
+Let $k=\eta(\lambda-1)$ and $S(t)=P(X>t)$. If all outcomes of a finite money lottery lie in $[a,b]$, then
+$U(F\mid F)=a+\int_a^bG(S(t))\,dt$ with $G(s)=s-ks(1-s)$. Hence, if $\eta\ge0$, $\lambda\ge1$ and $k\le1$, a lottery
+that first-order stochastically dominates another ($P(X>t)\le P(Y>t)$ for all $t$) has weakly higher CPE value, for
+lotteries on arbitrary finite outcome sets. Conversely, CPE respects FOSD for all finite lotteries only if $k\le1$
+(Kőszegi--Rabin 2007; Masatlioglu--Raymond 2016).
+\end{theorem}
+\begin{proof}
+\leanok
+With $\psi_c(t)=\mathbf 1[t<c]$, $\int_a^b\psi_c=c-a$ and $\psi_c\psi_d=\psi_{\min(c,d)}$. Expanding
+$G(S)=S-kS+kS^2$ as a double sum and integrating gives $E[X]-k\sum_{i,j}p_ip_j(x_i-\min(x_i,x_j))+$const, and
+symmetrizing gives the mean-absolute-difference form of Theorem~\ref{thm:beh-kr-cpe-general}. $G'(s)=1-k+2ks\ge0$ on
+$[0,1]$ when $0\le k\le1$, and $S$ is antitone, so the integrands are integrable and ordered pointwise. For the converse,
+state-by-state increases are FOSD, so Theorem~\ref{thm:beh-kr-cpe-general} applies.
 \end{proof}
 
 \section{Temptation}
@@ -1642,3 +1681,26 @@ $\sum_Dg\le\sum_De+\sum_jc_jg_j$. Subtracting, $\sum_{j\in D}(1-c_j)(g_j-x_j)\le
 $\sum_De\le\sum_Dx-\sum_{j\in D}x_j=0$, contradicting $e>0$. Total equity: each bank's payment is fully
 distributed, $\sum_i\pi_{ji}x_j=x_j$ (if $\bar p_j=0$ then $x_j=0$).
 \end{proof}
+
+\begin{theorem}[Acemoglu--Ozdaglar--Tahbaz-Salehi: ring versus complete network]
+\label{thm:aot-ring-complete}
+\lean{Econ.Contagion.pbar, Econ.Contagion.rel, Econ.Contagion.inflow, Econ.Contagion.Φ, Econ.Contagion.IsClearing, Econ.Contagion.shocked, Econ.Contagion.complete, Econ.Contagion.completeVec, Econ.Contagion.complete_pbar, Econ.Contagion.complete_inflow, Econ.Contagion.sum_completeVec, Econ.Contagion.complete_greatest, Econ.Contagion.complete_default_iff, Econ.Contagion.ring, Econ.Contagion.ringShort, Econ.Contagion.ringVec, Econ.Contagion.ring_pbar, Econ.Contagion.ring_inflow, Econ.Contagion.ringShort_succ, Econ.Contagion.ringShort_le, Econ.Contagion.ring_step, Econ.Contagion.fin_val_sub_one, Econ.Contagion.ring_greatest, Econ.Contagion.ring_default_iff, Econ.Contagion.ring_more_fragile}
+\leanok
+\uses{def:en-clearing}
+Banks $0,\dots,m-1$ ($m\ge2$) each owe $y>0$ to other banks and have buffer $c_0>0$ (external assets net of senior
+outside debt); bank $0$'s buffer falls to $c_0-\varepsilon$ with $\varepsilon\ge c_0$, leaving a shortfall
+$s_0=\min(y,\varepsilon-c_0)$. Payments clear when $x_i=\min\bigl(\bar p_i,\max(0,c_i+\sum_j\pi_{ji}x_j)\bigr)$.
+Assume $s_0\le(m-1)c_0$. In the complete network (each bank owes $y/(m-1)$ to each other bank) the greatest clearing
+vector has bank $0$ paying $y-s_0$ and all others paying in full, so only bank $0$ defaults. In the ring (bank $k$ owes
+$y$ to bank $k+1$ mod $m$) the greatest clearing vector has bank $k$ paying $y-\max(0,s_0-kc_0)$, so bank $k$ defaults
+iff $kc_0<s_0$. Hence with $m\ge3$ and $c_0<s_0$, one bank defaults in the complete network and at least two in the ring.
+Uniqueness of the clearing vector and AOT's general results are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete: bank $i\ne0$ receives $y-s_0/(m-1)\ge y-c_0$, so pays in full; bank $0$ receives $y$. Any clearing vector pays
+at most $y$, so bank $0$ receives at most $y$ and pays at most $\max(0,c_0-\varepsilon+y)=y-s_0$. Ring: with
+$s_k=\max(0,s_0-kc_0)$, $s_{k+1}=\max(0,s_k-c_0)$ and $\min(y,\max(0,c_0+y-s_k))=y-s_{k+1}$; $s_{m-1}=0$ closes the
+cycle. Any clearing vector is bounded by the candidate by induction along the ring, starting from bank $0$.
+\end{proof}
+

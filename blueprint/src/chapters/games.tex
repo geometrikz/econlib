@@ -464,6 +464,58 @@ after it the others play $p^i_{-i}$, so the stage payoff is at most $v_i$. The v
 the deviation payoff by $W_0=u_i(a)$. The threshold for $\delta$ is as in the Nash-reversion folk theorem.
 \end{proof}
 
+\begin{theorem}[Mixed-strategy minmax values; Fudenberg--Tirole \S5.1.1]
+\label{thm:mixed-minmax}
+\lean{Econ.bestPureDev, Econ.mixedMinmax, Econ.isCompact_setOf_isMixedProfile, Econ.pureProfile_isMixed, Econ.continuous_bestPureDev, Econ.exists_mixedMinmax_attained, Econ.mixedMinmax_le_bestPureDev, Econ.isGreatest_bestPureDev, Econ.mixedMinmax_congr, Econ.pureMinmax_congr, Econ.bestPureDev_pureProfile, Econ.mixedMinmax_le_pureMinmax, Econ.mixedMinmax_le_of_isMixedNash, Econ.pennies_pureDev_sum, Econ.pennies_mixedMinmax, Econ.pennies_pureMinmax, Econ.pennyStag, Econ.exists_strictlyIR_mixed_not_pure, Econ.exists_mixedMinmax_lt_pureMinmax}
+\leanok
+\uses{thm:minmax-folk}
+Player $i$'s mixed minmax value $v_i = \min_{\sigma_{-i}} \max_{s_i} u_i(s_i, \sigma_{-i})$ (others mixing
+independently) is attained, the best pure reply is a best mixed reply, $v_i$ is at most the pure minmax, and every
+mixed Nash equilibrium gives $i$ at least $v_i$. In matching pennies the matcher's pure minmax is $1$ and her mixed
+minmax is $0$; in a non-zero-sum variant a pure profile is strictly individually rational for the mixed minmax but
+not for the pure one.
+\end{theorem}
+\begin{proof}
+\leanok
+Mixed profiles form a compact set and $\sigma \mapsto \max_{s_i} u_i(s_i, \sigma_{-i})$ is continuous, so the minimum
+is attained; pure profiles are mixed profiles; in equilibrium every pure deviation earns at most the equilibrium
+payoff. In matching pennies the matcher's two pure replies earn $2q-1$ and $1-2q$, whose maximum is at least $0$, with
+equality at $q = \tfrac12$.
+\end{proof}
+
+\begin{theorem}[Correlated minmax values]
+\label{thm:correlated-minmax}
+\lean{Econ.bestCorrDev, Econ.corrMinmax, Econ.continuous_corrDev, Econ.continuous_bestCorrDev, Econ.exists_corrMinmax_attained, Econ.bestCorrDev_profileProb, Econ.corrMinmax_le_mixedMinmax, Econ.corrMinmax_eq_mixedMinmax_of_twoPlayers, Econ.punishV, Econ.punishGame, Econ.punishGame_corrMinmax_le, Econ.punishGame_corrMinmax, Econ.punishGame_bestPureDev_pos, Econ.punishGame_mixedMinmax_pos, Econ.exists_corrMinmax_lt_mixedMinmax}
+\leanok
+\uses{thm:mixed-minmax, thm:rationalizable-two-player}
+The correlated minmax $w_i = \min_{\mu \in \Delta(S)} \max_{s_i} E_\mu u_i(s_i, s_{-i})$ (punishers correlating through
+a device $i$ does not observe) is attained and satisfies $w_i \le v_i$, with equality when there are at most two
+players. In a three-player game the inequality is strict: $w_2 = 0 < v_2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Product distributions are correlated distributions. With one opponent, a distribution and the product of its marginals
+give the same deviation payoffs. In the witness, the punishers' $\tfrac12$--$\tfrac12$ mix of $(0,0)$ and $(1,1)$
+makes all four actions of player 2 earn $0$, while against independent mixtures with $p, q$ the probabilities of $0$
+the best reply earns $\max(p(1-q), (1-p)q, |p+q-1|) > 0$.
+\end{proof}
+
+\begin{theorem}[Maxmin equals correlated minmax; von Neumann]
+\label{thm:maxmin}
+\lean{Econ.worstPayoff, Econ.maxmin, Econ.continuous_worstPayoff, Econ.exists_maxmin_attained, Econ.worstPayoff_le_bestCorrDev, Econ.maxmin_le_corrMinmax, Econ.maxmin_le_mixedMinmax, Econ.maxmin_eq_corrMinmax, Econ.maxmin_eq_mixedMinmax_of_twoPlayers, Econ.maxmin_congr, Econ.maxmin_le_of_isMixedNash, Econ.exists_maxmin_lt_mixedMinmax}
+\leanok
+\uses{thm:correlated-minmax, thm:minimax}
+Player $i$'s security level $m_i = \max_{\alpha_i} \min_{s_{-i}} u_i(\alpha_i, s_{-i})$ is attained and equals her
+correlated minmax $w_i$ for any number of players; hence $m_i \le v_i$, with equality when there are at most two
+players, and strict inequality is possible with three. Every mixed Nash equilibrium gives $i$ at least $m_i$.
+\end{theorem}
+\begin{proof}
+\leanok
+$m_i \le w_i$: the worst case of $\alpha_i$ is below its average under any $\mu$, which is below the best pure reply
+to $\mu$. Equality: apply the minimax theorem to the zero-sum matrix game of $i$ against the coalition of the others,
+with payoff $(t, s) \mapsto u_i(t, s_{-i})$.
+\end{proof}
+
 \begin{theorem}[Perfect folk theorem with mutual minmax; Fudenberg--Maskin 1986, two players]
 \label{thm:perfect-folk}
 \lean{Econ.fmState, Econ.fmProfile, Econ.fmValue, Econ.discPayoff_fmProfile, Econ.fmProfile_isSPE, Econ.perfect_folk_mutualMinmax, Econ.perfect_folk_twoPlayer}
@@ -620,6 +672,26 @@ $\bar z^{k+1} = \overline{BR}(\bar z^k)$. By induction $\bar z^k$ survives $k$ r
 $t > b = \overline{BR}_i(\bar z^k)$ then $t$ is strictly worse than $b$ at $\bar z^k$, hence by single crossing at every
 surviving profile $s \le \bar z^k$, so $t$ is deleted. The decreasing sequence $\bar z^k$ stabilizes at an
 equilibrium, which lies below the greatest one. The lower bound is dual, and equilibria always survive.
+\end{proof}
+
+\begin{theorem}[Adaptive learning in supermodular games; Milgrom--Roberts 1990, Thm.~8]
+\label{thm:adaptive-learning-supermodular}
+\lean{Econ.UndominatedAgainst, Econ.playedBetween, Econ.orderHull, Econ.subset_orderHull, Econ.UndominatedAgainst.mono, Econ.IsAdaptive, Econ.IsAdaptiveHull, Econ.IsAdaptive.isAdaptiveHull, Econ.isAdaptive_of_cournot, Econ.lt_greatestBR_of_lt, Econ.lt_leastBR_of_lt, Econ.adaptive_le_upperIter, Econ.lowerIter_le_adaptive, Econ.adaptive_between_extremal_nash, Econ.exists_adaptive_between_extremal_nash, Econ.adaptive_eventually_eq_of_unique_nash, Econ.cournot_eventually_eq_of_unique_nash, Econ.greatestCournot, Econ.greatestCournot_isAdaptive, Econ.quadBRDynamics, Econ.quadBRDynamics_isAdaptive, Econ.quadBRDynamics_eventually_eq, Econ.coordGame, Econ.coordCycle, Econ.coordGame_isNash, Econ.coordCycle_isAdaptive, Econ.coordCycle_not_eventually_const}
+\leanok
+\uses{thm:supermodular-isd}
+A sequence of play is an adaptive dynamic process if for every date $T$ there is $T'$ such that for $t \ge T'$ each
+player's action is not strictly dominated (by a pure strategy) against the order interval spanned by the profiles
+played in $[T, t)$; best-response (Cournot) dynamics are an example. In a finite game with ordinal strategic
+complements, every adaptive process eventually lies between the least and the greatest pure Nash equilibrium; with a
+unique equilibrium it reaches it in finite time. Bounds need not mean convergence: in pure coordination, alternating
+between the two equilibria is adaptive.
+\end{theorem}
+\begin{proof}
+\leanok
+By induction on $k$, play is eventually below the $k$-th upper best-response iterate $z_k$: once all recent play is
+below $z_k$, so is its order interval, and by single crossing any action above the greatest best response to $z_k$ is
+strictly beaten by it against every profile below $z_k$. Some iterate is the greatest equilibrium. Symmetrically
+from below.
 \end{proof}
 
 \begin{theorem}[Rationalizability and mixed dominance under strategic complements; Milgrom--Roberts 1990]

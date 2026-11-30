@@ -1573,3 +1573,201 @@ claimed). Each household's share $k_{i,t}/K_t$ is constant.
 $k_{i,t}=(k_{i,0}/K_0)K_t$, so $\sum_i\mu_ik_{i,t}=K_t\sum_i\mu_ik_{i,0}/K_0=K_t$. Optimality is
 Theorem~\ref{thm:rce_bm} applied from $(k_{i,0},K_0)$. Goods clearing: $\sum_i\mu_ic_{i,t}=r_tK_t+w_t-K_{t+1}=K_t^\alpha-K_{t+1}$.
 \end{proof}
+
+\section{Existence of a mean field equilibrium}
+\label{sec:mfg_existence}
+
+\begin{definition}[Occupation measures and the lifted cost]
+\label{def:mfg_occupation}
+\lean{Econ.MFG.Game.distSet, Econ.MFG.Game.Occ, Econ.MFG.Game.occ, Econ.MFG.Game.marg, Econ.MFG.Game.OccSet,
+  Econ.MFG.Game.persp, Econ.MFG.Game.liftCost, Econ.MFG.Game.occOf, Econ.MFG.Game.polOf, Econ.MFG.Game.ctrl,
+  Econ.MFG.Game.bestReply}
+\leanok
+\uses{def:mfg}
+An occupation measure is an array $\rho_t(x,y)\ge0$, $t<T$, whose rows sum to the marginal $\mu_t(x)$, where
+$\mu_0=m_0$ and $\mu_{t+1}(y)=\sum_x\rho_t(x,y)$. Its cost against a path $m$ is
+$J(\rho;m)=\sum_{t<T}\sum_x\mu_t(x)L_t(x,\rho_t(x,\cdot)/\mu_t(x))+\sum_{t<T}\sum_x\mu_t(x)F_t(m_t)(x)+\sum_x\mu_T(x)G(m_T)(x)$,
+with the control term $0$ where $\mu_t(x)=0$. A policy $\beta$ has occupation measure $\mu^\beta_t(x)\beta_t(x,y)$; an
+occupation measure has policy $\rho_t(x,\cdot)/\mu_t(x)$ (staying put where the mass is $0$).
+\end{definition}
+
+\begin{lemma}[Properties of the lift]
+\label{lem:mfg_lift}
+\lean{Econ.MFG.Game.isCompact_distSet, Econ.MFG.Game.occ_fin, Econ.MFG.Game.marg_succ_fin,
+  Econ.MFG.Game.continuous_occ, Econ.MFG.Game.continuous_marg, Econ.MFG.Game.marg_combo,
+  Econ.MFG.Game.marg_nonneg, Econ.MFG.Game.marg_sum, Econ.MFG.Game.row_zero, Econ.MFG.Game.convex_occSet,
+  Econ.MFG.Game.isClosed_occSet, Econ.MFG.Game.le_one_of_mem, Econ.MFG.Game.isCompact_occSet,
+  Econ.MFG.Game.marg_occOf, Econ.MFG.Game.occOf_mem, Econ.MFG.Game.polOf_admissible,
+  Econ.MFG.Game.marg_mul_polOf, Econ.MFG.Game.flow_polOf, Econ.MFG.Game.occOf_polOf,
+  Econ.MFG.Game.liftCost_occOf, Econ.MFG.Game.row_mem_simplex, Econ.MFG.Game.envCost_combo,
+  Econ.MFG.Game.occSet_nonempty}
+\leanok
+\uses{def:mfg_occupation}
+The occupation measures form a nonempty compact convex polytope; marginals are affine and continuous in $\rho$. A
+policy's occupation measure lies in it and has the policy's flow as marginal, and its lifted cost is the policy's cost.
+The policy recovered from $\rho$ is admissible, has flow $\mu(\rho)$, and its occupation measure is $\rho$.
+\end{lemma}
+\begin{proof}
+\leanok
+Marginals by induction on $t$; boundedness because $\rho_t(x,y)\le\mu_t(x)\le\sum_x\mu_t(x)=1$. A row with zero mass is
+zero, which makes $\mu_t(x)\cdot\rho_t(x,y)/\mu_t(x)=\rho_t(x,y)$ hold in all cases.
+\end{proof}
+
+\begin{lemma}[Convexity and continuity of the lifted cost]
+\label{lem:mfg_convex}
+\lean{Econ.MFG.Game.convexOn_ctrl, Econ.MFG.Game.continuousOn_ctrl, Econ.MFG.Game.convexOn_liftCost,
+  Econ.MFG.Game.continuousOn_liftCost}
+\leanok
+\uses{lem:mfg_lift}
+If each $L_t(x,\cdot)$ is convex on the simplex, $J(\cdot;m)$ is convex on the polytope; if each $L_t(x,\cdot)$ is
+continuous on the simplex and $F_t$, $G$ are continuous, $(\bar\rho,\rho)\mapsto J(\rho;\mu(\bar\rho))$ is continuous on
+the product of polytopes.
+\end{lemma}
+\begin{proof}
+\leanok
+The control term is the perspective $aL(q/a)$: for a combination with total mass $S=\lambda A+(1-\lambda)B>0$,
+$(\lambda q+(1-\lambda)r)/S$ is the convex combination of $q/A$ and $r/B$ with weights $\lambda A/S$, $(1-\lambda)B/S$
+(if $A=0$ then $q=0$, and symmetrically). Continuity: where $\mu_t(x)>0$ the term is a composition of continuous maps
+into the simplex; where $\mu_t(x)=0$ it is bounded by $|\mu_t(x)|\sup|L|\to0$. The environment terms are continuous.
+\end{proof}
+
+\begin{theorem}[Existence of a mean field equilibrium]
+\label{thm:mfg_existence}
+\lean{Econ.MFG.Game.exists_equilibrium, Econ.MFG.Game.exists_unique_path}
+\leanok
+\uses{lem:mfg_convex, thm:lasry_lions}
+If each $L_t(x,\cdot)$ is convex and continuous on the simplex and $F_t$, $G$ are continuous, an equilibrium exists. If
+moreover every $F_t$ ($t<T$) and $G$ are strictly monotone, every equilibrium has the same distribution path.
+\end{theorem}
+\begin{proof}
+\leanok
+The best reply $\bar\rho\mapsto\arg\min_\rho J(\rho;\mu(\bar\rho))$ has nonempty (compactness, continuity) convex
+(convexity) values and a closed graph (joint continuity), so Kakutani gives $\rho^*$ with $\rho^*$ a best reply to
+itself. The recovered policy $\alpha$ has flow $\mu(\rho^*)$ and cost $J(\rho^*;\cdot)$, while every admissible $\beta$
+has cost $J(\mathrm{occ}(\beta);\cdot)\ge J(\rho^*;\cdot)$. Uniqueness of the path is Lasry--Lions.
+\end{proof}
+
+\section{Bellman-optimal mean field equilibria}
+\label{sec:mfg_bellman}
+
+Equilibrium in the sense above asks only that the policy minimise the population's cost, which says nothing at states
+the population never reaches. Fix the path $m$. The cost-to-go of an agent at $(t,x)$ following $\beta$ is
+$J^\beta_t(x)=F_t(m_t)(x)+L_t(x,\beta_t(x))+\sum_y\beta_t(x,y)J^\beta_{t+1}(y)$ for $t<T$ and $J^\beta_T=G(m_T)$; the value
+function is $V_T=G(m_T)$ and $V_t(x)=\min_{p\in\Delta}\{F_t(m_t)(x)+L_t(x,p)+\sum_yp_yV_{t+1}(y)\}$. A policy is
+Bellman-optimal if $J^\alpha_t(x)\le J^\beta_t(x)$ for every admissible $\beta$, every $t\le T$ and every $x$.
+
+\begin{lemma}[Backward induction]
+\label{lem:mfg_bellman}
+\lean{Econ.MFG.Game.V_le_J, Econ.MFG.Game.exists_bellmanOptimal,
+  Econ.MFG.Game.exists_isBellmanOptimal, Econ.MFG.Game.cost_eq_sum_J}
+\leanok
+\uses{thm:mfg_existence}
+If each $L_t(x,\cdot)$ is continuous on the simplex, $J^\beta\ge V$ for every admissible $\beta$, and some admissible
+policy attains $J^\alpha=V$ at every $t\le T$. The population cost is $\sum_xm_0(x)J^\beta_0(x)$.
+\end{lemma}
+\begin{proof}
+\leanok
+The minimum defining $V_t(x)$ is attained (continuous function on the compact simplex). Both inequalities follow by
+backward induction from $T$; choosing a minimiser at every $(t,x)$ gives the optimal policy. The cost identity follows
+by induction from $\sum_x\mu_{t+1}(x)J_{t+1}(x)=\sum_x\mu_t(x)\sum_y\beta_t(x,y)J_{t+1}(y)$.
+\end{proof}
+
+\begin{theorem}[Subgame-perfect mean field equilibrium]
+\label{thm:mfg_bellman}
+\lean{Econ.MFG.Game.flow_mul_gap_eq_zero, Econ.MFG.Game.refine_equilibrium,
+  Econ.MFG.Game.exists_bellman_equilibrium}
+\leanok
+\uses{lem:mfg_bellman}
+Every equilibrium $(\alpha,m)$ has zero Bellman gap at reached states, and can be modified at unreached states only
+into an equilibrium $(\alpha',m)$ with the same path whose policy is Bellman-optimal. Hence, under the hypotheses of
+Theorem~\ref{thm:mfg_existence}, a Bellman-optimal mean field equilibrium exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $g_t(x)\ge0$ be the Bellman gap of $\alpha$ at $(t,x)$. By the performance-difference identity
+$\sum_x\mu_t(x)(J^\alpha_t-V_t)(x)=\sum_{s\ge t}\sum_x\mu_s(x)g_s(x)$, the cost gap to a Bellman-optimal policy is the
+flow-weighted sum of gaps; population optimality makes it $\le0$, so $\mu_t(x)g_t(x)=0$. Replace the rows of $\alpha$ at
+states with $\mu_t(x)=0$ by Bellman minimisers: the flow is unchanged, and by backward induction $J^{\alpha'}=V$.
+\end{proof}
+
+\section{Becker's irrational consumers}
+\label{sec:becker}
+
+Becker (1962): the downward-sloping market demand curve follows from the budget constraint, not from rationality. A
+consumer follows a \emph{share rule} $\sigma$ (nonnegative, $\sum_i\sigma_i=1$) if she spends the fraction $\sigma_i$ of
+her money income $w$ on good $i$: $x_i(p,w)=\sigma_iw/p_i$. A share rule fixed across prices is Cobb--Douglas demand,
+hence rational; the first two results are the classical facts Becker's argument reduces to. The irrational consumer of
+Theorem~\ref{thm:becker_random} draws her shares afresh at each price.
+
+\begin{lemma}[Share-rule consumers obey the compensated law of demand]
+\label{lem:becker_comp}
+\lean{Econ.Becker.cost_shareDemand, Econ.Becker.one_le_sum_mul_sum,
+  Econ.Becker.compensated_law_shareDemand}
+\leanok
+The budget is exhausted, and after a Slutsky-compensated price change ($w'=p'\cdot x(p,w)$),
+$(p'-p)\cdot(x(p',w')-x(p,w))\le0$.
+\end{lemma}
+\begin{proof}
+\leanok
+With $r_i=p'_i/p_i$, $w'=w\sum_i\sigma_ir_i$ and the product expands to $w-w'\sum_i\sigma_i/r_i
+=w\bigl(1-(\sum_i\sigma_ir_i)(\sum_i\sigma_i/r_i)\bigr)$. By Cauchy--Schwarz with $\sqrt{\sigma_ir_i}$ and
+$\sqrt{\sigma_i/r_i}$, $(\sum_i\sigma_i)^2\le(\sum_i\sigma_ir_i)(\sum_i\sigma_i/r_i)$, and $\sum_i\sigma_i=1$.
+\end{proof}
+
+\begin{theorem}[A Cobb--Douglas representative consumer]
+\label{thm:becker_rep}
+\lean{Econ.Becker.sum_avgShare, Econ.Becker.aggDemand_eq_cdDemand, Econ.Becker.demand_aggDemand,
+  Econ.Becker.aggDemand_strictAnti, Econ.Becker.compensated_law_aggDemand}
+\leanok
+\uses{lem:becker_comp}
+For a finite population with share rules $\sigma^a$ and incomes $w_a$ (total $W>0$), aggregate demand equals the
+Cobb--Douglas demand with exponents the income-weighted average shares $\bar\sigma_i=\sum_a\sigma^a_iw_a/W$ at wealth
+$W$. If every $\bar\sigma_i>0$ it is the unique Walrasian demand of that Cobb--Douglas consumer. Aggregate demand falls
+strictly in the own price when some income is spent on the good, and the population obeys the compensated law of
+demand.
+\end{theorem}
+\begin{proof}
+\leanok
+$\sum_a\sigma^a_iw_a/p_i=\bar\sigma_iW/p_i$ and $\sum_i\bar\sigma_i=1$; the Cobb--Douglas demand formula gives the
+rationalization. Own-price monotonicity is $K/p_i$ with $K>0$. The compensated law sums the individual ones.
+\end{proof}
+
+\begin{theorem}[Becker's random consumer]
+\label{thm:becker_random}
+\lean{Econ.Becker.integrable_share, Econ.Becker.integral_share, Econ.Becker.integral_shareDemand,
+  Econ.Becker.integral_shareDemand_family}
+\leanok
+If the share vector is drawn, possibly afresh at each price and from a price-dependent distribution, from a probability
+distribution on the simplex invariant under permutations of the goods,
+each expected share is $1/n$ and expected demand is $w/(np_i)$, the Cobb--Douglas demand with equal exponents.
+\end{theorem}
+\begin{proof}
+\leanok
+Shares are bounded, hence integrable. Invariance under the transposition of $i$ and $j$ gives equal expected shares,
+and they sum to $\mathbb E\sum_i\sigma_i=1$.
+\end{proof}
+
+\section{Mean field equilibrium under weakened continuity}
+\label{sec:mfg_weak}
+
+\begin{theorem}[Existence with continuity on the simplex only]
+\label{thm:mfg_weak}
+\lean{Econ.MFG.Game.convex_distSet, Econ.MFG.Game.exists_continuous_extension,
+  Econ.MFG.Game.cost_regularize, Econ.MFG.Game.J_regularize, Econ.MFG.Game.isEquilibrium_of_regularize,
+  Econ.MFG.Game.exists_equilibrium_of_simplex, Econ.MFG.Game.exists_bellman_equilibrium_of_simplex,
+  Econ.MFG.Game.exists_unique_path_of_simplex}
+\leanok
+\uses{thm:mfg_existence, thm:mfg_bellman}
+Suppose each $L_t(x,\cdot)$, $t<T$, is convex and continuous on the simplex and each $F_t$, $t<T$, and $G$ are
+continuous on the simplex. Then a mean field equilibrium exists, and a Bellman-optimal one exists. If moreover each
+$F_t$ ($t<T$) and $G$ are strictly monotone, every equilibrium has the same distribution path.
+\end{theorem}
+\begin{proof}
+\leanok
+Extend $F_t$ and $G$ continuously from the (closed) simplex to $\mathbb R^X$ by the Tietze extension theorem, one
+coordinate at a time, and set $L_t=0$ for $t\ge T$. The modified game satisfies the hypotheses of
+Theorems~\ref{thm:mfg_existence} and~\ref{thm:mfg_bellman}. Flows do not involve the costs; costs are only ever
+evaluated at distributions (rows of admissible policies and the flow), where the modified costs agree with the
+original ones. So population costs and individual costs-to-go coincide, and equilibria and Bellman-optimal
+equilibria of the modified game are those of the original game. Uniqueness of the path is Lasry--Lions.
+\end{proof}

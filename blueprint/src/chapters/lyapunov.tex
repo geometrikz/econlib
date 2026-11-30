@@ -1036,3 +1036,207 @@ endowments and any atomless measure space of traders; here characteristics come 
 continuous dependence, preferences are strongly monotone and given by utilities, and traders form $[0,1]$ with
 Lebesgue measure. This is the type-space special case.
 \end{remark}
+
+\section{Any nonatomic population of traders}
+\label{sec:aumann_population}
+
+\begin{definition}[Type economy on a measure space]
+\label{def:type_economy_on}
+\lean{Econ.DistExistence.typeEconomyOn}
+\leanok
+For a finite measure space of traders $(\Omega, \mu)$ and a measurable $\tau : \Omega \to K$, trader $a$ has utility
+$U_{\tau(a)}$ and endowment $\omega_{\tau(a)}$.
+\end{definition}
+
+\begin{theorem}[Aumann 1966 on any nonatomic population, type-space case]
+\label{thm:aumann_population}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_typeEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_typeEconomyOn, Econ.DistExistence.typeEconomyOn_core}
+\leanok
+\uses{thm:aumann_given_types, def:type_economy_on, thm:aumann_core}
+Under the hypotheses of Theorem~\ref{thm:agg_existence} on types, for every finite nonatomic measure space of traders
+and every measurable type assignment with $\int \omega_{\tau(a)} \, d\mu(a) \gg 0$ there is a Walrasian equilibrium with
+$p \gg 0$; the core is nonempty and equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+For a probability measure the purification argument of Theorem~\ref{thm:aumann_given_types} applies verbatim, with
+Lyapunov's convexity on $(\Omega, \mu)$. A finite nonzero $\mu$ is rescaled to $\mu / \mu(\Omega)$, which is nonatomic
+(absolutely continuous with respect to $\mu$) and has the same feasible allocations, demand condition and
+equilibria. Core equivalence is Aumann's theorem.
+\end{proof}
+
+\begin{theorem}[Witness: a population of mass $2$]
+\label{thm:aumann_population_witness}
+\lean{Econ.DistExistence.nonatomic_two_smul_volume_Icc,
+  Econ.DistExistence.idType_uTilt_endowSplit_massTwo_core}
+\leanok
+\uses{thm:aumann_population, thm:aumann_given_types_witness}
+With traders $[0,1]$ of total mass $2$, each her own non-convex type and no trader holding both goods, the core is
+nonempty and Walrasian.
+\end{theorem}
+\begin{proof}
+\leanok
+Twice Lebesgue measure is absolutely continuous with respect to Lebesgue measure, hence nonatomic; the mean endowment
+doubles and stays positive.
+\end{proof}
+
+\begin{lemma}[Products with a nonatomic factor]
+\label{lem:nonatomic_prod}
+\lean{Econ.DistExistence.nonatomic_prod}
+\leanok
+If $\mu$ is a nonatomic finite measure and $\nu$ is a finite measure, then $\mu \otimes \nu$ is nonatomic.
+\end{lemma}
+\begin{proof}
+\leanok
+For a measurable $s$ with $(\mu\otimes\nu)(s)>0$, the first marginal $m(A) = (\mu\otimes\nu)(s \cap A\times Y)$ is
+absolutely continuous with respect to $\mu$, hence nonatomic; a set $A$ with $0<m(A)<m(X)$ gives the strictly
+smaller positive subset $s\cap (A\times Y)$.
+\end{proof}
+
+\begin{theorem}[Witness on the unit square]
+\label{thm:aumann_square_witness}
+\lean{Econ.DistExistence.square_uTilt_endowSplit_core}
+\leanok
+\uses{thm:aumann_population, lem:nonatomic_prod, thm:aumann_given_types_witness}
+With traders $(a,b) \in [0,1]^2$ under Lebesgue measure and trader $(a,b)$ of type $a$ (so each type is held by a
+continuum of traders), non-convex preferences and no trader holding both goods, the core is nonempty and equals the
+set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The population is nonatomic by Lemma~\ref{lem:nonatomic_prod}; by Fubini the mean endowment equals the one on $[0,1]$,
+which is positive.
+\end{proof}
+
+\section{Unbounded integrable endowments}
+\label{sec:integrable_endowment}
+
+\begin{definition}[Truncated characteristics]
+\label{def:clamp_endow}
+\lean{Econ.DistExistence.clampEndow, Econ.DistExistence.posEndow, Econ.DistExistence.truncType,
+  Econ.DistExistence.continuous_clampEndow, Econ.DistExistence.continuous_posEndow,
+  Econ.DistExistence.continuous_truncType, Econ.DistExistence.clampEndow_mem_Icc,
+  Econ.DistExistence.clampEndow_of_mem_Icc, Econ.DistExistence.clampEndow_mono,
+  Econ.DistExistence.clampEndow_le_posEndow, Econ.DistExistence.posEndow_nonneg,
+  Econ.DistExistence.posEndow_of_nonneg}
+\leanok
+An agent's characteristic is a pair $(t,e)\in K\times\mathbb{R}^\iota$ of a preference type and an endowment.
+The truncation at level $M\ge 0$ replaces $e$ by $\min(M,\max(0,e))$ coordinatewise.
+\end{definition}
+
+\begin{lemma}[Fatou by truncation]
+\label{lem:integrable_of_min}
+\lean{Econ.DistExistence.integrable_and_integral_le_of_min}
+\leanok
+If $f\ge 0$ a.e. is measurable on a finite measure space and $\int \min(L,f)\le C$ for every $L\in\mathbb{N}$, then
+$f$ is integrable and $\int f\le C$.
+\end{lemma}
+\begin{proof}
+\leanok
+Monotone convergence for $\min(L,f)\uparrow f$.
+\end{proof}
+
+\begin{lemma}[One truncation stage]
+\label{lem:trunc_stage}
+\lean{Econ.DistExistence.exists_truncStage}
+\leanok
+\uses{def:clamp_endow, thm:agg_existence}
+If the truncated endowments have positive mean, the truncated economy has an equilibrium distribution on
+$(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$ with prices in the simplex and characteristic marginal the law of the
+truncated characteristic.
+\end{lemma}
+\begin{proof}
+\leanok
+The truncated characteristics live in the compact space $K\times[0,M]^\iota$ with continuous endowment map, so the
+aggregate-endowment theorem applies; push the result forward along the inclusion and normalize prices.
+\end{proof}
+
+\begin{theorem}[Equilibrium distributions with integrable endowments]
+\label{thm:integrable_endowment}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_integrable}
+\leanok
+\uses{lem:trunc_stage, lem:integrable_of_min}
+Let $K$ be compact metric and $U:K\times\mathbb{R}^\iota\to\mathbb{R}$ jointly continuous with every $U(t,\cdot)$ strongly
+monotone (not necessarily quasiconcave). Let $\nu$ be a Borel probability measure on $K\times\mathbb{R}^\iota$ with
+$e\ge 0$ a.s., $e$ integrable and $\int e\,d\nu\gg 0$. Then there are $p\gg 0$ and a probability measure $\rho$ on
+$(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$ with characteristic marginal $\nu$, $\rho$-a.e.\ $x$ in the demand of
+type $t$ at $p$ with wealth $p\cdot e$, and $\int x\,d\rho=\int e\,d\nu$. This is the distributional form
+(Hart--Hildenbrand--Kohlberg) for a compact family of utilities; the allocation form of Aumann (1966) with unbounded
+endowments is not derived here.
+\end{theorem}
+\begin{proof}
+\leanok
+Take equilibrium distributions $\rho_k$ of the economies truncated at level $k+1$ with prices $P_k$ in the simplex.
+A limit price $p$ of $(P_k)$ is strictly positive: otherwise a set $A$ of agents of positive measure, with bounded
+endowment of value at least $\eta>0$ at $p$, would for prices near $p$ demand more than $(\sum_i\int e_i+1)/\nu(A)$
+units each, exceeding total resources. Markov's inequality gives tightness, so a subsequence converges weakly to some
+$\rho$; the characteristic marginals converge to $\nu$ by dominated convergence. The portmanteau theorem and the closed
+demand graph put $\rho$ on demand pairs at $p$. Bounded truncations of the bundle pass to the limit, so
+$\int x_i\,d\rho\le\int e_i\,d\nu$ for every $i$; Walras' law gives $p\cdot\int x=p\cdot\int e$, and $p\gg 0$ forces
+equality.
+\end{proof}
+
+\begin{theorem}[Witness: exponentially distributed endowments]
+\label{thm:integrable_endowment_witness}
+\lean{Econ.DistExistence.logEndow, Econ.DistExistence.logChar, Econ.DistExistence.logLaw,
+  Econ.DistExistence.isProbabilityMeasure_volume_Icc_zero_one, Econ.DistExistence.isProbabilityMeasure_logLaw,
+  Econ.DistExistence.measurable_logChar, Econ.DistExistence.integrableOn_neg_log,
+  Econ.DistExistence.logLaw_nonneg, Econ.DistExistence.integrable_logLaw, Econ.DistExistence.integral_logLaw,
+  Econ.DistExistence.not_ae_le_logLaw, Econ.DistExistence.uTilt_logLaw_exists_equilibriumDistribution}
+\leanok
+\uses{thm:integrable_endowment}
+Agent $a\in[0,1]$ (Lebesgue) has the non-convex utility $x_0^2+x_1^2+a x_0$ and $-\log a$ units of each good. The
+endowments are unbounded (no bound holds almost surely) with mean $1$, and the economy has an equilibrium distribution.
+\end{theorem}
+\begin{proof}
+\leanok
+$\int_0^1-\log a\,da=1$, and $-\log a>B$ on $(0,e^{-(|B|+1)})$.
+\end{proof}
+
+\section{Aumann's theorem with unbounded integrable endowments}
+\label{sec:integrable_allocation}
+
+\begin{definition}[Economy of characteristics]
+\label{def:char_economy_on}
+\lean{Econ.DistExistence.charEconomyOn}
+\leanok
+Given a measure space of traders $(\Omega,\mu)$ and a characteristic map $c=(c_1,c_2):\Omega\to K\times\mathbb{R}^\iota$ with
+$c_2\ge 0$ integrable, trader $a$ has utility $U(c_1(a),\cdot)$ and endowment $c_2(a)$.
+\end{definition}
+
+\begin{theorem}[Aumann 1966 with integrable endowments]
+\label{thm:integrable_allocation}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn, Econ.DistExistence.charEconomyOn_core}
+\leanok
+\uses{def:char_economy_on, thm:integrable_endowment, thm:aumann_population}
+Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ compact metric, $U$ jointly continuous with every
+$U(t,\cdot)$ strongly monotone (not necessarily quasiconcave), and $c$ measurable with $c_2\ge0$ integrable (possibly
+unbounded) and $\int c_2\,d\mu\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the
+core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:integrable_endowment}) and purify it as in
+Theorem~\ref{thm:aumann_population}: disintegrate, represent the kernel on $[0,1]$, and average the selections
+using Lyapunov convexity and the barycenter lemma. Demanded bundles of trader $a$ are bounded by
+$p\cdot c_2(a)/\min_i p_i$, an integrable function, which justifies Fubini. A finite $\mu$ is rescaled to a probability.
+Core equivalence is Aumann's theorem for continuous strongly monotone preferences.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:integrable_allocation_witness}
+\lean{Econ.DistExistence.logEndowC, Econ.DistExistence.logCharC, Econ.DistExistence.measurable_logCharC,
+  Econ.DistExistence.logCharC_nonneg, Econ.DistExistence.logEndowC_of_mem, Econ.DistExistence.integrable_logCharC,
+  Econ.DistExistence.integral_logCharC, Econ.DistExistence.not_ae_le_logCharC,
+  Econ.DistExistence.uTilt_logEndowC_core}
+\leanok
+\uses{thm:integrable_allocation}
+On traders $[0,1]$ with Lebesgue measure, trader $a$ has utility $x_0^2+x_1^2+ax_0$ and $-\log a$ of each good
+(unbounded, mean $1$). The core is nonempty and equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+As for Theorem~\ref{thm:integrable_endowment_witness}.
+\end{proof}
