@@ -472,6 +472,9 @@ public import EconLean.Audit.Statements.MacroBatch30
 public import EconLean.Macro.Open.MundellFleming
 public import EconLean.Macro.Open.SpeculativeAttack
 public import EconLean.Audit.Statements.MacroBatch31
+public import EconLean.Macro.Fiscal.CapitalLevy
+public import EconLean.Macro.Open.EscapeClause
+public import EconLean.Audit.Statements.MacroBatch32
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

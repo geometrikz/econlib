@@ -373,6 +373,8 @@ public import EconLean.Macro.Open.Dornbusch
 public import EconLean.Macro.Open.BalassaSamuelson
 public import EconLean.Macro.Open.MundellFleming
 public import EconLean.Macro.Open.SpeculativeAttack
+public import EconLean.Macro.Fiscal.CapitalLevy
+public import EconLean.Macro.Open.EscapeClause
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

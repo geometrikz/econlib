@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/Fiscal/CapitalLevy.lean, EconLean/Macro/Open/EscapeClause.lean
+\chapter{Credibility: Capital Levies and Escape Clauses}
+\label{chap:credibility}
+
+Sources: Kydland--Prescott (1977); Fischer (1980); Obstfeld (1996, 1997); Obstfeld--Rogoff, \S9.4.
+
+\section{The capital levy}
+
+\begin{definition}[Capital-levy model]
+\label{def:caplevy}
+\lean{Econ.CapitalLevy.Params, Econ.CapitalLevy.Params.hh, Econ.CapitalLevy.Params.kOf, Econ.CapitalLevy.Params.W, Econ.CapitalLevy.Params.V, Econ.CapitalLevy.Params.τstar, Econ.CapitalLevy.Params.IsHHBR, Econ.CapitalLevy.Params.IsSPE}
+\leanok
+The household invests \(k\ge0\) at cost \(k^2/2\) and earns \((1-\tau)Rk\). The government values revenue at \(\lambda>1\): \(W(\tau,k)=(1-\tau)Rk-k^2/2+\lambda\tau Rk\), \(\tau\in[0,1]\). Commitment value \(V(\tau)=W(\tau,(1-\tau)R)\). A discretionary equilibrium is a rule \(\sigma\) sequentially rational at every \(k\ge0\) and an investment that best-responds to it.
+\end{definition}
+
+\begin{theorem}[Rules versus discretion]
+\label{thm:caplevy}
+\uses{def:caplevy}
+\lean{Econ.CapitalLevy.Params.household_br, Econ.CapitalLevy.Params.isHHBR_iff, Econ.CapitalLevy.Params.τstar_mem, Econ.CapitalLevy.Params.V_eq, Econ.CapitalLevy.Params.ramsey_opt, Econ.CapitalLevy.Params.W_sub, Econ.CapitalLevy.Params.time_inconsistent, Econ.CapitalLevy.Params.ramsey_not_credible, Econ.CapitalLevy.Params.isSPE_iff, Econ.CapitalLevy.Params.spe_value, Econ.CapitalLevy.Params.exists_spe, Econ.CapitalLevy.Params.welfare_loss, Econ.CapitalLevy.Params.spe_loss}
+\leanok
+The household invests \(k=(1-\tau)R\). The unique Ramsey tax is \(\tau^*=(\lambda-1)/(2\lambda-1)\in(0,\tfrac12)\). Once \(k^*\) is sunk, \(\tau=1\) is the unique ex-post optimum. In every discretionary equilibrium \(\sigma(k)=1\) for \(k>0\) and \(k=0\), worth \(0<V(\tau^*)\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(V(\tau)/R^2\) is a concave quadratic with vertex \(\tau^*\). \(W(\tau',k)-W(\tau,k)=(\lambda-1)Rk(\tau'-\tau)\), so the levy is maximal whenever \(k>0\); then investing \(k>0\) yields \(-k^2/2<0\).
+\end{proof}
+
+\section{Self-fulfilling currency crises}
+
+\begin{definition}[Escape-clause model]
+\label{def:escape}
+\lean{Econ.EscapeClause.Params, Econ.EscapeClause.Params.G, Econ.EscapeClause.Params.Q, Econ.EscapeClause.Params.πhat, Econ.EscapeClause.Params.IsEq, Econ.EscapeClause.Params.cPeg, Econ.EscapeClause.Params.cDev, Econ.EscapeClause.Params.πdev}
+\leanok
+Loss \(G(\pi^e,\pi)=(z+\alpha\pi^e-\alpha\pi)^2+\beta\pi^2+C\,[\pi\ne0]\). An equilibrium is \(\pi^e\) with \(\pi=\pi^e\) a best response.
+\end{definition}
+
+\begin{theorem}[Multiple equilibria]
+\label{thm:escape}
+\uses{def:escape}
+\lean{Econ.EscapeClause.Params.G_zero, Econ.EscapeClause.Params.G_ne, Econ.EscapeClause.Params.Q_decomp, Econ.EscapeClause.Params.best_dev, Econ.EscapeClause.Params.best_dev_G, Econ.EscapeClause.Params.Q_ge, Econ.EscapeClause.Params.cPeg_identity, Econ.EscapeClause.Params.πhat_dev, Econ.EscapeClause.Params.πdev_pos, Econ.EscapeClause.Params.Q_dev_min, Econ.EscapeClause.Params.cDev_eq, Econ.EscapeClause.Params.isEq_iff, Econ.EscapeClause.Params.threshold_lt, Econ.EscapeClause.Params.multiple_iff, Econ.EscapeClause.Params.unique_peg, Econ.EscapeClause.Params.unique_dev, Econ.EscapeClause.Params.unique_peg_z, Econ.EscapeClause.Params.unique_dev_z, Econ.EscapeClause.Params.eq_nonneg, Econ.EscapeClause.Params.exists_eq}
+\leanok
+The best devaluation is \(\hat\pi=\alpha(z+\alpha\pi^e)/(\alpha^2+\beta)\). The peg is an equilibrium iff \(C\ge\alpha^2z^2/(\alpha^2+\beta)\); the devaluation \(\pi^e=\alpha z/\beta\) iff \(C\le\alpha^2(\alpha^2+\beta)z^2/\beta^2\). The interval between is non-empty, so both coexist for intermediate costs; an equilibrium always exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete the square: \(Q=\beta a^2/(\alpha^2+\beta)+(\alpha^2+\beta)(\pi-\hat\pi)^2\), \(a=z+\alpha\pi^e\). Compare \(Q(0)=a^2\) with \(\min Q+C\); a devaluation equilibrium needs \(\hat\pi(\pi^e)=\pi^e\). The thresholds differ since \(\beta^2<(\alpha^2+\beta)^2\).
+\end{proof}
