@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1743,5 +1743,42 @@ With $x_0=0$, induction along the ring gives $x_k=\min(y,c_0+(k-1)c_0)=kc_0$. Th
 Theorems~\ref{thm:aot-ring-complete} and~\ref{thm:aot-phase-transition}.
 \end{proof}
 
+\begin{theorem}[Disconnected islands contain very large shocks]
+\label{thm:aot-islands}
+\lean{Econ.Contagion.islands, Econ.Contagion.islandShock, Econ.Contagion.islandVec, Econ.Contagion.islands_pbar, Econ.Contagion.islands_inflow, Econ.Contagion.islands_clearing_iff, Econ.Contagion.complete_noshock_unique, Econ.Contagion.islands_large_unique, Econ.Contagion.islands_beat_complete}
+\leanok
+\uses{thm:aot-phase-transition}
+Split $2(n+2)$ banks into two islands of $n+2$, each a complete network with debts $y$ per bank and no debts across
+islands; bank $(0,0)$ is hit by $\varepsilon$, all other buffers are $c_0>0$. A payment vector clears iff it clears each
+island. Without a shock the complete network's unique clearing vector pays in full. If $\varepsilon>(n+2)c_0$ and
+$(n+1)c_0<y$, the island network's unique clearing vector has island $0$ collapse and island $1$ pay in full. Hence if
+$\varepsilon>2(n+2)c_0$ and $(2n+3)c_0<y$, every bank defaults in the complete network on all $2(n+2)$ banks, while only
+the shocked island defaults in the island network (AOT, the limiting case $\delta=0$ of weakly connected networks). For
+$(n+2)c_0<\varepsilon\le2(n+2)c_0$ the ranking is reversed (Theorem~\ref{thm:aot-phase-transition}).
+\end{theorem}
+\begin{proof}
+\leanok
+Payments, obligations and inflows split by island. In an unshocked complete network the smallest payment $m$ satisfies
+$m\ge\min(y,c_0+m)$ because inflows average other payments, so $m=y$. The shocked island is
+Theorem~\ref{thm:aot-phase-transition}.
+\end{proof}
 
-
+\begin{theorem}[Weak cross-links protect the other island]
+\label{thm:aot-islands-delta}
+\lean{Econ.Contagion.pbar_nonneg, Econ.Contagion.Φ_mono, Econ.Contagion.Φ_nonneg, Econ.Contagion.exists_clearing, Econ.Contagion.deltaIslands, Econ.Contagion.deltaIslands_nonneg, Econ.Contagion.deltaIslands_pbar, Econ.Contagion.deltaIslands_protects, Econ.Contagion.deltaIslands_beat_complete}
+\leanok
+\uses{thm:aot-islands}
+Every network with nonnegative debts has a clearing vector. In the $\delta$-island network each bank owes $(1-\delta)y$
+to the other $n+1$ banks of its island (equally) and $\delta y$ to the $n+2$ banks of the other island (equally); bank
+$(0,0)$ is hit by an arbitrary shock $\varepsilon$, all other buffers are $c_0>0$. If $0<\delta\le1$ and $\delta y\le c_0$,
+every bank of island $1$ pays in full in every clearing vector. Hence if $\varepsilon>2(n+2)c_0$ and $(2n+3)c_0<y$, every
+bank defaults in the complete network on all $2(n+2)$ banks, while the $\delta$-island network has a clearing vector and in
+each of them island $1$ pays in full (AOT; $\delta y\le c_0$ is a simple sufficient condition, not AOT's sharp one).
+\end{theorem}
+\begin{proof}
+\leanok
+Existence: $\Phi$ is monotone and maps into $[0,\bar p]$; the supremum of $\{x\ge0: x\le\Phi(x)\}$ is a fixed point
+(Knaster--Tarski). Protection: let $m$ be the smallest island-$1$ payment. Each island-$1$ bank receives at least
+$(1-\delta)m$ from its own island, so if $m<y$ then $m\ge c_0+(1-\delta)m$, i.e.\ $\delta m\ge c_0\ge\delta y$, so $m\ge y$,
+a contradiction. The complete-network part is Theorem~\ref{thm:aot-phase-transition}.
+\end{proof}

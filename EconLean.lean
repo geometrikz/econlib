@@ -275,6 +275,8 @@ public import EconLean.Games.MinmaxFolk
 public import EconLean.Games.MixedMinmax
 public import EconLean.Games.CorrelatedMinmax
 public import EconLean.Games.Maxmin
+public import EconLean.Games.NashLattice
+public import EconLean.Games.SequentialBR
 public import EconLean.Games.PerfectFolk
 public import EconLean.Information.Lemons
 public import EconLean.Information.LemonsGains
@@ -357,6 +359,8 @@ public import EconLean.Audit.Statements.Batch28
 public import EconLean.Audit.Statements.Batch29
 public import EconLean.Audit.Statements.Batch30
 public import EconLean.Audit.Statements.Batch31
+public import EconLean.Audit.Statements.Batch32
+public import EconLean.Audit.Statements.Batch33
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
@@ -465,6 +469,15 @@ public import EconLean.Audit.Statements.MacroBatch29
 public import EconLean.Macro.Open.Dornbusch
 public import EconLean.Macro.Open.BalassaSamuelson
 public import EconLean.Audit.Statements.MacroBatch30
+public import EconLean.Macro.Open.MundellFleming
+public import EconLean.Macro.Open.SpeculativeAttack
+public import EconLean.Audit.Statements.MacroBatch31
+public import EconLean.Macro.Fiscal.CapitalLevy
+public import EconLean.Macro.Open.EscapeClause
+public import EconLean.Audit.Statements.MacroBatch32
+public import EconLean.Macro.NK.TaylorPerils
+public import EconLean.Macro.Monetary.KrugmanTrap
+public import EconLean.Audit.Statements.MacroBatch33
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
@@ -561,5 +574,9 @@ public import EconLean.Networks.ContagionLarge
 public import EconLean.Audit.Statements.BehavioralXL
 public import EconLean.Networks.ContagionRingLarge
 public import EconLean.Audit.Statements.BehavioralXLI
+public import EconLean.Networks.ContagionIslands
+public import EconLean.Audit.Statements.BehavioralXLII
+public import EconLean.Networks.ContagionDelta
+public import EconLean.Audit.Statements.BehavioralXLIII
 
 @[expose] public section

@@ -232,6 +232,8 @@ public import EconLean.Games.MinmaxFolk
 public import EconLean.Games.MixedMinmax
 public import EconLean.Games.CorrelatedMinmax
 public import EconLean.Games.Maxmin
+public import EconLean.Games.NashLattice
+public import EconLean.Games.SequentialBR
 public import EconLean.Games.PerfectFolk
 public import EconLean.Information.Lemons
 public import EconLean.Information.LemonsGains
@@ -369,6 +371,12 @@ public import EconLean.Macro.OLG.PerpetualYouth
 public import EconLean.Macro.Climate.PricesVsQuantities
 public import EconLean.Macro.Open.Dornbusch
 public import EconLean.Macro.Open.BalassaSamuelson
+public import EconLean.Macro.Open.MundellFleming
+public import EconLean.Macro.Open.SpeculativeAttack
+public import EconLean.Macro.Fiscal.CapitalLevy
+public import EconLean.Macro.Open.EscapeClause
+public import EconLean.Macro.NK.TaylorPerils
+public import EconLean.Macro.Monetary.KrugmanTrap
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
@@ -428,5 +436,7 @@ public import EconLean.Behavioral.CPEDominance
 public import EconLean.Networks.Contagion
 public import EconLean.Networks.ContagionLarge
 public import EconLean.Networks.ContagionRingLarge
+public import EconLean.Networks.ContagionIslands
+public import EconLean.Networks.ContagionDelta
 
 @[expose] public section
