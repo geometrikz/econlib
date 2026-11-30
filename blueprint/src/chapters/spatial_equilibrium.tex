@@ -1,0 +1,77 @@
+% Lean: EconLean/Macro/Spatial/RosenRoback.lean, EconLean/Macro/Spatial/AgglomerationCongestion.lean
+\chapter{Spatial Equilibrium}
+\label{chap:spatial_equilibrium}
+
+Sources: Rosen (1979); Roback (1982); Albouy (2016); Redding--Rossi-Hansberg (2017); Allen--Arkolakis (2014).
+
+\section{Rosen--Roback}
+
+\begin{definition}[City equilibrium]
+\label{def:rr_city}
+\lean{Econ.RosenRoback.Params, Econ.RosenRoback.Params.WorkerEq, Econ.RosenRoback.Params.FirmEq, Econ.RosenRoback.Params.D, Econ.RosenRoback.Params.wage, Econ.RosenRoback.Params.rent}
+\leanok
+Workers: $w-\alpha r+a=v$; firms: $\theta_Lw+\theta_Nr=p$; $D=\theta_N+\alpha\theta_L$.
+\end{definition}
+
+\begin{theorem}[Wages and rents]
+\label{thm:rr_solve}
+\lean{Econ.RosenRoback.Params.D_pos, Econ.RosenRoback.Params.solve, Econ.RosenRoback.Params.unique}
+\leanok
+\uses{def:rr_city}
+The unique solution is $w=(\theta_N(v-a)+\alpha p)/D$, $r=(p-\theta_L(v-a))/D$.
+\end{theorem}
+\begin{proof}
+\leanok
+Solve the $2\times2$ linear system; its determinant $D$ is positive.
+\end{proof}
+
+\begin{theorem}[Incidence and the quality-of-life index]
+\label{thm:rr_incidence}
+\lean{Econ.RosenRoback.Params.amenity_incidence, Econ.RosenRoback.Params.amenity_raises_rent_lowers_wage, Econ.RosenRoback.Params.productivity_incidence, Econ.RosenRoback.Params.productivity_raises_both, Econ.RosenRoback.Params.full_capitalization, Econ.RosenRoback.Params.productive_amenity, Econ.RosenRoback.Params.quality_of_life}
+\leanok
+\uses{thm:rr_solve}
+Amenities raise rents ($\theta_L/D$) and lower wages ($-\theta_N/D$), and are fully capitalized:
+$\alpha\theta_L/D+\theta_N/D=1$. Productivity raises both. A productive amenity has wage effect $(\alpha\kappa-\theta_N)/D$.
+Amenity differences are revealed by $\alpha\Delta r-\Delta w$.
+\end{theorem}
+\begin{proof}
+\leanok
+Differences of the closed forms; the index rearranges worker indifference.
+\end{proof}
+
+\section{Agglomeration and congestion}
+
+\begin{definition}[Reduced-form spatial equilibrium]
+\label{def:ag_eq}
+\lean{Econ.Agglomeration.Geography, Econ.Agglomeration.Geography.welfare, Econ.Agglomeration.Geography.IsEq, Econ.Agglomeration.Geography.S, Econ.Agglomeration.Geography.Lstar, Econ.Agglomeration.Geography.Wstar, Econ.Agglomeration.Geography.concentrate}
+\leanok
+Welfare $A_iL^{-\gamma}$; an equilibrium equalizes welfare $W$ across occupied locations, and small entering
+populations at empty locations get at most $W$.
+\end{definition}
+
+\begin{theorem}[Interior equilibrium]
+\label{thm:ag_interior}
+\lean{Econ.Agglomeration.Geography.S_pos, Econ.Agglomeration.Geography.Lstar_pos, Econ.Agglomeration.Geography.interior_eq, Econ.Agglomeration.Geography.interior_unique_L, Econ.Agglomeration.Geography.interior_unique, Econ.Agglomeration.Geography.Lstar_ratio, Econ.Agglomeration.Geography.population_ratio}
+\leanok
+\uses{def:ag_eq}
+For $\gamma\ne0$ the unique interior equilibrium is $L_i=\bar LA_i^{1/\gamma}/\sum_jA_j^{1/\gamma}$,
+$W=(\bar L/\sum_jA_j^{1/\gamma})^{-\gamma}$, and $L_i/L_j=(A_i/A_j)^{1/\gamma}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Invert $A_iL_i^{-\gamma}=W$ to $L_i=W^{-1/\gamma}A_i^{1/\gamma}$ and use $\sum L_i=\bar L$.
+\end{proof}
+
+\begin{theorem}[Uniqueness under congestion, multiplicity under agglomeration]
+\label{thm:ag_regimes}
+\lean{Econ.Agglomeration.Geography.congestion_occupied, Econ.Agglomeration.Geography.congestion_unique, Econ.Agglomeration.Geography.agglomeration_concentration, Econ.Agglomeration.Geography.agglomeration_multiple}
+\leanok
+\uses{thm:ag_interior}
+If $\gamma>0$ every location is occupied and the equilibrium is unique. If $\gamma<0$ concentration in any single
+location is an equilibrium, so with two locations equilibria are not unique.
+\end{theorem}
+\begin{proof}
+\leanok
+For $\gamma>0$, $\varepsilon^{-\gamma}\to\infty$ as $\varepsilon\to0^+$, contradicting the empty-location condition.
+For $\gamma<0$, $\varepsilon^{-\gamma}\to0$, so entrants get less than the positive welfare at the occupied location.
+\end{proof}

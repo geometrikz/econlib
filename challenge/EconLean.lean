@@ -294,6 +294,8 @@ public import EconLean.Finance.CampbellShiller
 public import EconLean.Finance.LongRunRisk
 public import EconLean.Macro.NK.Rotemberg
 public import EconLean.Finance.HeKrishnamurthy
+public import EconLean.Macro.Spatial.RosenRoback
+public import EconLean.Macro.Spatial.AgglomerationCongestion
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
