@@ -263,3 +263,62 @@ summable.
 Solve $1 - z/2 = 0$. For ARMA(1,1), $|\psi_{j+1}| = |a|^j|a+b|$ is geometric.
 \end{proof}
 
+\section{\texorpdfstring{$\psi$}{psi}-weights of a general ARMA and the causal representation}
+\label{sec:psi-arma}
+% Lean: EconLean/Econometrics/TimeSeries/PsiARMA.lean
+
+\begin{lemma}[Linearity and shift equivariance]
+\label{lem:psi-linear-shift}
+\lean{Econ.TimeSeries.ARMA.shiftBy, Econ.TimeSeries.ARMA.psiW_add, Econ.TimeSeries.ARMA.psiW_mul,
+  Econ.TimeSeries.ARMA.psiW_zero, Econ.TimeSeries.ARMA.psiW_finsetSum, Econ.TimeSeries.ARMA.psiW_shiftBy}
+\leanok
+\uses{def:psi-weights}
+The map $\theta\mapsto\psi$ is linear, and commutes with the lag shift $(L^mf)_j = f_{j-m}$ ($j\ge m$), $0$ otherwise.
+\end{lemma}
+\begin{proof}
+\leanok
+In each case the candidate sequence satisfies the $\psi$-recursion for the transformed $\theta$; conclude by uniqueness. For the shift,
+$k+1\le j-m$ holds iff $k+1\le j$ and $m\le j-k-1$.
+\end{proof}
+
+\begin{theorem}[ARMA weights as shifted AR weights]
+\label{thm:psi-finite-ma}
+\lean{Econ.TimeSeries.ARMA.finite_ma_decomp, Econ.TimeSeries.ARMA.psiW_finite_ma}
+\leanok
+\uses{lem:psi-linear-shift, lem:psi-companion}
+If $\theta_j = 0$ for $j>q$, then $\psi = \sum_{m\le q}\theta_m L^m\psi^{\mathrm{AR}}$, where $\psi^{\mathrm{AR}}$ are the weights of
+the pure AR with the same $\varphi$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\theta = \sum_{m\le q}\theta_mL^m\delta_0$; apply Lemma~\ref{lem:psi-linear-shift}.
+\end{proof}
+
+\begin{theorem}[Causal ARMA representation under the root condition]
+\label{thm:arma-causal}
+\lean{Econ.TimeSeries.ARMA.summable_abs_shiftBy, Econ.TimeSeries.ARMA.summable_psiW_of_roots,
+  Econ.TimeSeries.ARMA.arma_ma_isARMA_of_roots}
+\leanok
+\uses{thm:psi-finite-ma, thm:psi-summable, thm:psi-ma-arma}
+If every root of $\varphi(z)$ lies outside the unit circle and the MA part is finite, then $\sum_j|\psi_j|<\infty$, and for every
+bounded $\varepsilon$, $x_t = \sum_j\psi_j\varepsilon_{t-j}$ solves $x_t = \sum_k\varphi_kx_{t-1-k} + \sum_{j\le q}\theta_j\varepsilon_{t-j}$.
+(Existence only, pathwise for bounded noise.)
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:psi-finite-ma}, $|\psi_j|\le\sum_{m\le q}|\theta_m||\psi^{\mathrm{AR}}_{j-m}|$, a finite sum of shifted summable sequences
+(Theorem~\ref{thm:psi-summable}). Then apply Theorem~\ref{thm:psi-ma-arma}.
+\end{proof}
+
+\begin{theorem}[Example: ARMA(1,1)]
+\label{thm:arma11-witness}
+\lean{Econ.TimeSeries.ARMA.arma11_witness}
+\leanok
+\uses{thm:arma-causal, thm:psi-summable-witness}
+For $\varphi = 1/2$ and every $b$, the ARMA(1,1) $x_t = x_{t-1}/2 + \varepsilon_t + b\varepsilon_{t-1}$ satisfies the root condition, so
+its weights are absolutely summable and its causal representation holds for every bounded $\varepsilon$, by Theorem~\ref{thm:arma-causal}.
+\end{theorem}
+\begin{proof}
+\leanok
+The only root of $1-z/2$ is $z=2$; take $q = 1$.
+\end{proof}

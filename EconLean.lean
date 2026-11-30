@@ -168,6 +168,7 @@ public import EconLean.Econometrics.GLS
 public import EconLean.Econometrics.TimeSeries.ARMA
 public import EconLean.Econometrics.TimeSeries.PsiWeights
 public import EconLean.Econometrics.TimeSeries.PsiSummable
+public import EconLean.Econometrics.TimeSeries.PsiARMA
 public import EconLean.Econometrics.TimeSeries.Kalman
 public import EconLean.Econometrics.Asymptotics.DeltaMethodVec
 public import EconLean.Econometrics.Causal.PropensityScore
