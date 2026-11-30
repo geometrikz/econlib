@@ -436,5 +436,6 @@ public import EconLean.Behavioral.CPEDominance
 public import EconLean.Networks.Contagion
 public import EconLean.Networks.ContagionLarge
 public import EconLean.Networks.ContagionRingLarge
+public import EconLean.Networks.ContagionIslands
 
 @[expose] public section
