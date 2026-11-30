@@ -1759,6 +1759,30 @@ link of one's own. Against the empty network, a deviation to a set $s$ of links 
 agents at cost $c|s|$, so it is unprofitable iff $c>1$ (for $c\le1$ a single link is weakly profitable).
 \end{proof}
 
+\begin{theorem}[Bala--Goyal one-way flow: strict Nash networks are wheels or empty]
+\label{thm:bg-oneway-strict}
+\lean{Econ.BalaGoyalOneWay.IsWheel, Econ.BalaGoyalOneWay.strict_wheel_or_empty, Econ.BalaGoyalOneWay.wheel_isWheel, Econ.BalaGoyalOneWay.isWheel_strict, Econ.BalaGoyalOneWay.isWheel_not_strict, Econ.BalaGoyalOneWay.strict_iff, Econ.BalaGoyalOneWay.strict_iff_empty, Econ.BalaGoyalOneWay.strict_iff_pos}
+\leanok
+\uses{thm:bg-wheel, thm:bg-oneway-nash}
+Call a network a wheel if every agent sponsors exactly one link, to $\sigma(i)$, where the permutation $\sigma$ has a
+single orbit. In the one-way flow model with $n\ge2$ agents and $c\ge0$, every strict Nash network is a wheel or the
+empty network. For $c>0$ a network is strict Nash iff it is empty and $c>1$, or it is a wheel and $c<n-1$. In
+particular for $0<c\le1$ the wheels are exactly the strict Nash networks (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+In a strict Nash network nobody links to itself, and no agent $j$ is the target of two links: if $i$ and $k$ both link to
+$j$, then $i$ could link to $k$ instead of $j$, still observing $j$ through $k$, at no extra cost. If some agent $l$
+sponsors a link, so does everyone: an agent $k$ without links has payoff $1$, but by linking to $l$ alone it would
+observe everyone $l$ observes, and $l$'s payoff exceeds $1$ only if $l$ observes more than $1+c$ agents. Since each agent
+has at least one link and each is targeted at most once, counting links shows that each agent has exactly one, along a
+permutation $\sigma$; then observation is symmetric. If $i$ and $j$ did not observe each other, $i$ relinking to $j$
+would observe $j$'s whole orbit plus itself, so $|O_i|>|O_j|+1$, and symmetrically $|O_j|>|O_i|+1$, a contradiction.
+So $\sigma$ has a single orbit. Conversely a wheel is strict for $0<c<n-1$ as for the labelled wheel (the only link to
+$\sigma(i)$ is $i$'s), and for $c\ge n-1$ dropping one's link is weakly profitable. The empty case is
+Theorem~\ref{thm:bg-oneway-nash}.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
