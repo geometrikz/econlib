@@ -225,6 +225,7 @@ public import EconLean.Games.Reputation
 public import EconLean.Games.MinmaxFolk
 public import EconLean.Games.MixedMinmax
 public import EconLean.Games.CorrelatedMinmax
+public import EconLean.Games.Maxmin
 public import EconLean.Games.PerfectFolk
 public import EconLean.Information.Lemons
 public import EconLean.Information.LemonsGains

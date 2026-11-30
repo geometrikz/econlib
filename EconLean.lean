@@ -265,6 +265,7 @@ public import EconLean.Games.Reputation
 public import EconLean.Games.MinmaxFolk
 public import EconLean.Games.MixedMinmax
 public import EconLean.Games.CorrelatedMinmax
+public import EconLean.Games.Maxmin
 public import EconLean.Games.PerfectFolk
 public import EconLean.Information.Lemons
 public import EconLean.Information.LemonsGains
@@ -342,6 +343,7 @@ public import EconLean.Audit.Statements.Batch25
 public import EconLean.Audit.Statements.Batch26
 public import EconLean.Audit.Statements.Batch27
 public import EconLean.Audit.Statements.Batch28
+public import EconLean.Audit.Statements.Batch29
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

@@ -500,6 +500,22 @@ makes all four actions of player 2 earn $0$, while against independent mixtures 
 the best reply earns $\max(p(1-q), (1-p)q, |p+q-1|) > 0$.
 \end{proof}
 
+\begin{theorem}[Maxmin equals correlated minmax; von Neumann]
+\label{thm:maxmin}
+\lean{Econ.worstPayoff, Econ.maxmin, Econ.continuous_worstPayoff, Econ.exists_maxmin_attained, Econ.worstPayoff_le_bestCorrDev, Econ.maxmin_le_corrMinmax, Econ.maxmin_le_mixedMinmax, Econ.maxmin_eq_corrMinmax, Econ.maxmin_eq_mixedMinmax_of_twoPlayers, Econ.maxmin_congr, Econ.maxmin_le_of_isMixedNash, Econ.exists_maxmin_lt_mixedMinmax}
+\leanok
+\uses{thm:correlated-minmax, thm:minimax}
+Player $i$'s security level $m_i = \max_{\alpha_i} \min_{s_{-i}} u_i(\alpha_i, s_{-i})$ is attained and equals her
+correlated minmax $w_i$ for any number of players; hence $m_i \le v_i$, with equality when there are at most two
+players, and strict inequality is possible with three. Every mixed Nash equilibrium gives $i$ at least $m_i$.
+\end{theorem}
+\begin{proof}
+\leanok
+$m_i \le w_i$: the worst case of $\alpha_i$ is below its average under any $\mu$, which is below the best pure reply
+to $\mu$. Equality: apply the minimax theorem to the zero-sum matrix game of $i$ against the coalition of the others,
+with payoff $(t, s) \mapsto u_i(t, s_{-i})$.
+\end{proof}
+
 \begin{theorem}[Perfect folk theorem with mutual minmax; Fudenberg--Maskin 1986, two players]
 \label{thm:perfect-folk}
 \lean{Econ.fmState, Econ.fmProfile, Econ.fmValue, Econ.discPayoff_fmProfile, Econ.fmProfile_isSPE, Econ.perfect_folk_mutualMinmax, Econ.perfect_folk_twoPlayer}
