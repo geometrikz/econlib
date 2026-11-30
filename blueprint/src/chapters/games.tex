@@ -755,3 +755,19 @@ $x_n\le s$ for an equilibrium $s$, the reviser's new strategy is $\underline{BR}
 A rising sequence in a finite order is eventually constant; at a later step where player $i$ revises, constancy
 says $x_i=\underline{BR}_i(x)$, so the limit is an equilibrium, which lies below every equilibrium above the start.
 \end{proof}
+
+\begin{theorem}[Sequential best responses under ordinal complements]
+\label{thm:sequential-br-ordinal}
+\lean{Econ.seqLeastBR_le_leastBR_ord, Econ.seqLeastBR_monotone_ord, Econ.seqLeastBR_le_nash_ord, Econ.seqLeastBR_eventually_least_nash_ord, Econ.seqLeastBR_bot_eventually_least_nash_ord, Econ.greatestBR_le_seqGreatestBR_ord, Econ.seqGreatestBR_antitone_ord, Econ.nash_le_seqGreatestBR_ord, Econ.seqGreatestBR_eventually_greatest_nash_ord, Econ.seqGreatestBR_top_eventually_greatest_nash_ord, Econ.scTable, Econ.scGame, Econ.scGame_update_self, Econ.scGame_ordinal, Econ.scGame_not_strategic, Econ.scGame_isNash_one, Econ.scGame_isNash_two, Econ.scGame_one_le_of_isNash, Econ.scGame_seqLeastBR}
+\leanok
+\uses{thm:sequential-br, thm:ordinal-supermodular}
+The conclusions of Theorem~\ref{thm:sequential-br} hold under ordinal strategic complements (single crossing),
+which survive strictly increasing transformations of payoffs. In a symmetric $3\times3$ game with ordinal but not
+cardinal complements and equilibria $(1,1)$, $(2,2)$, alternating least-best-response updating from $(0,0)$ settles
+at $(1,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The proof of Theorem~\ref{thm:sequential-br} uses increasing differences only through monotonicity of the least
+and greatest best responses, which also holds under single crossing (Theorem~\ref{thm:ordinal-supermodular}).
+\end{proof}
