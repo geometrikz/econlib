@@ -250,6 +250,8 @@ public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Audit.Statements.AssetBoundUniform
 public import EconLean.Bridges.Equilibrium.PartialGeneral
 public import EconLean.Audit.Statements.PartialGeneral
+public import EconLean.Bridges.Equilibrium.IKCLink
+public import EconLean.Audit.Statements.IKCLink
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

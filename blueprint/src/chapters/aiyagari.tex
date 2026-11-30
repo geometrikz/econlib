@@ -1930,6 +1930,27 @@ If $u = b + Au$ then $\varphi(u) = \varphi(b) + \varphi(u)$, so $\varphi(b) = 0$
 response, so $\varphi = 0$.
 \end{proof}
 
+\begin{theorem}[The intertemporal Keynesian cross as a PE/GE system]
+\label{thm:ikc_link}
+\lean{Econ.IKC.iMPCMap, Econ.IKC.iMPCMap_apply, Econ.IKC.pvFun, Econ.IKC.pvFun_apply, Econ.IKC.pvFun_ne_zero,
+  Econ.IKC.isEq_iff_isGE, Econ.IKC.pv_invariant, Econ.IKC.pv_budget_of_isEq, Econ.IKC.one_le_norm_iMPC,
+  Econ.IKC.not_isUnit_iMPC, Econ.IKC.isUnit_of_det, Econ.IKC.isUnit_iff_det, Econ.IKC.not_isUnit_det_of_pv, Econ.IKC.existsUnique_of_det,
+  Econ.IKC.isPositive_iMPC}
+\leanok
+\uses{thm:pe_ge, thm:pe_ge_invariant, thm:ikc}
+The cross $dY = dG + M(dY - dT)$ is the GE system $u = b + Au$ with $b = dG - M\,dT$ and $A = M$ acting on paths with
+the sup norm. The households' PV budget $q^\top M = q^\top$ is invariance of $v\mapsto q\cdot v$. Hence, from the
+abstract results: an equilibrium requires $q\cdot dG = q\cdot dT$; for $q\ne0$, $\|M\|\ge1$ (so the contraction
+results do not apply) and $1-M$ is not invertible as an operator, equivalently $\det(I-M)$ is not a unit, which
+recovers the singularity of $I-M$; when $\det(I-M)$ is a unit the equilibrium exists and is unique; nonnegative iMPCs give an
+order-preserving feedback.
+\end{theorem}
+\begin{proof}
+\leanok
+Unfold the definitions; $q\cdot(Mv) = (q^\top M)\cdot v$. An invertible matrix $I-M$ gives the operator inverse
+$v\mapsto (I-M)^{-1}v$; conversely an invertible operator makes $v\mapsto(I-M)v$ injective, so $I-M$ is invertible.
+\end{proof}
+
 \begin{theorem}[Missing intercept]
 \label{thm:missing_intercept}
 \lean{Econ.PEGE.mean, Econ.PEGE.cov, Econ.PEGE.slope, Econ.PEGE.response, Econ.PEGE.crossSection_diff,
