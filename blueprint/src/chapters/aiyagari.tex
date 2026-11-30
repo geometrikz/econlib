@@ -1815,3 +1815,20 @@ cost against them moves by at most $(T+1)\delta$. Mean field optimality of $\alp
 $2(T+1)\delta$.
 \end{proof}
 
+\begin{theorem}[Large-game approximation with continuous costs]
+\label{thm:mfg_nplayer_cont}
+\lean{Econ.MFG.abs_iidMean_sub_le_of_continuousOn, Econ.MFG.Game.isEpsNash_eventually}
+\leanok
+\uses{thm:mfg_nplayer}
+Let $(\alpha,m)$ be a mean field equilibrium and $F_t$ ($t<T$), $G$ be continuous on the simplex. For every
+$\varepsilon>0$ there is $N_0$ such that in every game with $N\ge N_0$ players, all playing $\alpha$ is an
+$\varepsilon$-Nash equilibrium against deviations to Markov policies of the player's own state.
+\end{theorem}
+\begin{proof}
+\leanok
+Fix $\eta>0$. By continuity at $m$ there is $\delta>0$ with $|F(\mu)-F(m)|<\eta$ when $\|\mu-m\|<\delta$, and $F$ is
+bounded by $B$ on the compact simplex. Pointwise $|F(\hat\mu)-F(m)|\le\eta+(2B/\delta^2)\|\hat\mu-m\|_2^2$, so by the law
+of large numbers $|\mathbb EF(\hat\mu)-F(m)|\le\eta+2B/(\delta^2n)$ (Chebyshev). Take the largest such constant over the
+finitely many dates and states, choose $\eta=\varepsilon/(4(T+1))$ and $N_0$ so that the second term is at most $\eta$,
+and conclude as in Theorem~\ref{thm:mfg_nplayer}.
+\end{proof}

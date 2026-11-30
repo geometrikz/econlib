@@ -4192,6 +4192,8 @@
     "Econ.MFG.Game.card_others",
     "Econ.MFG.Game.isEpsNash_of_isEquilibrium",
     "Econ.MFG.Game.tendsto_epsNash_bound",
+    "Econ.MFG.abs_iidMean_sub_le_of_continuousOn",
+    "Econ.MFG.Game.isEpsNash_eventually",
     "Econ.Misallocation.Industry.\u03c1_pos",
     "Econ.Misallocation.Industry.\u03c1_lt_one",
     "Econ.Misallocation.Industry.wt_pos",
