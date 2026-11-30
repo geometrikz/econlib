@@ -542,3 +542,66 @@ give $1$.
 \leanok
 Every moment is an average over the four cells. Independence comes from the infinite product measure.
 \end{proof}
+
+\section{The heteroskedasticity-robust t-test}
+\label{sec:robust-t-test}
+% Lean: EconLean/Econometrics/Asymptotics/RobustTTest.lean
+
+\begin{definition}[Scalar HC0 variance and robust t statistic]
+\label{def:hc0-scalar}
+\lean{Econ.Asymptotics.hc0Scalar, Econ.Asymptotics.tRobust}
+\leanok
+\uses{lem:ols-scalar-decomp}
+With OLS residuals $e_i = y_i - x_i\hat\beta_n$, White's estimator of the asymptotic variance of $\sqrt n(\hat\beta_n-\beta)$ is
+$\hat V_n = \bigl(n^{-1}\sum_{i<n}x_i^2\bigr)^{-2}\, n^{-1}\sum_{i<n}e_i^2x_i^2$, and the robust t statistic for
+$H_0:\beta=\beta_0$ is $t_n = \sqrt n(\hat\beta_n-\beta_0)/\sqrt{\hat V_n}$.
+\end{definition}
+
+\begin{theorem}[Strong consistency of the scalar HC0 estimator]
+\label{thm:hc0-scalar-consistent}
+\lean{Econ.Asymptotics.hc0Scalar_consistent, Econ.Asymptotics.slln_fun, Econ.Asymptotics.resid_sq_mul_sq}
+\leanok
+\uses{def:hc0-scalar}
+Let $(x_i,\varepsilon_i)$ be i.i.d.\ with $y_i = x_i\beta+\varepsilon_i$, $q = E[x^2]>0$, $x\varepsilon\in L^2$, $E[x\varepsilon]=0$,
+and $E|\varepsilon x^3|$, $E[x^4]$ finite. Then $\hat V_n\to E[x^2\varepsilon^2]/q^2$ almost surely
+(White 1980; Hayashi Prop.~2.4, i.i.d.\ scalar case).
+\end{theorem}
+\begin{proof}
+\leanok
+With $d_n = \hat\beta_n-\beta$, the identity $(x\beta+\varepsilon-x\hat\beta_n)^2x^2 = (x\varepsilon)^2 - 2d_n\,\varepsilon x^3 + d_n^2x^4$
+writes the meat as $n^{-1}\sum(x_i\varepsilon_i)^2 - 2d_n\,n^{-1}\sum\varepsilon_ix_i^3 + d_n^2\,n^{-1}\sum x_i^4$. By the strong law
+each sample mean converges almost surely. Eventually $\sum x_i^2>0$, and then
+$d_n = (n^{-1}\sum x_i\varepsilon_i)/(n^{-1}\sum x_i^2)\to 0/q = 0$. Combine the limits.
+\end{proof}
+
+\begin{theorem}[The robust t-test is asymptotically standard normal]
+\label{thm:t-robust-normal}
+\lean{Econ.Asymptotics.tRobust_tendsto, Econ.Asymptotics.tRobust_normal,
+  Econ.Asymptotics.measurable_olsScalar, Econ.Asymptotics.measurable_hc0Scalar}
+\leanok
+\uses{thm:hc0-scalar-consistent, thm:ols-scalar-asymptotic-normal}
+Under the hypotheses of Theorem~\ref{thm:hc0-scalar-consistent} and $E[x^2\varepsilon^2]>0$, under $H_0:\beta=\beta_0$ the robust
+t statistic converges in distribution to $N(0,1)$, and for every $a$, $P(|t_n|>a)\to P(|N(0,1)|>a)$. So the two-sided robust
+t-test has correct asymptotic size whatever the form of heteroskedasticity.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:ols-scalar-asymptotic-normal}, $\sqrt n(\hat\beta_n-\beta)\to_d q^{-1}Y$, $Y\sim N(0,\operatorname{Var}(x\varepsilon))$.
+Almost-sure convergence of $\hat V_n$ to $V>0$ gives convergence in probability, and $v\mapsto v^{-1/2}$ is continuous at $V$,
+so $\hat V_n^{-1/2}\to V^{-1/2}$ in probability. Slutsky's theorem gives $t_n\to_d q^{-1}YV^{-1/2}$. Since $E[x\varepsilon]=0$,
+$\operatorname{Var}(x\varepsilon) = E[x^2\varepsilon^2] = q^2V$, so the limit is $N(0,1)$. The frontier of $\{|t|>a\}$ lies in
+$\{a,-a\}$, which is null for $N(0,1)$, and the portmanteau theorem gives the size statement.
+\end{proof}
+
+\begin{theorem}[Example: robust t-test under heteroskedasticity]
+\label{thm:t-robust-witness}
+\lean{Econ.Asymptotics.tRobust_witness}
+\leanok
+\uses{thm:t-robust-normal, thm:ols-scalar-witness}
+In the heteroskedastic design of Theorem~\ref{thm:ols-scalar-witness} ($x\in\{1,2\}$, $\varepsilon = x\eta$), every hypothesis holds,
+with $E[x^2\varepsilon^2] = 17/2$, so the robust t-test of the true $\beta$ has asymptotic size $P(|N(0,1)|>a)$ for every $a$.
+\end{theorem}
+\begin{proof}
+\leanok
+All moments are averages over four cells; independence and identical distribution come from the infinite product measure.
+\end{proof}
