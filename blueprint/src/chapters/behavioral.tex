@@ -1616,6 +1616,27 @@ appears later and $j$ is revisited. So cutting $ji$ keeps $j$'s benefit from eve
 from $i$ and saves $c$.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky: the star is efficient for intermediate costs]
+\label{thm:jw-star-efficient}
+\lean{Econ.JacksonWolinsky.comp, Econ.JacksonWolinsky.reachCount, Econ.JacksonWolinsky.root, Econ.JacksonWolinsky.dRoot, Econ.JacksonWolinsky.reach_root, Econ.JacksonWolinsky.root_eq, Econ.JacksonWolinsky.exists_step, Econ.JacksonWolinsky.card_nonroots_le, Econ.JacksonWolinsky.sum_inv_comp, Econ.JacksonWolinsky.utility_le_reach, Econ.JacksonWolinsky.value_le_links, Econ.JacksonWolinsky.term_le, Econ.JacksonWolinsky.term_lt, Econ.JacksonWolinsky.bound_eq, Econ.JacksonWolinsky.nonroot_bound_le, Econ.JacksonWolinsky.value_le_star, Econ.JacksonWolinsky.value_lt_star_of_not_reachable, Econ.JacksonWolinsky.efficient_spanning_tree}
+\leanok
+\uses{thm:jw-connections}
+Let $0\le\delta\le1$. If $\delta-\delta^2\le c\le\delta+(n-2)\delta^2/2$, no network has higher value than the star. If
+moreover $c<\delta+(n-2)\delta^2/2$, every network with two unconnected agents has strictly lower value than the star,
+and if also $c>\delta-\delta^2$, every efficient network connects all agents and has exactly $n-1$ links (JW
+Proposition 1(ii); that it must be the star is not yet formalized).
+\end{theorem}
+\begin{proof}
+\leanok
+Let $a=c+\delta^2-\delta\ge0$ and $r_i$ the number of agents $i$ is connected to. A linked pair yields $\delta-c$ per
+endpoint and any other connected pair at most $\delta^2$, so $v(G)\le\delta^2\sum_i r_i-2a\,|E|$. Root each component at
+its smallest agent; each non-root agent has a neighbour closer to its root, which maps non-roots injectively to
+links, so $|E|\ge n-\#\text{components}=n-\sum_i 1/(r_i+1)$. Hence $v(G)\le\sum_i h(r_i)$ with
+$h(r)=\delta^2r-2a+2a/(r+1)$, and $h(n-1)-h(r)=(n-1-r)\bigl(\delta^2-2a/(n(r+1))\bigr)\ge0$ when $2a\le n\delta^2$, with strict
+inequality for $r<n-1$ when $2a<n\delta^2$; $n\,h(n-1)$ is the star's value. If $a>0$ an efficient network cannot have
+more links than non-roots.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

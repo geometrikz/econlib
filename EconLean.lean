@@ -607,5 +607,7 @@ public import EconLean.Networks.ContagionDelta
 public import EconLean.Audit.Statements.BehavioralXLIII
 public import EconLean.Networks.JacksonWolinskyUnique
 public import EconLean.Audit.Statements.BehavioralXLIV
+public import EconLean.Networks.JacksonWolinskyEfficiency
+public import EconLean.Audit.Statements.BehavioralXLV
 
 @[expose] public section
