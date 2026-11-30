@@ -1852,3 +1852,199 @@ of large numbers $|\mathbb EF(\hat\mu)-F(m)|\le\eta+2B/(\delta^2n)$ (Chebyshev).
 finitely many dates and states, choose $\eta=\varepsilon/(4(T+1))$ and $N_0$ so that the second term is at most $\eta$,
 and conclude as in Theorem~\ref{thm:mfg_nplayer}.
 \end{proof}
+
+\section{Partial versus general equilibrium}
+\label{sec:pe_ge}
+
+A linearized model in sequence space: the response $u\in E$ of the aggregate paths ($E$ a Banach space, e.g.\
+$\ell^\infty$) to a shock solves $u = b + Au$, where $b$ is the partial-equilibrium (PE) impulse, the response holding
+aggregates that enter the feedback fixed, and $A\in\mathcal L(E)$ is that feedback (Auclert, Bardóczy, Rognlie and Straub
+2021; Auclert, Rognlie and Straub 2024). The split into $b$ and $A$ is a modelling choice. In the intertemporal Keynesian
+cross, $b = dG - M\,dT$ and $A = M$.
+
+\begin{definition}[GE response]
+\label{def:pe_ge}
+\lean{Econ.PEGE.IsGE, Econ.PEGE.IsPositive}
+\leanok
+$u$ is the GE response to $b$ under $A$ if $u = b + Au$. $A$ is positive if $v\ge0\Rightarrow Av\ge0$.
+\end{definition}
+
+\begin{theorem}[GE as PE plus feedback]
+\label{thm:pe_ge}
+\lean{Econ.PEGE.existsUnique_isGE, Econ.PEGE.isGE_iff_eq_tsum, Econ.PEGE.isGE_tsum, Econ.PEGE.isGE_unique,
+  Econ.PEGE.isGE_iff, Econ.PEGE.isGE_eq_self_iff, Econ.PEGE.isGE_self_of_map_eq_zero,
+  Econ.PEGE.existsUnique_isGE_of_isUnit, Econ.PEGE.smul_isGE}
+\leanok
+\uses{def:pe_ge}
+If $1-A$ is invertible the GE response exists and is unique. If $\|A\|<1$ it equals $\sum_{n\ge0}A^nb$: the PE impulse
+plus all rounds of feedback. PE and GE coincide iff $Au=0$; if $Ab=0$ then $b$ is a GE response (the unique one when
+$1-A$ is invertible). With scalar feedback $A=\mu I$,
+$\mu\ne1$, $u = b/(1-\mu)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\mathcal L(E)$ is a Banach algebra, so $S=\sum A^n$ converges and $(1-A)S=1$, i.e.\ $S = 1 + AS$; apply at $b$.
+Uniqueness: a difference $d$ of two responses satisfies $d = Ad$, so $\|d\|\le\|A\|\|d\|$ and $d=0$.
+\end{proof}
+
+\begin{theorem}[How far PE is from GE]
+\label{thm:pe_ge_bounds}
+\lean{Econ.PEGE.norm_le_of_isGE, Econ.PEGE.norm_pe_le_of_isGE, Econ.PEGE.norm_sub_le_of_isGE}
+\leanok
+\uses{def:pe_ge}
+Always $\|b\|\le(1+\|A\|)\|u\|$. If $\|A\|<1$ then $\|u\|\le\|b\|/(1-\|A\|)$ and $\|u-b\|\le\|A\|\|b\|/(1-\|A\|)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\|u\|\le\|b\|+\|A\|\|u\|$, $b = u - Au$, and $u - b = Au$.
+\end{proof}
+
+\begin{theorem}[Amplification under complementarity]
+\label{thm:pe_ge_order}
+\lean{Econ.PEGE.le_of_isGE, Econ.PEGE.isGE_mono, Econ.PEGE.IsPositive.pow, Econ.PEGE.isPositive_smul}
+\leanok
+\uses{thm:pe_ge}
+In an ordered Banach space with closed order, if $A$ is positive and $\|A\|<1$: $b\ge0$ implies $u\ge b$, and
+$b\le b'$ implies $u\le u'$.
+\end{theorem}
+\begin{proof}
+\leanok
+Every term $A^nb$ of the Neumann series is nonnegative, so the sum is at least its first term $b$; apply this to $b'-b$.
+\end{proof}
+
+\begin{theorem}[Invariance rules out contraction]
+\label{thm:pe_ge_invariant}
+\lean{Econ.PEGE.one_le_norm_of_invariant, Econ.PEGE.map_pe_eq_zero_of_invariant,
+  Econ.PEGE.not_isUnit_one_sub_of_invariant}
+\leanok
+\uses{thm:pe_ge}
+If a nonzero continuous functional satisfies $\varphi\circ A = \varphi$, then $\|A\|\ge1$. In particular the household
+present-value budget $q^\top M = q^\top$ of the intertemporal Keynesian cross puts the full iMPC matrix outside the
+contraction results. Moreover under such invariance a GE response exists only if $\varphi(b)=0$ (the government's
+present-value budget), so for $\varphi\ne0$, $1-A$ is not invertible either. Static MPCs $0\le\mu<1$ satisfy the contraction results;
+truncated iMPC matrices typically have $1-M$ invertible but need not have $\|M\|<1$ in the sup norm.
+\end{theorem}
+\begin{proof}
+\leanok
+If $u = b + Au$ then $\varphi(u) = \varphi(b) + \varphi(u)$, so $\varphi(b) = 0$. If $\|A\|<1$, every $b$ has a GE
+response, so $\varphi = 0$.
+\end{proof}
+
+\begin{theorem}[The intertemporal Keynesian cross as a PE/GE system]
+\label{thm:ikc_link}
+\lean{Econ.IKC.iMPCMap, Econ.IKC.iMPCMap_apply, Econ.IKC.pvFun, Econ.IKC.pvFun_apply, Econ.IKC.pvFun_ne_zero,
+  Econ.IKC.isEq_iff_isGE, Econ.IKC.pv_invariant, Econ.IKC.pv_budget_of_isEq, Econ.IKC.one_le_norm_iMPC,
+  Econ.IKC.not_isUnit_iMPC, Econ.IKC.isUnit_of_det, Econ.IKC.isUnit_iff_det, Econ.IKC.not_isUnit_det_of_pv, Econ.IKC.existsUnique_of_det,
+  Econ.IKC.isPositive_iMPC}
+\leanok
+\uses{thm:pe_ge, thm:pe_ge_invariant, thm:ikc}
+The cross $dY = dG + M(dY - dT)$ is the GE system $u = b + Au$ with $b = dG - M\,dT$ and $A = M$ acting on paths with
+the sup norm. The households' PV budget $q^\top M = q^\top$ is invariance of $v\mapsto q\cdot v$. Hence, from the
+abstract results: an equilibrium requires $q\cdot dG = q\cdot dT$; for $q\ne0$, $\|M\|\ge1$ (so the contraction
+results do not apply) and $1-M$ is not invertible as an operator, equivalently $\det(I-M)$ is not a unit, which
+recovers the singularity of $I-M$; when $\det(I-M)$ is a unit the equilibrium exists and is unique; nonnegative iMPCs give an
+order-preserving feedback.
+\end{theorem}
+\begin{proof}
+\leanok
+Unfold the definitions; $q\cdot(Mv) = (q^\top M)\cdot v$. An invertible matrix $I-M$ gives the operator inverse
+$v\mapsto (I-M)^{-1}v$; conversely an invertible operator makes $v\mapsto(I-M)v$ injective, so $I-M$ is invertible.
+\end{proof}
+
+\begin{theorem}[Missing intercept]
+\label{thm:missing_intercept}
+\lean{Econ.PEGE.mean, Econ.PEGE.cov, Econ.PEGE.slope, Econ.PEGE.response, Econ.PEGE.crossSection_diff,
+  Econ.PEGE.crossSection_slope, Econ.PEGE.mean_response, Econ.PEGE.crossSection_not_identified}
+\leanok
+Let unit responses be $x_j = \varepsilon z_j + \gamma Z$. Cross-sectional differences equal $\varepsilon(z_i-z_j)$ and
+the OLS slope of $x$ on $z$ is $\varepsilon$ whenever $z$ varies, whatever $\gamma$; the mean response is
+$\varepsilon\bar z + \gamma Z$. Hence for $Z\ne0$ every aggregate effect $T$ is consistent with the same
+cross-sectional differences (data after time fixed effects). Relative estimates alone do not determine the aggregate
+effect; a model of the GE term or further aggregate evidence is needed (Nakamura and Steinsson 2014, 2018; Wolf 2023, AER).
+The model assumes a common elasticity and a GE term common to all units.
+\end{theorem}
+\begin{proof}
+\leanok
+The common term cancels from differences and from the covariance; choose $\gamma' = (T - \varepsilon\bar z)/Z$.
+\end{proof}
+
+\section{Limits of large-game equilibria}
+\label{sec:mfg_limit}
+
+The converse of Theorem~\ref{thm:mfg_nplayer}: every limit point of symmetric approximate Nash equilibria of large
+finite games is a mean field equilibrium (cf.\ Lacker 2016 for open-loop equilibria; Fischer 2017; Carmona and Delarue
+2018, vol.~II ch.~6). Asymmetric or closed-loop equilibria, whose limits may be randomized or fail to be mean field
+equilibria, are not covered.
+
+\begin{theorem}[Finite-$N$ converse]
+\label{thm:mfg_limit_finite}
+\lean{Econ.MFG.Game.cost_le_of_isEpsNash}
+\leanok
+\uses{thm:mfg_nplayer}
+If the profile in which all $N\ge2$ players use the admissible policy $\alpha$ is an $\varepsilon$-Nash equilibrium and $F$, $G$ are
+$K$-Lipschitz on distributions, then for every admissible $\beta$,
+$J(\alpha, m^\alpha) \le J(\beta, m^\alpha) + \varepsilon + 2(T+1)K/\sqrt{N-1}$, where $m^\alpha$ is the flow of $\alpha$.
+\end{theorem}
+\begin{proof}
+\leanok
+Player $i$'s costs in the $N$-player game, playing $\alpha$ or deviating to $\beta$, are single-agent costs against the
+expected congestion under i.i.d.\ draws of the others from $m^\alpha$, which are within $K/\sqrt{N-1}$ of the mean field
+costs at every date. Combine with the $\varepsilon$-Nash inequality.
+\end{proof}
+
+\begin{theorem}[Limit theorem]
+\label{thm:mfg_limit}
+\lean{Econ.MFG.Game.isEquilibrium_of_tendsto, Econ.MFG.Game.isEquilibrium_of_tendsto_all,
+  Econ.MFG.Game.isEquilibrium_of_tendsto_of_admissible,
+  Econ.MFG.Game.admissible_of_tendsto, Econ.MFG.Game.tendsto_flow, Econ.MFG.Game.tendsto_of_lipschitz,
+  Econ.MFG.Game.tendsto_costAgainst, Econ.MFG.Game.trunc, Econ.MFG.Game.trunc_of_lt,
+  Econ.MFG.Game.trunc_admissible, Econ.MFG.Game.flow_congr, Econ.MFG.Game.cost_congr,
+  Econ.MFG.Game.cost_congr_env}
+\leanok
+\uses{thm:mfg_limit_finite}
+Let $|P_n|\to\infty$, let symmetric profiles $\alpha_n$ be $\varepsilon_n$-Nash with $\varepsilon_n\to0$, and let
+$\alpha_n(t)\to a(t)$ pointwise for $t<T$. If $F$, $G$ are Lipschitz and each $L_t(x,\cdot)$ is continuous on
+distributions, then $a$ continued after $T$ by staying put, and its flow, form a mean field equilibrium; if $a$ is
+admissible, $a$ itself is one.
+\end{theorem}
+\begin{proof}
+\leanok
+Policies after $T$ affect no cost, so modify them to converge. Flows depend continuously on policies, costs are
+continuous in the policy and the flow, and the error $\varepsilon_n + 2(T+1)K/\sqrt{|P_n|-1}\to0$; pass to the limit in
+Theorem~\ref{thm:mfg_limit_finite}.
+\end{proof}
+
+\begin{corollary}[Limit points exist]
+\label{cor:mfg_limit_exists}
+\lean{Econ.MFG.Game.exists_isEquilibrium_of_isEpsNash}
+\leanok
+\uses{thm:mfg_limit}
+Under the same hypotheses on the games, a subsequence of $(\alpha_n(t))_{t<T}$ converges, and its limit (continued
+after $T$) is a mean field equilibrium.
+\end{corollary}
+\begin{proof}
+\leanok
+Policies at dates $t<T$ live in a compact product of simplices; extract a convergent subsequence.
+\end{proof}
+
+\begin{theorem}[Limit theorem for continuous costs]
+\label{thm:mfg_limit_cont}
+\lean{Econ.MFG.abs_iidMean_sub_le_uniform, Econ.MFG.Game.exists_uniform_bound,
+  Econ.MFG.Game.cost_le_of_isEpsNash_of_bound, Econ.MFG.Game.cost_le_of_isEpsNash_cont,
+  Econ.MFG.Game.tendsto_of_continuousOn, Econ.MFG.Game.isEpsNash_congr,
+  Econ.MFG.Game.isEquilibrium_of_tendsto_all_cont, Econ.MFG.Game.isEquilibrium_of_tendsto_cont,
+  Econ.MFG.Game.exists_isEquilibrium_of_isEpsNash_cont}
+\leanok
+\uses{thm:mfg_limit_finite, thm:mfg_limit, cor:mfg_limit_exists, thm:mfg_nplayer_cont}
+Theorem~\ref{thm:mfg_limit} and Corollary~\ref{cor:mfg_limit_exists} hold with $F$, $G$ only continuous on
+distributions. At finite $N$: for every $\eta>0$ there is $C$, independent of $N$, $\alpha$, $\varepsilon$ and $\beta$,
+such that with $N\ge2$ players a symmetric $\varepsilon$-Nash policy $\alpha$
+satisfies $J(\alpha,m^\alpha)\le J(\beta,m^\alpha)+\varepsilon+2(T+1)(\eta + C/(N-1))$ for all admissible $\beta$.
+\end{theorem}
+\begin{proof}
+\leanok
+By uniform continuity on the compact simplex, one constant $C$ gives $|\mathbb E F(\hat\mu)-F(m)|\le\eta+C/n$ for every
+$m$ (split on $\|\hat\mu-m\|<\delta$ and use Chebyshev's inequality with the variance bound), so the argument of
+Theorem~\ref{thm:mfg_limit_finite} applies with this bound. In the limit, $J(a,m^a)\le J(\beta,m^a)+2(T+1)\eta$ for all
+$\eta>0$.
+\end{proof}

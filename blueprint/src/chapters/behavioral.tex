@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1593,6 +1593,48 @@ provides a path of length 2. For stability, compute the change in the deviating 
 the complete network gives $\delta^2-\delta+c$; adding a link to the empty network gives $\delta-c$ to both ends;
 in the star the center loses $\delta-c$ by cutting, a leaf loses $(\delta-c)+(n-2)\delta^2$, and two leaves gain
 $\delta-c-\delta^2$ by linking. Unreachability is shown by exhibiting a set closed under adjacency.
+\end{proof}
+
+\begin{theorem}[Jackson--Wolinsky: stable networks for low and high costs]
+\label{thm:jw-stable-structure}
+\lean{Econ.JacksonWolinsky.benefit_mono, Econ.JacksonWolinsky.utility_add_ge, Econ.JacksonWolinsky.stable_iff_top, Econ.JacksonWolinsky.path_avoids_leaf, Econ.JacksonWolinsky.benefit_delete_leaf, Econ.JacksonWolinsky.leaf_gain, Econ.JacksonWolinsky.stable_degree_ne_one}
+\leanok
+\uses{thm:jw-connections}
+Let $0\le\delta\le1$. Adding links never lowers what $i$ gets from $j$, and adding a missing link $ij$ raises $i$'s
+utility by at least $\delta-\delta^2-c$. (i) With $n\ge3$ and $c<\delta-\delta^2$, a network is pairwise stable iff it is
+the complete network. (ii) If $i$'s only link is to $j$ and $c>\delta$, then $j$ strictly gains by cutting it; hence
+if $c>\delta$, in every pairwise stable network every agent has no links or at least two (JW Proposition 2(iii) in
+the form of Jackson 2008; JW's inefficiency conclusion is not formalized).
+\end{theorem}
+\begin{proof}
+\leanok
+Adding links keeps reachability and shortens distances, and $\delta^d$ falls in $d$. For (i), if $i,j$ are not
+linked, both gain at least $\delta-\delta^2-c>0$ from linking, contradicting stability; the complete network is stable
+by Theorem~\ref{thm:jw-connections}. For (ii), a shortest path from $j$ to $k\ne i$ is a path, and a path starting at
+$j$ cannot use the edge $ji$: either $i$ is its second vertex and then its third vertex is again $j$, or the edge
+appears later and $j$ is revisited. So cutting $ji$ keeps $j$'s benefit from every $k\ne i$, loses the benefit $\delta$
+from $i$ and saves $c$.
+\end{proof}
+
+\begin{theorem}[Jackson--Wolinsky: the star is efficient for intermediate costs]
+\label{thm:jw-star-efficient}
+\lean{Econ.JacksonWolinsky.comp, Econ.JacksonWolinsky.reachCount, Econ.JacksonWolinsky.root, Econ.JacksonWolinsky.dRoot, Econ.JacksonWolinsky.reach_root, Econ.JacksonWolinsky.root_eq, Econ.JacksonWolinsky.exists_step, Econ.JacksonWolinsky.card_nonroots_le, Econ.JacksonWolinsky.sum_inv_comp, Econ.JacksonWolinsky.utility_le_reach, Econ.JacksonWolinsky.value_le_links, Econ.JacksonWolinsky.term_le, Econ.JacksonWolinsky.term_lt, Econ.JacksonWolinsky.bound_eq, Econ.JacksonWolinsky.nonroot_bound_le, Econ.JacksonWolinsky.value_le_star, Econ.JacksonWolinsky.value_lt_star_of_not_reachable, Econ.JacksonWolinsky.efficient_spanning_tree}
+\leanok
+\uses{thm:jw-connections}
+Let $0\le\delta\le1$. If $\delta-\delta^2\le c\le\delta+(n-2)\delta^2/2$, no network has higher value than the star. If
+moreover $c<\delta+(n-2)\delta^2/2$, every network with two unconnected agents has strictly lower value than the star,
+and if also $c>\delta-\delta^2$, every efficient network connects all agents and has exactly $n-1$ links (JW
+Proposition 1(ii); that it must be the star is not yet formalized).
+\end{theorem}
+\begin{proof}
+\leanok
+Let $a=c+\delta^2-\delta\ge0$ and $r_i$ the number of agents $i$ is connected to. A linked pair yields $\delta-c$ per
+endpoint and any other connected pair at most $\delta^2$, so $v(G)\le\delta^2\sum_i r_i-2a\,|E|$. Root each component at
+its smallest agent; each non-root agent has a neighbour closer to its root, which maps non-roots injectively to
+links, so $|E|\ge n-\#\text{components}=n-\sum_i 1/(r_i+1)$. Hence $v(G)\le\sum_i h(r_i)$ with
+$h(r)=\delta^2r-2a+2a/(r+1)$, and $h(n-1)-h(r)=(n-1-r)\bigl(\delta^2-2a/(n(r+1))\bigr)\ge0$ when $2a\le n\delta^2$, with strict
+inequality for $r<n-1$ when $2a<n\delta^2$; $n\,h(n-1)$ is the star's value. If $a>0$ an efficient network cannot have
+more links than non-roots.
 \end{proof}
 
 \section{Information design: the number of messages}

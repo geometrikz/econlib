@@ -1,4 +1,4 @@
-% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean
+% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean, CramerRaoGaussian.lean, CramerRaoSample.lean, CramerRaoVariance.lean
 \chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
 \label{chap:econometrics11}
 
@@ -450,4 +450,192 @@ $\chi^2((3,4)) = \chi^2((5,0))$, and its variance is $2\cdot 2 + 4\cdot 25 = 104
 \begin{proof}
 \leanok
 Both mean vectors have squared norm $25$.
+\end{proof}
+
+\section{The Cramér--Rao bound for the Gaussian mean}
+\label{sec:cramer-rao-gaussian}
+% Lean: EconLean/Econometrics/CramerRaoGaussian.lean
+
+\begin{lemma}[Gaussian likelihood ratio and change of measure]
+\label{lem:gauss-lr}
+\lean{Econ.Estimation.gaussLR, Econ.Estimation.gaussianPDFReal_shift, Econ.Estimation.integral_gaussianReal_shift,
+  Econ.Estimation.gaussLR_eq, Econ.Estimation.gaussLR_sq_eq, Econ.Estimation.integrable_gaussLR,
+  Econ.Estimation.integrable_gaussLR_sq, Econ.Estimation.memLp_gaussLR, Econ.Estimation.integral_gaussLR,
+  Econ.Estimation.integral_gaussLR_sq}
+\leanok
+Let $v>0$ and $L_h(x) = \exp\bigl((h(x-\theta) - h^2/2)/v\bigr)$. Then the density of $N(\theta+h,v)$ is that of $N(\theta,v)$ times
+$L_h$, so $E_{\theta+h}[f] = E_\theta[L_hf]$ for every $f$. Moreover $E_\theta[L_h] = 1$ and $E_\theta[L_h^2] = e^{h^2/v}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Expand the square in the Gaussian exponent. $L_h(x)$ is a constant times $e^{(h/v)x}$, and $L_h^2$ a constant times $e^{(2h/v)x}$,
+so both moments follow from the Gaussian moment generating function $E_\theta[e^{tX}] = e^{\theta t + vt^2/2}$.
+\end{proof}
+
+\begin{theorem}[Hammersley--Chapman--Robbins bound]
+\label{thm:hcr-gaussian}
+\lean{Econ.Estimation.hcr_gaussian}
+\leanok
+\uses{lem:gauss-lr}
+Let $T\in L^2(N(\theta,v))$ with $E_\theta T = \theta$ and $E_{\theta+h}T = \theta+h$. Then
+$h^2 \le \operatorname{Var}_\theta(T)\,(e^{h^2/v}-1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $f = T-\theta$ and $g = L_h-1$. By the change of measure, $E_\theta[fg] = E_{\theta+h}T - E_\theta T - \theta E_\theta L_h + \theta = h$,
+and $E_\theta[g^2] = e^{h^2/v}-1 =: C$. Expanding $0\le E_\theta[(Cf-hg)^2] = C(C\operatorname{Var}_\theta T - h^2)$ and dividing by
+$C>0$ (for $h\ne0$) gives the bound; for $h=0$ it is trivial.
+\end{proof}
+
+\begin{theorem}[Cramér--Rao bound for the Gaussian mean]
+\label{thm:cramer-rao-gaussian}
+\lean{Econ.Estimation.cramerRao_gaussian, Econ.Estimation.tendsto_hcr_bound}
+\leanok
+\uses{thm:hcr-gaussian}
+If $T$ is unbiased for the mean under every $N(t,v)$ and $T\in L^2(N(\theta,v))$, then $\operatorname{Var}_\theta(T)\ge v = I(\theta)^{-1}$,
+the inverse Fisher information of one observation (Lehmann--Casella \S2.5; Casella--Berger Thm.~7.3.9, special case $\tau(\theta)=\theta$).
+No differentiability of $T$ or interchange of derivative and integral is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:hcr-gaussian}, $\operatorname{Var}_\theta T\ge h^2/(e^{h^2/v}-1)$ for every $h\ne0$. As $h\to0$, with $u = h^2/v\to0$,
+$h^2/(e^u-1) = v\cdot u/(e^u-1)\to v$, because $(e^u-1)/u\to\exp'(0) = 1$.
+\end{proof}
+
+\begin{theorem}[Example: the observation is efficient]
+\label{thm:cramer-rao-witness}
+\lean{Econ.Estimation.cramerRao_witness}
+\leanok
+\uses{thm:cramer-rao-gaussian}
+$T(x) = x$ satisfies the hypotheses and $\operatorname{Var}_\theta(T) = v$, so the bound is attained.
+\end{theorem}
+\begin{proof}
+\leanok
+The Gaussian mean is $t$ and the variance is $v$.
+\end{proof}
+
+\section{The Cramér--Rao bound for an i.i.d.\ Gaussian sample}
+\label{sec:cramer-rao-sample}
+% Lean: EconLean/Econometrics/CramerRaoSample.lean
+
+\begin{lemma}[Likelihood ratio of the Gaussian sample]
+\label{lem:sample-lr}
+\lean{Econ.Estimation.gaussianReal_shift_eq_withDensity, Econ.Estimation.sampleLR,
+  Econ.Estimation.measurable_gaussLR, Econ.Estimation.gaussLR_nonneg, Econ.Estimation.pi_gaussianReal_shift,
+  Econ.Estimation.integral_pi_gaussianReal_shift, Econ.Estimation.integrable_sampleLR, Econ.Estimation.sampleLR_sq,
+  Econ.Estimation.integrable_sampleLR_sq, Econ.Estimation.memLp_sampleLR, Econ.Estimation.integral_sampleLR,
+  Econ.Estimation.integral_sampleLR_sq}
+\leanok
+\uses{lem:gauss-lr}
+For $n$ i.i.d.\ draws, the law $N(\theta+h,v)^{\otimes n}$ has density $\Lambda_h(x) = \prod_{i}L_h(x_i)$ with respect to
+$N(\theta,v)^{\otimes n}$. Hence $E_{\theta+h}[F] = E_\theta[\Lambda_hF]$ for every $F$, $E_\theta[\Lambda_h] = 1$ and
+$E_\theta[\Lambda_h^2] = e^{nh^2/v}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Check the density on boxes $\prod_i s_i$: the indicator of a box times $\Lambda_h$ is a product of one-coordinate functions,
+which are independent under the product measure, so the integral factorises into $\prod_i N(\theta+h,v)(s_i)$. Boxes
+determine a product measure. The moments factorise in the same way, by Fubini.
+\end{proof}
+
+\begin{theorem}[Hammersley--Chapman--Robbins, abstract form]
+\label{thm:hcr-abstract}
+\lean{Econ.Estimation.hcr_of_change_of_measure}
+\leanok
+Let $N$ be a probability measure, $L\in L^2(N)$ with $E[L]=1$ and $E[L^2]=K>1$, and $T\in L^2(N)$ with $E[T]=\theta$ and
+$E[LT] = \theta+h$. Then $h^2\le\operatorname{Var}(T)(K-1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+As in Theorem~\ref{thm:hcr-gaussian}: with $f = T-\theta$, $g = L-1$ and $C = K-1>0$,
+$0\le E[(Cf-hg)^2] = C(C\operatorname{Var}T - h^2)$.
+\end{proof}
+
+\begin{theorem}[Cramér--Rao bound for the mean of a Gaussian sample]
+\label{thm:cramer-rao-sample}
+\lean{Econ.Estimation.cramerRao_gaussian_sample}
+\leanok
+\uses{lem:sample-lr, thm:hcr-abstract, thm:cramer-rao-gaussian}
+Let $n\ge1$ and let $T$ be any function of the sample $(X_1,\dots,X_n)$, $X_i$ i.i.d.\ $N(\theta,v)$, $v>0$, that is unbiased for
+the mean under every $N(t,v)^{\otimes n}$ and square-integrable at $\theta$. Then $\operatorname{Var}_\theta(T)\ge v/n$, the inverse
+Fisher information of the sample (Lehmann--Casella \S2.5; Casella--Berger Thm.~7.3.9 and Cor.~7.3.10, special case
+$\tau(\theta)=\theta$). No regularity of $T$ is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:sample-lr} and Theorem~\ref{thm:hcr-abstract} with $K = e^{nh^2/v} = e^{h^2/(v/n)}$,
+$\operatorname{Var}_\theta T\ge h^2/(e^{h^2/(v/n)}-1)$ for every $h\ne0$; let $h\to0$ as in Theorem~\ref{thm:cramer-rao-gaussian}
+with $v/n$ in place of $v$.
+\end{proof}
+
+\begin{theorem}[Example: the sample mean is efficient]
+\label{thm:sample-mean-witness}
+\lean{Econ.Estimation.sampleMean, Econ.Estimation.memLp_eval_gaussian, Econ.Estimation.sampleMean_witness}
+\leanok
+\uses{thm:cramer-rao-sample}
+The sample mean $\bar X_n$ is square-integrable and unbiased for every $t$, and $\operatorname{Var}_\theta(\bar X_n) = v/n$, so the bound is attained.
+\end{theorem}
+\begin{proof}
+\leanok
+$E_t\bar X_n = t$ by linearity, and the variance of a sum of independent coordinates is the sum of the variances.
+\end{proof}
+
+\section{The Cramér--Rao bound for a Gaussian variance}
+\label{sec:cramer-rao-variance}
+% Lean: EconLean/Econometrics/CramerRaoVariance.lean
+
+\begin{lemma}[Products of changes of measure]
+\label{lem:pi-change-of-measure}
+\lean{Econ.Estimation.pi_withDensity_of_eq_withDensity, Econ.Estimation.integral_pi_of_eq_withDensity}
+\leanok
+If $\nu$ has density $\ell\ge0$ with respect to $\mu$ (both probability measures), then $\nu^{\otimes n}$ has density
+$\prod_i\ell(x_i)$ with respect to $\mu^{\otimes n}$, and $E_{\nu^{\otimes n}}[F] = E_{\mu^{\otimes n}}[\prod_i\ell(x_i)\,F]$.
+\end{lemma}
+\begin{proof}
+\leanok
+As in Lemma~\ref{lem:sample-lr}: check on boxes, where the integral factorises by independence of the coordinates.
+\end{proof}
+
+\begin{lemma}[Likelihood ratio between Gaussian variances]
+\label{lem:var-lr}
+\lean{Econ.Estimation.varLR, Econ.Estimation.measurable_varLR, Econ.Estimation.varLR_nonneg,
+  Econ.Estimation.gaussianPDFReal_var, Econ.Estimation.gaussianReal_var_eq_withDensity,
+  Econ.Estimation.gaussianPDFReal_mul_varLR_sq, Econ.Estimation.integrable_varLR_sq, Econ.Estimation.memLp_varLR,
+  Econ.Estimation.integral_varLR, Econ.Estimation.integral_varLR_sq}
+\leanok
+For $v,w>0$ let $L(x) = \sqrt{v/w}\,\exp\bigl(-\tfrac12(x-\mu)^2(1/w-1/v)\bigr)$. Then $N(\mu,w)$ has density $L$ with respect to
+$N(\mu,v)$, $E_v[L] = 1$, and if $w<2v$ then $L\in L^2(N(\mu,v))$ with $E_v[L^2] = v/\sqrt{w(2v-w)}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Compare the Gaussian densities. The product $p_v L^2$ is a constant times $e^{-b(x-\mu)^2}$ with $b = 1/w - 1/(2v) > 0$, so the
+second moment is a Gaussian integral $\sqrt{\pi/b}$; simplify.
+\end{proof}
+
+\begin{theorem}[Cramér--Rao bound for the variance with known mean]
+\label{thm:cramer-rao-variance}
+\lean{Econ.Estimation.cramerRao_gaussian_variance}
+\leanok
+\uses{lem:pi-change-of-measure, lem:var-lr, thm:hcr-abstract}
+Let $n\ge1$, $X_i$ i.i.d.\ $N(\mu,v)$ with $\mu$ known and $v>0$. If $T(X_1,\dots,X_n)$ is unbiased for the variance under every
+$N(\mu,w)^{\otimes n}$, $w>0$, and square-integrable at $v$, then $\operatorname{Var}_v(T)\ge 2v^2/n$, the inverse Fisher information
+$n/(2v^2)$ (Casella--Berger Cor.~7.3.10). No regularity of $T$ is assumed.
+\end{theorem}
+\begin{proof}
+\leanok
+For $0<|h|<v$ take $w = v+h$. By the lemmas, $\Lambda = \prod_iL(x_i)$ has $E_v[\Lambda]=1$ and
+$E_v[\Lambda^2] = \varphi(h^2)$ with $\varphi(u) = (v/\sqrt{v^2-u})^n > 1$, and $E_v[\Lambda T] = E_{v+h}[T] = v+h$. Theorem~\ref{thm:hcr-abstract}
+gives $\operatorname{Var}_vT\ge h^2/(\varphi(h^2)-1)$. Since $\varphi(0)=1$ and $\varphi'(0) = n/(2v^2)$, this tends to $2v^2/n$ as $h\to0$.
+\end{proof}
+
+\begin{theorem}[Example: the bound is attained]
+\label{thm:variance-crlb-witness}
+\lean{Econ.Estimation.variance_witness_crlb}
+\leanok
+\uses{thm:cramer-rao-variance}
+For $\mu=0$, $v=1$, the estimator $n^{-1}\sum_ix_i^2$ is square-integrable, unbiased for every $w>0$, and has variance exactly $2/n$.
+\end{theorem}
+\begin{proof}
+\leanok
+$E_w[x^2] = w$, and $\operatorname{Var}(Z^2) = 2$ for $Z\sim N(0,1)$; the coordinates are independent.
 \end{proof}

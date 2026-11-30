@@ -187,6 +187,10 @@ public import EconLean.Econometrics.NoncentralChiSq
 public import EconLean.Econometrics.Asymptotics.HC0Consistency
 public import EconLean.Econometrics.Asymptotics.HC0Heteroskedastic
 public import EconLean.Econometrics.Asymptotics.OLSAsymptoticNormal
+public import EconLean.Econometrics.Asymptotics.RobustTTest
+public import EconLean.Econometrics.CramerRaoGaussian
+public import EconLean.Econometrics.CramerRaoSample
+public import EconLean.Econometrics.CramerRaoVariance
 public import EconLean.Macro.Growth.RamseyGlobal
 public import EconLean.Macro.DP.StochasticPlan
 public import EconLean.Macro.DP.InvariantMeasure
@@ -244,6 +248,14 @@ public import EconLean.Macro.MFG.NPlayerCont
 public import EconLean.Audit.Statements.MFGNPlayerCont
 public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Audit.Statements.AssetBoundUniform
+public import EconLean.Bridges.Equilibrium.PartialGeneral
+public import EconLean.Audit.Statements.PartialGeneral
+public import EconLean.Macro.MFG.NPlayerLimit
+public import EconLean.Audit.Statements.MFGNPlayerLimit
+public import EconLean.Macro.MFG.NPlayerLimitCont
+public import EconLean.Audit.Statements.MFGNPlayerLimitCont
+public import EconLean.Bridges.Equilibrium.IKCLink
+public import EconLean.Audit.Statements.IKCLink
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
@@ -478,6 +490,21 @@ public import EconLean.Audit.Statements.MacroBatch32
 public import EconLean.Macro.NK.TaylorPerils
 public import EconLean.Macro.Monetary.KrugmanTrap
 public import EconLean.Audit.Statements.MacroBatch33
+public import EconLean.Macro.Growth.Uzawa
+public import EconLean.Macro.Growth.SemiEndogenous
+public import EconLean.Audit.Statements.MacroBatch34
+public import EconLean.Macro.NK.MenuCosts
+public import EconLean.Macro.NK.CaplinSpulber
+public import EconLean.Audit.Statements.MacroBatch35
+public import EconLean.Macro.Consumption.LucasCost
+public import EconLean.Macro.Consumption.EquityPremiumPuzzle
+public import EconLean.Audit.Statements.MacroBatch36
+public import EconLean.Macro.Growth.Malthus
+public import EconLean.Macro.Growth.Kremer
+public import EconLean.Audit.Statements.MacroBatch37
+public import EconLean.Macro.Growth.MankiwRomerWeil
+public import EconLean.Macro.Growth.SigmaConvergence
+public import EconLean.Audit.Statements.MacroBatch38
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
@@ -578,5 +605,9 @@ public import EconLean.Networks.ContagionIslands
 public import EconLean.Audit.Statements.BehavioralXLII
 public import EconLean.Networks.ContagionDelta
 public import EconLean.Audit.Statements.BehavioralXLIII
+public import EconLean.Networks.JacksonWolinskyUnique
+public import EconLean.Audit.Statements.BehavioralXLIV
+public import EconLean.Networks.JacksonWolinskyEfficiency
+public import EconLean.Audit.Statements.BehavioralXLV
 
 @[expose] public section

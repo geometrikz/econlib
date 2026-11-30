@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/Growth/Uzawa.lean, EconLean/Macro/Growth/SemiEndogenous.lean
+\chapter{Growth Foundations: Uzawa and Semi-Endogenous Growth}
+\label{chap:growth_foundations}
+
+Sources: Uzawa (1961); Jones--Scrimgeour (2008); Jones (1995); Acemoglu, \emph{Introduction to Modern Economic Growth}, Thm.~2.6 and ch.~13.
+
+\section{Uzawa's steady-state growth theorem}
+
+\begin{definition}[Balanced growth path]
+\label{def:uzawa_bgp}
+\lean{Econ.Uzawa.IsBGP}
+\leanok
+\(Y_t=F(K_t,L_t,t)\), \(L_t=L_0e^{nt}\), \(\dot K=Y-C-\delta K\), with \(K,Y,C\) growing at constant rates from date \(0\) and \(0<C_t<Y_t\).
+\end{definition}
+
+\begin{theorem}[Uzawa]
+\label{thm:uzawa_main}
+\uses{def:uzawa_bgp}
+\lean{Econ.Uzawa.two_point_exp_rigidity, Econ.Uzawa.growth_rates_equal, Econ.Uzawa.uzawa}
+\leanok
+Along a BGP, \(g_Y=g_K=g_C\). If \(F(\cdot,\cdot,0)\) has constant returns, there is \(A\) with \(A_0=1\), \(\dot A/A=g-n\), and \(Y_t=F(K_t,A_tL_t,0)\): technical change is labor-augmenting along the path.
+\end{theorem}
+\begin{proof}
+\leanok
+Dividing accumulation by \(K\): \((Y_0/K_0)e^{(g_Y-g_K)t}-(C_0/K_0)e^{(g_C-g_K)t}\) is constant; evaluating at \(t=1,2,3\) forces both exponents to vanish since \(C<Y\). Then \(Y_t=e^{gt}F(K_0,L_0,0)=F(e^{gt}K_0,e^{gt}L_0,0)\).
+\end{proof}
+
+\section{Semi-endogenous growth}
+
+\begin{definition}[Jones idea production]
+\label{def:jones_ideas}
+\lean{Econ.SemiEndogenous.Params, Econ.SemiEndogenous.Params.c, Econ.SemiEndogenous.Params.IsPath, Econ.SemiEndogenous.Params.gA}
+\leanok
+\(\dot A=\theta L_A^\lambda A^\phi\), \(L_A=sL_0e^{nt}\), \(\phi<1\); \(g_A=\theta(sL_0)^\lambda e^{\lambda nt}A^{\phi-1}\).
+\end{definition}
+
+\begin{theorem}[No scale effects]
+\label{thm:jones_noscale}
+\uses{def:jones_ideas}
+\lean{Econ.SemiEndogenous.Params.c_pos, Econ.SemiEndogenous.Params.labor_pow, Econ.SemiEndogenous.Params.gA_pos, Econ.SemiEndogenous.Params.ode', Econ.SemiEndogenous.Params.gA_eq, Econ.SemiEndogenous.Params.hasDerivAt_gA, Econ.SemiEndogenous.Params.tendsto_gA, Econ.SemiEndogenous.Params.tendsto_gA_zero, Econ.SemiEndogenous.Params.exists_path, Econ.SemiEndogenous.Params.no_scale_effect}
+\leanok
+Every \(A_0>0\) starts a path; \(\dot g_A=g_A(\lambda n-(1-\phi)g_A)\) and \(g_A\to\lambda n/(1-\phi)\), independent of \(s\), \(L_0\), \(\theta\); with \(n=0\), \(g_A\to0\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(w=1/g_A\) solves \(\dot w=-\lambda n\,w+(1-\phi)\), so \(w\to(1-\phi)/(\lambda n)\) (or \(w\to\infty\) linearly when \(n=0\)). Existence: \(A^{1-\phi}=A_0^{1-\phi}+(1-\phi)\theta(sL_0)^\lambda\int_0^t e^{\lambda n u}du\).
+\end{proof}

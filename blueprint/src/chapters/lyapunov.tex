@@ -1254,27 +1254,28 @@ For a preference $\succsim$ on $\mathbb{R}^\iota$, $u_\succsim(x)=\inf\{t\ge0 : 
 
 \begin{lemma}[Indifference to the diagonal]
 \label{lem:indiff_diag}
-\lean{Econ.R_of_le, Econ.R_diag_iff, Econ.exists_indiff_diag, Econ.diagUtility_spec, Econ.diagUtility_diag,
+\lean{Econ.MonotonePref, Econ.StronglyMonotone.monotonePref, Econ.R_zero_of_monotone,
+  Econ.R_of_le, Econ.R_diag_iff, Econ.exists_indiff_diag, Econ.diagUtility_spec, Econ.diagUtility_diag,
   Econ.diagUtility_le_iff, Econ.le_diagUtility_iff}
 \leanok
 \uses{def:diag_utility}
-If $\succsim$ is rational, continuous and strongly monotone, every $x\ge0$ satisfies $x\sim u_\succsim(x)\mathbf{1}$, and
+If $\succsim$ is rational, continuous and monotone ($y\gg x\Rightarrow y\succ x$), every $x\ge0$ satisfies $x\sim u_\succsim(x)\mathbf{1}$, and
 $t\mathbf 1\succsim s\mathbf 1\iff s\le t$ for $s,t\ge0$.
 \end{lemma}
 \begin{proof}
 \leanok
 The closed sets $\{t: t\mathbf1\succsim x\}$ and $\{t : x\succsim t\mathbf1\}$ cover $[0,\sum_i x_i]$ and contain its
-endpoints; connectedness gives a common point, which is the infimum by monotonicity on the diagonal.
+endpoints ($x\succsim 0$ by continuity, as $x+\varepsilon\mathbf 1\succ 0$); connectedness gives a common point, which is the infimum by monotonicity on the diagonal.
 \end{proof}
 
-\begin{theorem}[MWG Prop.~3.C.1, strongly monotone case]
+\begin{theorem}[MWG Prop.~3.C.1]
 \label{thm:continuous_utility}
 \lean{Econ.R_iff_diagUtility_le, Econ.continuous_of_levels, Econ.exists_continuous_utility,
   Econ.stronglyMonotone_prefOf_diagUtility}
 \leanok
 \uses{lem:indiff_diag}
-A rational, continuous, strongly monotone preference on $\mathbb{R}^\iota_+$ is represented by a continuous utility,
-namely $x\mapsto u_\succsim(x^+)$, which is strongly monotone.
+A rational, continuous, monotone preference on $\mathbb{R}^\iota_+$ is represented by a continuous utility, namely
+$x\mapsto u_\succsim(x^+)$; if $\succsim$ is strongly monotone, so is this utility.
 \end{theorem}
 \begin{proof}
 \leanok
@@ -1285,10 +1286,11 @@ semicontinuous.
 
 \begin{theorem}[Families with closed graph]
 \label{thm:continuous_utility_family}
-\lean{Econ.continuousPref_of_isClosed_graph, Econ.continuous_diagUtility_family, Econ.exists_utility_family}
+\lean{Econ.continuousPref_of_isClosed_graph, Econ.continuous_diagUtility_family, Econ.exists_utility_family,
+  Econ.monotonePref_prefOf_diagUtility, Econ.exists_utility_family_of_monotone}
 \leanok
 \uses{thm:continuous_utility}
-If $(\succsim_t)_{t\in K}$ are rational and strongly monotone and $\{(t,x,y): x,y\ge0,\ x\succsim_t y\}$ is closed, then
+If $(\succsim_t)_{t\in K}$ are rational and monotone and $\{(t,x,y): x,y\ge0,\ x\succsim_t y\}$ is closed, then
 each $\succsim_t$ is continuous and $(t,x)\mapsto u_{\succsim_t}(x^+)$ is jointly continuous.
 \end{theorem}
 \begin{proof}
@@ -1298,10 +1300,12 @@ The level sets are preimages of the closed graph under continuous maps.
 
 \begin{theorem}[Witness]
 \label{thm:continuous_utility_witness}
-\lean{Econ.diagUtility_linear}
+\lean{Econ.diagUtility_linear, Econ.cobbDouglasRel, Econ.monotonePref_cobbDouglas,
+  Econ.not_stronglyMonotone_cobbDouglas, Econ.cobbDouglas_hypotheses, Econ.diagUtility_cobbDouglas}
 \leanok
 \uses{lem:indiff_diag}
-For $x_0+x_1$ on $\mathbb{R}^2_+$ the canonical utility is $(x_0+x_1)/2$.
+For $x_0+x_1$ on $\mathbb{R}^2_+$ the canonical utility is $(x_0+x_1)/2$. Cobb--Douglas $x_0x_1$ is monotone and
+continuous but not strongly monotone; its canonical utility is $\sqrt{x_0x_1}$.
 \end{theorem}
 \begin{proof}
 \leanok

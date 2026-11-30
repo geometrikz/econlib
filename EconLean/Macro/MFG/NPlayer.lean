@@ -38,12 +38,12 @@ explicit rate. The Euclidean norm is stronger than the usual `ℓ¹`/total
 variation: an `ℓ¹`-Lipschitz `F` with constant `K'` is Euclidean-Lipschitz with
 `K = K' √|X|`, so the bound is not dimension-free in that sense. With a single
 player (`N = 1`) the "others" are empty and `costN` evaluates `F` at a junk
-(zero) distribution; the theorems assume `N ≥ 2`. Mere continuity would give
-`ε_N → 0` without a rate (not
-formalized). Deviations are restricted to Markov policies of the player's own
+(zero) distribution; the theorems assume `N ≥ 2`. Mere continuity gives
+`ε_N → 0` without a rate (`Macro/MFG/NPlayerCont`). Deviations are restricted to Markov policies of the player's own
 state; deviations conditioning on the other players' states are not covered.
-Only the symmetric profile `α` is treated, and the converse direction (limits
-of `N`-player equilibria are mean field equilibria) is not formalized.
+Only the symmetric profile `α` is treated. The converse direction (limits
+of symmetric `N`-player equilibria are mean field equilibria) is in
+`Macro/MFG/NPlayerLimit`.
 -/
 module
 

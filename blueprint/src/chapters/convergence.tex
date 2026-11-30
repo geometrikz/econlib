@@ -1,0 +1,59 @@
+% Lean: EconLean/Macro/Growth/MankiwRomerWeil.lean, EconLean/Macro/Growth/SigmaConvergence.lean
+\chapter{Human Capital and Convergence}
+\label{chap:convergence_empirics}
+
+Sources: Mankiw--Romer--Weil (1992); Barro--Sala-i-Martin (1992), \emph{Economic Growth} \S11.1; Quah (1993); Friedman (1992).
+
+\section{The augmented Solow model}
+
+\begin{definition}[MRW economy]
+\label{def:mrw}
+\lean{Econ.MankiwRomerWeil.Params, Econ.MankiwRomerWeil.Params.y, Econ.MankiwRomerWeil.Params.IsSS, Econ.MankiwRomerWeil.Params.K, Econ.MankiwRomerWeil.Params.H, Econ.MankiwRomerWeil.Params.IsPath}
+\leanok
+\(y=k^\alpha h^\beta\), \(\alpha,\beta>0\), \(\alpha+\beta<1\); \(\dot k=s_ky-mk\), \(\dot h=s_hy-mh\), \(s_k+s_h<1\), \(m=n+g+\delta>0\).
+\end{definition}
+
+\begin{theorem}[Steady state and income]
+\label{thm:mrw_ss}
+\uses{def:mrw}
+\lean{Econ.MankiwRomerWeil.Params.den_pos, Econ.MankiwRomerWeil.Params.log_y, Econ.MankiwRomerWeil.Params.y_pos, Econ.MankiwRomerWeil.Params.isSS_iff, Econ.MankiwRomerWeil.Params.existsUnique_ss, Econ.MankiwRomerWeil.Params.log_y_ss, Econ.MankiwRomerWeil.Params.log_income_per_worker, Econ.MankiwRomerWeil.Params.saving_effect, Econ.MankiwRomerWeil.Params.elasticity_gt_solow, Econ.MankiwRomerWeil.Params.mrw_calibration}
+\leanok
+The interior steady state is unique, and \(\log y^*=[\alpha\log s_k+\beta\log s_h-(\alpha+\beta)\log m]/(1-\alpha-\beta)\); income per worker adds \(\log A_0+gt\). Both coefficients exceed the Solow value \(\alpha/(1-\alpha)\); with \(\alpha=\beta=1/3\) they are \(1,1,-2\).
+\end{theorem}
+\begin{proof}
+\leanok
+Take logs of the two steady-state equations: a linear system in \((\log k,\log h)\) with determinant \(1-\alpha-\beta>0\).
+\end{proof}
+
+\begin{theorem}[Capital composition]
+\label{thm:mrw_ratio}
+\uses{def:mrw}
+\lean{Econ.MankiwRomerWeil.Params.ss_isPath, Econ.MankiwRomerWeil.Params.gap_decay, Econ.MankiwRomerWeil.Params.ratio_tendsto}
+\leanok
+Along any path \(s_kh-s_hk\) decays like \(e^{-mt}\); if \(k\) stays bounded away from \(0\), \(h/k\to s_h/s_k\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(e^{mt}(s_kh-s_hk)\) has zero right derivative on \([0,\infty)\). Then \(h/k-s_h/s_k=(s_kh-s_hk)/(s_kk)\).
+\end{proof}
+
+\section{\texorpdfstring{\(\beta\)}{beta}- versus \texorpdfstring{\(\sigma\)}{sigma}-convergence}
+
+\begin{definition}[Cross-section dynamics]
+\label{def:sigmaconv}
+\lean{Econ.SigmaConvergence.next, Econ.SigmaConvergence.sigmaStar, Econ.SigmaConvergence.IsProcess}
+\leanok
+\(Y'=c+(1-b)Y+\varepsilon\) with \(\operatorname{cov}(Y,\varepsilon)=0\); \(\sigma^{*2}=\operatorname{Var}\varepsilon/(1-(1-b)^2)\).
+\end{definition}
+
+\begin{theorem}[Galton's fallacy]
+\label{thm:sigmaconv}
+\uses{def:sigmaconv}
+\lean{Econ.SigmaConvergence.next_eq, Econ.SigmaConvergence.var_law, Econ.SigmaConvergence.var_law_of_indep, Econ.SigmaConvergence.beta_convergence, Econ.SigmaConvergence.ols_slope, Econ.SigmaConvergence.sigma_falls_iff, Econ.SigmaConvergence.galton_stationary, Econ.SigmaConvergence.beta_without_sigma, Econ.SigmaConvergence.tendsto_var, Econ.SigmaConvergence.isProcess_const}
+\leanok
+The regression of growth on initial income has slope \(-b\), and \(\operatorname{Var}Y'=(1-b)^2\operatorname{Var}Y+\operatorname{Var}\varepsilon\). Dispersion falls iff it exceeds \(\sigma^{*2}\); at \(\sigma^{*2}\) the slope is negative while dispersion is constant, and below it dispersion rises. Along a process dispersion converges to \(\sigma^{*2}\).
+\end{theorem}
+\begin{proof}
+\leanok
+Bilinearity of covariance and \(\operatorname{cov}(Y,\varepsilon)=0\); the variance recursion is a contraction with rate \((1-b)^2<1\).
+\end{proof}

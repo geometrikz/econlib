@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/Consumption/LucasCost.lean, EconLean/Macro/Consumption/EquityPremiumPuzzle.lean
+\chapter{Risk-Aversion Puzzles: Business-Cycle Costs and the Equity Premium}
+\label{chap:risk_puzzles}
+
+Sources: Lucas (1987, 2003); Mehra--Prescott (1985); Weil (1989); Hansen--Singleton (1983); Campbell, \emph{Financial Decisions and Markets}.
+
+\section{The welfare cost of business cycles}
+
+\begin{definition}[Log-normal consumption, CRRA]
+\label{def:lucas_cost}
+\lean{Econ.LucasCost.Params, Econ.LucasCost.Params.u, Econ.LucasCost.Params.cons, Econ.LucasCost.Params.N01, Econ.LucasCost.Params.W, Econ.LucasCost.Params.lamstar}
+\leanok
+\(c(z)=\bar c\exp(-\sigma^2/2+\sigma z)\), \(z\sim N(0,1)\); \(W(\lambda)=E\,u((1+\lambda)c)\).
+\end{definition}
+
+\begin{theorem}[Lucas]
+\label{thm:lucas_cost}
+\uses{def:lucas_cost}
+\lean{Econ.LucasCost.Params.integral_exp_mul, Econ.LucasCost.Params.mean_cons, Econ.LucasCost.Params.expected_utility, Econ.LucasCost.Params.u_cbar, Econ.LucasCost.Params.compensation_iff, Econ.LucasCost.Params.lamstar_bounds, Econ.LucasCost.Params.lucas_number}
+\leanok
+\(E c=\bar c\). The unique compensation with \(W(\lambda)=u(\bar c)\) is \(\lambda^*=e^{\gamma\sigma^2/2}-1\in[\gamma\sigma^2/2,\ \gamma\sigma^2/2\cdot e^{\gamma\sigma^2/2}]\); with \(\gamma=1\), \(\sigma=0.032\) it lies in \([0.000512,0.000513)\).
+\end{theorem}
+\begin{proof}
+\leanok
+The Gaussian mgf gives \(E\,c^{1-\gamma}=\bar c^{1-\gamma}e^{-\gamma(1-\gamma)\sigma^2/2}\) (and \(E\log c=\log\bar c-\sigma^2/2\)); solve for \(\lambda\).
+\end{proof}
+
+\section{The equity premium and risk-free rate puzzles}
+
+\begin{definition}[Log-normal CCAPM]
+\label{def:epp_ccapm}
+\lean{Econ.EquityPremiumPuzzle.Params, Econ.EquityPremiumPuzzle.Params.N01, Econ.EquityPremiumPuzzle.Params.sdf, Econ.EquityPremiumPuzzle.Params.Rf, Econ.EquityPremiumPuzzle.Params.Priced}
+\leanok
+\(m=\beta e^{-\gamma(g+\sigma z)}\), \(R_f=1/Em\); an asset with log return \(a+bz\) is priced if \(E[mR]=1\).
+\end{definition}
+
+\begin{theorem}[Puzzles]
+\label{thm:epp_ccapm}
+\uses{def:epp_ccapm}
+\lean{Econ.EquityPremiumPuzzle.Params.integral_exp_mul, Econ.EquityPremiumPuzzle.Params.integral_const_mul_exp, Econ.EquityPremiumPuzzle.Params.mean_sdf, Econ.EquityPremiumPuzzle.Params.log_rf, Econ.EquityPremiumPuzzle.Params.euler_integral, Econ.EquityPremiumPuzzle.Params.priced_iff, Econ.EquityPremiumPuzzle.Params.log_mean_return, Econ.EquityPremiumPuzzle.Params.premium, Econ.EquityPremiumPuzzle.Params.equity_premium_puzzle, Econ.EquityPremiumPuzzle.Params.growth_term, Econ.EquityPremiumPuzzle.Params.riskfree_rate_puzzle, Econ.EquityPremiumPuzzle.Params.riskfree_rate_high}
+\leanok
+\(\log R_f=-\log\beta+\gamma g-\gamma^2\sigma^2/2\); the premium is \(\gamma\sigma b\). A 6\% premium with \(\sigma=0.036\), \(b=0.167\) needs \(\gamma\ge 9.98\); then a 1\% risk-free rate needs \(\beta>1.07\).
+\end{theorem}
+\begin{proof}
+\leanok
+Gaussian mgf computations; the bounds are linear and quadratic inequalities in \(\gamma\).
+\end{proof}

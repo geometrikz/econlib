@@ -43,11 +43,13 @@ relevant agent is indifferent, which the weak inequalities allow).
 * Non-vacuity: `tension_example` (`n = 3`, `δ = 1/2`, `c = 9/16`),
   `star_stable_example` (`c = 1/3`), `top_unique_example` (`c = 1/8`).
 
-Not formalized: the unique efficiency of the star (JW Proposition 1(ii)) and
-of the empty network for `c > δ + (n − 2)δ²/2` (Proposition 1(iii)); that the
-complete network is the *unique* pairwise stable network when `c < δ − δ²`;
-and that for `c > δ` every agent with a link in a pairwise stable network has
-at least two (Proposition 2(iii)).
+Not formalized here: the unique efficiency of the star (JW Proposition 1(ii);
+see `JacksonWolinskyEfficiency.lean` and `JacksonWolinskyStar.lean`). The unique efficiency of the empty network
+for `c > δ + (n − 2)δ²/2` (Proposition 1(iii)) is in
+`JacksonWolinskyHighCost.lean`. The
+uniqueness of the complete network as pairwise stable network when
+`c < δ − δ²` and the no-leaf result for `c > δ` (Proposition 2(i), (iii)) are
+in `JacksonWolinskyUnique.lean`, for `0 ≤ δ ≤ 1`.
 -/
 module
 

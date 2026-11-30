@@ -9,7 +9,7 @@ noncomputable section
 
 namespace Econ
 
-open Set Topology
+open Set Topology Filter
 
 variable {ι : Type*} [Fintype ι]
 
@@ -42,6 +42,19 @@ def diagUtility (R : (ι → ℝ) → (ι → ℝ) → Prop) (x : ι → ℝ) : 
 
 variable {R : (ι → ℝ) → (ι → ℝ) → Prop}
 
+def MonotonePref (R : (ι → ℝ) → (ι → ℝ) → Prop) : Prop :=
+  ∀ x y, 0 ≤ x → (∀ i, x i < y i) → P R y x
+
+omit [Fintype ι] in
+
+theorem StronglyMonotone.monotonePref [Nonempty ι] (hm : StronglyMonotone R) :
+    MonotonePref R := by
+  sorry
+
+theorem R_zero_of_monotone (hm : MonotonePref R) (hc : ContinuousPref R) {x : ι → ℝ}
+    (hx : 0 ≤ x) : R x 0 := by
+  sorry
+
 omit [Fintype ι] in
 
 theorem R_of_le (h : Rational R) (hm : StronglyMonotone R) {x y : ι → ℝ} (hx : 0 ≤ x)
@@ -50,34 +63,34 @@ theorem R_of_le (h : Rational R) (hm : StronglyMonotone R) {x y : ι → ℝ} (h
 
 omit [Fintype ι] in
 
-theorem R_diag_iff [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R) {s t : ℝ}
+theorem R_diag_iff (h : Rational R) (hm : MonotonePref R) {s t : ℝ}
     (hs : 0 ≤ s) (ht : 0 ≤ t) : R (diag t) (diag s) ↔ s ≤ t := by
   sorry
 
-theorem exists_indiff_diag (h : Rational R) (hm : StronglyMonotone R) (hc : ContinuousPref R)
+theorem exists_indiff_diag (h : Rational R) (hm : MonotonePref R) (hc : ContinuousPref R)
     {x : ι → ℝ} (hx : 0 ≤ x) : ∃ t, 0 ≤ t ∧ R (diag t) x ∧ R x (diag t) := by
   sorry
 
-theorem diagUtility_spec [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem diagUtility_spec (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) {x : ι → ℝ} (hx : 0 ≤ x) :
     0 ≤ diagUtility R x ∧ R (diag (diagUtility R x)) x ∧ R x (diag (diagUtility R x)) := by
   sorry
 
-theorem R_iff_diagUtility_le [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem R_iff_diagUtility_le (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) {x y : ι → ℝ} (hx : 0 ≤ x) (hy : 0 ≤ y) :
     R x y ↔ diagUtility R y ≤ diagUtility R x := by
   sorry
 
-theorem diagUtility_diag [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem diagUtility_diag (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) {s : ℝ} (hs : 0 ≤ s) : diagUtility R (diag s) = s := by
   sorry
 
-theorem diagUtility_le_iff [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem diagUtility_le_iff (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) {y : ι → ℝ} (hy : 0 ≤ y) {s : ℝ} (hs : 0 ≤ s) :
     diagUtility R y ≤ s ↔ R (diag s) y := by
   sorry
 
-theorem le_diagUtility_iff [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem le_diagUtility_iff (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) {y : ι → ℝ} (hy : 0 ≤ y) {s : ℝ} (hs : 0 ≤ s) :
     s ≤ diagUtility R y ↔ R y (diag s) := by
   sorry
@@ -87,7 +100,7 @@ theorem continuous_of_levels {α : Type*} [TopologicalSpace α] {f : α → ℝ}
     Continuous f := by
   sorry
 
-theorem exists_continuous_utility [Nonempty ι] (h : Rational R) (hm : StronglyMonotone R)
+theorem exists_continuous_utility (h : Rational R) (hm : MonotonePref R)
     (hc : ContinuousPref R) :
     ∃ u : (ι → ℝ) → ℝ, Continuous u ∧ ∀ x y, 0 ≤ x → 0 ≤ y → (R x y ↔ u y ≤ u x) := by
   sorry
@@ -98,9 +111,9 @@ theorem continuousPref_of_isClosed_graph {K : Type*} [TopologicalSpace K]
     (t : K) : ContinuousPref (R t) := by
   sorry
 
-theorem continuous_diagUtility_family [Nonempty ι] {K : Type*} [TopologicalSpace K]
+theorem continuous_diagUtility_family {K : Type*} [TopologicalSpace K]
     {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (h : ∀ t, Rational (R t))
-    (hm : ∀ t, StronglyMonotone (R t))
+    (hm : ∀ t, MonotonePref (R t))
     (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2}) :
     Continuous fun z : K × (ι → ℝ) => diagUtility (R z.1) (posVec z.2) := by
   sorry
@@ -119,8 +132,38 @@ theorem exists_utility_family [Nonempty ι] {K : Type*} [TopologicalSpace K]
       ∀ t x y, 0 ≤ x → 0 ≤ y → (R t x y ↔ U t y ≤ U t x) := by
   sorry
 
+theorem monotonePref_prefOf_diagUtility (h : Rational R) (hm : MonotonePref R)
+    (hc : ContinuousPref R) : MonotonePref (prefOf fun x => diagUtility R (posVec x)) := by
+  sorry
+
+theorem exists_utility_family_of_monotone {K : Type*} [TopologicalSpace K]
+    {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (h : ∀ t, Rational (R t))
+    (hm : ∀ t, MonotonePref (R t))
+    (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2}) :
+    ∃ U : K → (ι → ℝ) → ℝ, Continuous (Function.uncurry U) ∧
+      (∀ t, MonotonePref (prefOf (U t))) ∧
+      ∀ t x y, 0 ≤ x → 0 ≤ y → (R t x y ↔ U t y ≤ U t x) := by
+  sorry
+
 theorem diagUtility_linear {x : Fin 2 → ℝ} (hx : 0 ≤ x) :
     diagUtility (prefOf fun y : Fin 2 → ℝ => y 0 + y 1) x = (x 0 + x 1) / 2 := by
+  sorry
+
+def cobbDouglasRel : (Fin 2 → ℝ) → (Fin 2 → ℝ) → Prop := prefOf fun y => y 0 * y 1
+
+theorem monotonePref_cobbDouglas : MonotonePref cobbDouglasRel := by
+  sorry
+
+theorem not_stronglyMonotone_cobbDouglas : ¬ StronglyMonotone cobbDouglasRel := by
+  sorry
+
+theorem cobbDouglas_hypotheses :
+    Rational cobbDouglasRel ∧ MonotonePref cobbDouglasRel ∧ ContinuousPref cobbDouglasRel ∧
+      ¬ StronglyMonotone cobbDouglasRel := by
+  sorry
+
+theorem diagUtility_cobbDouglas {x : Fin 2 → ℝ} (hx : 0 ≤ x) :
+    diagUtility cobbDouglasRel x = Real.sqrt (x 0 * x 1) := by
   sorry
 
 end Econ
