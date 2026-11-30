@@ -1681,3 +1681,26 @@ $\sum_Dg\le\sum_De+\sum_jc_jg_j$. Subtracting, $\sum_{j\in D}(1-c_j)(g_j-x_j)\le
 $\sum_De\le\sum_Dx-\sum_{j\in D}x_j=0$, contradicting $e>0$. Total equity: each bank's payment is fully
 distributed, $\sum_i\pi_{ji}x_j=x_j$ (if $\bar p_j=0$ then $x_j=0$).
 \end{proof}
+
+\begin{theorem}[Acemoglu--Ozdaglar--Tahbaz-Salehi: ring versus complete network]
+\label{thm:aot-ring-complete}
+\lean{Econ.Contagion.pbar, Econ.Contagion.rel, Econ.Contagion.inflow, Econ.Contagion.Φ, Econ.Contagion.IsClearing, Econ.Contagion.shocked, Econ.Contagion.complete, Econ.Contagion.completeVec, Econ.Contagion.complete_pbar, Econ.Contagion.complete_inflow, Econ.Contagion.sum_completeVec, Econ.Contagion.complete_greatest, Econ.Contagion.complete_default_iff, Econ.Contagion.ring, Econ.Contagion.ringShort, Econ.Contagion.ringVec, Econ.Contagion.ring_pbar, Econ.Contagion.ring_inflow, Econ.Contagion.ringShort_succ, Econ.Contagion.ringShort_le, Econ.Contagion.ring_step, Econ.Contagion.fin_val_sub_one, Econ.Contagion.ring_greatest, Econ.Contagion.ring_default_iff, Econ.Contagion.ring_more_fragile}
+\leanok
+\uses{def:en-clearing}
+Banks $0,\dots,m-1$ ($m\ge2$) each owe $y>0$ to other banks and have buffer $c_0>0$ (external assets net of senior
+outside debt); bank $0$'s buffer falls to $c_0-\varepsilon$ with $\varepsilon\ge c_0$, leaving a shortfall
+$s_0=\min(y,\varepsilon-c_0)$. Payments clear when $x_i=\min\bigl(\bar p_i,\max(0,c_i+\sum_j\pi_{ji}x_j)\bigr)$.
+Assume $s_0\le(m-1)c_0$. In the complete network (each bank owes $y/(m-1)$ to each other bank) the greatest clearing
+vector has bank $0$ paying $y-s_0$ and all others paying in full, so only bank $0$ defaults. In the ring (bank $k$ owes
+$y$ to bank $k+1$ mod $m$) the greatest clearing vector has bank $k$ paying $y-\max(0,s_0-kc_0)$, so bank $k$ defaults
+iff $kc_0<s_0$. Hence with $m\ge3$ and $c_0<s_0$, one bank defaults in the complete network and at least two in the ring.
+Uniqueness of the clearing vector and AOT's general results are not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete: bank $i\ne0$ receives $y-s_0/(m-1)\ge y-c_0$, so pays in full; bank $0$ receives $y$. Any clearing vector pays
+at most $y$, so bank $0$ receives at most $y$ and pays at most $\max(0,c_0-\varepsilon+y)=y-s_0$. Ring: with
+$s_k=\max(0,s_0-kc_0)$, $s_{k+1}=\max(0,s_k-c_0)$ and $\min(y,\max(0,c_0+y-s_k))=y-s_{k+1}$; $s_{m-1}=0$ closes the
+cycle. Any clearing vector is bounded by the candidate by induction along the ring, starting from bank $0$.
+\end{proof}
+

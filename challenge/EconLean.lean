@@ -419,5 +419,6 @@ public import EconLean.Behavioral.CPERiskAttitudes
 public import EconLean.Networks.EisenbergNoe
 public import EconLean.Behavioral.CPEGeneral
 public import EconLean.Behavioral.CPEDominance
+public import EconLean.Networks.Contagion
 
 @[expose] public section
