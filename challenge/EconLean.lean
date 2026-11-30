@@ -389,6 +389,8 @@ public import EconLean.Macro.Growth.Uzawa
 public import EconLean.Macro.Growth.SemiEndogenous
 public import EconLean.Macro.NK.MenuCosts
 public import EconLean.Macro.NK.CaplinSpulber
+public import EconLean.Macro.Consumption.LucasCost
+public import EconLean.Macro.Consumption.EquityPremiumPuzzle
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
