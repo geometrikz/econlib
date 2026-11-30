@@ -269,6 +269,8 @@ public import EconLean.Bridges.Behavioral.BoundedGE
 public import EconLean.Audit.Statements.BoundedGE
 public import EconLean.Bridges.Welfare.ConsumptionEquivalent
 public import EconLean.Audit.Statements.CEWelfare
+public import EconLean.Bridges.Information.EfficientUse
+public import EconLean.Audit.Statements.EfficientUse
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

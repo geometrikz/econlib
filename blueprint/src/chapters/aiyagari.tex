@@ -2188,3 +2188,62 @@ positive.
 Theorem~\ref{thm:beh-br} gives $y\,P^*\,s(\mu)\iff u(s(\mu))<u(y)=u(s(\lambda))$, and $u\circ s$ is strictly increasing.
 \end{proof}
 
+\section{Efficient use of information and higher-order reasoning}
+\label{sec:efficient_use}
+
+In the beauty contest of Definition~\ref{def:morris_shin}, compare the equilibrium use of information with its efficient
+use, and with finitely many rounds of reasoning about others.
+
+\begin{theorem}[Efficient use is Bayesian under Morris--Shin welfare]
+\label{thm:efficient_use}
+\lean{Econ.MorrisShin.lossOf_eq_sq, Econ.MorrisShin.lossOf_ge, Econ.MorrisShin.lossOf_eq_min_iff,
+  Econ.MorrisShin.lossOf_bayes, Econ.MorrisShin.efficient_anti_alpha, Econ.MorrisShin.efficient_anti_beta,
+  Econ.MorrisShin.loss_decomp, Econ.MorrisShin.public_info_harmful_imp,
+  Econ.MorrisShin.kappa_eq_bayes_iff, Econ.MorrisShin.loss_gt_efficient_iff}
+\leanok
+\uses{def:morris_shin, thm:morris_shin}
+$E(a_i-\theta)^2 = \frac{\alpha+\beta}{\alpha\beta}\big(\kappa-\frac{\alpha}{\alpha+\beta}\big)^2+\frac1{\alpha+\beta}$, so
+among linear strategies the loss is minimized exactly at the Bayesian weight $\alpha/(\alpha+\beta)$, with loss
+$1/(\alpha+\beta)$, decreasing in both precisions (Angeletos and Pavan 2007; Svensson 2006). The equilibrium loss is this
+minimum plus a misallocation term, so it exceeds the minimum iff $r\neq0$, and public information can be locally harmful
+only when $r>\tfrac12$.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete the square.
+\end{proof}
+
+\begin{theorem}[Over-reaction relative to an optimal degree of coordination]
+\label{thm:ap_overreaction}
+\lean{Econ.MorrisShin.kappa_strictMonoOn, Econ.MorrisShin.kappa_lt_kappa_iff}
+\leanok
+\uses{def:morris_shin}
+$\kappa(r)=\alpha/(\alpha+\beta(1-r))$ is strictly increasing on $r<1$; hence for $r,r^*<1$, $\kappa(r)>\kappa(r^*)$ iff
+$r>r^*$. Reading $r^*$ as Angeletos--Pavan's socially optimal degree of coordination is interpretation.
+\end{theorem}
+\begin{proof}
+\leanok
+The denominator is positive and strictly decreasing in $r$.
+\end{proof}
+
+\begin{theorem}[Higher-order reasoning]
+\label{thm:ms_levelk}
+\lean{Econ.MorrisShin.bestResp, Econ.MorrisShin.isEqWeight_iff_bestResp, Econ.MorrisShin.levelW,
+  Econ.MorrisShin.levelW_zero, Econ.MorrisShin.levelW_succ, Econ.MorrisShin.bestResp_sub,
+  Econ.MorrisShin.levelW_sub_kappa, Econ.MorrisShin.tendsto_levelW, Econ.MorrisShin.levelW_le_kappa,
+  Econ.MorrisShin.levelW_mono, Econ.MorrisShin.lossOf_levelW_mono, Econ.MorrisShin.levelW_strictMono,
+  Econ.MorrisShin.lossOf_levelW_strictMono}
+\leanok
+\uses{def:morris_shin, thm:efficient_use, thm:levelk}
+Let $\kappa_0=\alpha/(\alpha+\beta)$ and $\kappa_{k+1}$ be the best response to $\kappa_k$. Then
+$\kappa_k-\kappa=(r\beta/(\alpha+\beta))^k(\kappa_0-\kappa)$, so $\kappa_k\to\kappa$ for $|r|<1$. For $0\le r<1$,
+$\kappa_0\le\kappa_k\le\kappa_{k+1}\le\kappa$ and the social loss rises with $k$, strictly if $r>0$. Since $\kappa_0$ is the
+efficient weight under Morris--Shin welfare, this is largely built in; it can fail under other welfare criteria or
+level-0 choices.
+\end{theorem}
+\begin{proof}
+\leanok
+The best response is affine with slope $r\beta/(\alpha+\beta)$ and fixed point $\kappa$; combine with
+Theorem~\ref{thm:efficient_use}.
+\end{proof}
+
