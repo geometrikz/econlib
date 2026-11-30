@@ -1109,3 +1109,88 @@ The population is nonatomic by Lemma~\ref{lem:nonatomic_prod}; by Fubini the mea
 which is positive.
 \end{proof}
 
+\section{Unbounded integrable endowments}
+\label{sec:integrable_endowment}
+
+\begin{definition}[Truncated characteristics]
+\label{def:clamp_endow}
+\lean{Econ.DistExistence.clampEndow, Econ.DistExistence.posEndow, Econ.DistExistence.truncType,
+  Econ.DistExistence.continuous_clampEndow, Econ.DistExistence.continuous_posEndow,
+  Econ.DistExistence.continuous_truncType, Econ.DistExistence.clampEndow_mem_Icc,
+  Econ.DistExistence.clampEndow_of_mem_Icc, Econ.DistExistence.clampEndow_mono,
+  Econ.DistExistence.clampEndow_le_posEndow, Econ.DistExistence.posEndow_nonneg,
+  Econ.DistExistence.posEndow_of_nonneg}
+\leanok
+An agent's characteristic is a pair $(t,e)\in K\times\mathbb{R}^\iota$ of a preference type and an endowment.
+The truncation at level $M\ge 0$ replaces $e$ by $\min(M,\max(0,e))$ coordinatewise.
+\end{definition}
+
+\begin{lemma}[Fatou by truncation]
+\label{lem:integrable_of_min}
+\lean{Econ.DistExistence.integrable_and_integral_le_of_min}
+\leanok
+If $f\ge 0$ a.e. is measurable on a finite measure space and $\int \min(L,f)\le C$ for every $L\in\mathbb{N}$, then
+$f$ is integrable and $\int f\le C$.
+\end{lemma}
+\begin{proof}
+\leanok
+Monotone convergence for $\min(L,f)\uparrow f$.
+\end{proof}
+
+\begin{lemma}[One truncation stage]
+\label{lem:trunc_stage}
+\lean{Econ.DistExistence.exists_truncStage}
+\leanok
+\uses{def:clamp_endow, thm:agg_existence}
+If the truncated endowments have positive mean, the truncated economy has an equilibrium distribution on
+$(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$ with prices in the simplex and characteristic marginal the law of the
+truncated characteristic.
+\end{lemma}
+\begin{proof}
+\leanok
+The truncated characteristics live in the compact space $K\times[0,M]^\iota$ with continuous endowment map, so the
+aggregate-endowment theorem applies; push the result forward along the inclusion and normalize prices.
+\end{proof}
+
+\begin{theorem}[Equilibrium distributions with integrable endowments]
+\label{thm:integrable_endowment}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_integrable}
+\leanok
+\uses{lem:trunc_stage, lem:integrable_of_min}
+Let $K$ be compact metric and $U:K\times\mathbb{R}^\iota\to\mathbb{R}$ jointly continuous with every $U(t,\cdot)$ strongly
+monotone (not necessarily quasiconcave). Let $\nu$ be a Borel probability measure on $K\times\mathbb{R}^\iota$ with
+$e\ge 0$ a.s., $e$ integrable and $\int e\,d\nu\gg 0$. Then there are $p\gg 0$ and a probability measure $\rho$ on
+$(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$ with characteristic marginal $\nu$, $\rho$-a.e.\ $x$ in the demand of
+type $t$ at $p$ with wealth $p\cdot e$, and $\int x\,d\rho=\int e\,d\nu$. This is the distributional form
+(Hart--Hildenbrand--Kohlberg) for a compact family of utilities; the allocation form of Aumann (1966) with unbounded
+endowments is not derived here.
+\end{theorem}
+\begin{proof}
+\leanok
+Take equilibrium distributions $\rho_k$ of the economies truncated at level $k+1$ with prices $P_k$ in the simplex.
+A limit price $p$ of $(P_k)$ is strictly positive: otherwise a set $A$ of agents of positive measure, with bounded
+endowment of value at least $\eta>0$ at $p$, would for prices near $p$ demand more than $(\sum_i\int e_i+1)/\nu(A)$
+units each, exceeding total resources. Markov's inequality gives tightness, so a subsequence converges weakly to some
+$\rho$; the characteristic marginals converge to $\nu$ by dominated convergence. The portmanteau theorem and the closed
+demand graph put $\rho$ on demand pairs at $p$. Bounded truncations of the bundle pass to the limit, so
+$\int x_i\,d\rho\le\int e_i\,d\nu$ for every $i$; Walras' law gives $p\cdot\int x=p\cdot\int e$, and $p\gg 0$ forces
+equality.
+\end{proof}
+
+\begin{theorem}[Witness: exponentially distributed endowments]
+\label{thm:integrable_endowment_witness}
+\lean{Econ.DistExistence.logEndow, Econ.DistExistence.logChar, Econ.DistExistence.logLaw,
+  Econ.DistExistence.isProbabilityMeasure_volume_Icc_zero_one, Econ.DistExistence.isProbabilityMeasure_logLaw,
+  Econ.DistExistence.measurable_logChar, Econ.DistExistence.integrableOn_neg_log,
+  Econ.DistExistence.logLaw_nonneg, Econ.DistExistence.integrable_logLaw, Econ.DistExistence.integral_logLaw,
+  Econ.DistExistence.not_ae_le_logLaw, Econ.DistExistence.uTilt_logLaw_exists_equilibriumDistribution}
+\leanok
+\uses{thm:integrable_endowment}
+Agent $a\in[0,1]$ (Lebesgue) has the non-convex utility $x_0^2+x_1^2+a x_0$ and $-\log a$ units of each good. The
+endowments are unbounded (no bound holds almost surely) with mean $1$, and the economy has an equilibrium distribution.
+\end{theorem}
+\begin{proof}
+\leanok
+$\int_0^1-\log a\,da=1$, and $-\log a>B$ on $(0,e^{-(|B|+1)})$.
+\end{proof}
+
