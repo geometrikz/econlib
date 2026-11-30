@@ -2027,3 +2027,24 @@ after $T$) is a mean field equilibrium.
 Policies at dates $t<T$ live in a compact product of simplices; extract a convergent subsequence.
 \end{proof}
 
+\begin{theorem}[Limit theorem for continuous costs]
+\label{thm:mfg_limit_cont}
+\lean{Econ.MFG.abs_iidMean_sub_le_uniform, Econ.MFG.Game.exists_uniform_bound,
+  Econ.MFG.Game.cost_le_of_isEpsNash_of_bound, Econ.MFG.Game.cost_le_of_isEpsNash_cont,
+  Econ.MFG.Game.tendsto_of_continuousOn, Econ.MFG.Game.isEpsNash_congr,
+  Econ.MFG.Game.isEquilibrium_of_tendsto_all_cont, Econ.MFG.Game.isEquilibrium_of_tendsto_cont,
+  Econ.MFG.Game.exists_isEquilibrium_of_isEpsNash_cont}
+\leanok
+\uses{thm:mfg_limit_finite, thm:mfg_limit, cor:mfg_limit_exists, thm:mfg_nplayer_cont}
+Theorem~\ref{thm:mfg_limit} and Corollary~\ref{cor:mfg_limit_exists} hold with $F$, $G$ only continuous on
+distributions. At finite $N$: for every $\eta>0$ there is $C$, independent of $N$, $\alpha$, $\varepsilon$ and $\beta$,
+such that with $N\ge2$ players a symmetric $\varepsilon$-Nash policy $\alpha$
+satisfies $J(\alpha,m^\alpha)\le J(\beta,m^\alpha)+\varepsilon+2(T+1)(\eta + C/(N-1))$ for all admissible $\beta$.
+\end{theorem}
+\begin{proof}
+\leanok
+By uniform continuity on the compact simplex, one constant $C$ gives $|\mathbb E F(\hat\mu)-F(m)|\le\eta+C/n$ for every
+$m$ (split on $\|\hat\mu-m\|<\delta$ and use Chebyshev's inequality with the variance bound), so the argument of
+Theorem~\ref{thm:mfg_limit_finite} applies with this bound. In the limit, $J(a,m^a)\le J(\beta,m^a)+2(T+1)\eta$ for all
+$\eta>0$.
+\end{proof}
