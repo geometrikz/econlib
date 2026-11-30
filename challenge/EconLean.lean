@@ -456,5 +456,6 @@ public import EconLean.Networks.ContagionLarge
 public import EconLean.Networks.ContagionRingLarge
 public import EconLean.Networks.ContagionIslands
 public import EconLean.Networks.ContagionDelta
+public import EconLean.Networks.JacksonWolinskyUnique
 
 @[expose] public section

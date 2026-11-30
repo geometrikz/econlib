@@ -605,5 +605,7 @@ public import EconLean.Networks.ContagionIslands
 public import EconLean.Audit.Statements.BehavioralXLII
 public import EconLean.Networks.ContagionDelta
 public import EconLean.Audit.Statements.BehavioralXLIII
+public import EconLean.Networks.JacksonWolinskyUnique
+public import EconLean.Audit.Statements.BehavioralXLIV
 
 @[expose] public section
