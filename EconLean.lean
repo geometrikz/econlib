@@ -97,6 +97,7 @@ public import EconLean.Foundations.Measure.Lyapunov
 public import EconLean.Foundations.Measure.LyapunovIntegral
 public import EconLean.Foundations.ConvexifiedCorrespondence
 public import EconLean.Foundations.MonotoneCS
+public import EconLean.Foundations.MonotoneCSJoint
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.GE.AumannCore
 public import EconLean.GE.ContinuumExistence
@@ -215,6 +216,7 @@ public import EconLean.Games.Strategic
 public import EconLean.Games.Potential
 public import EconLean.Games.Supermodular
 public import EconLean.Games.SupermodularCS
+public import EconLean.Games.OrdinalSupermodular
 public import EconLean.Games.Mixed
 public import EconLean.Games.ZeroSum
 public import EconLean.Games.Correlated
@@ -269,6 +271,7 @@ public import EconLean.Partial.Externalities
 public import EconLean.Partial.PublicGoods
 public import EconLean.Partial.Oligopoly
 public import EconLean.Partial.Monopoly
+public import EconLean.Partial.MonopolyCS
 public import EconLean.Partial.Salop
 public import EconLean.Partial.Hotelling
 public import EconLean.Partial.DiamondParadox
@@ -293,6 +296,7 @@ public import EconLean.Audit.Statements.Batch16
 public import EconLean.Audit.Statements.Batch17
 public import EconLean.Audit.Statements.Batch18
 public import EconLean.Audit.Statements.Batch19
+public import EconLean.Audit.Statements.Batch20
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

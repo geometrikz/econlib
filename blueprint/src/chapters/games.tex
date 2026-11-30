@@ -515,3 +515,22 @@ iteration lemma gives a fixed point $x$ of $\overline{BR}_{\tau'}$ above $s$; $x
 hence below the greatest one. The least case is dual.
 \end{proof}
 
+\begin{theorem}[Ordinal strategic complements; Milgrom--Shannon 1994]
+\label{thm:ordinal-supermodular}
+\lean{Econ.HasOrdinalComplements, Econ.HasParamSingleCrossing, Econ.hasOrdinalComplements_of_strategic, Econ.hasParamSingleCrossing_of_param, Econ.ordinalComplements_comp, Econ.greatestBR_mono_ord, Econ.leastBR_mono_ord, Econ.isNash_of_greatestBR_fixed, Econ.isNash_of_leastBR_fixed, Econ.exists_greatestBR_fixed, Econ.exists_leastBR_fixed, Econ.ordinal_greatest_nash, Econ.ordinal_least_nash, Econ.greatestBR_mono_paramSC, Econ.leastBR_mono_paramSC, Econ.ordinal_nash_le_greatest_nash, Econ.ordinal_least_nash_le_nash, Econ.ordinal_greatest_nash_mono, Econ.ordinal_least_nash_mono, Econ.exists_monotone_greatest_nash_ord, Econ.exists_monotone_least_nash_ord, Econ.kinkBase, Econ.kinkBase_complements, Econ.kinkPhi, Econ.kinkPhi_strictMono, Econ.kinkGame, Econ.kinkGame_ordinal, Econ.kinkGame_not_strategic, Econ.ordGame, Econ.ordGame_ordinal, Econ.ordGame_not_strategic}
+\leanok
+\uses{thm:supermodular, thm:supermodular-cs, thm:id-sc, lem:tarski-finite}
+Suppose each player's payoff has single crossing in (own strategy; profile), a property preserved by strictly
+increasing transformations of payoffs and implied by increasing differences. Then the extremal best responses are
+nondecreasing, a greatest and a least pure equilibrium exist, and with single crossing in (own strategy; parameter)
+the extremal equilibria are nondecreasing in the parameter (and monotone functions of it). Increasing differences are
+not preserved by increasing transformations: the concave kink $\varphi(x) = \min(10x, x/2 + 19/2)$ applied to a
+coordination game with payoffs $0, 1, 3$ turns the gains $1, 2$ from action $1$ into $10, 1$, giving ordinal but not
+cardinal complements.
+\end{theorem}
+\begin{proof}
+\leanok
+If the greatest best response $t'$ at $s' \ge s$ were below $t$, the greatest at $s$, then $t$ weakly beats $t'$ at
+$s$, hence at $s'$ by single crossing, contradicting maximality. For the least best response use the strict half.
+The rest follows the proofs of Theorems~\ref{thm:supermodular} and~\ref{thm:supermodular-cs}.
+\end{proof}

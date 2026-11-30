@@ -1,4 +1,4 @@
-% Lean: EconLean/Partial/{Externalities,PublicGoods,Oligopoly,Monopoly,Salop,DiamondParadox}.lean
+% Lean: EconLean/Partial/{Externalities,PublicGoods,Oligopoly,Monopoly,MonopolyCS,Salop,DiamondParadox}.lean
 \chapter{Partial equilibrium, market failure and industrial organization}
 \label{chap:partial}
 
@@ -241,6 +241,21 @@ elasticity pays the higher price.
 \leanok
 Fixing the other market, each quantity is a monopoly optimum, so marginal revenue $p_k + P_k' q_k = p_k(1 - 1/\varepsilon_k)$
 equals $c$. Then $p = c\,\varepsilon/(\varepsilon - 1)$ is decreasing in $\varepsilon > 1$.
+\end{proof}
+
+\begin{theorem}[Monopoly price rises with cost and with a price cap]
+\label{thm:monopoly-cs}
+\lean{Econ.monopolyProfitPC, Econ.monopolyProfitPC_increasingDiff, Econ.monopoly_price_mono_cost, Econ.restrictLE_nonempty_mono, Econ.monopoly_price_mono_cap, Econ.stepDemand, Econ.stepDemand_antitone}
+\leanok
+\uses{thm:milgrom-shannon, thm:milgrom-shannon-joint, thm:id-sc}
+For any nonincreasing demand $D$ and finite price grid, profit $(p-c)D(p)$ has increasing differences in $(p,c)$, so
+the greatest and least optimal prices are nondecreasing in marginal cost $c$, and also in a price cap $k$ that
+truncates the grid. With a step demand the optimal price on $\{1,3\}$ jumps from $1$ to $3$ as $c$ rises to $9/10$.
+\end{theorem}
+\begin{proof}
+\leanok
+For $p \le p'$, $c \le c'$: $[(p'-c')D(p') - (p-c')D(p)] - [(p'-c)D(p') - (p-c)D(p)] = (c-c')(D(p') - D(p)) \ge 0$.
+Apply Theorems~\ref{thm:id-sc}, \ref{thm:milgrom-shannon} and~\ref{thm:milgrom-shannon-joint}.
 \end{proof}
 
 \section{Spatial competition and search}

@@ -447,3 +447,19 @@ $t'$ for any maximizer $b$ at $t'$. If $x'$ is strictly better at $t$ but $x$ ma
 $\min(x', x) = x$ maximizes at $t$, a contradiction. The extremal maximizers follow by taking $a$, $b$ extremal.
 \end{proof}
 
+\begin{theorem}[Milgrom--Shannon with a rising choice set]
+\label{thm:milgrom-shannon-joint}
+\lean{Econ.milgrom_shannon_joint, Econ.greatest_argmax_mono_joint, Econ.least_argmax_mono_joint, Econ.restrictLE_strongSetLE}
+\leanok
+\uses{thm:milgrom-shannon}
+$f$ has single crossing iff for all finite $S \le_s S'$ and $t \le t'$,
+$\arg\max_S f(\cdot,t) \le_s \arg\max_{S'} f(\cdot,t')$. Hence the greatest and least maximizers rise with $(t,S)$.
+Truncating a finite set at a cap $k \le k'$ gives sets ordered by $\le_s$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $a$ maximize on $S$ at $t$ and $b$ on $S'$ at $t'$, with $b < a$. Since $S \le_s S'$, $b = \min(a,b) \in S$ and
+$a = \max(a,b) \in S'$. Then $f(b,t) \le f(a,t)$, so $f(b,t') \le f(a,t')$ and $a$ maximizes on $S'$; and
+$f(a,t) \le f(b,t)$, else strict single crossing contradicts maximality of $b$, so $b$ maximizes on $S$. The converse
+takes $S = S'$ and uses Theorem~\ref{thm:milgrom-shannon}.
+\end{proof}
