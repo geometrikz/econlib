@@ -1690,3 +1690,60 @@ flow-weighted sum of gaps; population optimality makes it $\le0$, so $\mu_t(x)g_
 states with $\mu_t(x)=0$ by Bellman minimisers: the flow is unchanged, and by backward induction $J^{\alpha'}=V$.
 \end{proof}
 
+\section{Becker's irrational consumers}
+\label{sec:becker}
+
+Becker (1962): the downward-sloping market demand curve follows from the budget constraint, not from rationality. A
+consumer follows a \emph{share rule} $\sigma$ (nonnegative, $\sum_i\sigma_i=1$) if she spends the fraction $\sigma_i$ of
+her money income $w$ on good $i$: $x_i(p,w)=\sigma_iw/p_i$. A share rule fixed across prices is Cobb--Douglas demand,
+hence rational; the first two results are the classical facts Becker's argument reduces to. The irrational consumer of
+Theorem~\ref{thm:becker_random} draws her shares afresh at each price.
+
+\begin{lemma}[Share-rule consumers obey the compensated law of demand]
+\label{lem:becker_comp}
+\lean{Econ.Becker.cost_shareDemand, Econ.Becker.one_le_sum_mul_sum,
+  Econ.Becker.compensated_law_shareDemand}
+\leanok
+The budget is exhausted, and after a Slutsky-compensated price change ($w'=p'\cdot x(p,w)$),
+$(p'-p)\cdot(x(p',w')-x(p,w))\le0$.
+\end{lemma}
+\begin{proof}
+\leanok
+With $r_i=p'_i/p_i$, $w'=w\sum_i\sigma_ir_i$ and the product expands to $w-w'\sum_i\sigma_i/r_i
+=w\bigl(1-(\sum_i\sigma_ir_i)(\sum_i\sigma_i/r_i)\bigr)$. By Cauchy--Schwarz with $\sqrt{\sigma_ir_i}$ and
+$\sqrt{\sigma_i/r_i}$, $(\sum_i\sigma_i)^2\le(\sum_i\sigma_ir_i)(\sum_i\sigma_i/r_i)$, and $\sum_i\sigma_i=1$.
+\end{proof}
+
+\begin{theorem}[A Cobb--Douglas representative consumer]
+\label{thm:becker_rep}
+\lean{Econ.Becker.sum_avgShare, Econ.Becker.aggDemand_eq_cdDemand, Econ.Becker.demand_aggDemand,
+  Econ.Becker.aggDemand_strictAnti, Econ.Becker.compensated_law_aggDemand}
+\leanok
+\uses{lem:becker_comp}
+For a finite population with share rules $\sigma^a$ and incomes $w_a$ (total $W>0$), aggregate demand equals the
+Cobb--Douglas demand with exponents the income-weighted average shares $\bar\sigma_i=\sum_a\sigma^a_iw_a/W$ at wealth
+$W$. If every $\bar\sigma_i>0$ it is the unique Walrasian demand of that Cobb--Douglas consumer. Aggregate demand falls
+strictly in the own price when some income is spent on the good, and the population obeys the compensated law of
+demand.
+\end{theorem}
+\begin{proof}
+\leanok
+$\sum_a\sigma^a_iw_a/p_i=\bar\sigma_iW/p_i$ and $\sum_i\bar\sigma_i=1$; the Cobb--Douglas demand formula gives the
+rationalization. Own-price monotonicity is $K/p_i$ with $K>0$. The compensated law sums the individual ones.
+\end{proof}
+
+\begin{theorem}[Becker's random consumer]
+\label{thm:becker_random}
+\lean{Econ.Becker.integrable_share, Econ.Becker.integral_share, Econ.Becker.integral_shareDemand,
+  Econ.Becker.integral_shareDemand_family}
+\leanok
+If the share vector is drawn, possibly afresh at each price and from a price-dependent distribution, from a probability
+distribution on the simplex invariant under permutations of the goods,
+each expected share is $1/n$ and expected demand is $w/(np_i)$, the Cobb--Douglas demand with equal exponents.
+\end{theorem}
+\begin{proof}
+\leanok
+Shares are bounded, hence integrable. Invariance under the transposition of $i$ and $j$ gives equal expected shares,
+and they sum to $\mathbb E\sum_i\sigma_i=1$.
+\end{proof}
+

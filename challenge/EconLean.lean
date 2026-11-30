@@ -195,6 +195,7 @@ public import EconLean.Macro.DP.CompetitiveGrowth
 public import EconLean.Macro.DP.RecursiveCompetitive
 public import EconLean.Macro.MFG.Existence
 public import EconLean.Macro.MFG.Bellman
+public import EconLean.Bridges.Behavioral.Becker
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
 public import EconLean.Bridges.Aggregation.SMD
