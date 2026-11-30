@@ -437,5 +437,6 @@ public import EconLean.Networks.Contagion
 public import EconLean.Networks.ContagionLarge
 public import EconLean.Networks.ContagionRingLarge
 public import EconLean.Networks.ContagionIslands
+public import EconLean.Networks.ContagionDelta
 
 @[expose] public section

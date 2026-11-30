@@ -576,5 +576,7 @@ public import EconLean.Networks.ContagionRingLarge
 public import EconLean.Audit.Statements.BehavioralXLI
 public import EconLean.Networks.ContagionIslands
 public import EconLean.Audit.Statements.BehavioralXLII
+public import EconLean.Networks.ContagionDelta
+public import EconLean.Audit.Statements.BehavioralXLIII
 
 @[expose] public section
