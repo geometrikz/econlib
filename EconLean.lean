@@ -735,5 +735,7 @@ public import EconLean.Networks.ImprovingPaths
 public import EconLean.Audit.Statements.BehavioralLX
 public import EconLean.Networks.ImprovingCycle
 public import EconLean.Audit.Statements.BehavioralLXI
+public import EconLean.Networks.DegreeLinkStable
+public import EconLean.Audit.Statements.BehavioralLXII
 
 @[expose] public section

@@ -537,5 +537,6 @@ public import EconLean.Networks.CoAuthorComplete
 public import EconLean.Networks.MyersonValue
 public import EconLean.Networks.ImprovingPaths
 public import EconLean.Networks.ImprovingCycle
+public import EconLean.Networks.DegreeLinkStable
 
 @[expose] public section

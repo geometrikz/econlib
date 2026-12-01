@@ -1936,6 +1936,29 @@ of the path centred at $2$. Chaining the single-link and path moves gives
 $\{01\}\to\{01,12\}\to\{12\}\to\{12,20\}\to\{20\}\to\{20,01\}\to\{01\}$.
 \end{proof}
 
+\begin{theorem}[Three agents with degree-and-links utilities: a stable network exists]
+\label{thm:jw-three-stable}
+\lean{Econ.NetworkFormation.exists_stable_three, Econ.NetworkFormation.degN_eq,
+  Econ.NetworkFormation.linkN_eq}
+\leanok
+\uses{thm:jw-improving-cycle}
+Let three agents have utility $u_i(g)=f(d_i(g),m(g))$, where $d_i(g)$ is the
+number of links of $i$, $m(g)$ the number of links of $g$, and
+$f:\mathbb N\times\mathbb N\to\mathbb R$ is arbitrary. Then some network
+(empty, a single link, a path, or complete) is pairwise stable. In contrast with
+Theorem~\ref{thm:jw-improving-cycle}, where utilities depend on who is linked.
+\end{theorem}
+
+\begin{proof}
+If $f(1,1)\le f(0,0)$ the empty network is stable. Otherwise a single link is
+stable unless an outsider and an insider both weakly and one strictly gain by
+linking, which forces $f(2,2)\ge f(1,1)$ and $f(1,2)\ge f(0,1)$. Then in the path
+no one gains by cutting a link, so the path is stable unless its ends gain by
+linking, $f(2,3)>f(1,2)$; but then no one gains by cutting a link of the
+complete network, which is therefore stable. The Lean proof checks each case on
+explicit networks over $\mathrm{Fin}\,3$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
