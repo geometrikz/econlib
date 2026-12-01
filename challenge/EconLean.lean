@@ -568,5 +568,6 @@ public import EconLean.Behavioral.GranovetterThreshold
 public import EconLean.Behavioral.GranovetterComparative
 public import EconLean.Networks.WeakTies
 public import EconLean.Networks.StructuralBalance
+public import EconLean.Networks.WeakBalance
 
 @[expose] public section

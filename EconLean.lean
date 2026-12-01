@@ -791,5 +791,7 @@ public import EconLean.Networks.WeakTies
 public import EconLean.Audit.Statements.BehavioralLXXIII
 public import EconLean.Networks.StructuralBalance
 public import EconLean.Audit.Statements.BehavioralLXXIV
+public import EconLean.Networks.WeakBalance
+public import EconLean.Audit.Statements.BehavioralLXXV
 
 @[expose] public section

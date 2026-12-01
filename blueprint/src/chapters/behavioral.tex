@@ -2219,6 +2219,26 @@ makes the sign of each triangle side the parity of faction changes, and three ch
 around a triangle have even total. Three mutual enemies need three factions.
 \end{proof}
 
+\begin{theorem}[Weak balance and clustering]
+\label{thm:weak-balance}
+\lean{Econ.StructuralBalance.weakBalance_iff, Econ.StructuralBalance.balanced_weaklyBalanced,
+  Econ.StructuralBalance.clustering_unique, Econ.StructuralBalance.all_enemies_clustering,
+  Econ.StructuralBalance.weak_strictly_weaker}
+\leanok
+\uses{thm:structural-balance}
+In a complete network with symmetric friend/enemy signs, no triangle has exactly one enemy
+pair iff the agents can be partitioned into any number of factions with friends exactly
+within and enemies exactly across; the partition is unique. Balance implies weak balance,
+but not conversely: three mutual enemies form three singleton factions.
+\end{theorem}
+
+\begin{proof}
+Given weak balance, ``equal or friends'' is reflexive, symmetric (by symmetry of signs) and
+transitive (two friends of a common friend are friends), so its classes are the factions.
+Conversely, transitivity of the faction relation rules out a triangle with two friendly
+sides and one hostile side. Off the diagonal the factions are determined by the signs.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
