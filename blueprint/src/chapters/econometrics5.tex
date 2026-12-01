@@ -652,3 +652,77 @@ For $x_t=\varepsilon_t+b\varepsilon_{t-1}$ with Rademacher noise ($\sigma^2=1$),
 $(1+b\cos\omega)^2+(b\sin\omega)^2=1+2b\cos\omega+b^2$.
 \end{proof}
 
+\section{Spectral inversion for a finite moving average}
+\label{sec:ma-spectral-inversion}
+% Lean: EconLean/Econometrics/TimeSeries/MASpectralInversion.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.3.
+
+\begin{theorem}[Spectral inversion]
+\label{thm:ma-spectral-inversion}
+\lean{Econ.TimeSeries.MA.integral_cos_mul_cos, Econ.TimeSeries.MA.maSpec_inversion}
+\leanok
+\uses{thm:ma-spectrum, thm:ma-spectrum-integral, thm:ma-autocov}
+For $h,k\in\mathbb Z$, $\int_{-\pi}^{\pi}\cos(h\omega)\cos(k\omega)\,d\omega=\pi(\mathbf 1[h=k]+\mathbf 1[h=-k])$. Hence, if $\theta_j=0$ for $j>q$,
+$\int_{-\pi}^{\pi}s(\omega)\cos(k\omega)\,d\omega=\gamma(k)$ for every $k\in\mathbb Z$.
+\end{theorem}
+\begin{proof}
+\leanok
+Product-to-sum and $\int\cos(m\omega)=2\pi\mathbf 1[m=0]$. Then $\int s\cos k\omega=\frac1{2\pi}\pi(\gamma(k)+\gamma(-k))=\gamma(k)$ if $|k|\le q$;
+otherwise both sides vanish (cutoff).
+\end{proof}
+
+\begin{theorem}[Example: MA(1)]
+\label{thm:ma1-inversion-witness}
+\lean{Econ.TimeSeries.MA.ma1_inversion_witness}
+\leanok
+\uses{thm:ma-spectral-inversion, thm:ma1-witness}
+For $x_t=\varepsilon_t+b\varepsilon_{t-1}$, $\int s(\omega)\cos\omega\,d\omega=b$ and $\int s(\omega)\cos2\omega\,d\omega=0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ma-spectral-inversion} with $\gamma(1)=b$, $\gamma(2)=0$.
+\end{proof}
+
+\section{The lag-2 partial autocorrelation}
+\label{sec:pacf2}
+% Lean: EconLean/Econometrics/TimeSeries/PACF.lean
+Hamilton (1994), \S4.8; Brockwell and Davis (1991), \S3.4.
+
+\begin{theorem}[Lag-2 PACF and the AR(2) Yule--Walker equations]
+\label{thm:pacf2-yw}
+\lean{Econ.TimeSeries.MA.pacf2, Econ.TimeSeries.MA.pacf2_of_yw, Econ.TimeSeries.MA.ar2_causal_pacf2}
+\leanok
+\uses{thm:ar-acf-rec, thm:acf-ar1-arma11}
+Let $\alpha_2=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$. If $\rho(1)=\varphi_1+\varphi_2\rho(1)$, $\rho(2)=\varphi_1\rho(1)+\varphi_2$ and $\rho(1)^2\ne1$,
+then $\alpha_2=\varphi_2$. In particular this holds for the causal AR(2) with bounded white noise, $\sigma^2>0$, under the same assumption $\rho(1)^2\ne1$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\rho(2)-\rho(1)^2=\varphi_2(1-\rho(1)^2)$ using the first equation. For the causal AR(2), apply Theorem~\ref{thm:ar-acf-rec} at $h=1,2$
+with $\rho(0)=1$ ($\gamma(0)\ge\sigma^2>0$) and $\rho(-1)=\rho(1)$.
+\end{proof}
+
+\begin{theorem}[Lag-2 PACF of AR(1) and MA(1)]
+\label{thm:pacf2-ar1-ma1}
+\lean{Econ.TimeSeries.MA.ar1_pacf2, Econ.TimeSeries.MA.ma1_pacf2, Econ.TimeSeries.MA.ma1_pacf2_ne_zero}
+\leanok
+\uses{thm:pacf2-yw, thm:acf-ar1-arma11, thm:ma1-witness}
+For AR(1) autocovariances $\alpha_2=0$. For the MA(1) $x_t=\varepsilon_t+b\varepsilon_{t-1}$, $\alpha_2=-b^2/(1+b^2+b^4)$, nonzero for $b\ne0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\rho(h)=a^{|h|}$ gives $\rho(2)=\rho(1)^2$. For MA(1), $\rho(1)=b/(1+b^2)$, $\rho(2)=0$.
+\end{proof}
+
+\begin{theorem}[Example: causal AR(2)]
+\label{thm:ar2-pacf2-witness}
+\lean{Econ.TimeSeries.MA.ar2_pacf2_witness, Econ.TimeSeries.MA.ar2_pacf2_witness_general}
+\leanok
+\uses{thm:pacf2-yw, thm:ar2-acf-witness}
+For $\varphi=(5/6,-1/6)$ with Rademacher noise, $\alpha_2=-1/6=\varphi_2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$(3/7-25/49)/(1-25/49)=-1/6$; the general theorem applies since $\rho(1)^2=25/49\ne1$.
+\end{proof}
+
