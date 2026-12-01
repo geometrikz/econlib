@@ -699,5 +699,7 @@ public import EconLean.Networks.CoAuthorComplete
 public import EconLean.Audit.Statements.BehavioralLVIII
 public import EconLean.Networks.MyersonValue
 public import EconLean.Audit.Statements.BehavioralLIX
+public import EconLean.Networks.ImprovingPaths
+public import EconLean.Audit.Statements.BehavioralLX
 
 @[expose] public section

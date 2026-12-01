@@ -1891,6 +1891,25 @@ difference $D$ equal across each link, hence constant on each component; compone
 component, so $D=0$. For the example, deleting $ij$ lowers both degrees by $1$.
 \end{proof}
 
+\begin{theorem}[Jackson--Watts: improving paths and pairwise stable networks]
+\label{thm:jw-improving-paths}
+\lean{Econ.NetworkFormation.IsPairwiseStable, Econ.NetworkFormation.Improves, Econ.NetworkFormation.stable_iff, Econ.NetworkFormation.exists_stable_of_acyclic, Econ.NetworkFormation.exists_stable_of_potential, Econ.NetworkFormation.degree_potential, Econ.NetworkFormation.top_stable_degree}
+\leanok
+For any utility $u_i(g)$ on networks over a finite set of agents, a network is pairwise stable iff no improving
+deviation (deleting a link one endpoint strictly prefers to delete, or adding a link both endpoints weakly prefer, one
+strictly) leaves it. If there is no improving cycle, in particular if some function of networks strictly increases
+along every improving deviation, a pairwise stable network exists (a consequence of Jackson and Watts 2002). With
+utility equal to one's number of links, the number of links is such a potential and the complete network is pairwise
+stable.
+\end{theorem}
+\begin{proof}
+\leanok
+The equivalence is a restatement. There are finitely many networks, so the transitive closure of the improving
+relation, being irreflexive, is well founded in the reverse direction; a network with no improving successor is
+pairwise stable. Under the degree utility deleting a link lowers the deleter's degree, and adding a link raises the
+number of links.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
