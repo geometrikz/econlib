@@ -544,5 +544,6 @@ public import EconLean.Networks.ComplementsDegree
 public import EconLean.Behavioral.FriedkinJohnsen
 public import EconLean.Behavioral.FriedkinJohnsenInfluence
 public import EconLean.Networks.PublicGoodsStability
+public import EconLean.Networks.MyersonExistence
 
 @[expose] public section

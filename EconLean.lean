@@ -749,5 +749,7 @@ public import EconLean.Behavioral.FriedkinJohnsenInfluence
 public import EconLean.Audit.Statements.BehavioralLXVII
 public import EconLean.Networks.PublicGoodsStability
 public import EconLean.Audit.Statements.BehavioralLXVIII
+public import EconLean.Networks.MyersonExistence
+public import EconLean.Audit.Statements.BehavioralLXIX
 
 @[expose] public section

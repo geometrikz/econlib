@@ -2098,6 +2098,30 @@ fixed point. For two agents, $(e-\delta,\delta)$ is a fixed point for every
 $0<\delta<e$, arbitrarily close to $(e,0)$.
 \end{proof}
 
+\begin{theorem}[Myerson value: existence and characterization]
+\label{thm:myerson-value}
+\lean{Econ.NetworkAllocation.restrict_congr, Econ.NetworkAllocation.restrict_decomp,
+  Econ.NetworkAllocation.myerson_bonding, Econ.NetworkAllocation.myerson_balanced,
+  Econ.NetworkAllocation.myerson_iff}
+\leanok
+\uses{thm:myerson-network-unique}
+Let $u$ be a TU game and, for a network $g$, let $u^g(S)=\sum_P u(P)$ over the
+pieces $P$ into which $g$ splits $S$ (using only links inside $S$). The Myerson
+value $Y(g)=\mathrm{Sh}(u^g)$ is component balanced ($\sum_{j\in C}Y_j(g)=u(C)$ for
+every component $C$ of $g$) and satisfies equal bonding. Hence an allocation rule is
+component balanced and satisfies equal bonding iff it is the Myerson value.
+\end{theorem}
+
+\begin{proof}
+Equal bonding: $w=u^g-u^{g-ij}$ vanishes on coalitions missing $i$ or $j$, since
+$u^g(S)$ depends only on links inside $S$; so $i,j$ are symmetric in $w$, and
+additivity of the Shapley value gives the equal change. Component balance:
+$u^g=\sum_D w_D$ over components $D$, with $w_D(S)=u^g(S\cap D)$; players outside $D$
+are null in $w_D$, so for a component $C$,
+$\sum_{j\in C}Y_j(g)=\sum_j\mathrm{Sh}(w_C)_j=w_C(V)-w_C(\emptyset)=u^g(C)=u(C)$, as $C$ is
+connected. The characterization follows with Theorem~\ref{thm:myerson-network-unique}.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
