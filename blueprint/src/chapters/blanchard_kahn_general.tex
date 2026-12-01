@@ -1,0 +1,68 @@
+% Lean: EconLean/Macro/DSGE/BlanchardKahnGeneral.lean
+\chapter{Blanchard--Kahn with Predetermined Variables}
+\label{chap:bk_general}
+
+Sources: Blanchard and Kahn (1980), Propositions 1--3; Sims (2002); Gal\'i, \emph{Monetary Policy, Inflation and the Business Cycle}, ch.~3.
+
+\begin{definition}[Solution from predetermined initial conditions]
+\label{def:bkg_solution}
+\lean{Econ.BKGeneral.IsOrbit, Econ.BKGeneral.Bounded, Econ.BKGeneral.IsSolution, Econ.BKGeneral.Diagonalization}
+\leanok
+Let \(z_{t+1}=Mz_t\) on a finite index set, with a set of predetermined coordinates. A solution from \(k_0\) is a bounded orbit whose predetermined coordinates equal \(k_0\) at date \(0\). We assume \(MP=P\Lambda\) with \(P\) invertible, \(\Lambda=\operatorname{diag}(\lambda)\) real, and \(|\lambda_i|\neq1\) for all \(i\).
+\end{definition}
+
+\begin{lemma}[Bounded orbits are stable-mode paths]
+\label{lem:bkg_paths}
+\uses{def:bkg_solution}
+\lean{Econ.BKGeneral.Diagonalization.eq_path_of_bounded, Econ.BKGeneral.Diagonalization.path_isOrbit, Econ.BKGeneral.Diagonalization.path_bounded, Econ.BKGeneral.Diagonalization.path_injective, Econ.BKGeneral.Diagonalization.isSolution_iff}
+\leanok
+The solutions from \(k_0\) are exactly the paths \(z_t=P\Lambda^t x\) with \(x\) supported on the stable roots (\(|\lambda_i|<1\)) and \(Lx=k_0\), where \(Lx=(Px)|_{\mathrm{pred}}\). Distinct \(x\) give distinct paths.
+\end{lemma}
+\begin{proof}
+\leanok
+\(Q z_t=\Lambda^t Q z_0\) with \(Q=P^{-1}\). If an unstable coefficient \((Qz_0)_i\) were nonzero, \(|\lambda_i|^t|(Qz_0)_i|\to\infty\) would contradict boundedness. Conversely stable paths are bounded since \(|\lambda_i|^t\le1\).
+\end{proof}
+
+\begin{theorem}[Blanchard--Kahn]
+\label{thm:bkg_iff}
+\uses{lem:bkg_paths}
+\lean{Econ.BKGeneral.Diagonalization.bk_iff, Econ.BKGeneral.Diagonalization.L}
+\leanok
+There is a unique solution for every \(k_0\) iff \(L\) is bijective.
+\end{theorem}
+\begin{proof}
+\leanok
+By the lemma, existence for all \(k_0\) is surjectivity of \(L\) and uniqueness is injectivity, using injectivity of \(x\mapsto P\Lambda^t x\).
+\end{proof}
+
+\begin{corollary}[Counting rule, non-existence and indeterminacy]
+\label{cor:bkg_count}
+\uses{thm:bkg_iff}
+\lean{Econ.BKGeneral.Diagonalization.card_eq_of_unique, Econ.BKGeneral.Diagonalization.no_solution_of_card_lt, Econ.BKGeneral.Diagonalization.indeterminate_of_card_lt, Econ.BKGeneral.Diagonalization.solutions_infinite_of_card_lt, Econ.BKGeneral.Diagonalization.exists_iff}
+\leanok
+Determinacy implies the number of stable roots equals the number of predetermined variables. With fewer stable roots, some \(k_0\) admits no solution. With more, every solvable \(k_0\) has infinitely many solutions. A given \(k_0\) is solvable iff \(k_0\in\operatorname{range}L\).
+\end{corollary}
+\begin{proof}
+\leanok
+Rank--nullity for the linear map \(L\): a bijection preserves dimension, a surjection cannot raise it, and a map to a lower-dimensional space has a nonzero kernel vector \(y\), so \(x+y\) gives a second solution.
+\end{proof}
+
+\begin{corollary}[Counting is not sufficient]
+\label{cor:bkg_rank}
+\uses{cor:bkg_count}
+\lean{Econ.BKGeneral.Diagonalization.rank_failure}
+\leanok
+If the numbers of stable roots and predetermined variables agree but \(L\) is not bijective, some \(k_0\) has no solution and \(k_0=0\) has two distinct solutions.
+\end{corollary}
+\begin{proof}
+\leanok
+Between spaces of equal finite dimension, \(L\) is injective iff surjective, so it is neither.
+\end{proof}
+
+\begin{example}[Saddle]
+\label{ex:bkg_saddle}
+\uses{thm:bkg_iff}
+\lean{Econ.BKGeneral.example_saddle, Econ.BKGeneral.example_coupled, Econ.BKGeneral.example_nonexistence, Econ.BKGeneral.example_indeterminacy, Econ.BKGeneral.coupledD, Econ.BKGeneral.saddleD}
+\leanok
+\(M=\operatorname{diag}(1/2,2)\) with the first coordinate predetermined has a unique solution from every initial condition; with both coordinates predetermined some initial condition has none; with none predetermined there are infinitely many. The coupled system \(k_{t+1}=k_t/2\), \(c_{t+1}=k_t+2c_t\) with \(k\) predetermined has a unique solution, on which \(c_t=-\tfrac23k_t\).
+\end{example}
