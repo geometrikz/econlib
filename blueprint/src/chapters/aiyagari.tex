@@ -2481,8 +2481,9 @@ half the population in state $1$.
 Theorem~\ref{thm:hp_convergence} assumes an invariant distribution. On the real line it can instead be constructed as
 the limit of the iterates, using completeness of the space of distributions in the upper-set (Kolmogorov) distance (Dubins--Freedman,
 Bhattacharya--Lee). Hopenhayn and Prescott work on a compact box in $\mathbb R^n$ with mixing between the extreme
-points; in one dimension their condition is the uniform splitting used here, which requires transitions with bounded
-range.
+points; for a kernel on a compact interval (or one that first clamps into it), their condition is the uniform splitting used here
+(this equivalence is not formalized). Uniform splitting rules out laws that drift without bound, such as a Gaussian
+AR(1).
 
 \begin{lemma}[Monotone mixing is a contraction]
 \label{lem:monotone_contraction}
@@ -2769,5 +2770,61 @@ with gap $0$ is contradicted ($c_0>0$ because saving is positive). No comparison
 With $u=\sqrt c$, $R=11/10$, $\beta=1/2$, income $y\in\{0,1\}$ that stays in its current state with probability $9/10$,
 and cap $\bar k=20$, the bound $A=15$ applies: assets above $15$ fall, the cap is slack, and every stationary
 distribution lives on $[0,15]$.
+\end{remark}
+
+\section{Hopenhayn--Prescott on the product space}
+\label{sec:hp_product}
+
+\begin{lemma}[Limits of finite measures on the line]
+\label{lem:finite_limit}
+\lean{Econ.finite_Iic_eq, Econ.finite_Iic_rightCont, Econ.finite_Iic_atBot, Econ.finite_Iic_atTop,
+  Econ.abs_finite_upperSet_le, Econ.finite_Ioi_eq, Econ.exists_limit_finite}
+\leanok
+\uses{lem:real_upper_sets}
+If finite measures $\rho_n$ on $\mathbb R$ have distribution functions and total masses that are uniformly Cauchy at
+rate $r_n\to0$, there is a finite measure $\rho$ with $|\rho_n(-\infty,x]-\rho(-\infty,x]|\le r_n$ for all $x$ and
+$|\rho_n(\mathbb R)-\rho(\mathbb R)|\le r_n$. For finite measures, bounds on every $(b,\infty)$ and on $\mathbb R$ bound
+every upper set.
+\end{lemma}
+\begin{proof}
+\leanok
+The distribution function of a finite measure is its mass times the CDF of its normalization, so it is
+right-continuous with limits $0$ and the mass. The uniform limit $G$ of the distribution functions is monotone,
+right-continuous, tends to $0$ at $-\infty$ and to the limit mass at $+\infty$; take the Stieltjes measure of $G$.
+\end{proof}
+
+\begin{theorem}[Hopenhayn--Prescott on $\mathbb R\times Z$]
+\label{thm:hp_product}
+\lean{Econ.slice, Econ.slice_apply, Econ.slice_real, Econ.sliceSet, Econ.measurableSet_sliceSet,
+  Econ.isUpperSet_sliceSet, Econ.real_eq_sum_slice, Econ.slice_sets, Econ.slice_bounds,
+  Econ.exists_invariant_prod, Econ.hopenhayn_prescott_prod}
+\leanok
+\uses{lem:finite_limit, lem:monotone_contraction, thm:hp_existence}
+Let $Z$ be a finite linear order and order $\mathbb R\times Z$ componentwise. A monotone Markov kernel on
+$\mathbb R\times Z$ with the splitting condition has a unique invariant distribution $\pi$, and from every initial
+distribution the distribution after $n$ periods is within $(1-\delta)^{\lfloor n/N\rfloor}$ of $\pi$ on every measurable
+upper set. This is the uniform-splitting (Bhattacharya--Lee) form; Hopenhayn--Prescott's compact-box statement with
+weak convergence is not formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\mu_n=\mu\kappa^n$. For each $z$ the slice $\rho^z_n(A)=\mu_n(A\times\{z\})$ is a finite measure;
+$(-\infty,x]\times\{z\}$ and $\mathbb R\times\{z\}$ are differences of two upper sets, so by monotone contraction its
+distribution function and mass are uniformly Cauchy, and $\rho^z_n\to\rho^z$ (Lemma~\ref{lem:finite_limit}). Put
+$\pi=\sum_z\rho^z\otimes\delta_z$. Slices of upper sets are upper sets, so $\mu_n\to\pi$ on upper sets; monotone kernels
+do not expand this distance, so $\kappa\pi$ and $\pi$ agree on measurable upper sets, a $\pi$-system generating the
+$\sigma$-algebra. Uniqueness and convergence follow as on $\mathbb R$.
+\end{proof}
+
+\begin{remark}[Persistent income and wealth]
+\label{ex:income_wealth}
+\lean{Econ.lowProb, Econ.lowProb_mem, Econ.lowProb_anti, Econ.loNext, Econ.hiNext, Econ.measurable_loNext,
+  Econ.measurable_hiNext, Econ.incomeWealth, Econ.incomeWealth_real, Econ.incomeWealth_monotone,
+  Econ.incomeWealth_split, Econ.incomeWealth_stationary}
+\leanok
+\uses{thm:hp_product}
+Income $z\in\{0,1\}$ stays the same with probability $3/4$, and next period's wealth is $(\min(\max(a,0),1)+z')/2$. The
+kernel is monotone, and the splitting condition holds at $(1/2,0)$ with $N=1$, $\delta=1/4$; so the stationary
+distribution exists, is unique, and attracts every initial distribution at rate $(3/4)^n$.
 \end{remark}
 

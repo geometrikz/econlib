@@ -24,9 +24,10 @@ Feller continuity.
 * `exists_invariant_of_monotone_mixing`: a monotone Markov kernel on `ℝ` with
   the splitting condition has an invariant distribution (convergence to it
   and its uniqueness are `hopenhayn_prescott`).
-* `hopenhayn_prescott`: the full theorem on `ℝ`: there is a **unique**
+* `hopenhayn_prescott`: the main theorem on `ℝ`: there is a **unique**
   invariant distribution, and from every initial distribution the distribution
-  after `n` periods is within `(1 - δ)^⌊n/N⌋` of it on every upper set.
+  after `n` periods is within `(1 - δ)^⌊n/N⌋` of it on every measurable upper
+  set.
 * `binaryShock`: a non-vacuous example. Next period's state is half of
   today's (clamped to `[0, 1]`) plus an independent fair coin worth `1/2`;
   the theorem applies with `N = 1`, `c = 1/2`, `δ = 1/2`. (Its invariant
@@ -45,16 +46,17 @@ a monotone kernel is non-expansive in that distance, `μₙ₊₁ = κ μₙ →
 
 **Scope.** The state space is `ℝ`. Hopenhayn–Prescott work on a compact box
 in `ℝⁿ` with a mixing condition between the extreme points and conclude weak
-convergence; on a compact interval `[a, b]` that the kernel maps into itself,
+convergence; for a kernel on `[a, b]` (or one that first clamps the state into
+`[a, b]`),
 monotonicity makes their condition equivalent to uniform splitting (this
 equivalence is not formalized here), so in one dimension the theorem here is the
 Bhattacharya–Lee splitting theorem, with a stronger (uniform CDF, geometric)
-conclusion. The splitting condition is uniform in the initial state, so it
-requires transitions with bounded range (e.g. clamped to a compact interval):
-it fails for unbounded models such as a Gaussian AR(1). Product state spaces
-such as `(a, z)` with the componentwise order (the Aiyagari–Huggett case) are
-not covered; there existence comes from compactness and Feller continuity in
-`StationaryDist`.
+conclusion. The splitting condition is uniform in the initial state: it fails for
+models that drift without bound, such as a Gaussian AR(1), and holds typically
+for transitions clamped to a compact interval (bounded range is not necessary:
+`½δ₀ + ½N(x, 1)` splits). Product state spaces
+`ℝ × Z` with `Z` a finite linear order and the componentwise order (the
+Aiyagari–Huggett case `(a, z)`) are covered in `MonotoneExistenceProd`.
 -/
 module
 
@@ -360,7 +362,8 @@ invariant distribution `π`, and from every initial distribution `μ` the
 distribution after `n` periods is within `(1 - δ)^⌊n/N⌋` of `π` on every
 measurable upper set (in particular its CDF converges uniformly; weak
 convergence follows but is not stated here). The splitting condition is
-uniform in the initial state, so it needs transitions with bounded range.
+uniform in the initial state, so it rules out unboundedly drifting laws such
+as a Gaussian AR(1).
 (`δ ≤ 1` is implied by the hypotheses and derived in the proof.) -/
 theorem hopenhayn_prescott (hmono : IsMonotoneKernel κ) {N : ℕ} (hN : 0 < N) {c : ℝ} {δ : ℝ}
     (hδ : 0 < δ)
