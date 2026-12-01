@@ -564,5 +564,6 @@ public import EconLean.Behavioral.FriedkinJohnsenInfluence
 public import EconLean.Networks.PublicGoodsStability
 public import EconLean.Networks.MyersonExistence
 public import EconLean.Networks.FriendshipParadox
+public import EconLean.Behavioral.GranovetterThreshold
 
 @[expose] public section
