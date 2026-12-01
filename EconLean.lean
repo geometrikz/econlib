@@ -783,5 +783,7 @@ public import EconLean.Networks.MyersonExistence
 public import EconLean.Audit.Statements.BehavioralLXIX
 public import EconLean.Networks.FriendshipParadox
 public import EconLean.Audit.Statements.BehavioralLXX
+public import EconLean.Behavioral.GranovetterThreshold
+public import EconLean.Audit.Statements.BehavioralLXXI
 
 @[expose] public section

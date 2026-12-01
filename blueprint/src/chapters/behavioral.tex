@@ -2142,6 +2142,25 @@ second, $\sum_i\bar d_{N(i)}=\sum_{\{i,j\}\in E}(d_j/d_i+d_i/d_j)\ge\sum_{\{i,j\
 =\sum_i d_i$, since $a/b+b/a\ge2$ for $a,b>0$.
 \end{proof}
 
+\begin{theorem}[Granovetter's threshold model]
+\label{thm:granovetter-threshold}
+\lean{Econ.Granovetter.F_mono, Econ.Granovetter.path_mono, Econ.Granovetter.path_le,
+  Econ.Granovetter.equilibrium, Econ.Granovetter.uniform_all, Econ.Granovetter.uniform_perturb}
+\leanok
+Agent $i$ in a finite population of size $n$ joins once at least $\theta_i$ agents have
+joined. Let $F(r)=\#\{i:\theta_i\le r\}$ and iterate $r_0=0$, $r_{t+1}=F(r_t)$. Then $F$ is
+monotone, $(r_t)$ is nondecreasing, and $r_n$ is the least fixed point of $F$:
+$F(r_n)=r_n$ and $r_n\le m$ whenever $F(m)\le m$. With thresholds $0,1,\dots,n-1$ everyone
+joins, but if $n\ge3$ and the threshold $1$ is raised to $2$, only one agent joins.
+\end{theorem}
+
+\begin{proof}
+Monotonicity of $F$ gives $r_t\le r_{t+1}$ and $r_t\le m$ for any $m$ with $F(m)\le m$ by
+induction. If $r_{t+1}>r_t$ for all $t\le n$ then $r_{n+1}\ge n+1>n\ge F(\cdot)$, which is
+impossible; so the path stops at some $t\le n$ and stays there. In the examples, $F(r)=r+1$
+for $r<n$, respectively $F(0)=F(1)=1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
