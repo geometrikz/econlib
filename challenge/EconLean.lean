@@ -307,6 +307,7 @@ public import EconLean.Mechanism.GreenLaffont
 public import EconLean.Mechanism.Myerson
 public import EconLean.Mechanism.AuctionRevenue
 public import EconLean.Mechanism.OptimalMechanism
+public import EconLean.Mechanism.OptimalAuction
 public import EconLean.Mechanism.BilateralTrade
 public import EconLean.Matching.GaleShapley
 public import EconLean.Mechanism.MyersonSatterthwaite

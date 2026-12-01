@@ -170,6 +170,25 @@ $\sum_j q_j w_j \le \sum_{j \ge m} w_j$ term by term. Under regularity, types be
 value have negative virtual weights and types above it nonnegative ones, by monotonicity.
 \end{proof}
 
+\begin{theorem}[Myerson's revenue bound with many bidders, discrete types (Myerson 1981, Lemma 3 analogue)]
+\label{thm:optimal-auction-bound}
+\lean{Econ.profProb, Econ.discInterimQ, Econ.discInterimP, Econ.IsBICAuction, Econ.IsIRAuction, Econ.auctionRevenue, Econ.virtualValue, Econ.sum_profProb_filter, Econ.sum_Ico_succ_sub, Econ.envelopeP, Econ.rentFloor_sub, Econ.envelopeP_isIC, Econ.envelopeP_isIR, Econ.envelopeP_revenue, Econ.bidder_revenue_le, Econ.auctionRevenue_le_virtualSurplus, Econ.maxVirtualValue, Econ.virtualValue_le_maxVirtualValue, Econ.zero_le_maxVirtualValue, Econ.auctionRevenue_le_max_virtualValue}
+\leanok
+With finitely many bidders whose types are drawn independently from a common distribution with positive masses, the
+expected revenue of every Bayesian IC and interim IR auction is at most its expected virtual surplus
+$E[\sum_b Q_b(t)\varphi(t_b)]$, hence, if the object is allocated at most once, at most $E[\max(0,\max_b\varphi(t_b))]$.
+For a single agent, a nondecreasing allocation with envelope payments is IC and IR and earns exactly the virtual surplus.
+\end{theorem}
+\begin{proof}
+\leanok
+Bidder $b$'s expected payment equals $\sum_k f_k \bar p_b(k)$ for its interim mechanism $(\bar q_b,\bar p_b)$, which is
+IC and IR, so the single-buyer bound gives at most $\sum_k \bar q_b(k)w_k=E[Q_b(t)\varphi(t_b)]$. Sum over bidders and
+bound $\sum_b Q_b\varphi(t_b)\le(\sum_b Q_b)\max(0,\max_b\varphi)$. Envelope payments make every rent equal its floor, so
+the revenue identity holds with equality; IC follows by telescoping with a monotone allocation.
+\end{proof}
+
+\end{proof}
+
 \section{Bilateral trade}
 \label{sec:bilateral-trade}
 
