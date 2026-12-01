@@ -695,5 +695,7 @@ public import EconLean.Networks.CoAuthor
 public import EconLean.Audit.Statements.BehavioralLVI
 public import EconLean.Networks.CoAuthorStability
 public import EconLean.Audit.Statements.BehavioralLVII
+public import EconLean.Networks.CoAuthorComplete
+public import EconLean.Audit.Statements.BehavioralLVIII
 
 @[expose] public section

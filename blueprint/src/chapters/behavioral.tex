@@ -1857,6 +1857,23 @@ agents and all degrees $1$, an agent outside $i$'s pair exists and is not linked
 perfect matchings by Theorem~\ref{thm:jw-coauthor-efficient}.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky co-author model: the complete network]
+\label{thm:jw-coauthor-complete}
+\lean{Econ.CoAuthor.utility_top, Econ.CoAuthor.utility_top_delete_le, Econ.CoAuthor.top_stable, Econ.CoAuthor.value_top, Econ.CoAuthor.value_top_lt, Econ.CoAuthor.top_not_efficient}
+\leanok
+\uses{thm:jw-coauthor-unstable}
+In the co-author model with $n\ge2$ agents, each agent in the complete network gets $2+1/(n-1)$, and at most $2$ after
+deleting one of its links. Hence the complete network is pairwise stable for every $n$. Its value $n(2+1/(n-1))$ is
+below $3n$ for $n\ge3$, so when a perfect matching exists it is pairwise stable but not efficient (Jackson and Wolinsky
+1996).
+\end{theorem}
+\begin{proof}
+\leanok
+With all degrees $n-1$, $u_i=(n-1)\bigl(\frac2{n-1}+\frac1{(n-1)^2}\bigr)$. After deleting $ij$, $i$ has degree $a=n-2$
+and its neighbours degree $a+1$, so $u_i=a\bigl(\frac1a+\frac1{a+1}+\frac1{a(a+1)}\bigr)=2$ for $a>0$, and $0$ for
+$a=0$. No link can be added. A perfect matching has value $3n$ by Theorem~\ref{thm:jw-coauthor-efficient}.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

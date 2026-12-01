@@ -511,5 +511,6 @@ public import EconLean.Networks.PublicGoods
 public import EconLean.Networks.PublicGoodsStar
 public import EconLean.Networks.CoAuthor
 public import EconLean.Networks.CoAuthorStability
+public import EconLean.Networks.CoAuthorComplete
 
 @[expose] public section
