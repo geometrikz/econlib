@@ -773,6 +773,24 @@ lies above $\bar x$, so $z\vee\bar x=z$ and $z$ is an equilibrium. Any equilibri
 $\Psi(y)\le y$, so $z\le y$. Infima are suprema of the equilibrium lower bounds.
 \end{proof}
 
+\begin{theorem}[Point-rationalizable strategies lie between the extremal equilibria (special case of Milgrom--Roberts 1990, Thm.~5)]
+\label{thm:point-rationalizable-bounds}
+\lean{Econ.IsPointBRSet, Econ.PointRationalizable, Econ.pointRationalizable_of_nash, Econ.pointRationalizable_le_greatest_nash, Econ.least_nash_le_pointRationalizable, Econ.isGreatest_pointRationalizable, Econ.isLeast_pointRationalizable, Econ.pointRationalizable_eq_of_unique, Econ.rpTarget, Econ.rpTbl, Econ.rpGame, Econ.rpGame_own, Econ.rpGame_conditions, Econ.rpGame_isNash_iff, Econ.rpGame_two_bestResponse_not_pointRationalizable}
+\leanok
+\uses{thm:nash-tarski}
+Under the hypotheses of Theorem~\ref{thm:nash-tarski}, every point-rationalizable strategy of player $i$ (Bernheim 1984:
+a member of a set closed under best responses to pure profiles from the set) lies between the $i$-th components of the
+least and greatest pure equilibria, and these bounds are themselves point-rationalizable. With a unique equilibrium, its
+strategies are the only point-rationalizable ones.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $R$ be a point best-response set and $\bar x_i=\sup R_i$. Each $b\in R_i$ is a best response to some $s\le\bar x$, so
+by strong-set monotonicity $b\vee\bar b_i(\bar x)$ is a best response to $\bar x$, whence $b\le\bar b_i(\bar x)$. So
+$\bar x\le\bar b(\bar x)$, and Tarski gives $\bar x\le$ the greatest fixed point, the greatest equilibrium. Dually for
+the least. Equilibrium strategies form singleton best-response sets.
+\end{proof}
+
 \begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
 \label{thm:sequential-br}
 \lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}
