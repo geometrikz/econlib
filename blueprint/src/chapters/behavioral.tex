@@ -2180,6 +2180,27 @@ $r^*\le r<n$; conversely if $r^*<n$ then $F(r^*)=r^*$ violates $r^*<F(r^*)$. Fin
 $r^*=0$ iff $F(0)=0$ iff no threshold is $0$.
 \end{proof}
 
+\begin{theorem}[The strength of weak ties]
+\label{thm:weak-ties}
+\lean{Econ.WeakTies.local_bridge_weak, Econ.WeakTies.local_bridge_weak_of_two,
+  Econ.WeakTies.two_needed, Econ.WeakTies.isLocalBridge_of_isBridge,
+  Econ.WeakTies.cycle_local_not_bridge}
+\leanok
+Label the ties of a graph strong or weak. Agent $a$ satisfies strong triadic closure if
+any two distinct agents with strong ties to $a$ are themselves linked; a tie $a$--$b$ is a
+local bridge if $a$ and $b$ have no common neighbour. If $a$ satisfies strong triadic
+closure and has a strong tie to some agent other than $b$ (in particular, if $a$ has two
+strong ties), then every local bridge $a$--$b$ is weak. The extra strong tie cannot be
+dropped. Every bridge is a local bridge, but not conversely (the 4-cycle).
+\end{theorem}
+
+\begin{proof}
+If $a$--$b$ and $a$--$c$ were strong with $c\ne b$, closure would link $b$ and $c$, making
+$c$ a common neighbour. A single strong tie on two agents is a strong local bridge. A
+common neighbour $c$ of $a,b$ gives the path $a$--$c$--$b$ avoiding the tie; in the
+4-cycle $0,1,2,3$ the path $0$--$3$--$2$--$1$ survives removal of $0$--$1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

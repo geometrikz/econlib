@@ -787,5 +787,7 @@ public import EconLean.Behavioral.GranovetterThreshold
 public import EconLean.Audit.Statements.BehavioralLXXI
 public import EconLean.Behavioral.GranovetterComparative
 public import EconLean.Audit.Statements.BehavioralLXXII
+public import EconLean.Networks.WeakTies
+public import EconLean.Audit.Statements.BehavioralLXXIII
 
 @[expose] public section
