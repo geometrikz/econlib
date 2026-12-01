@@ -119,6 +119,7 @@ public import EconLean.GE.QuasiAllocation
 public import EconLean.GE.OpenGraphExistence
 public import EconLean.GE.OpenGraphContinuum
 public import EconLean.GE.OpenGraphDistribution
+public import EconLean.GE.OpenGraphAllocation
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

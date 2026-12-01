@@ -2259,3 +2259,38 @@ representation), the types are pairwise distinct, and an equilibrium distributio
 Check the hypotheses directly; the cycle is $(1,1)\succ(0,2)\succ(2,0)\succ(1,1)$.
 \end{proof}
 
+\section{Equilibrium allocations with non-transitive preferences}
+\label{sec:open_graph_allocation}
+
+\begin{theorem}[Equilibrium allocations on a nonatomic population]
+\label{thm:open_graph_allocation}
+\lean{Econ.OpenGraph.exists_equilibriumAllocation_openGraph_prob, Econ.OpenGraph.exists_equilibriumAllocation_openGraph}
+\leanok
+\uses{thm:open_graph_distribution}
+Let $(\Omega,\mu)$ be a finite nonatomic measure space of traders and $c:\Omega\to K$ a measurable type map, with types as
+in Theorem~\ref{thm:open_graph_distribution}. Then there are prices in the simplex and an integrable allocation $x$ such
+that almost every trader's bundle is affordable, exhausts the budget and has no strictly better affordable bundle,
+$\int x\,d\mu\le\int\omega\circ c\,d\mu$, and goods in excess supply are free. This is a special case of the
+Aumann--Schmeidler / Khan--Vohra theorem (convexity, compact types and continuity assumed).
+\end{theorem}
+\begin{proof}
+\leanok
+Take an equilibrium distribution for $c_\ast\mu$, disintegrate it and represent the kernel by a map on $[0,1]$. For almost
+every draw this gives an integrable selection of the (closed) strict-budget-maximality graph. By Lyapunov the integrals of
+such selections form a convex set, which therefore contains their average, the mean of the distribution. Strict-budget
+maximality at positive wealth is full maximality. Rescale a finite $\mu$ to a probability measure.
+\end{proof}
+
+\begin{theorem}[Witness: a continuum of distinct cyclic traders]
+\label{thm:cycQ_allocation}
+\lean{Econ.OpenGraph.cycQ_allocation_exists}
+\leanok
+\uses{thm:open_graph_allocation, thm:cycQ_witness}
+Traders $a\in[0,1]$ with Lebesgue measure; trader $a$ has the cyclic preference of type $a$ and endowment $(1+a,2-a)$.
+An equilibrium allocation exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Lebesgue measure on $[0,1]$ is nonatomic and the type map is measurable; apply Theorem~\ref{thm:open_graph_allocation}.
+\end{proof}
+
