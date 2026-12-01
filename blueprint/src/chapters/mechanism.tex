@@ -209,6 +209,27 @@ $j$ and $k\ge j$, its virtual value weakly rises while the others' stay fixed, s
 winners can only shrink: its share weakly rises. Optimality follows from Theorem~\ref{thm:optimal-auction-bound}.
 \end{proof}
 
+\begin{theorem}[Myerson's optimal auction with asymmetric bidders, discrete types (Myerson 1981)]
+\label{thm:optimal-auction-asym}
+\uses{thm:optimal-auction-bound, thm:optimal-auction-attain}
+\lean{Econ.AsymAuction.profProb, Econ.AsymAuction.discInterimQ, Econ.AsymAuction.IsBICAuction, Econ.AsymAuction.IsIRAuction, Econ.AsymAuction.auctionRevenue, Econ.AsymAuction.virtualValue, Econ.AsymAuction.maxVirtualValue, Econ.AsymAuction.profProb_const, Econ.AsymAuction.isBICAuction_const, Econ.AsymAuction.isIRAuction_const, Econ.AsymAuction.auctionRevenue_const, Econ.AsymAuction.virtualValue_const, Econ.AsymAuction.maxVirtualValue_const, Econ.AsymAuction.myersonQ_const, Econ.AsymAuction.envelopeAuctionP_const, Econ.AsymAuction.bidder_revenue_le, Econ.AsymAuction.auctionRevenue_le_virtualSurplus, Econ.AsymAuction.virtualValue_le_maxVirtualValue, Econ.AsymAuction.zero_le_maxVirtualValue, Econ.AsymAuction.auctionRevenue_le_max_virtualValue, Econ.AsymAuction.restProb, Econ.AsymAuction.profProb_joinT, Econ.AsymAuction.restProb_nonneg, Econ.AsymAuction.discInterimQ_eq, Econ.AsymAuction.envelopeAuctionP, Econ.AsymAuction.envelopeAuctionP_joinT, Econ.AsymAuction.envelopeAuction_dsic, Econ.AsymAuction.envelopeAuction_expostIR, Econ.AsymAuction.envelopeAuction_isBIC, Econ.AsymAuction.envelopeAuction_isIR, Econ.AsymAuction.envelopeAuction_revenue_bidder, Econ.AsymAuction.envelopeAuction_revenue, Econ.AsymAuction.vvWinners, Econ.AsymAuction.myersonQ, Econ.AsymAuction.myersonQ_nonneg, Econ.AsymAuction.myersonQ_sum_le, Econ.AsymAuction.myersonQ_virtualSurplus, Econ.AsymAuction.myersonQ_mono, Econ.AsymAuction.myerson_optimal_auction, Econ.AsymAuction.asymθ, Econ.AsymAuction.asymF, Econ.AsymAuction.asym_hypotheses, Econ.AsymAuction.myerson_inefficient}
+\leanok
+Let bidder $b$ have types $j<n$ with probabilities $f_b(j)>0$ and values $\theta_b(j)$, independent across
+bidders, and let $\varphi_b$ be bidder $b$'s own discrete virtual value. Every Bayesian IC, interim IR auction earns
+at most $E[\sum_b Q_b(t)\varphi_b(t_b)]$, hence at most $E[\max(0,\max_b\varphi_b(t_b))]$ if at most one object is
+allocated. If every $\theta_b$ is nondecreasing and every $\varphi_b$ is nondecreasing (regularity), selling to a bidder
+with the highest positive $\varphi_b(t_b)$ (ties split equally) with ex post envelope payments is dominant-strategy IC,
+ex post and interim IR, and attains this bound. The symmetric case (Theorem~\ref{thm:optimal-auction-attain}) is
+the special case of constant $\theta_b$, $f_b$. This auction can be inefficient: with values $3,5$ for bidder~0 and
+$1,2$ for bidder~1, all types equally likely, at the profile (low, high) the virtual values are $1$ and $2$, both
+positive, so the object goes to bidder~1, whose value $2$ is below bidder~0's value $3$.
+\end{theorem}
+\begin{proof}
+\leanok
+The proofs of Theorems~\ref{thm:optimal-auction-bound} and~\ref{thm:optimal-auction-attain} go through bidder by
+bidder: each bidder's interim mechanism is a single-agent mechanism for its own $(\theta_b,f_b)$, the envelope
+payments for fixed others are single-agent envelope payments, and the allocation monotonicity argument only uses
+that $b$'s own virtual value rises with its type while the others' are fixed.
 \end{proof}
 
 \section{Bilateral trade}
