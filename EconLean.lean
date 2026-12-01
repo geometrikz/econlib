@@ -345,6 +345,7 @@ public import EconLean.Games.Maxmin
 public import EconLean.Games.NashLattice
 public import EconLean.Games.NashTarski
 public import EconLean.Games.NashZhou
+public import EconLean.Games.NashZhouUSC
 public import EconLean.Games.PointRationalizable
 public import EconLean.Games.SequentialBR
 public import EconLean.Games.SequentialBROrdinal
@@ -460,6 +461,7 @@ public import EconLean.Audit.Statements.Batch47
 public import EconLean.Audit.Statements.Batch48
 public import EconLean.Audit.Statements.Batch49
 public import EconLean.Audit.Statements.Batch50
+public import EconLean.Audit.Statements.Batch51
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

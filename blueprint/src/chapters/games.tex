@@ -773,6 +773,27 @@ lies above $\bar x$, so $z\vee\bar x=z$ and $z$ is an equilibrium. Any equilibri
 $\Psi(y)\le y$, so $z\le y$. Infima are suprema of the equilibrium lower bounds.
 \end{proof}
 
+\begin{theorem}[Supermodular games on chains with upper semicontinuous payoffs (Zhou 1994; Milgrom--Roberts 1990)]
+\label{thm:nash-zhou-usc}
+\uses{thm:nash-zhou-complete, thm:nash-tarski}
+\lean{Econ.isBestResponse_iff_ownPayoff, Econ.hasSubcompleteBR_of_usc, Econ.nash_complete_of_usc, Econ.oth, Econ.oth_ne, Econ.compGame, Econ.compGame_own, Econ.usc_witness, Econ.compGame_isNash_iff, Econ.jumpGame, Econ.jumpGame_no_bestResponse, Econ.no_bestResponse_witness, Econ.jumpGame_not_usc, Econ.jumpGame_no_nash, Econ.compGame_extremal}
+\leanok
+Let every strategy set be a complete chain with its order topology (for instance $[0,1]$). If each player's payoff is
+upper semicontinuous in the own strategy, best-response sets are nonempty and contain the suprema and infima of
+their nonempty subsets. Hence, under single crossing in (own strategy; others' strategies), a greatest and a least
+pure Nash equilibrium exist and every set of equilibria has a least upper bound and a greatest lower bound among
+equilibria. In the game $u_i(s)=s_is_{-i}-s_i^2/2$ on $[0,1]^2$ the equilibria are exactly the diagonal, from $(0,0)$ to $(1,1)$; without upper
+semicontinuity best responses and equilibria need not exist. The restriction to chains matters: off chains upper
+semicontinuity alone does not give subcomplete best responses.
+\end{theorem}
+\begin{proof}
+\leanok
+A complete chain is compact in its order topology, so an upper semicontinuous payoff attains its maximum; the
+best-response set is the closed overlevel set at that maximum, and the supremum and infimum of a nonempty subset
+lie in its closure. On a chain quasisupermodularity is automatic, so Theorems~\ref{thm:nash-tarski}
+and~\ref{thm:nash-zhou-complete} apply.
+\end{proof}
+
 \begin{theorem}[Point-rationalizable strategies lie between the extremal equilibria (special case of Milgrom--Roberts 1990, Thm.~5)]
 \label{thm:point-rationalizable-bounds}
 \lean{Econ.IsPointBRSet, Econ.PointRationalizable, Econ.pointRationalizable_of_nash, Econ.pointRationalizable_le_greatest_nash, Econ.least_nash_le_pointRationalizable, Econ.isGreatest_pointRationalizable, Econ.isLeast_pointRationalizable, Econ.pointRationalizable_eq_of_unique, Econ.rpTarget, Econ.rpTbl, Econ.rpGame, Econ.rpGame_own, Econ.rpGame_conditions, Econ.rpGame_isNash_iff, Econ.rpGame_two_bestResponse_not_pointRationalizable}
