@@ -272,6 +272,23 @@ the report, so IC holds pointwise and IR holds because the payoff is smallest at
 The expected surplus of the designer is $F_B+F_S-E[(v-c)^+]\ge0$.
 \end{proof}
 
+\begin{theorem}[Myerson--Satterthwaite with ex post budget balance (d'Aspremont--G\'erard-Varet 1979; Krishna Ch.~5)]
+\label{thm:ms-expost}
+\lean{Econ.exists_efficient_mechanism_expost_iff, Econ.exists_efficient_mechanism_expost_of_le, Econ.TradeMechanism.agv, Econ.TradeMechanism.agv_tB_eq_tS, Econ.TradeMechanism.agv_QB, Econ.TradeMechanism.agv_QS, Econ.TradeMechanism.agv_PB, Econ.TradeMechanism.agv_RS, Econ.TradeMechanism.agv_isEfficientOn, Econ.TradeMechanism.agv_isBICOn, Econ.TradeMechanism.agv_isInterimIROn, Econ.TradeMechanism.agv_integrable, Econ.TradeMechanism.agv_sections_integrable, Econ.vcgFees_PB_integrable, Econ.vcgFees_RS_integrable}
+\leanok
+\uses{thm:ms-converse}
+Under the hypotheses of Theorem~\ref{thm:ms-converse}, a mechanism that is efficient, Bayesian IC and interim IR, in which
+the buyer pays exactly what the seller receives at every report profile (with integrable transfers), exists if and only
+if $E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: ex post balance with integrable transfers implies ex ante balance (Theorem~\ref{thm:ms-supports}). If: take VCG
+with fees and replace both transfers by $P_B(v)+R_S(c)-E[P_B]$, where $P_B$, $R_S$ are its interim payment and receipt
+(AGV). The allocation is unchanged, the seller's interim receipt is $R_S(c)$, and the buyer's interim payment is
+$P_B(v)-(E[P_B]-E[R_S])$, a constant shift by the nonnegative expected surplus. So IC is kept and IR is kept.
+\end{proof}
+
 \section{The first-price auction}
 
 \begin{definition}[Symmetric IPV first-price auction]

@@ -295,6 +295,7 @@ public import EconLean.Matching.GaleShapley
 public import EconLean.Mechanism.MyersonSatterthwaite
 public import EconLean.Mechanism.MyersonSatterthwaiteSupports
 public import EconLean.Mechanism.MyersonSatterthwaiteConverse
+public import EconLean.Mechanism.MyersonSatterthwaiteExPost
 public import EconLean.Mechanism.FirstPrice
 public import EconLean.Mechanism.SecondPrice
 public import EconLean.Mechanism.Implementation
