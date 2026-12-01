@@ -263,6 +263,8 @@ public import EconLean.Audit.Statements.Hopenhayn
 public import EconLean.Bridges.Representative.Constantinides
 public import EconLean.Audit.Statements.Constantinides
 public import EconLean.Bridges.Representative.Werning
+public import EconLean.Bridges.Representative.WerningLiquidity
+public import EconLean.Audit.Statements.WerningLiquidity
 public import EconLean.Audit.Statements.Werning
 public import EconLean.Macro.MFG.LasryLions
 public import EconLean.Audit.Statements.LasryLions
@@ -311,6 +313,8 @@ public import EconLean.Bridges.Networks.Markups
 public import EconLean.Audit.Statements.NetMarkups
 public import EconLean.Bridges.Networks.MarkupNetwork
 public import EconLean.Audit.Statements.MarkupNetwork
+public import EconLean.Bridges.Networks.MarkupNetworkLink
+public import EconLean.Audit.Statements.MarkupNetworkLink
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup

@@ -52,8 +52,9 @@ idiosyncratic states, which presumes they all have positive mass; shares are
 not required to average to one (only pricing is studied), which matters for
 interpreting `s` as an income share when `T` is cyclical. The amplification
 results of Ravn–Sterk, Acharya–Dogra and Bilbiie (compounding in the Euler
-equation) are not formalised. Werning's results with positive liquidity
-and the full aggregate-demand characterisation are not formalised. The
+equation) are not formalised. Werning's positive-liquidity as-if result
+along deterministic aggregate paths is `Bridges/Representative/WerningLiquidity`;
+the full aggregate-demand characterisation is not formalised. The
 idiosyncratic factor is in levels of shares, so it does not depend on `Y`.
 -/
 module

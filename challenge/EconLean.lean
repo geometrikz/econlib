@@ -234,6 +234,7 @@ public import EconLean.Macro.DP.MarkovBrockMirman
 public import EconLean.Macro.Firms.Hopenhayn
 public import EconLean.Bridges.Representative.Constantinides
 public import EconLean.Bridges.Representative.Werning
+public import EconLean.Bridges.Representative.WerningLiquidity
 public import EconLean.Macro.MFG.LasryLions
 public import EconLean.Macro.DP.MonotoneConvergence
 public import EconLean.Macro.HA.StationaryConvergence
@@ -258,6 +259,7 @@ public import EconLean.Bridges.Information.EfficientUse
 public import EconLean.Bridges.PublicFinance.RamseyMirrlees
 public import EconLean.Bridges.Networks.Markups
 public import EconLean.Bridges.Networks.MarkupNetwork
+public import EconLean.Bridges.Networks.MarkupNetworkLink
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
 public import EconLean.Bridges.Aggregation.SMD
