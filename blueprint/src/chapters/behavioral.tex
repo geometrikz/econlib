@@ -2006,6 +2006,29 @@ degrees act with probability $(p^*-H^-)/(H^+-H^-)\in[0,1]$ (or $0$ if
 $H^+=H^-$); then $\sum_D w\sigma=p^*$ and all optimality conditions hold.
 \end{proof}
 
+\begin{theorem}[Complements network game with unknown neighbours: action rises with degree]
+\label{thm:ggjvy-complements}
+\lean{Econ.NetworkGames.comp_one_of_lt, Econ.NetworkGames.comp_monotone,
+  Econ.NetworkGames.comp_mixed_unique, Econ.NetworkGames.zero_isEquilibrium,
+  Econ.NetworkGames.full_isEquilibrium}
+\leanok
+\uses{thm:ggjvy-best-shot}
+In the setting of Theorem~\ref{thm:ggjvy-best-shot}, let acting pay
+$1-(1-p)^k-c$ (the benefit $1$ arrives only if some neighbour also acts) and not
+acting $0$, with $0<c<1$. In every symmetric equilibrium, if $\sigma_k>0$ and
+$k<k'$ then $\sigma_{k'}=1$; so $\sigma$ is non-decreasing in degree and mixes at
+at most one degree. Both ``nobody acts'' ($p=0$) and, when $D\subseteq\{1,2,\dots\}$,
+``every agent of positive degree acts'' ($p=1$) are equilibria.
+\end{theorem}
+
+\begin{proof}
+Let $q=1-p\in[0,1]$. If $\sigma_k>0$ and $\sigma_{k'}<1$ then
+$q^k\le 1-c\le q^{k'}\le q^k$, so $q^k=q^{k'}=1-c\in(0,1)$. This rules out
+$q=1$ and $q=0$, and for $0<q<1$ we have $q^{k'}<q^k$, a contradiction. The two
+equilibria are checked directly: at $p=0$ acting pays $-c<0$; at $p=1$ acting
+pays $1-c>0$ at every positive degree and $-c$ at degree $0$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

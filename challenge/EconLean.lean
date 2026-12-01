@@ -540,5 +540,6 @@ public import EconLean.Networks.ImprovingCycle
 public import EconLean.Networks.DegreeLinkStable
 public import EconLean.Networks.BestShotDegree
 public import EconLean.Networks.BestShotExistence
+public import EconLean.Networks.ComplementsDegree
 
 @[expose] public section

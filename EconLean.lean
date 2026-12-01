@@ -741,5 +741,7 @@ public import EconLean.Networks.BestShotDegree
 public import EconLean.Audit.Statements.BehavioralLXIII
 public import EconLean.Networks.BestShotExistence
 public import EconLean.Audit.Statements.BehavioralLXIV
+public import EconLean.Networks.ComplementsDegree
+public import EconLean.Audit.Statements.BehavioralLXV
 
 @[expose] public section
