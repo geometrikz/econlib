@@ -273,6 +273,8 @@ public import EconLean.Macro.HA.StationaryConvergence
 public import EconLean.Audit.Statements.MonotoneConvergence
 public import EconLean.Macro.DP.MonotoneExistence
 public import EconLean.Audit.Statements.MonotoneExistence
+public import EconLean.Macro.DP.MonotoneExistenceProd
+public import EconLean.Audit.Statements.MonotoneExistenceProd
 public import EconLean.Macro.DP.CompetitiveGrowth
 public import EconLean.Audit.Statements.CompetitiveGrowth
 public import EconLean.Macro.DP.RecursiveCompetitive
