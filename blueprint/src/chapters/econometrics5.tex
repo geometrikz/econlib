@@ -809,3 +809,60 @@ For the causal AR(1) with $a=1/2$ and Rademacher noise, $\gamma$ is its autocova
 Theorem~\ref{thm:ar1-spectrum} with $\sigma^2=1$.
 \end{proof}
 
+\section{Spectra of MA and ARMA(1,1) processes}
+\label{sec:arma-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/ARMASpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.4.
+
+\begin{theorem}[The two spectrum definitions agree for MA($q$)]
+\label{thm:specof-maspec}
+\lean{Econ.TimeSeries.MA.sum_Icc_even, Econ.TimeSeries.MA.specOf_eq_maSpec}
+\leanok
+\uses{def:spec-of, thm:ma-spectrum, thm:ma-autocov}
+For even $f$, $\sum_{|h|\le q}f(h)=f(0)+2\sum_{h<q}f(h+1)$. Hence, if $\theta_j=0$ for $j>q$, $\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$
+equals $\frac1{2\pi}\sum_{|h|\le q}\gamma(h)\cos h\omega$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on $q$ for the folding identity; the tail $\sum_{h\ge q}$ vanishes by the cutoff.
+\end{proof}
+
+\begin{lemma}[Sine and shifted cosine series]
+\label{lem:pow-sin}
+\lean{Econ.TimeSeries.MA.hasSum_pow_sin, Econ.TimeSeries.MA.hasSum_pow_cos_succ}
+\leanok
+\uses{lem:pow-cos}
+For $|a|<1$ and $D=1-2a\cos\omega+a^2$: $\sum_ha^h\sin(h\omega)=a\sin\omega/D$ and $\sum_ha^h\cos((h+1)\omega)=(\cos\omega-a)/D$.
+\end{lemma}
+\begin{proof}
+\leanok
+Imaginary part of the geometric series in $ae^{i\omega}$; then $\cos((h+1)\omega)=\cos h\omega\cos\omega-\sin h\omega\sin\omega$.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) spectrum]
+\label{thm:arma11-spectrum}
+\lean{Econ.TimeSeries.MA.arma11_specOf, Econ.TimeSeries.MA.arma11_psiW_specOf, Econ.TimeSeries.MA.arma11_specOf_cancel}
+\leanok
+\uses{lem:pow-sin, def:spec-of, thm:ar1-arma11-autocov, thm:arma11-autocov}
+For $|a|<1$, the autocovariances of the ARMA(1,1) $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$ (MA sign $+b$) give $s(\omega)=\sigma^2(1+2b\cos\omega+b^2)/(2\pi(1-2a\cos\omega+a^2))$. With $b=-a$ (so $\psi=\delta_0$, white noise),
+$s(\omega)=\sigma^2/(2\pi)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\gamma(h+1)=\sigma^2a^h(a+b)(1+ab)/(1-a^2)$ and Lemma~\ref{lem:pow-sin}; the identity
+$(1+2ab+b^2)D+2(a+b)(1+ab)(\cos\omega-a)=(1-a^2)(1+2b\cos\omega+b^2)$.
+\end{proof}
+
+\begin{theorem}[Example: causal ARMA(1,1)]
+\label{thm:arma11-spec-witness}
+\lean{Econ.TimeSeries.MA.arma11_spec_witness}
+\leanok
+\uses{thm:arma11-spectrum, thm:arma11-causal-witness}
+For $a=1/2$, any $b$ and Rademacher noise, the causal solution satisfies the ARMA(1,1) recursion, $\gamma$ is its autocovariance, and
+$s(\omega)=(1+2b\cos\omega+b^2)/(2\pi(5/4-\cos\omega))$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:arma11-spectrum} with $\sigma^2=1$.
+\end{proof}
+
