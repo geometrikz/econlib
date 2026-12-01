@@ -116,6 +116,11 @@ public import EconLean.GE.IncompletePreferences
 public import EconLean.GE.QuasiEquilibrium
 public import EconLean.GE.PelegUtility
 public import EconLean.GE.QuasiAllocation
+public import EconLean.GE.OpenGraphExistence
+public import EconLean.GE.OpenGraphContinuum
+public import EconLean.GE.OpenGraphDistribution
+public import EconLean.GE.OpenGraphAllocation
+public import EconLean.GE.OpenGraphNonconvex
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost
@@ -184,6 +189,7 @@ public import EconLean.Econometrics.TimeSeries.InnovationBound
 public import EconLean.Econometrics.TimeSeries.ARSpectrum
 public import EconLean.Econometrics.TimeSeries.ARMASpectrum
 public import EconLean.Econometrics.TimeSeries.ARMASpectralInversion
+public import EconLean.Econometrics.TimeSeries.LinearProcessSpectrum
 public import EconLean.Econometrics.Asymptotics.ChiSquared
 public import EconLean.Econometrics.Asymptotics.ChiSquaredTests
 public import EconLean.Econometrics.Asymptotics.GMMWald
