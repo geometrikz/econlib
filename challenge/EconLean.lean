@@ -230,6 +230,7 @@ public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Bridges.Equilibrium.PartialGeneral
 public import EconLean.Macro.MFG.NPlayerLimit
 public import EconLean.Macro.MFG.NPlayerLimitCont
+public import EconLean.Macro.MFG.Forbidden
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Bridges.Behavioral.BoundedGE
 public import EconLean.Bridges.Welfare.ConsumptionEquivalent

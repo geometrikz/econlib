@@ -2305,3 +2305,118 @@ allocation, so the gap comes entirely from banning lump-sum taxes.
 \leanok
 The type maximizes $(1-\tau)y-y^2/2$; feasibility gives $0<g\le\tau(1-\tau)\le\tau$, so $\tau^2\ge g^2$.
 \end{proof}
+\section{Mean field games with forbidden transitions}
+\label{sec:mfg_forbidden}
+
+Some moves are impossible: one-way roads, irreversible investment, a graph of feasible migrations. Their cost is
+$+\infty$. Let $A_t(x)\subseteq X$ be the set of allowed destinations from $x$ at date $t<T$, and let the
+\emph{face} $\Delta_t^A(x)=\{p\in\Delta(X): p_y=0 \text{ for } y\notin A_t(x)\}$ be the set of rows that use only
+allowed moves. The control cost $L_t(x,\cdot)$ is only required to be finite, continuous and convex on this face;
+its values elsewhere are irrelevant (they stand for $+\infty$). A policy \emph{respects} $A$ if its rows lie in
+the faces at every date $t<T$. A \emph{constrained mean field equilibrium} is an admissible policy $\alpha$
+respecting $A$ that generates the path $m$ and minimizes the population's cost against $m$ among admissible
+policies respecting $A$.
+
+\begin{definition}[Redirecting forbidden mass]
+\label{def:mfg_redirect}
+\lean{Econ.MFG.forbMass, Econ.MFG.redirect, Econ.MFG.forbMass_apply, Econ.MFG.redirect_apply, Econ.MFG.Game.face, Econ.MFG.Game.Respects,
+  Econ.MFG.Game.IsConstrainedEquilibrium, Econ.MFG.Game.penalize}
+\leanok
+\uses{def:mfg}
+The forbidden mass of a row is $f_A(p)=\sum_{y\notin A}p_y$, and $r_{A,y_0}(p)$ moves it to the allowed state
+$y_0$. Both are linear; $r$ maps the simplex onto the face and fixes the face. The \emph{penalized game} has control
+cost $L^K_t(x,p)=L_t(x,r(p))+K f_{A_t(x)}(p)$ for $t<T$, with allowed states $y_0(t,x)\in A_t(x)$.
+\end{definition}
+
+\begin{lemma}[Penalized and original costs agree on constrained policies]
+\label{lem:mfg_penalize}
+\lean{Econ.MFG.forbMass_eq_zero, Econ.MFG.forbMass_nonneg, Econ.MFG.le_forbMass, Econ.MFG.redirect_eq_self,
+  Econ.MFG.forbMass_redirect, Econ.MFG.sum_redirect_mul, Econ.MFG.sum_redirect_mul_le,
+  Econ.MFG.Game.isCompact_face, Econ.MFG.Game.face_subset, Econ.MFG.Game.continuousOn_penalize,
+  Econ.MFG.Game.convexOn_penalize, Econ.MFG.Game.redirect_mem_face,
+  Econ.MFG.Game.penalize_L, Econ.MFG.Game.penalize_L_of_zero, Econ.MFG.Game.J_congr,
+  Econ.MFG.Game.flow_penalize, Econ.MFG.Game.J_penalize, Econ.MFG.Game.cost_penalize}
+\leanok
+\uses{def:mfg_redirect, thm:mfg_bellman}
+The penalized and original games have the same flows, and on policies respecting $A$ the same costs-to-go and
+population costs. If $|W|\le C$ and $p\ge 0$, redirecting changes $\sum_y p_yW_y$ by at most $2Cf_A(p)$.
+\end{lemma}
+\begin{proof}
+\leanok
+On a face $r$ is the identity and $f_A=0$, so $L^K=L$ along constrained rows; costs-to-go depend only on the rows
+from the current date on (backward induction), and population costs are $m_0$-averages of costs-to-go. For the
+bound, $\sum_y r(p)_yW_y-\sum_y p_yW_y=f_A(p)W_{y_0}-\sum_{y\notin A}p_yW_y\le 2Cf_A(p)$.
+\end{proof}
+
+\begin{theorem}[Exact penalty]
+\label{thm:mfg_penalty}
+\lean{Econ.MFG.Game.J_ge_of_bound, Econ.MFG.Game.J_le_of_bound, Econ.MFG.exists_common_bound,
+  Econ.MFG.Game.penalty_exact, Econ.MFG.Game.penalty_exact_iff}
+\leanok
+\uses{lem:mfg_penalize}
+Suppose $y_0(t,x)\in A_t(x)$ for $t<T$, each $L_t(x,\cdot)$ is continuous on its face and each $F_t$ ($t<T$) and $G$
+is continuous on the simplex. There is $K_0$ such that for every $K>K_0$, every Bellman-optimal policy of the
+penalized game against any path of distributions respects $A$; $K_0$ does not depend on the path. For such $K$ the
+Bellman-optimal policies of the penalized game are exactly the policies respecting $A$ that are optimal among
+constrained policies from every date and state.
+\end{theorem}
+\begin{proof}
+\leanok
+By compactness $|F_t|\le c_F$, $|L_t(x,\cdot)|\le c_L$ on the faces and $|G|\le c_G$. Let $c=c_F+c_L$ and
+$C=Tc+c_G$; take $K_0=2C$. Every cost-to-go of a Bellman-optimal policy $\alpha$ lies in $[-C,C]$: from below
+because $L^K_t(x,p)\ge L_t(x,r(p))\ge -c_L$, from above because $\alpha$ does at least as well as the policy that
+always moves to $y_0$, whose penalized and original costs coincide (backward induction in both cases). If
+$\alpha_t(x)$ had forbidden mass $f>0$, replacing that one row by its redirection lowers the control cost by $Kf$,
+leaves the continuation values (which depend only on later rows) unchanged, and raises the expected continuation by
+at most $2Cf<Kf$, contradicting Bellman optimality at $(t,x)$. Conversely a constrained-optimal policy does at least
+as well as a penalized Bellman-optimal one (which respects $A$), so it is itself penalized Bellman-optimal.
+\end{proof}
+
+\begin{theorem}[Existence with forbidden transitions]
+\label{thm:mfg_forbidden}
+\lean{Econ.MFG.Game.exists_constrained_equilibrium, Econ.MFG.Game.not_respects_of_empty,
+  Econ.MFG.Game.not_exists_constrained_equilibrium, Econ.MFG.Game.isConstrainedEquilibrium_true_iff,
+  Econ.MFG.Game.face_true}
+\leanok
+\uses{thm:mfg_penalty, thm:mfg_weak}
+If $A_t(x)\neq\emptyset$ for all $t<T$ and $x$, each $L_t(x,\cdot)$ ($t<T$) is continuous and convex on its face,
+and each $F_t$ ($t<T$) and $G$ is continuous on the simplex, a constrained mean field equilibrium $(\alpha,m)$ exists,
+and $\alpha$ is optimal among constrained policies for an individual starting at any date $t\le T$ and any state.
+The nonemptiness hypothesis is necessary: if $A_t(x)=\emptyset$ for some $t<T$, no admissible policy respects $A$,
+so no constrained equilibrium exists. With nothing forbidden, constrained equilibria are the mean field equilibria of
+Definition~\ref{def:mfg}.
+\end{theorem}
+\begin{proof}
+\leanok
+Choose $y_0(t,x)\in A_t(x)$ and $K>K_0$. The penalized costs are continuous and convex on the whole simplex (a
+convex continuous function composed with a linear map into the face, plus a linear term), so by
+Theorem~\ref{thm:mfg_weak} the penalized game has a Bellman-optimal equilibrium. By Theorem~\ref{thm:mfg_penalty} its
+policy respects $A$; by Lemma~\ref{lem:mfg_penalize} its costs and those of every competing constrained policy are the
+original ones.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the constrained path]
+\label{thm:mfg_forbidden_unique}
+\lean{Econ.MFG.Game.constrained_sum_nonpos, Econ.MFG.Game.constrained_lasryLions, Econ.MFG.Game.constrained_common_path,
+  Econ.MFG.Game.exists_unique_constrained_path}
+\leanok
+\uses{thm:mfg_forbidden, thm:lasry_lions}
+If moreover every $F_t$ ($t<T$) and $G$ are strictly monotone on distributions, all constrained equilibria have the
+same distribution path up to the horizon.
+\end{theorem}
+\begin{proof}
+\leanok
+The Lasry--Lions duality argument only compares each equilibrium policy with the other one, and both respect $A$.
+\end{proof}
+
+\begin{remark}[A one-way road]
+\label{ex:mfg_one_way}
+\lean{Econ.MFG.oneWay, Econ.MFG.oneWayA, Econ.MFG.oneWay_cost, Econ.MFG.oneWay_flow_stay,
+  Econ.MFG.oneWay_constrained}
+\leanok
+\uses{thm:mfg_forbidden}
+Two states, one period, uniform start, terminal cost $1$ in state $1$ and no other costs; from state $1$ the only
+allowed move is to stay. Staying put is a constrained equilibrium, and no constrained equilibrium is an unconstrained
+one: without the constraint everyone would move to state $0$ at zero cost, while a constrained policy leaves at least
+half the population in state $1$.
+\end{remark}

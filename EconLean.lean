@@ -274,6 +274,8 @@ public import EconLean.Macro.MFG.NPlayerLimit
 public import EconLean.Audit.Statements.MFGNPlayerLimit
 public import EconLean.Macro.MFG.NPlayerLimitCont
 public import EconLean.Audit.Statements.MFGNPlayerLimitCont
+public import EconLean.Macro.MFG.Forbidden
+public import EconLean.Audit.Statements.MFGForbidden
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Audit.Statements.IKCLink
 public import EconLean.Bridges.Behavioral.BoundedGE
