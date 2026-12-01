@@ -197,6 +197,8 @@ public import EconLean.Econometrics.TimeSeries.Autocorrelation
 public import EconLean.Econometrics.TimeSeries.MASpectrum
 public import EconLean.Econometrics.TimeSeries.MASpectralInversion
 public import EconLean.Econometrics.TimeSeries.PACF
+public import EconLean.Econometrics.TimeSeries.InnovationBound
+public import EconLean.Econometrics.TimeSeries.ARSpectrum
 public import EconLean.Econometrics.Asymptotics.ChiSquared
 public import EconLean.Econometrics.Asymptotics.ChiSquaredTests
 public import EconLean.Econometrics.Asymptotics.GMMWald

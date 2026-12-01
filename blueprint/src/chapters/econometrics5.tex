@@ -726,3 +726,86 @@ For $\varphi=(5/6,-1/6)$ with Rademacher noise, $\alpha_2=-1/6=\varphi_2$.
 $(3/7-25/49)/(1-25/49)=-1/6$; the general theorem applies since $\rho(1)^2=25/49\ne1$.
 \end{proof}
 
+\section{Innovation variance bounds}
+\label{sec:innovation-bound}
+% Lean: EconLean/Econometrics/TimeSeries/InnovationBound.lean
+Hamilton (1994), \S3.4, \S4.2; Brockwell and Davis (1991), \S5.1.
+
+\begin{theorem}[Innovation quadratic]
+\label{thm:innovation-quadratic}
+\lean{Econ.TimeSeries.MA.innovation_quadratic, Econ.TimeSeries.MA.innovation_var_le, Econ.TimeSeries.MA.innovation_acf1_sq_lt}
+\leanok
+\uses{def:yule-walker, thm:acf-bound}
+Let $E[x_tx_s]=\gamma(t-s)$, let $\varepsilon$ satisfy the innovation conditions ($E[\varepsilon_tx_s]=0$ for $s<t$, $E[\varepsilon_tx_t]=\sigma^2$; only $t=1$ is used), let $E[\varepsilon_1^2]=\sigma^2$, and assume integrable products. Then
+$0\le(a^2+b^2)\gamma(0)-2ab\gamma(1)-a^2\sigma^2$ for all $a,b$. Hence $\sigma^2\le\gamma(0)$, and if $\sigma^2>0$ then $\rho(1)^2<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand $0\le E[(ax_1-bx_0-a\varepsilon_1)^2]$. Take $(a,b)=(1,0)$, then $(a,b)=(\gamma(0),\gamma(1))$, which gives
+$\gamma(0)(\gamma(0)^2-\gamma(1)^2-\gamma(0)\sigma^2)\ge0$.
+\end{proof}
+
+\begin{theorem}[Causal AR: $\rho(1)^2<1$ and the AR(2) PACF]
+\label{thm:ar-causal-acf1}
+\lean{Econ.TimeSeries.MA.ar_causal_acf1_sq_lt, Econ.TimeSeries.MA.ar2_causal_pacf2'}
+\leanok
+\uses{thm:innovation-quadratic, thm:ar-causal-yule-walker, thm:pacf2-yw}
+For the causal AR($p+1$) with bounded white noise and $\sigma^2>0$, $\rho(1)^2<1$. Hence for the causal AR(2), $\alpha_2=\varphi_2$ with no
+further assumption.
+\end{theorem}
+\begin{proof}
+\leanok
+The hypotheses of Theorem~\ref{thm:innovation-quadratic} hold by Theorem~\ref{thm:ar-causal-yule-walker}; then apply
+Theorem~\ref{thm:pacf2-yw}.
+\end{proof}
+
+\section{The spectral density of an AR(1)}
+\label{sec:ar-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/ARSpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.4.
+
+\begin{lemma}[A cosine geometric series]
+\label{lem:pow-cos}
+\lean{Econ.TimeSeries.MA.one_sub_two_mul_cos_pos, Econ.TimeSeries.MA.hasSum_pow_cos, Econ.TimeSeries.MA.tsum_pow_succ_cos}
+\leanok
+For $|a|<1$: $1-2a\cos\omega+a^2>0$, $\sum_{n\ge0}a^n\cos(n\omega)=(1-a\cos\omega)/(1-2a\cos\omega+a^2)$ and
+$\sum_{h\ge0}a^{h+1}\cos((h+1)\omega)=(a\cos\omega-a^2)/(1-2a\cos\omega+a^2)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Real part of $\sum(ae^{i\omega})^n=1/(1-ae^{i\omega})$; $|1-ae^{i\omega}|^2=1-2a\cos\omega+a^2\ge(1-|a|)^2$.
+\end{proof}
+
+\begin{definition}[Spectrum of an even autocovariance]
+\label{def:spec-of}
+\lean{Econ.TimeSeries.MA.specOf}
+\leanok
+For $\gamma:\mathbb Z\to\mathbb R$ (meaningful when $\gamma$ is even with summable tail; otherwise the series is $0$ by convention), $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$, the real form of
+$\frac1{2\pi}\sum_{h\in\mathbb Z}\gamma(h)e^{-ih\omega}$.
+\end{definition}
+
+\begin{theorem}[AR(1) spectrum]
+\label{thm:ar1-spectrum}
+\lean{Econ.TimeSeries.MA.ar1_specOf, Econ.TimeSeries.MA.ar1_specOf_pos}
+\leanok
+\uses{lem:pow-cos, def:spec-of, thm:ar1-arma11-autocov}
+With $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$ and $\gamma(h)=\sigma^2a^{|h|}/(1-a^2)$, $|a|<1$:
+$s(\omega)=\sigma^2/(2\pi(1-2a\cos\omega+a^2))$, which is positive when $\sigma^2>0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:pow-cos}: $1+2(a\cos\omega-a^2)/D=(1-a^2)/D$ with $D=1-2a\cos\omega+a^2$.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with $a=1/2$]
+\label{thm:ar1-spec-witness}
+\lean{Econ.TimeSeries.MA.ar1_spec_witness}
+\leanok
+\uses{thm:ar1-spectrum, thm:ar1-causal-witness}
+For the causal AR(1) with $a=1/2$ and Rademacher noise, $\gamma$ is its autocovariance, $s(\omega)=1/(2\pi(5/4-\cos\omega))$, $s(0)=2/\pi$, $s(\pi)=2/(9\pi)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ar1-spectrum} with $\sigma^2=1$.
+\end{proof}
+
