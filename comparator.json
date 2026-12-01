@@ -6213,6 +6213,8 @@
     "Econ.EisenbergNoe.mutualDebt_not_unique",
     "Econ.EisenbergNoe.chain_clearing_iff",
     "Econ.EisenbergNoe.chain_contagion",
+    "Econ.NetworkFormation.not_stable",
+    "Econ.NetworkFormation.improving_cycle",
     "Econ.NetworkFormation.stable_iff",
     "Econ.NetworkFormation.exists_stable_of_acyclic",
     "Econ.NetworkFormation.exists_stable_of_potential",
