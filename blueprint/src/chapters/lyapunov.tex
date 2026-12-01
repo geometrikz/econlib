@@ -1896,3 +1896,95 @@ with free disposal exists, but none with $p\gg0$ and exact clearing, since at $p
 Theorem~\ref{thm:free_disposal_eq}; at $p\gg0$ a bundle with $x_0<x_1$ is beaten by an equally costly diagonal bundle.
 \end{proof}
 
+\section{Peleg utilities for incomplete preferences}
+\label{sec:peleg_utility}
+
+\begin{definition}[Spacious strict preference]
+\label{def:spacious_pref}
+\lean{Econ.SpaciousPref}
+\leanok
+On the orthant, the strict part $\succ$ of a relation is transitive, has relatively open upper and lower contour sets,
+and is spacious (Peleg 1970): if $y\succ x$ and $v\in\overline{\{w\ge0 : w\succ y\}}$, then $v\succ x$.
+\end{definition}
+
+\begin{lemma}[Ray utilities]
+\label{lem:ray_utility}
+\lean{Econ.rayT, Econ.rayU, Econ.rayU_nonneg, Econ.rayU_le_one, Econ.mem_rayT_of_le, Econ.rayU_le_rayU,
+  Econ.isOpen_strictUpper, Econ.isOpen_strictLower, Econ.continuous_rayU}
+\leanok
+\uses{def:spacious_pref}
+For monotone spacious $\succ$ and $b\ge0$, $r_b(v)=\sup\{t\in[0,1] : v\succ b+t\mathbf 1\}$ (zero if empty) is weakly
+order-preserving, and $z\mapsto r_b(z^+)$ is continuous.
+\end{lemma}
+\begin{proof}
+\leanok
+The set of such $t$ is a down-set by monotonicity and transitivity, so $r_b$ is weakly order-preserving. The set
+$\{r_b>s\}$ is a union of open strict upper sets. For $0<s\le1$, $\{r_b\ge s\}$ is the intersection over $t<s$ of the
+closures of the strict upper sets of $b+t\mathbf 1$, by spaciousness, hence closed.
+\end{proof}
+
+\begin{theorem}[A Peleg-type theorem on the orthant]
+\label{thm:peleg}
+\lean{Econ.pelegBase, Econ.exists_pos_ray, Econ.exists_rayU_sep, Econ.pelegFun, Econ.summable_pelegTerms,
+  Econ.continuous_pelegFun, Econ.pelegFun_lt, Econ.pelegUtil, Econ.pelegUtil_apply,
+  Econ.exists_continuous_orderPreserving}
+\leanok
+\uses{lem:ray_utility}
+A monotone spacious strict preference has a continuous utility $u$ with $y\succ x\Rightarrow u(x)<u(y)$ on the orthant.
+This is a variant of Peleg (1970), who assumes only open upper sections and gets an order-preserving function; open
+lower sections and monotonicity give continuity here.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $(b_n)$ be the positive parts of a dense sequence and $u(z)=\sum_n2^{-n}r_{b_n}(z^+)$, continuous by uniform
+convergence. If $y\succ x$, the open set of $b\gg x$ with $y\succ b$ is nonempty (move $x$ up the diagonal), so it contains
+some $b_n$. Then $r_{b_n}(x)=0$, since $b_n+t\mathbf 1\gg x$, while $r_{b_n}(y)>0$ by openness of the strict lower set of $y$.
+\end{proof}
+
+\begin{theorem}[Measurable Peleg utilities]
+\label{thm:measurable_peleg}
+\lean{Econ.measurableSet_P, Econ.measurable_rayU, Econ.measurable_pelegUtil}
+\leanok
+\uses{thm:peleg}
+If $\{a : x\succ_a y\}$ is measurable for all $x,y\ge0$, then $a\mapsto u_a$ is measurable into $C(\mathbb{R}^\iota,\mathbb{R})$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\{a : r^a_b(v)>s\}$ is the countable union over rationals $q\in(s,1]$ of $\{a : v\succ_a b+q\mathbf 1\}$; the utility is a
+pointwise limit of finite sums.
+\end{proof}
+
+\begin{theorem}[A special case of Schmeidler with derived utilities]
+\label{thm:peleg_economy}
+\lean{Econ.DistExistence.pelegEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:measurable_peleg, thm:schmeidler}
+On a finite nonatomic population with strongly monotone, spacious strict preferences that depend measurably on the
+trader, and integrable endowments with $\int e\gg0$, an equilibrium in maximal elements exists at $p\gg0$ and lies in the
+core. No completeness and no utility are assumed; spaciousness is an extra assumption relative to Schmeidler (1969).
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the representation-based existence theorem to the Peleg utilities; strong monotonicity of $u_a$ follows from
+strict order preservation.
+\end{proof}
+
+\begin{theorem}[Witness: Bewley strict unanimity]
+\label{thm:peleg_witness}
+\lean{Econ.DistExistence.strictUnanimity, Econ.DistExistence.P_strictUnanimity,
+  Econ.DistExistence.spaciousPref_strictUnanimity, Econ.DistExistence.stronglyMonotone_strictUnanimity,
+  Econ.DistExistence.measurableSet_strictUnanimity, Econ.DistExistence.not_rational_strictUnanimity_bwV,
+  Econ.DistExistence.peleg_witness}
+\leanok
+\uses{thm:peleg_economy}
+Strict unanimity of finitely many continuous strongly monotone utilities is spacious. For $(2+\operatorname{fract}(2a))x_0+x_1$
+and $x_0+2x_1$ its strict part is not that of any complete transitive relation, and the economy with endowments $-\log a$
+has an equilibrium in maximal elements. (The sum of the two utilities is already order-preserving here; the witness
+certifies that the hypotheses admit incomplete preferences.)
+\end{theorem}
+\begin{proof}
+\leanok
+Spaciousness: the closure of $\{w : v_k(w)>v_k(y)\ \forall k\}$ lies in $\{v_k\ge v_k(y)\}$. Incompleteness: $(1,0)$ and
+$(0,1)$, and $(0,1)$ and $(5/4,1/4)$, are incomparable, yet $(5/4,1/4)\succ(1,0)$, which completeness and transitivity forbid.
+\end{proof}
+
