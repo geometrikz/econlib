@@ -745,5 +745,7 @@ public import EconLean.Networks.ComplementsDegree
 public import EconLean.Audit.Statements.BehavioralLXV
 public import EconLean.Behavioral.FriedkinJohnsen
 public import EconLean.Audit.Statements.BehavioralLXVI
+public import EconLean.Behavioral.FriedkinJohnsenInfluence
+public import EconLean.Audit.Statements.BehavioralLXVII
 
 @[expose] public section

@@ -292,6 +292,8 @@
     "Econ.DeGroot.fj_converges",
     "Econ.DeGroot.fj_fix_mem",
     "Econ.DeGroot.swap_disagree",
+    "Econ.DeGroot.fj_fix_unique",
+    "Econ.DeGroot.fj_influence",
     "Econ.Ambiguity.IsMaxminFunctional.map_zero",
     "Econ.Ambiguity.IsMaxminFunctional.map_const",
     "Econ.Ambiguity.IsMaxminFunctional.smul",

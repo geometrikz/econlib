@@ -2052,6 +2052,27 @@ $x_m\le a_m x_m+(1-a_m)x^0_m$, so $x_m\le x^0_m$; similarly at a minimiser. In t
 example $(2/3,1/3)$ is a fixed point, hence the limit.
 \end{proof}
 
+\begin{theorem}[Friedkin--Johnsen influence matrix]
+\label{thm:friedkin-johnsen-influence}
+\lean{Econ.DeGroot.fj_fix_unique, Econ.DeGroot.fj_influence}
+\leanok
+\uses{thm:friedkin-johnsen}
+Under the hypotheses of Theorem~\ref{thm:friedkin-johnsen}, there is one
+row-stochastic matrix $W$, depending only on $T$ and $a$, such that for every
+initial opinion vector $x^0$, $Wx^0$ is an equilibrium and the only one. Thus
+each final opinion is a weighted average of all initial opinions, with weights
+independent of those opinions. (In closed form
+$W=(I-\Lambda T)^{-1}(I-\Lambda)$, which is not formalized.)
+\end{theorem}
+
+\begin{proof}
+Uniqueness follows from the contraction. Let column $j$ of $W$ be the equilibrium
+for $x^0=e_j$. The update is jointly linear in $(x^0,x)$, so
+$Wx^0=\sum_j x^0_j W e_j$ is an equilibrium for $x^0$. Entries of $W$ are
+nonnegative because equilibria lie in the range $[0,1]$ of $e_j$, and rows sum to
+one because the equilibrium for the constant vector $1$ is $1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

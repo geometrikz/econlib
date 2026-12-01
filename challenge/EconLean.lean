@@ -542,5 +542,6 @@ public import EconLean.Networks.BestShotDegree
 public import EconLean.Networks.BestShotExistence
 public import EconLean.Networks.ComplementsDegree
 public import EconLean.Behavioral.FriedkinJohnsen
+public import EconLean.Behavioral.FriedkinJohnsenInfluence
 
 @[expose] public section
