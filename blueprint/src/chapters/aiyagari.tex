@@ -2548,3 +2548,92 @@ within $2^{-n}$ of it on every measurable upper set. (The stationary law is unif
 formalized. From a point mass the iterates are discrete, so total-variation convergence fails.)
 \end{remark}
 
+\section{Markups in production networks: cost-based Domar weights}
+\label{sec:markup_network}
+
+Section~\ref{sec:net_markups} showed with two examples that, with markups, sales weights fail and cost weights work in
+Hulten's formula. Here this is proved for every Cobb--Douglas network of Chapter~\ref{chap:prod_networks} with
+sector-specific markups $\mu_i\ge1$ (Baqaee--Farhi 2020, Theorem~1 with Cobb--Douglas and fixed markups).
+
+\begin{definition}[Markup economy]
+\label{def:markup_network}
+\lean{Econ.ProdNetworks.Network.withMarkups, Econ.ProdNetworks.Network.withMarkups_Ω,
+  Econ.ProdNetworks.Network.revDomar, Econ.ProdNetworks.Network.laborShare,
+  Econ.ProdNetworks.Network.IsMarkupPrice, Econ.ProdNetworks.Network.IsMarkupEq,
+  Econ.ProdNetworks.Network.logY}
+\leanok
+\uses{def:pn_network}
+Sector $i$ prices at $\mu_i$ times unit cost: $\pi_i=\log\mu_i-\log z_i+k_i+\sum_j\omega_{ij}\pi_j$. It spends the
+share $\omega_{ij}/\mu_i$ of its revenue on input $j$ and $\alpha_i/\mu_i$ on labour. The revenue-based network has
+input--output matrix $\Omega/\mu$ and Domar weights $\lambda=\beta'(I-\Omega/\mu)^{-1}$; the cost-based weights are
+$\tilde\lambda=\beta'(I-\Omega)^{-1}$. In equilibrium sales $S$ and nominal GDP $E$ satisfy
+$S_i=\beta_iE+\sum_j(\omega_{ji}/\mu_j)S_j$ and $\sum_i\alpha_iS_i/\mu_i=1$; real GDP is $\log Y=\log E-\log\mathrm{CPI}$.
+\end{definition}
+
+\begin{theorem}[Equilibrium with markups]
+\label{thm:markup_network_eq}
+\lean{Econ.ProdNetworks.Network.isMarkupPrice_iff, Econ.ProdNetworks.Network.existsUnique_markupPrice,
+  Econ.ProdNetworks.Network.nonneg_of_eq_add, Econ.ProdNetworks.Network.revDomar_nonneg,
+  Econ.ProdNetworks.Network.laborShare_pos, Econ.ProdNetworks.Network.markupEq_iff,
+  Econ.ProdNetworks.Network.existsUnique_markupEq, Econ.ProdNetworks.Network.salesShare_eq,
+  Econ.ProdNetworks.Network.income_eq, Econ.ProdNetworks.Network.laborShare_le_one}
+\leanok
+\uses{def:markup_network, lem:pn_prices, thm:pn_sales}
+Prices exist and are unique. The equilibrium is unique: $S=E\lambda$ and $E=1/\sum_i\alpha_i\lambda_i/\mu_i$, the
+inverse of labour's share of GDP, which is positive and at most one. Sales shares $S_i/E$ are the revenue-based weights
+$\lambda_i$. Nominal GDP is wages plus profits: $E=1+\sum_i(1-1/\mu_i)S_i$. The equilibrium conditions do not involve
+productivity.
+\end{theorem}
+\begin{proof}
+\leanok
+Prices: replace $z_i$ by $z_i/\mu_i$ in Lemma~\ref{lem:pn_prices}. Sales: if $(S,E)$ clears goods markets then
+$S+(1-E)\lambda$ solves the sales equations of the revenue-based network with $E=1$, so it equals $\lambda$
+(Theorem~\ref{thm:pn_sales}). Labour clearing then pins down $E$. Positivity: $\sum_i\lambda_i\alpha'_i=1$ for the
+revenue-based labour shares, so some $\lambda_i>0$.
+\end{proof}
+
+\begin{theorem}[Hulten with markups]
+\label{thm:markup_network_hulten}
+\lean{Econ.ProdNetworks.Network.hulten_cost_based, Econ.ProdNetworks.Network.hulten_sales_fails,
+  Econ.ProdNetworks.Network.logY_change}
+\leanok
+\uses{thm:markup_network_eq, thm:pn_hulten}
+With markups held fixed, for any two productivity vectors and their equilibria,
+$\log Y(z')-\log Y(z)=\sum_i\tilde\lambda_i(\log z'_i-\log z_i)$ with the cost-based weights. When only sector $i$'s
+productivity changes, the sales-weighted prediction $\lambda_i\Delta\log z_i$ is wrong whenever
+$\lambda_i\neq\tilde\lambda_i$. When markups change too,
+$\Delta\log Y=\sum_i\tilde\lambda_i(\Delta\log z_i-\Delta\log\mu_i)-\Delta\log(\text{labour share})$.
+\end{theorem}
+\begin{proof}
+\leanok
+$E$ does not depend on $z$, and log prices are those of the competitive network with productivities $z_i/\mu_i$, so
+Theorem~\ref{thm:pn_hulten} applies; $\log(z'_i/\mu_i)-\log(z_i/\mu_i)=\log z'_i-\log z_i$. With changing markups,
+the same argument applies to $z_i/\mu_i$, and $\log E=-\log(\text{labour share})$.
+\end{proof}
+
+\begin{theorem}[Sales weights understate cost weights]
+\label{thm:markup_network_le}
+\lean{Econ.ProdNetworks.Network.revDomar_le_domar, Econ.ProdNetworks.Network.revDomar_lt_domar,
+  Econ.ProdNetworks.Network.revDomar_one}
+\leanok
+\uses{thm:markup_network_eq}
+With $\mu\ge1$, $\lambda\le\tilde\lambda$ componentwise, strictly for a sector $i$ that sells to a sector $j$ with
+$\mu_j>1$, $\omega_{ji}>0$ and $\tilde\lambda_j>0$. Without markups $\lambda=\tilde\lambda$.
+\end{theorem}
+\begin{proof}
+\leanok
+$w=\tilde\lambda-\lambda$ solves $w_i=f_i+\sum_j(\omega_{ji}/\mu_j)w_j$ with
+$f_i=\sum_j\omega_{ji}(1-1/\mu_j)\tilde\lambda_j\ge0$, so $w\ge0$ (the sales-nonnegativity argument with final demand
+$f$), and $w_i\ge f_i>0$ in the strict case.
+\end{proof}
+
+\begin{remark}[The vertical economy]
+\label{ex:markup_network_vertical}
+\lean{Econ.ProdNetworks.Network.vertical, Econ.ProdNetworks.Network.verticalMarkup,
+  Econ.ProdNetworks.Network.one_le_verticalMarkup, Econ.ProdNetworks.Network.vertical_weights}
+\leanok
+\uses{thm:markup_network_le, thm:net_markups_v}
+In the vertical economy of Section~\ref{sec:net_markups} (sector $1$ uses input $0$ with cost share $\omega$, the household
+buys only good $1$, markup $\mu$ downstream), the upstream cost weight is $\omega$, its sales weight is $\omega/\mu$ (strictly
+smaller when $\omega>0$, $\mu>1$), and labour's share of GDP is $1/\mu$.
+\end{remark}

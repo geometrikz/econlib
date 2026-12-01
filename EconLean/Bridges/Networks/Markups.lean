@@ -57,9 +57,9 @@ equilibrium values (`vEq_closed_forms`).
 labour is the only factor and is inelastic; the Cobb–Douglas demand and
 cost-share conditions are imposed as equilibrium conditions (the
 optimization behind them is not re-derived). Productivity results are exact
-log changes, not derivatives. Only these two small networks are treated; the
-general Baqaee–Farhi formula with cost-based Leontief inverses is not
-formalized.
+log changes, not derivatives. Only these two small networks are treated here; the
+general Cobb–Douglas network with markups (cost-based Leontief inverse) is
+`Bridges/Networks/MarkupNetwork`.
 -/
 module
 
@@ -386,7 +386,7 @@ theorem vHulten_fails_iff (hω : 0 < ω) (hA₁ : 0 < A₁) (hμ : 0 < μ) :
     · linarith
   · rintro rfl; ring
 
-/-- **With a positive markup, sales shares understate the upstream sector's
+/-- **With a markup above one, sales shares understate the upstream sector's
 importance.** -/
 theorem vSales_lt_elasticity (hω : 0 < ω) (hA₁ : 0 < A₁) (hμ : 1 < μ) :
     vSales1 ω A₁ / vGDP ω A₁ μ < ω := by
