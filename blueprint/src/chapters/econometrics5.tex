@@ -596,3 +596,59 @@ noise the causal solution has mean zero and autocovariance $\gamma$ with $\gamma
 $\gamma(1)=\tfrac56\gamma(0)-\tfrac16\gamma(1)$ and $\gamma(2)=\tfrac56\gamma(1)-\tfrac16\gamma(0)$ (Theorem~\ref{thm:ar-causal-yule-walker}).
 \end{proof}
 
+\section{The spectral density of a finite moving average}
+\label{sec:ma-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/MASpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.3--4.4.
+
+\begin{lemma}[Double-sum form of the MA($q$) autocovariance]
+\label{lem:ma-autocov-double}
+\lean{Econ.TimeSeries.MA.lagDouble, Econ.TimeSeries.MA.lagDouble_natCast, Econ.TimeSeries.MA.lagDouble_neg, Econ.TimeSeries.MA.maAutocov_eq_double}
+\leanok
+\uses{def:ma-process}
+If $\theta_j=0$ for $j>q$, then $\gamma(h)=\sigma^2\sum_{j,k\le q}\theta_j\theta_k\mathbf 1[k-j=h]$ for every $h\in\mathbb Z$.
+\end{lemma}
+\begin{proof}
+\leanok
+For $h=n\ge0$ the indicator selects $k=j+n$; the double sum is symmetric under $h\mapsto-h$ (swap $j,k$).
+\end{proof}
+
+\begin{theorem}[MA($q$) spectrum]
+\label{thm:ma-spectrum}
+\lean{Econ.TimeSeries.MA.maSpec, Econ.TimeSeries.MA.sum_lagDouble_cos, Econ.TimeSeries.MA.maSpec_eq, Econ.TimeSeries.MA.maSpec_nonneg}
+\leanok
+\uses{lem:ma-autocov-double, thm:ma-autocov}
+Let $\theta_j=0$ for $j>q$, so that $\gamma$ is the autocovariance of the MA($q$) process (Theorem~\ref{thm:ma-autocov}) and vanishes for $|h|>q$. Its spectrum $s(\omega)=\frac1{2\pi}\sum_{|h|\le q}\gamma(h)\cos(h\omega)$ equals
+$\frac{\sigma^2}{2\pi}\big[(\sum_j\theta_j\cos j\omega)^2+(\sum_j\theta_j\sin j\omega)^2\big]=\frac{\sigma^2}{2\pi}|\theta(e^{-i\omega})|^2$, so it is
+nonnegative when $\sigma^2\ge0$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:ma-autocov-double}, $\sum_h\gamma(h)\cos h\omega=\sigma^2\sum_{j,k}\theta_j\theta_k\cos((k-j)\omega)$; expand
+$\cos((k-j)\omega)=\cos k\omega\cos j\omega+\sin k\omega\sin j\omega$.
+\end{proof}
+
+\begin{theorem}[Total spectral mass]
+\label{thm:ma-spectrum-integral}
+\lean{Econ.TimeSeries.MA.integral_cos_int, Econ.TimeSeries.MA.integral_maSpec}
+\leanok
+\uses{thm:ma-spectrum}
+$\int_{-\pi}^{\pi}s(\omega)\,d\omega=\gamma(0)$ (no condition on $\theta$ is needed).
+\end{theorem}
+\begin{proof}
+\leanok
+$\int_{-\pi}^{\pi}\cos(h\omega)\,d\omega=2\pi\mathbf 1[h=0]$ for $h\in\mathbb Z$, since $\sin(h\pi)=0$.
+\end{proof}
+
+\begin{theorem}[Example: MA(1) spectrum]
+\label{thm:ma1-spectrum-witness}
+\lean{Econ.TimeSeries.MA.ma1_spec_witness}
+\leanok
+\uses{thm:ma-spectrum, thm:ma-spectrum-integral, thm:ma1-witness}
+For $x_t=\varepsilon_t+b\varepsilon_{t-1}$ with Rademacher noise ($\sigma^2=1$), $\gamma$ is its autocovariance, $s(\omega)=(1+b^2+2b\cos\omega)/(2\pi)$, and $\int_{-\pi}^{\pi}s=1+b^2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$(1+b\cos\omega)^2+(b\sin\omega)^2=1+2b\cos\omega+b^2$.
+\end{proof}
+
