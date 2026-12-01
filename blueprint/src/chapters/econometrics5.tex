@@ -492,3 +492,49 @@ stationary, and $\gamma(0)=\tfrac43(1+b+b^2)$, $\gamma(1)=\tfrac43(\tfrac12+b)(1
 The root condition holds (Theorem~\ref{thm:psi-summable-witness}); apply Theorems~\ref{thm:arma-causal-autocov} and~\ref{thm:arma11-autocov}.
 \end{proof}
 
+\section{The causal AR satisfies the Yule--Walker equations}
+\label{sec:ar-yule-walker-causal}
+% Lean: EconLean/Econometrics/TimeSeries/ARYuleWalkerCausal.lean
+Hamilton (1994), \S3.4; Brockwell and Davis (1991), \S3.3 and \S8.1.
+
+\begin{theorem}[Innovation moments of a linear process]
+\label{thm:linproc-innovation}
+\lean{Econ.TimeSeries.MA.integral_noise_mul_maProc, Econ.TimeSeries.MA.sum_cross_eq, Econ.TimeSeries.MA.linProc_cross, Econ.TimeSeries.MA.linProc_innovation}
+\leanok
+\uses{lem:linear-process-trunc, def:yule-walker}
+With bounded white noise and $\sum|\psi_j|<\infty$, $E[\varepsilon_ux_s]=\sigma^2\psi_{s-u}$ if $u\le s$ and $0$ if $u>s$. In particular
+$E[\varepsilon_tx_s]=0$ for $s<t$ and $E[\varepsilon_tx_t]=\sigma^2\psi_0$.
+\end{theorem}
+\begin{proof}
+\leanok
+For the truncation, $E[\varepsilon_ux^N_s]=\sigma^2\sum_{j\le N}\psi_j\mathbf 1[u=s-j]$, which equals the claim once $N\ge s-u$. Pass to the limit by
+dominated convergence with constant bound $K^2\sum|\psi_j|$.
+\end{proof}
+
+\begin{theorem}[Yule--Walker for the causal AR]
+\label{thm:ar-causal-yule-walker}
+\lean{Econ.TimeSeries.MA.psiW_delta0_zero, Econ.TimeSeries.MA.ar_causal_yule_walker}
+\leanok
+\uses{thm:linproc-innovation, thm:linear-process-autocov, thm:arma-causal-autocov, thm:psi-summable, thm:yule-walker}
+Under the root condition, with bounded white noise on a finite measure space, the causal AR($p+1$) solution satisfies the AR recursion,
+the stationarity and innovation hypotheses of Theorem~\ref{thm:yule-walker} (with $\psi_0=1$), and hence $\gamma(h)=\sum_j\varphi_j\gamma(h-1-j)$
+for $h\ge1$, $\gamma(0)=\sum_j\varphi_j\gamma(1+j)+\sigma^2$, and $\Gamma\varphi=(\gamma(1),\dots,\gamma(p+1))$.
+\end{theorem}
+\begin{proof}
+\leanok
+Combine Theorems~\ref{thm:linproc-innovation} and~\ref{thm:arma-causal-autocov} (which also gives $L^2$ membership, hence the integrability
+hypotheses) with Theorem~\ref{thm:yule-walker}.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with Rademacher noise]
+\label{thm:ar1-yule-walker-witness}
+\lean{Econ.TimeSeries.MA.ar1_yule_walker_witness}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:psi-summable-witness, def:white-noise}
+For $\varphi=1/2$ with Rademacher noise, the causal AR(1) satisfies the AR recursion, stationarity and the innovation conditions with $\sigma^2=1$, and
+$\gamma(1)=\gamma(0)/2$, $(1-\tfrac14)\gamma(0)=1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:ar-causal-yule-walker} at $h=1$ and $h=0$.
+\end{proof}
