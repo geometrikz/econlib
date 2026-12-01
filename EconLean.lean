@@ -345,6 +345,7 @@ public import EconLean.Matching.GaleShapley
 public import EconLean.Audit.Statements.InfoMechanism
 public import EconLean.Mechanism.MyersonSatterthwaite
 public import EconLean.Mechanism.MyersonSatterthwaiteSupports
+public import EconLean.Mechanism.MyersonSatterthwaiteConverse
 public import EconLean.Mechanism.FirstPrice
 public import EconLean.Mechanism.SecondPrice
 public import EconLean.Mechanism.Implementation
@@ -412,6 +413,7 @@ public import EconLean.Audit.Statements.Batch36
 public import EconLean.Audit.Statements.Batch37
 public import EconLean.Audit.Statements.Batch38
 public import EconLean.Audit.Statements.Batch39
+public import EconLean.Audit.Statements.Batch40
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary

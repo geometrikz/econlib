@@ -255,6 +255,23 @@ $E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$, since VCG's expected deficit is $E[(v
 \end{proof}
 
 
+\begin{theorem}[Converse of Myerson--Satterthwaite: VCG with fees (Krishna Ch.~5; Williams 1999)]
+\label{thm:ms-converse}
+\lean{Econ.exists_efficient_mechanism_iff, Econ.exists_efficient_mechanism_of_le, Econ.exists_efficient_mechanism_exact, Econ.vcgFees_budget_eq, Econ.vcgFees, Econ.vcgFees_efficient, Econ.integrable_ite_lin, Econ.vcgFees_buyer, Econ.vcgFees_seller, Econ.vcgFees_isBIC, Econ.vcgFees_isInterimIR, Econ.vcgFees_budget_iff}
+\leanok
+\uses{thm:ms-supports}
+With independent atomless values in $[a_B,b_B]$ and costs in $[a_S,b_S]$, a mechanism that is efficient, Bayesian IC and
+interim IR on these intervals and ex ante budget balanced exists if and only if
+$E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$. VCG with participation fees equal to the worst types' VCG rents is one.
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: Theorem~\ref{thm:ms-supports}. If: trade iff $c<v$, the buyer pays $c$ plus the fee $F_B=E[(a_B-c)^+]$, and the
+seller receives $v$ minus $F_S=E[(v-b_S)^+]$. Interim payoffs are $E[(\theta-c)^+]-F_B$ and $E[(v-c)^+]-F_S$ up to
+the report, so IC holds pointwise and IR holds because the payoff is smallest at the worst type, where it is $0$.
+The expected surplus of the designer is $F_B+F_S-E[(v-c)^+]\ge0$.
+\end{proof}
+
 \section{The first-price auction}
 
 \begin{definition}[Symmetric IPV first-price auction]
