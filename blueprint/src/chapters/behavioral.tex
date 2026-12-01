@@ -2073,6 +2073,31 @@ nonnegative because equilibria lie in the range $[0,1]$ of $e_j$, and rows sum t
 one because the equilibrium for the constant vector $1$ is $1$.
 \end{proof}
 
+\begin{theorem}[Bramoull\'e--Kranton: stable specialized equilibria]
+\label{thm:bk-stable}
+\lean{Econ.PublicGoodsNetwork.br_eq_spec, Econ.PublicGoodsNetwork.br_br_eq,
+  Econ.PublicGoodsNetwork.stable_of_two, Econ.PublicGoodsNetwork.pair_not_stable}
+\leanok
+\uses{thm:bk-specialized}
+Consider the best-response dynamics $x\mapsto br(x)$,
+$br(x)_i=\max(0,e-\sum_{j\in N(i)}x_j)$, and call $x$ stable if for some
+$\rho>0$ the dynamics converge to $x$ from every nonnegative profile within
+$\rho$ of $x$ in each coordinate. If $S$ is independent and every agent outside
+$S$ has at least two neighbours in $S$, the specialized profile ($e$ on $S$, $0$
+elsewhere) is stable: from within $\rho=e/(2(|V|+1))$ the dynamics reach it in two
+rounds. With two linked agents, the specialized profile $(e,0)$ is not stable.
+\end{theorem}
+
+\begin{proof}
+After one round, a specialist's neighbours (all outside $S$) have effort at most
+$\rho$, so it chooses at least $e-|V|\rho\ge e/2$; a non-specialist has at least
+two neighbours with effort at least $e-\rho$, so it chooses $0$. In the second
+round specialists see only non-specialists, now at $0$, and choose $e$; non-specialists
+see at least two efforts $\ge e/2$ and choose $0$. The specialized profile is a
+fixed point. For two agents, $(e-\delta,\delta)$ is a fixed point for every
+$0<\delta<e$, arbitrarily close to $(e,0)$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
