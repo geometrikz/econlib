@@ -611,6 +611,8 @@ public import EconLean.Macro.Open.OverborrowingPolicy
 public import EconLean.Audit.Statements.MacroBatch45
 public import EconLean.Macro.DSGE.BlanchardKahnGeneral
 public import EconLean.Audit.Statements.MacroBatch46
+public import EconLean.Macro.IKCRicardian
+public import EconLean.Audit.Statements.MacroBatch47
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations

@@ -467,6 +467,7 @@ public import EconLean.Macro.Credit.BrunnermeierSannikov
 public import EconLean.Macro.DP.Irreducible
 public import EconLean.Macro.Open.OverborrowingPolicy
 public import EconLean.Macro.DSGE.BlanchardKahnGeneral
+public import EconLean.Macro.IKCRicardian
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
