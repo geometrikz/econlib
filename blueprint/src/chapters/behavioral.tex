@@ -1821,6 +1821,23 @@ positive $x_0$ would satisfy $x_0=e-k(e-x_0)$, i.e.\ $(k-1)(e-x_0)=0$, impossibl
 Both profiles are specialized on maximal independent sets.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky co-author model: efficiency]
+\label{thm:jw-coauthor-efficient}
+\lean{Econ.CoAuthor.value_eq, Econ.CoAuthor.value_le, Econ.CoAuthor.value_eq_iff, Econ.CoAuthor.efficient_iff, Econ.CoAuthor.value_lt_of_odd, Econ.CoAuthor.pairs_degree, Econ.CoAuthor.pairs_efficient, Econ.CoAuthor.efficient_iff_of_fin_two}
+\leanok
+In the co-author model, $u_i=\sum_{j\in N(i)}(1/n_i+1/n_j+1/(n_in_j))$ with $n_i$ the degree of $i$, the total value of
+any network on $n$ agents is at most $3n$, with equality iff every agent has exactly one link. Hence, when a perfect
+matching exists (for instance with $n$ even), the efficient networks are exactly the perfect matchings into $n/2$
+pairs, and with $n$ odd no network reaches $3n$ (Jackson and Wolinsky 1996).
+\end{theorem}
+\begin{proof}
+\leanok
+Summing $\sum_{j\in N(i)}1/n_j$ over $i$ counts each non-isolated $j$ once, so the value is
+$2\,\#\{i:n_i>0\}+\sum_i\frac1{n_i}\sum_{j\in N(i)}\frac1{n_j}$, and each last term is at most $1$ (each $1/n_j\le1$),
+and $0$ for isolated agents. Equality forces every agent to be non-isolated and every neighbour to have degree $1$, so
+every degree is $1$. With all degrees $1$ the sum of degrees $n$ is twice the number of links, hence even.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
