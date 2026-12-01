@@ -167,6 +167,7 @@ public import EconLean.Econometrics.TimeSeries.WhiteNoise
 public import EconLean.Econometrics.TimeSeries.KalmanRecursion
 public import EconLean.Econometrics.TimeSeries.YuleWalkerPD
 public import EconLean.Econometrics.TimeSeries.MAAutocov
+public import EconLean.Econometrics.TimeSeries.LinearProcessAutocov
 public import EconLean.Econometrics.Asymptotics.ChiSquared
 public import EconLean.Econometrics.Asymptotics.ChiSquaredTests
 public import EconLean.Econometrics.Asymptotics.GMMWald

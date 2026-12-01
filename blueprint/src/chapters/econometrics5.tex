@@ -378,3 +378,72 @@ $\gamma(h)=0$ for $|h|\ge2$.
 Rademacher signs are white noise with $\sigma^2=1$; apply Theorem~\ref{thm:ma-autocov} with $q=1$.
 \end{proof}
 
+\section{Autocovariances of a linear process}
+\label{sec:linear-process-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/LinearProcessAutocov.lean
+Hamilton (1994), \S3.3 (eq.~3.3.17--3.3.18), \S3.4, \S3.5; Brockwell and Davis (1991), Prop.~3.1.1.
+
+\begin{definition}[Linear process]
+\label{def:linear-process}
+\lean{Econ.TimeSeries.MA.linProc, Econ.TimeSeries.MA.linAutocov, Econ.TimeSeries.MA.truncW}
+\leanok
+\uses{def:ma-process}
+For weights $\psi$, $x_t=\sum_{j\ge0}\psi_j\varepsilon_{t-j}$ and $\gamma(h)=\sigma^2\sum_{j}\psi_j\psi_{j+|h|}$. The truncation is
+$\psi^N_j=\psi_j\mathbf 1[j\le N]$.
+\end{definition}
+
+\begin{lemma}[Truncation]
+\label{lem:linear-process-trunc}
+\lean{Econ.TimeSeries.MA.truncW_vanish, Econ.TimeSeries.MA.maProc_truncW, Econ.TimeSeries.MA.summable_lin, Econ.TimeSeries.MA.tendsto_maProc_truncW, Econ.TimeSeries.MA.abs_maProc_truncW_le, Econ.TimeSeries.MA.aestronglyMeasurable_maProc, Econ.TimeSeries.MA.tendsto_truncW_autocov}
+\leanok
+\uses{def:linear-process}
+Let $\sum_j|\psi_j|<\infty$ and $|\varepsilon_t(\omega)|\le K$. The MA($N$) truncations $x^N_t=\sum_{j\le N}\psi_j\varepsilon_{t-j}$ converge
+pointwise to $x_t$, satisfy $|x^N_t|\le K\sum_j|\psi_j|$, and $\sum_j\psi^N_j\psi^N_{j+n}\to\sum_j\psi_j\psi_{j+n}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Partial sums of an absolutely convergent series; for the last claim, dominated convergence for series with bound
+$|\psi_j|\sup_k|\psi_k|$.
+\end{proof}
+
+\begin{theorem}[Autocovariances of a linear process]
+\label{thm:linear-process-autocov}
+\lean{Econ.TimeSeries.MA.linProc_integral_mul, Econ.TimeSeries.MA.linProc_autocov, Econ.TimeSeries.MA.linProc_mean}
+\leanok
+\uses{lem:linear-process-trunc, thm:ma-autocov}
+On a finite (e.g.\ probability) measure space, let $\varepsilon$ be white noise with variance $\sigma^2$ and $|\varepsilon_t|\le K$, and let $\sum_j|\psi_j|<\infty$.
+Then $E[x_t]=0$ and $E[x_tx_s]=\sigma^2\sum_j\psi_j\psi_{j+|t-s|}$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:ma-autocov}, $E[x^N_tx^N_{t+n}]=\sigma^2\sum_j\psi^N_j\psi^N_{j+n}$. Pass to the limit on the left by dominated
+convergence (constant bound $(K\sum|\psi|)^2$) and on the right by Lemma~\ref{lem:linear-process-trunc}. The mean is analogous.
+\end{proof}
+
+\begin{theorem}[AR(1) and ARMA(1,1) autocovariances]
+\label{thm:ar1-arma11-autocov}
+\lean{Econ.TimeSeries.MA.ar1_linAutocov, Econ.TimeSeries.MA.arma11_linAutocov_zero, Econ.TimeSeries.MA.arma11_psiW_closed, Econ.TimeSeries.MA.arma11_psiW_autocov_zero}
+\leanok
+\uses{def:linear-process, thm:psi-closed-forms}
+For $|a|<1$: with $\psi_j=a^j$, $\gamma(h)=\sigma^2a^{|h|}/(1-a^2)$; with $\psi_0=1$, $\psi_{j+1}=a^j(a+b)$,
+$\gamma(0)=\sigma^2(1+2ab+b^2)/(1-a^2)$. The latter are exactly the $\psi$-weights of $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Geometric series: $\sum_ja^ja^{j+n}=a^n/(1-a^2)$ and $\sum_j\psi_j^2=1+(a+b)^2/(1-a^2)$.
+\end{proof}
+
+\begin{theorem}[Example: causal AR(1) with Rademacher noise]
+\label{thm:ar1-causal-witness}
+\lean{Econ.TimeSeries.MA.ar1_causal_witness}
+\leanok
+\uses{thm:linear-process-autocov, thm:ar1-arma11-autocov, thm:psi-ma-arma, def:white-noise, def:yule-walker}
+With Rademacher white noise, $x_t=\sum_j2^{-j}\varepsilon_{t-j}$ solves $x_t=x_{t-1}/2+\varepsilon_t$ pathwise, has mean zero, and
+$E[x_tx_s]=\tfrac43 2^{-|t-s|}$; in particular $\gamma(1)=\gamma(0)/2$, as Yule--Walker predicts.
+\end{theorem}
+\begin{proof}
+\leanok
+The AR(1) $\psi$-weights are $2^{-j}$ (Theorem~\ref{thm:psi-ma-arma}); apply Theorems~\ref{thm:linear-process-autocov}
+and~\ref{thm:ar1-arma11-autocov} with $\sigma^2=K=1$.
+\end{proof}
+
