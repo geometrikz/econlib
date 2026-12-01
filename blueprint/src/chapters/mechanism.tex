@@ -187,6 +187,28 @@ bound $\sum_b Q_b\varphi(t_b)\le(\sum_b Q_b)\max(0,\max_b\varphi)$. Envelope pay
 the revenue identity holds with equality; IC follows by telescoping with a monotone allocation.
 \end{proof}
 
+\begin{theorem}[Myerson's optimal auction, discrete types (Myerson 1981, \S6)]
+\label{thm:optimal-auction-attain}
+\uses{thm:optimal-auction-bound}
+\lean{Econ.joinT, Econ.restT, Econ.joinT_self, Econ.restT_joinT, Econ.joinT_restT, Econ.joinT_eq_update, Econ.sum_split, Econ.restProb, Econ.profProb_joinT, Econ.restProb_nonneg, Econ.discInterimQ_eq, Econ.ownQ, Econ.envelopeAuctionP, Econ.ownQ_fin, Econ.envelopeAuctionP_joinT, Econ.IsOwnMonotone, Econ.ownQ_mono, Econ.envelopeAuction_dsic, Econ.envelopeAuction_isBIC, Econ.envelopeAuction_isIR, Econ.envelopeAuction_expostIR, Econ.envelopeAuction_revenue_bidder, Econ.envelopeAuction_revenue, Econ.vvWinners, Econ.myersonQ, Econ.myersonQ_nonneg, Econ.card_mul_inv_le_one, Econ.myersonQ_sum_le, Econ.myersonQ_virtualSurplus, Econ.myersonQ_mono, Econ.myerson_optimal_auction, Econ.myerson_witness_regular, Econ.myerson_witness_tie, Econ.myerson_witness_reserve}
+\leanok
+If each bidder's allocation $Q_b(t)$ is nondecreasing in its own type, the ex post envelope payments
+$P_b(t)=\theta_{t_b}Q_b(t)-\sum_{i<t_b}(\theta_{i+1}-\theta_i)Q_b(i,t_{-b})$ make truth-telling a dominant strategy,
+the auction is ex post and interim IR when $Q\ge0$, and its revenue equals the expected virtual surplus. Under regularity
+(nondecreasing virtual values), giving the object to a bidder with the highest positive virtual value (ties split
+equally) is own-type monotone and attains $\sum_b Q_b\varphi(t_b)=\max(0,\max_b\varphi(t_b))$ pointwise. Hence this
+auction is dominant-strategy IC, ex post IR, Bayesian IC and interim IR, allocates at most one object, earns $E[\max(0,\max_b\varphi(t_b))]$, and earns
+at least as much as every Bayesian IC, interim IR auction that allocates at most one object.
+\end{theorem}
+\begin{proof}
+\leanok
+Split each profile into the own type and the others' types. For fixed others, the payments are the single-agent
+envelope payments of the own-type allocation, so the single-agent IC, IR and revenue identity apply for every $t_{-b}$;
+averaging with the others' probabilities gives Bayesian IC, interim IR and the revenue identity. If $b$ wins at type
+$j$ and $k\ge j$, its virtual value weakly rises while the others' stay fixed, so $b$ still wins and the set of tied
+winners can only shrink: its share weakly rises. Optimality follows from Theorem~\ref{thm:optimal-auction-bound}.
+\end{proof}
+
 \end{proof}
 
 \section{Bilateral trade}
