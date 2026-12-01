@@ -29,9 +29,10 @@ exactly single crossing in `(a; s₋ᵢ)`.
   is `(1, 1)`, strictly below the top profile `(2, 2)`.
 
 The existence hypotheses `HasGreatestBR`, `HasLeastBR` replace Milgrom–Shannon's topological
-assumptions (compact strategy sets, order upper semicontinuous payoffs), which guarantee them
-and are not formalized. `Games/NashLattice.lean` proves the full Zhou theorem (the equilibrium
-set is a complete lattice) for finite chains, and `Games/NashZhou.lean` on complete lattices.
+assumptions (compact strategy sets, order upper semicontinuous payoffs), which guarantee them;
+for products of complete chains this is derived in `Games/NashZhouUSC.lean`.
+`Games/NashLattice.lean` proves the full Zhou theorem (the equilibrium set is a complete lattice)
+for finite chains, and `Games/NashZhou.lean` on complete lattices.
 -/
 module
 
