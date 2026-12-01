@@ -1988,3 +1988,63 @@ Spaciousness: the closure of $\{w : v_k(w)>v_k(y)\ \forall k\}$ lies in $\{v_k\g
 $(0,1)$, and $(0,1)$ and $(5/4,1/4)$, are incomparable, yet $(5/4,1/4)\succ(1,0)$, which completeness and transitivity forbid.
 \end{proof}
 
+\section{Quasi-equilibrium allocations}
+\label{sec:quasi_allocation}
+
+\begin{definition}[Quasi- and free-disposal equilibrium allocations]
+\label{def:quasi_allocation}
+\lean{Econ.DistExistence.IsQuasiEquilibrium, Econ.DistExistence.IsFreeDisposalEquilibrium}
+\leanok
+\uses{lem:quasi_demand}
+$(p,x)$ is a quasi-equilibrium if $p$ is in the simplex, $x$ is integrable, almost every $x(a)$ is in the quasi-demand at
+wealth $p\cdot e(a)$, $\int x\le\int e$, and $p_i(\int e_i-\int x_i)=0$ for every good. It is a free-disposal equilibrium
+if moreover almost every $x(a)$ is in the demand.
+\end{definition}
+
+\begin{theorem}[Quasi-equilibrium allocations]
+\label{thm:quasi_allocation}
+\lean{Econ.DistExistence.exists_quasiEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_quasiEquilibrium_charEconomyOn}
+\leanok
+\uses{def:quasi_allocation, thm:quasi_eq_dist, thm:integrable_allocation}
+Let preferences come from a compact metric family of jointly continuous monotone utilities. On a finite nonatomic
+population with measurable characteristics and integrable endowments with $\int e\gg0$, a quasi-equilibrium allocation
+exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Take a quasi-equilibrium distribution $\rho$ of the pushed-forward characteristics, disintegrate it, and represent the
+kernel by a map $g$ on $[0,1]$. Since $\int\|y\|\,d\rho<\infty$, the draws are jointly integrable (Tonelli), although demand
+is not bounded by wealth at zero prices. For almost every draw $u$, $a\mapsto g(c(a),u)$ is an integrable selection of
+the quasi-demand. By Lyapunov the selection integrals form a convex set, which contains their average $\int y\,d\rho$.
+Normalize a finite measure to a probability.
+\end{proof}
+
+\begin{theorem}[Free-disposal equilibrium allocations]
+\label{thm:free_disposal_allocation}
+\lean{Econ.DistExistence.exists_freeDisposalEquilibrium_charEconomyOn}
+\leanok
+\uses{thm:quasi_allocation}
+If moreover $e\gg0$ almost everywhere, a free-disposal equilibrium allocation exists.
+\end{theorem}
+\begin{proof}
+\leanok
+$p\cdot e(a)>0$, so quasi-demand is demand (Lemma~\ref{lem:quasi_demand}).
+\end{proof}
+
+\begin{theorem}[Witness: a Leontief population]
+\label{thm:leontief_allocation}
+\lean{Econ.DistExistence.leoChar, Econ.DistExistence.leoChar_nonneg, Econ.DistExistence.integrable_leoChar,
+  Econ.DistExistence.integral_leoChar, Econ.DistExistence.leontief_allocation_exists,
+  Econ.DistExistence.leontief_allocation_no_positive, Econ.DistExistence.leontief_allocation_exact}
+\leanok
+\uses{thm:free_disposal_allocation, thm:leontief_witness}
+Traders $a\in[0,1]$ with utility $\min(x_0,x_1)$ owning $(1,2)$ have a free-disposal equilibrium allocation but no
+Walrasian equilibrium with $p\gg0$. Exact clearing is attainable at $p=(1,0)$ with $x=e$, so the example shows that zero
+prices, not free disposal, are needed.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:free_disposal_allocation}. At $p\gg0$ demand has $x_0=x_1$, so $\int x_0=\int x_1$, contradicting
+$\int x=(1,2)$. At $p=(1,0)$ and wealth $1$, any affordable $y$ has $\min(y_0,y_1)\le y_0\le1=\min(1,2)$.
+\end{proof}
