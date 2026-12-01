@@ -781,5 +781,7 @@ public import EconLean.Networks.PublicGoodsStability
 public import EconLean.Audit.Statements.BehavioralLXVIII
 public import EconLean.Networks.MyersonExistence
 public import EconLean.Audit.Statements.BehavioralLXIX
+public import EconLean.Networks.FriendshipParadox
+public import EconLean.Audit.Statements.BehavioralLXX
 
 @[expose] public section
