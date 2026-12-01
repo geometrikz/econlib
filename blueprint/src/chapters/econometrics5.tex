@@ -934,3 +934,43 @@ For the causal ARMA(1,1) with $a=1/2$, $b=1$ and Rademacher noise, $\gamma$ is i
 \leanok
 Theorem~\ref{thm:arma11-inversion} with $\sigma^2=1$; $\gamma(0)=3/(3/4)$, $\gamma(1)=(3/2)(3/2)/(3/4)$.
 \end{proof}
+
+\section{Spectrum of a linear process}
+\label{sec:linproc-spectrum}
+
+\begin{lemma}[Summable cross products]
+\label{lem:summable-abs-cross}
+\lean{Econ.TimeSeries.MA.abs_le_tsum_abs, Econ.TimeSeries.MA.summable_abs_cross}
+\leanok
+If $\sum_j|\psi_j|<\infty$, then $\sum_{h\ge0}\sum_j|\psi_j||\psi_{j+h+1}|\le(\sum_j|\psi_j|)^2<\infty$.
+\end{lemma}
+\begin{proof}
+\leanok
+Each partial sum over $h<M$ equals $\sum_j|\psi_j|\sum_{h<M}|\psi_{j+h+1}|\le\sum_j|\psi_j|\cdot\sum_i|\psi_i|$, and a nonnegative series with bounded partial sums converges.
+\end{proof}
+
+\begin{theorem}[Spectrum of a linear process]
+\label{thm:linproc-spectrum}
+\lean{Econ.TimeSeries.MA.linProc_specOf, Econ.TimeSeries.MA.linProc_specOf_nonneg}
+\leanok
+\uses{lem:summable-abs-cross, thm:specof-maspec, thm:ma-spectrum, def:spec-of, thm:linear-process-autocov}
+Let $\sum_j|\psi_j|<\infty$ and $\gamma(h)=\sigma^2\sum_j\psi_j\psi_{j+|h|}$, which is the autocovariance of the linear process $x_t=\sum_j\psi_j\varepsilon_{t-j}$ (Theorem~\ref{thm:linear-process-autocov}). Then the spectrum is
+$s(\omega)=\frac{\sigma^2}{2\pi}\bigl((\sum_j\psi_j\cos j\omega)^2+(\sum_j\psi_j\sin j\omega)^2\bigr)$, which is $\frac{\sigma^2}{2\pi}|\psi(e^{-i\omega})|^2$. Only the real form is formalized.
+In particular, $s\ge0$ when $\sigma^2\ge0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Truncate $\psi$ at lag $N$. The truncation is an MA($N$), so its spectrum is $\frac{\sigma^2}{2\pi}|\psi^N(e^{-i\omega})|^2$ (Theorems~\ref{thm:specof-maspec} and~\ref{thm:ma-spectrum}). As $N\to\infty$, the truncated autocovariances converge to $\gamma(h)$, and they are dominated by $|\sigma^2|\sum_j|\psi_j||\psi_{j+h}|$, which is summable in $h$ by Lemma~\ref{lem:summable-abs-cross}. Tannery's theorem therefore gives convergence of the left side. On the right, the partial sums of $\sum\psi_j\cos j\omega$ and $\sum\psi_j\sin j\omega$ converge.
+\end{proof}
+
+\begin{theorem}[Example: a non-ARMA linear process]
+\label{thm:zeta-spec-witness}
+\lean{Econ.TimeSeries.MA.hasSum_inv_succ_sq, Econ.TimeSeries.MA.zeta_spec_witness}
+\leanok
+\uses{thm:linproc-spectrum, thm:ar1-causal-witness, thm:linear-process-autocov}
+For $\psi_j=1/(j+1)^2$ and Rademacher noise, $x_t$ has mean zero, $\gamma$ is the autocovariance of $x_t=\sum_j\varepsilon_{t-j}/(j+1)^2$, its spectrum is $\frac1{2\pi}|\psi(e^{-i\omega})|^2\ge0$, and $s(0)=\frac1{2\pi}(\pi^2/6)^2=\pi^3/72$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:linproc-spectrum} with $\sigma^2=1$, and use $\sum_{j\ge0}1/(j+1)^2=\pi^2/6$ (Euler).
+\end{proof}
