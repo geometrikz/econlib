@@ -866,3 +866,71 @@ $s(\omega)=(1+2b\cos\omega+b^2)/(2\pi(5/4-\cos\omega))$.
 Theorem~\ref{thm:arma11-spectrum} with $\sigma^2=1$.
 \end{proof}
 
+\section{Spectral inversion for AR(1) and ARMA(1,1)}
+\label{sec:arma-spectral-inversion}
+
+\begin{theorem}[Spectral inversion, absolutely summable case]
+\label{thm:specof-inversion}
+\lean{Econ.TimeSeries.MA.integral_cos_succ_mul_cos, Econ.TimeSeries.MA.specOf_inversion}
+\leanok
+\uses{def:spec-of, thm:ma-spectral-inversion}
+If $\sum_{h\ge1}|\gamma(h)|<\infty$, then for every $k\in\mathbb N$,
+$\int_{-\pi}^{\pi}s(\omega)\cos(k\omega)\,d\omega=\gamma(k)$, where $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The terms $\gamma(h)\cos(h\omega)$ are bounded by $|\gamma(h)|$, so the series converges uniformly to a continuous function and, by dominated convergence, may be integrated against $\cos(k\omega)$ term by term. By orthogonality, $\int_{-\pi}^{\pi}\cos(h\omega)\cos(k\omega)\,d\omega=\pi\mathbf 1[h=k]$ for $h\ge1$, $k\ge0$, and $\int_{-\pi}^{\pi}\cos(k\omega)\,d\omega=2\pi\mathbf 1[k=0]$. Hence the integral is $\frac1{2\pi}\cdot2\pi\gamma(0)=\gamma(0)$ when $k=0$, and $\frac1{2\pi}\cdot2\pi\gamma(k)=\gamma(k)$ when $k\ge1$.
+\end{proof}
+
+\begin{theorem}[AR(1) inversion and a classical integral]
+\label{thm:ar1-inversion}
+\lean{Econ.TimeSeries.MA.ar1_summable, Econ.TimeSeries.MA.ar1_inversion, Econ.TimeSeries.MA.integral_cos_div_poisson}
+\leanok
+\uses{thm:specof-inversion, thm:ar1-spectrum, thm:ar1-arma11-autocov}
+For $|a|<1$ and $k\in\mathbb N$,
+$\int_{-\pi}^{\pi}\frac{\sigma^2\cos(k\omega)}{2\pi(1-2a\cos\omega+a^2)}\,d\omega=\frac{\sigma^2a^k}{1-a^2}$. Taking $\sigma^2=2\pi$ gives
+$\int_{-\pi}^{\pi}\frac{\cos(k\omega)}{1-2a\cos\omega+a^2}\,d\omega=\frac{2\pi a^k}{1-a^2}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $|\gamma(h+1)|=|\sigma^2a/(1-a^2)|\,|a|^h$ is summable. Apply Theorem~\ref{thm:specof-inversion} and substitute the closed form from Theorem~\ref{thm:ar1-spectrum}.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) inversion]
+\label{thm:arma11-inversion}
+\lean{Econ.TimeSeries.MA.arma11_summable, Econ.TimeSeries.MA.arma11_inversion}
+\leanok
+\uses{thm:specof-inversion, thm:arma11-spectrum, thm:arma11-autocov, thm:ar1-arma11-autocov}
+For $|a|<1$, the spectrum $s(\omega)=\sigma^2(1+2b\cos\omega+b^2)/(2\pi(1-2a\cos\omega+a^2))$ of the ARMA(1,1) $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$ (MA sign $+b$, Theorem~\ref{thm:arma11-spectrum}) satisfies
+$\int_{-\pi}^{\pi}s=\sigma^2(1+2ab+b^2)/(1-a^2)$ and, for $n \ge 0$,
+$\int_{-\pi}^{\pi}s(\omega)\cos((n+1)\omega)\,d\omega=\sigma^2a^n(a+b)(1+ab)/(1-a^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $|\gamma(n+1)|=|\sigma^2(a+b)(1+ab)/(1-a^2)|\,|a|^n$ is summable. Apply Theorem~\ref{thm:specof-inversion} with $k=0$ and with $k=n+1$.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with $a=1/2$]
+\label{thm:ar1-inversion-witness}
+\lean{Econ.TimeSeries.MA.ar1_inversion_witness}
+\leanok
+\uses{thm:ar1-inversion, thm:ar1-causal-witness}
+For the causal AR(1) with $a=1/2$ and Rademacher noise, $\gamma$ is its autocovariance and
+$\int_{-\pi}^{\pi}\frac{\cos(k\omega)}{2\pi(5/4-\cos\omega)}\,d\omega=\gamma(k)=\frac43(1/2)^k$. In particular, the integral against $\cos\omega$ equals $2/3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ar1-inversion} with $\sigma^2=1$ and $a=1/2$.
+\end{proof}
+
+\begin{theorem}[Example: ARMA(1,1) with $a=1/2$, $b=1$]
+\label{thm:arma11-inversion-witness}
+\lean{Econ.TimeSeries.MA.arma11_inversion_witness}
+\leanok
+\uses{thm:arma11-inversion, thm:arma11-causal-witness}
+For the causal ARMA(1,1) with $a=1/2$, $b=1$ and Rademacher noise, $\gamma$ is its autocovariance, and the spectrum $(2+2\cos\omega)/(2\pi(5/4-\cos\omega))$ integrates to $\gamma(0)=4$ and, against $\cos\omega$, to $\gamma(1)=3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:arma11-inversion} with $\sigma^2=1$; $\gamma(0)=3/(3/4)$, $\gamma(1)=(3/2)(3/2)/(3/4)$.
+\end{proof}
