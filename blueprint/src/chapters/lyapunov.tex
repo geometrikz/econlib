@@ -2184,3 +2184,78 @@ cyclic preference of Theorem~\ref{thm:cyclic_witness}, an equilibrium exists.
 Both types have mass $1$; the preference hypotheses were checked for the finite witness.
 \end{proof}
 
+\section{Equilibrium distributions with non-transitive preferences}
+\label{sec:open_graph_distribution}
+
+\begin{definition}[Strict-budget maximality]
+\label{def:sMax}
+\lean{Econ.OpenGraph.sMax, Econ.OpenGraph.isClosed_sMax_graph}
+\leanok
+$x\in\mathrm{sMax}(Q,p,w)$ iff $x\ge 0$, $p\cdot x\le w$, and no $y\ge 0$ with $p\cdot y<w$ has $y\succ x$. If the graph
+$\{(t,x,y)\mid y\succ_t x\}$ is open and $\omega$ is continuous, the set of $(p,t,x)$ with
+$x\in\mathrm{sMax}(Q_t,p,p\cdot\omega(t))$ is closed.
+\end{definition}
+
+\begin{lemma}[From strict-budget to full maximality]
+\label{lem:sMax_full}
+\lean{Econ.OpenGraph.not_pref_of_mem_sMax, Econ.OpenGraph.cost_eq_of_mem_sMax}
+\leanok
+\uses{def:sMax}
+If upper sections are open, $p\ge 0$ and $w>0$, a strict-budget maximal bundle has no strictly better bundle in the budget
+set. If preferences are monotone and $p$ is in the simplex, it exhausts the budget.
+\end{lemma}
+\begin{proof}
+\leanok
+Scale a better affordable bundle by $s<1$ close to $1$; it stays better and costs less than $w$. For budgets, add
+$\delta\mathbf 1$.
+\end{proof}
+
+\begin{lemma}[Approximation stage]
+\label{lem:open_graph_stage}
+\lean{Econ.OpenGraph.exists_openGraphStage}
+\leanok
+\uses{thm:open_graph_weighted, lem:sMax_full}
+For $\varepsilon>0$ there are prices in the simplex and a distribution with type marginal $\nu$, concentrated on pairs
+$(t,x)$ with $x$ strict-budget maximal for a type within $\varepsilon$ of $t$, whose mean bundle is at most the mean of a
+cellwise-constant approximation of $\omega$.
+\end{lemma}
+\begin{proof}
+\leanok
+Cells of small diameter; weighted finite theorem for the cell centres with cell masses as weights.
+\end{proof}
+
+\begin{theorem}[Equilibrium distributions without transitivity or completeness]
+\label{thm:open_graph_distribution}
+\lean{Econ.OpenGraph.exists_equilibriumDistribution_openGraph}
+\leanok
+\uses{lem:open_graph_stage}
+Let types lie in a compact metric space $K$ with Borel probability $\nu$; type $t$ has a strict preference whose graph is
+open jointly in $(t,x,y)$, with convex upper sections, irreflexive and monotone, and endowment $\omega(t)\gg0$ continuous
+in $t$. Then there are prices in the simplex and a distribution $\rho$ on $K\times\mathbb R^\iota$ with type marginal
+$\nu$ such that $\rho$-a.e. $(t,x)$ has $x$ affordable, budget-exhausting and with no strictly better affordable bundle,
+$x$ is integrable with $\int x\,d\rho\le\int\omega\,d\nu$, and goods in excess supply are free.
+\end{theorem}
+\begin{proof}
+\leanok
+Stages with cell diameter $\to0$. Mean bundles are bounded, so Markov's inequality gives tightness; Prokhorov and the
+compact simplex give a convergent subsequence. The support passes to the limit by portmanteau and the closed
+$\mathrm{sMax}$ graph; Fatou by truncation gives $\int x\le\int\omega$; Walras' law gives complementary slackness.
+\end{proof}
+
+\begin{theorem}[Witness: a continuum of distinct cyclic types]
+\label{thm:cycQ_witness}
+\lean{Econ.OpenGraph.cycVt, Econ.OpenGraph.cycQ, Econ.OpenGraph.cycQ_iff, Econ.OpenGraph.isOpen_cycQ,
+  Econ.OpenGraph.convex_cycQ, Econ.OpenGraph.irrefl_cycQ, Econ.OpenGraph.mono_cycQ, Econ.OpenGraph.cycQ_cycle,
+  Econ.OpenGraph.cycQ_no_utility, Econ.OpenGraph.cycQ_injective, Econ.OpenGraph.cycOmega,
+  Econ.OpenGraph.continuous_cycOmega, Econ.OpenGraph.cycOmega_pos, Econ.OpenGraph.cycQ_exists_equilibriumDistribution}
+\leanok
+\uses{thm:open_graph_distribution}
+Types $t\in[0,1]$, uniformly distributed, with $y\succ_t x$ iff $v_t(x)\cdot y>v_t(x)\cdot x$,
+$v_t(x)=(1,\tfrac12+x_0^2/4+t/8)$, and endowment $(1+t,2-t)$. Every type's preference cycles (so has no utility
+representation), the types are pairwise distinct, and an equilibrium distribution exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Check the hypotheses directly; the cycle is $(1,1)\succ(0,2)\succ(2,0)\succ(1,1)$.
+\end{proof}
+
