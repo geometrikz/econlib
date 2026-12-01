@@ -2122,3 +2122,65 @@ $(1,1)$ has an equilibrium.
 Upper sections are open half-spaces; check the hypotheses and the cycle directly.
 \end{proof}
 
+\section{Weighted consumers and measure-space economies with finitely many types}
+\label{sec:open_graph_continuum}
+
+\begin{theorem}[Weighted open-graph equilibrium]
+\label{thm:open_graph_weighted}
+\lean{Econ.OpenGraph.exists_equilibrium_openGraph_weighted}
+\leanok
+\uses{thm:open_graph_existence}
+Let consumer $a$ stand for a group of mass $m_a>0$ of identical consumers. Under the hypotheses of
+Theorem~\ref{thm:open_graph_existence} there are prices in the simplex and bundles $x_a$, affordable, budget-exhausting and
+with no strictly better affordable bundle, with $\sum_a m_a x_a\le\sum_a m_a e_a$ and
+$p_i(\sum_a m_a e_{ai}-\sum_a m_a x_{ai})=0$. The unweighted theorem is the case $m\equiv 1$.
+\end{theorem}
+\begin{proof}
+\leanok
+As before, with weighted excess demand in the price player and box bound $M=\sum_a S/m_a+1$,
+$S=\sum_b m_b\sum_i e_{bi}$, so that $m_a x_{ai}\le\sum_b m_b e_{bi}$ forces $x_{ai}\le M-1$.
+\end{proof}
+
+\begin{lemma}[Integrals over types]
+\label{lem:integral_comp_type}
+\lean{Econ.OpenGraph.integral_comp_type}
+\leanok
+For $\mu$ finite and $\tau:\Omega\to\kappa$ measurable with $\kappa$ finite, $\int g(\tau(\omega))\,d\mu=\sum_k\mu(\tau^{-1}\{k\})\,g(k)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Push forward along $\tau$ and integrate over a finite space.
+\end{proof}
+
+\begin{theorem}[Measure-space economy with finitely many types]
+\label{thm:open_graph_types}
+\lean{Econ.OpenGraph.exists_equilibrium_openGraph_types}
+\leanok
+\uses{thm:open_graph_weighted, lem:integral_comp_type}
+Let traders form a finite measure space $(\Omega,\mu)$ with a measurable type map $\tau:\Omega\to\kappa$, $\kappa$ finite, every
+type of positive mass, and type $k$ with an open-graph, convex, irreflexive, monotone strict preference $Q_k$ and endowment
+$e_k\gg 0$. Then there are prices in the simplex and a measurable, integrable allocation $f$ (equal treatment within types)
+such that every trader's bundle is affordable, exhausts the budget and has no strictly better affordable bundle,
+$\int f\le\int e$, and goods in excess supply are free. Nonatomicity is not assumed (and not needed for finitely many types
+with convex preferences); the general Schmeidler/Khan--Vohra continuum theorem is not covered.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:open_graph_weighted} with $m_k=\mu(\tau^{-1}\{k\})$ and set $f=x\circ\tau$; convert integrals by
+Lemma~\ref{lem:integral_comp_type}.
+\end{proof}
+
+\begin{theorem}[Witness: a continuum of cyclic traders]
+\label{thm:cyclic_continuum_witness}
+\lean{Econ.OpenGraph.cycType, Econ.OpenGraph.measurable_cycType, Econ.OpenGraph.cycType_preimage_zero,
+  Econ.OpenGraph.cycType_preimage_one, Econ.OpenGraph.cycEndow, Econ.OpenGraph.cycP_continuum_equilibrium}
+\leanok
+\uses{thm:open_graph_types, thm:cyclic_witness}
+With Lebesgue measure on $[0,2]$, traders in $[0,1]$ owning $(1,2)$ and traders in $(1,2]$ owning $(2,1)$, all holding the
+cyclic preference of Theorem~\ref{thm:cyclic_witness}, an equilibrium exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Both types have mass $1$; the preference hypotheses were checked for the finite witness.
+\end{proof}
+

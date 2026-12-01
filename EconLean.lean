@@ -131,6 +131,7 @@ public import EconLean.GE.QuasiEquilibrium
 public import EconLean.GE.PelegUtility
 public import EconLean.GE.QuasiAllocation
 public import EconLean.GE.OpenGraphExistence
+public import EconLean.GE.OpenGraphContinuum
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
