@@ -569,5 +569,6 @@ public import EconLean.Behavioral.GranovetterComparative
 public import EconLean.Networks.WeakTies
 public import EconLean.Networks.StructuralBalance
 public import EconLean.Networks.WeakBalance
+public import EconLean.Networks.Homophily
 
 @[expose] public section

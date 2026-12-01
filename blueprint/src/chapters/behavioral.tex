@@ -2239,6 +2239,28 @@ Conversely, transitivity of the faction relation rules out a triangle with two f
 sides and one hostile side. Off the diagonal the factions are determined by the signs.
 \end{proof}
 
+\begin{theorem}[Homophily baseline and the inbreeding index]
+\label{thm:homophily}
+\lean{Econ.Homophily.weight_nonneg, Econ.Homophily.sum_weight, Econ.Homophily.prob_cross,
+  Econ.Homophily.expected_cross, Econ.Homophily.coleman_le_one,
+  Econ.Homophily.coleman_eq_one_iff, Econ.Homophily.coleman_pos_iff,
+  Econ.Homophily.coleman_eq_zero_iff}
+\leanok
+If each agent of a graph with $|E|$ links is independently of one type with probability
+$p$ and of the other with probability $1-p$, two distinct agents differ in type with
+probability $2p(1-p)$, and the expected number of cross-type links is $2p(1-p)|E|$: the
+baseline of the homophily test. For a group with population share $w<1$ and same-type
+friend share $h\le1$, the index $(h-w)/(1-w)$ is at most $1$ (equal iff $h=1$), positive
+iff $h>w$ and zero iff $h=w$.
+\end{theorem}
+
+\begin{proof}
+The profile weights factor over agents, so sums of products of per-agent factors are
+products of per-agent sums; the event ``$i$ true, $j$ false'' has probability $p(1-p)$,
+and symmetrically. Summing over ordered adjacent pairs counts each link twice, and
+$\sum_i d_i=2|E|$. The index facts follow from $1-w>0$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
