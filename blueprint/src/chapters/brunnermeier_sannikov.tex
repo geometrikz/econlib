@@ -1,0 +1,60 @@
+% Lean: EconLean/Macro/Credit/BrunnermeierSannikov.lean
+\chapter{Brunnermeier--Sannikov: The Loss Spiral}
+\label{chap:brunnermeier_sannikov}
+
+Sources: Brunnermeier and Sannikov (2014); Brunnermeier and Sannikov (2016, Handbook of Macroeconomics), \S3.
+
+\begin{definition}[Markov-equilibrium conditions]
+\label{def:brusan_eq}
+\lean{Econ.BruSan.Params, Econ.BruSan.Params.qOf, Econ.BruSan.Params.etaStar, Econ.BruSan.Params.IsMarkovEq}
+\leanok
+Experts (productivity \(a\)) and households (\(a_h<a\)) have log utility with discount rate \(\rho\); investment is \(\iota=(q-1)/\kappa\). At a state \(\eta\) (experts' wealth share) with experts' capital share \(\psi\): \(\rho q=\psi a+(1-\psi)a_h-\iota\); \(\sigma^q q=q'(\eta)\eta\sigma^\eta\); \(\sigma^\eta=(\psi/\eta-1)(\sigma+\sigma^q)\); \(\sigma+\sigma^q>0\); if \(\psi<1\), \((a-a_h)/q=(\psi/\eta-(1-\psi)/(1-\eta))(\sigma+\sigma^q)^2\), and if \(\psi=1\), \((\sigma+\sigma^q)^2/\eta\le(a-a_h)/q\). The conditions are imposed pointwise on a set \(U\subseteq(0,1)\).
+\end{definition}
+
+\begin{theorem}[Capital price and fire sales]
+\label{thm:brusan_q}
+\uses{def:brusan_eq}
+\lean{Econ.BruSan.Params.qOf_pos, Econ.BruSan.Params.qOf_strictMono, Econ.BruSan.Params.q_eq, Econ.BruSan.Params.q_pos, Econ.BruSan.Params.fire_sale}
+\leanok
+\(q=\bar q(\psi):=(1+\kappa(\psi a+(1-\psi)a_h))/(1+\kappa\rho)\), strictly increasing in \(\psi\); so \(q<\bar q(1)\) iff \(\psi<1\).
+\end{theorem}
+\begin{proof}
+\leanok
+Solve the goods-market condition for \(q\).
+\end{proof}
+
+\begin{theorem}[Loss spiral and amplification]
+\label{thm:brusan_spiral}
+\uses{thm:brusan_q}
+\lean{Econ.BruSan.Params.spiral_identity, Econ.BruSan.Params.amplification}
+\leanok
+\((\sigma+\sigma^q)(1-(\psi-\eta)q'/q)=\sigma\); the denominator is positive, and \(\sigma+\sigma^q\ge\sigma\) if \(q'\ge0\), strictly if \(q'>0\) and \(\psi>\eta\).
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute \(\sigma^\eta\) into the Itô condition: \(\sigma^q q=q'(\psi-\eta)(\sigma+\sigma^q)\).
+\end{proof}
+
+\begin{theorem}[Leverage and the crisis region]
+\label{thm:brusan_crisis}
+\uses{thm:brusan_spiral}
+\lean{Econ.BruSan.Params.psi_crisis, Econ.BruSan.Params.eta_le_psi, Econ.BruSan.Params.crisis_near_zero, Econ.BruSan.Params.normal_times}
+\leanok
+If \(\psi<1\), \(\psi=\eta+\eta(1-\eta)(a-a_h)/(q(\sigma+\sigma^q)^2)>\eta\); always \(\eta\le\psi\). If \(q'\ge0\) at \(\eta<\eta^*=\sigma^2\bar q(1)/(a-a_h)\), then \(\psi<1\) and \(q<\bar q(1)\). Where \(\psi\equiv1\) near \(\eta\), \(\sigma^q=0\).
+\end{theorem}
+\begin{proof}
+\leanok
+The interior condition is linear in \(\psi\). At a corner, \(q=\bar q(1)\) and \(\sigma+\sigma^q\ge\sigma\), so the corner condition forces \(\eta\ge\eta^*\). Locally constant \(\psi\) makes \(q\) locally constant.
+\end{proof}
+
+\begin{theorem}[Both branches are satisfiable]
+\label{thm:brusan_witness}
+\uses{def:brusan_eq}
+\lean{Econ.BruSan.Params.corner_isMarkovEq, Econ.BruSan.Params.crisis_witness}
+\leanok
+If \(\eta^*<1\), \(\psi\equiv1\), \(q\equiv\bar q(1)\), \(\sigma^q\equiv0\) satisfies the conditions on \([\eta^*,1)\). There is also a state with \(\psi<1\), \(\psi>\eta\), \(q'>0\) and \(\sigma^q>0\).
+\end{theorem}
+\begin{proof}
+\leanok
+For the crisis witness take \(\eta_0=\min(1/2,\eta^*)/2\), \(\psi_0=\eta_0+\eta_0(1-\eta_0)(a-a_h)/(4\sigma^2\bar q(1))\), \(\sigma+\sigma^q=2\sigma\sqrt{\bar q(1)/\bar q(\psi_0)}\), and an affine \(q\) with the slope given by the Itô condition.
+\end{proof}
