@@ -2201,6 +2201,24 @@ common neighbour $c$ of $a,b$ gives the path $a$--$c$--$b$ avoiding the tie; in 
 4-cycle $0,1,2,3$ the path $0$--$3$--$2$--$1$ survives removal of $0$--$1$.
 \end{proof}
 
+\begin{theorem}[Structural balance]
+\label{thm:structural-balance}
+\lean{Econ.StructuralBalance.balance_iff, Econ.StructuralBalance.all_enemies_not_balanced,
+  Econ.StructuralBalance.all_enemies_no_split}
+\leanok
+Let every pair of distinct agents be friends or enemies (a symmetric sign). Every triangle
+has an even number of enemy pairs iff the agents can be split into two factions (one
+possibly empty) with friends exactly within factions and enemies exactly across them.
+Three mutual enemies are unbalanced and cannot be so split.
+\end{theorem}
+
+\begin{proof}
+Given balance, fix an agent $r$ and put each $i\ne r$ in $r$'s faction iff $i$ is $r$'s
+friend; the balanced triangle $r,i,j$ gives the sign of $i$--$j$. Conversely, a split
+makes the sign of each triangle side the parity of faction changes, and three changes
+around a triangle have even total. Three mutual enemies need three factions.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

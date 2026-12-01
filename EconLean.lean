@@ -789,5 +789,7 @@ public import EconLean.Behavioral.GranovetterComparative
 public import EconLean.Audit.Statements.BehavioralLXXII
 public import EconLean.Networks.WeakTies
 public import EconLean.Audit.Statements.BehavioralLXXIII
+public import EconLean.Networks.StructuralBalance
+public import EconLean.Audit.Statements.BehavioralLXXIV
 
 @[expose] public section
