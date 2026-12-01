@@ -2029,6 +2029,29 @@ equilibria are checked directly: at $p=0$ acting pays $-c<0$; at $p=1$ acting
 pays $1-c>0$ at every positive degree and $-c$ at degree $0$.
 \end{proof}
 
+\begin{theorem}[Friedkin--Johnsen: stubborn agents and persistent disagreement]
+\label{thm:friedkin-johnsen}
+\lean{Econ.DeGroot.fjStep_lipschitz, Econ.DeGroot.fjStep_contracting,
+  Econ.DeGroot.fj_converges, Econ.DeGroot.fj_fix_mem, Econ.DeGroot.swap_disagree}
+\leanok
+\uses{thm:beh-degroot}
+Let $T$ be row-stochastic and let agent $i$ update
+$x_i\mapsto a_i(Tx)_i+(1-a_i)x^0_i$ with $0\le a_i\le\bar a<1$. The update is an
+$\bar a$-contraction in the sup norm, so there is a unique equilibrium opinion
+vector $x=\Lambda Tx+(I-\Lambda)x^0$ and the dynamics converge to it from any
+start. If each $a_i<1$, equilibrium opinions lie in $[\min x^0,\max x^0]$. Two
+agents listening only to each other with $a_i=1/2$ and $x^0=(1,0)$ converge to
+$(2/3,1/3)$: no consensus.
+\end{theorem}
+
+\begin{proof}
+$|(Tx)_i-(Ty)_i|\le\|x-y\|_\infty$ by stochasticity, so the update moves
+coordinate $i$ by at most $a_i\|x-y\|_\infty$; apply the Banach fixed-point
+theorem. For the bounds, at a maximising coordinate $m$,
+$x_m\le a_m x_m+(1-a_m)x^0_m$, so $x_m\le x^0_m$; similarly at a minimiser. In the
+example $(2/3,1/3)$ is a fixed point, hence the limit.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

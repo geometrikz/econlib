@@ -743,5 +743,7 @@ public import EconLean.Networks.BestShotExistence
 public import EconLean.Audit.Statements.BehavioralLXIV
 public import EconLean.Networks.ComplementsDegree
 public import EconLean.Audit.Statements.BehavioralLXV
+public import EconLean.Behavioral.FriedkinJohnsen
+public import EconLean.Audit.Statements.BehavioralLXVI
 
 @[expose] public section
