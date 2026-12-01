@@ -1959,6 +1959,31 @@ complete network, which is therefore stable. The Lean proof checks each case on
 explicit networks over $\mathrm{Fin}\,3$.
 \end{proof}
 
+\begin{theorem}[Best-shot network game with unknown neighbours: action falls with degree]
+\label{thm:ggjvy-best-shot}
+\lean{Econ.NetworkGames.p_pos, Econ.NetworkGames.p_le_one, Econ.NetworkGames.p_lt_one,
+  Econ.NetworkGames.full_of_lt, Econ.NetworkGames.antitone,
+  Econ.NetworkGames.mixed_unique, Econ.NetworkGames.example_isEquilibrium}
+\leanok
+Agents know only their own degree $k$; each neighbour independently acts with
+probability $p$. Acting pays $1-c$ ($0<c<1$); not acting pays $1-(1-p)^k$. Let
+$\sigma$ be a symmetric equilibrium, with $p=\sum_{k\in D} w_k\sigma_k$ for a
+neighbour-degree distribution $w$ on $D\subseteq\{1,2,\dots\}$. Then $0<p<1$;
+if $\sigma_{k'}>0$ and $k<k'$ then $\sigma_k=1$; hence $\sigma$ is non-increasing
+in degree and mixes at at most one degree (a threshold strategy). Such
+equilibria exist, e.g.\ $D=\{1\}$, $\sigma_1=1-c$.
+\end{theorem}
+
+\begin{proof}
+If $p=0$, not acting pays $0<1-c$, so everyone acts and $p=1$. If $p=1$, not
+acting pays $1>1-c$ at every degree in $D$, so no neighbour acts and $p=0$. With
+$0<1-p<1$, $(1-p)^k$ is strictly decreasing in $k$. If degree $k'$ acts with
+positive probability then $c\le(1-p)^{k'}<(1-p)^k$ for $k<k'$, so not acting is
+strictly worse at $k$ and $\sigma_k=1$. Monotonicity and uniqueness of the
+mixing degree follow. For the example, degree $1$ is indifferent when
+$p=1-c$, and $c^k\le c$ for $k\ge2$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

@@ -538,5 +538,6 @@ public import EconLean.Networks.MyersonValue
 public import EconLean.Networks.ImprovingPaths
 public import EconLean.Networks.ImprovingCycle
 public import EconLean.Networks.DegreeLinkStable
+public import EconLean.Networks.BestShotDegree
 
 @[expose] public section
