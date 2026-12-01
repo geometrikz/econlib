@@ -1874,6 +1874,23 @@ and its neighbours degree $a+1$, so $u_i=a\bigl(\frac1a+\frac1{a+1}+\frac1{a(a+1
 $a=0$. No link can be added. A perfect matching has value $3n$ by Theorem~\ref{thm:jw-coauthor-efficient}.
 \end{proof}
 
+\begin{theorem}[Myerson; Jackson--Wolinsky: equal bonding pins down the allocation rule]
+\label{thm:myerson-network-unique}
+\lean{Econ.NetworkAllocation.ComponentBalanced, Econ.NetworkAllocation.EqualBonding, Econ.NetworkAllocation.unique, Econ.NetworkAllocation.linkSplit_balanced, Econ.NetworkAllocation.linkSplit_bonding, Econ.NetworkAllocation.linkSplit_unique}
+\leanok
+An allocation rule $Y$ is component balanced for a value function $v$ if in every network the payoffs in each
+component sum to that component's value, and satisfies equal bonding if deleting any link $ij$ changes $Y_i$ and $Y_j$
+by the same amount. Any two allocation rules that are component balanced for the same $v$ and satisfy equal bonding
+coincide (Myerson 1977; Jackson and Wolinsky 1996). When each link is worth $1$, giving each agent half its number of
+links is such a rule, hence the only one.
+\end{theorem}
+\begin{proof}
+\leanok
+Induct on the number of links. If the two rules agree on every network with one link fewer, equal bonding makes their
+difference $D$ equal across each link, hence constant on each component; component balance makes $D$ sum to $0$ on the
+component, so $D=0$. For the example, deleting $ij$ lowers both degrees by $1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
