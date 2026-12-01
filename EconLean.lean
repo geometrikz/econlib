@@ -693,5 +693,7 @@ public import EconLean.Networks.PublicGoodsStar
 public import EconLean.Audit.Statements.BehavioralLV
 public import EconLean.Networks.CoAuthor
 public import EconLean.Audit.Statements.BehavioralLVI
+public import EconLean.Networks.CoAuthorStability
+public import EconLean.Audit.Statements.BehavioralLVII
 
 @[expose] public section

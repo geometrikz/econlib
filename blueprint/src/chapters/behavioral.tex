@@ -1838,6 +1838,25 @@ and $0$ for isolated agents. Equality forces every agent to be non-isolated and 
 every degree is $1$. With all degrees $1$ the sum of degrees $n$ is twice the number of links, hence even.
 \end{proof}
 
+\begin{theorem}[Jackson--Wolinsky co-author model: efficiency versus stability]
+\label{thm:jw-coauthor-unstable}
+\lean{Econ.CoAuthor.IsPairwiseStable, Econ.CoAuthor.matching_gain, Econ.CoAuthor.matching_not_stable, Econ.CoAuthor.matching_not_stable_of_card, Econ.CoAuthor.efficient_not_stable, Econ.CoAuthor.pair_stable}
+\leanok
+\uses{thm:jw-coauthor-efficient}
+A network is pairwise stable if no agent gains by deleting one of its links, and whenever two unlinked agents would add
+a link from which one strictly gains, the other strictly loses. In the co-author model a perfect matching gives every
+agent $3$, while two agents from different pairs each get $13/4$ by linking. Hence with at least four agents no perfect
+matching, and so (when one exists) no efficient network, is pairwise stable; with two agents the single link is
+pairwise stable (Jackson and Wolinsky 1996).
+\end{theorem}
+\begin{proof}
+\leanok
+After linking, $i$ has degree $2$, its partner $p$ degree $1$ and the new co-author $k$ degree $2$, so
+$u_i=(\tfrac12+1+\tfrac12)+(\tfrac12+\tfrac12+\tfrac14)=\tfrac{13}4$, and symmetrically for $k$. With at least four
+agents and all degrees $1$, an agent outside $i$'s pair exists and is not linked to $i$. Efficient networks are
+perfect matchings by Theorem~\ref{thm:jw-coauthor-efficient}.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

@@ -510,5 +510,6 @@ public import EconLean.Networks.BalaGoyalOneWayStrict
 public import EconLean.Networks.PublicGoods
 public import EconLean.Networks.PublicGoodsStar
 public import EconLean.Networks.CoAuthor
+public import EconLean.Networks.CoAuthorStability
 
 @[expose] public section
