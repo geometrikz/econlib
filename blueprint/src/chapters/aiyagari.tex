@@ -2305,6 +2305,60 @@ allocation, so the gap comes entirely from banning lump-sum taxes.
 \leanok
 The type maximizes $(1-\tau)y-y^2/2$; feasibility gives $0<g\le\tau(1-\tau)\le\tau$, so $\tau^2\ge g^2$.
 \end{proof}
+
+\section{Hulten's theorem with markups}
+\label{sec:net_markups}
+
+Hulten's theorem (Section~\ref{sec:hulten_horizontal}) concerns efficient economies. With markups, two things change
+(Baqaee and Farhi 2020).
+
+\begin{definition}[Economies with markups]
+\label{def:net_markups}
+\lean{Econ.NetMarkups.labor, Econ.NetMarkups.logY, Econ.NetMarkups.logYEff, Econ.NetMarkups.sales,
+  Econ.NetMarkups.IsHEq, Econ.NetMarkups.IsVEq,
+  Econ.NetMarkups.vLabor1, Econ.NetMarkups.vLabor2, Econ.NetMarkups.vLogY, Econ.NetMarkups.vSales1, Econ.NetMarkups.vGDP}
+\leanok
+\uses{def:hulten_horizontal}
+Horizontal: sectors $x_i=A_il_i$ feed $Y=\prod_ix_i^{a_i}$; sector $i$ charges markup $\mu_i$ over the unit wage, and
+equilibrium requires Cobb--Douglas spending shares and labour clearing. Vertical: a competitive upstream sector
+$x_1=A_1l_1$ sells to a downstream producer $Y=A_2l_2^{1-\omega}x_1^\omega$ with markup $\mu$; equilibrium requires
+Cobb--Douglas cost shares, upstream marginal-cost pricing and labour clearing.
+\end{definition}
+
+\begin{theorem}[Horizontal economy: Hulten survives, levels are misallocated]
+\label{thm:net_markups_h}
+\lean{Econ.NetMarkups.sum_a_div_mu_pos, Econ.NetMarkups.labor_pos, Econ.NetMarkups.sum_labor,
+  Econ.NetMarkups.isHEq_labor, Econ.NetMarkups.labor_isHEq, Econ.NetMarkups.salesShare_eq,
+  Econ.NetMarkups.hulten_markups, Econ.NetMarkups.logY_sub_efficient, Econ.NetMarkups.misallocation_le,
+  Econ.NetMarkups.misallocation_eq_iff, Econ.NetMarkups.logYEff_eq, Econ.NetMarkups.logY_eq_log_output}
+\leanok
+\uses{def:net_markups}
+The equilibrium labour allocation is $l_i=(a_i/\mu_i)/\sum_ja_j/\mu_j$. Sales shares equal $a_i$ and $\log Y(A')-\log Y(A)=\sum_ia_i(\log A'_i-\log A_i)$. Output is below the efficient level by
+$\sum_ia_i\log(l_i/a_i)\le0$, with equality iff all markups are equal.
+\end{theorem}
+\begin{proof}
+\leanok
+Labour does not depend on $A$; $\log x\le x-1$ with equality only at $x=1$, and $\sum_il_i=\sum_ia_i=1$.
+\end{proof}
+
+\begin{theorem}[Vertical economy: sales shares understate]
+\label{thm:net_markups_v}
+\lean{Econ.NetMarkups.isVEq_labor, Econ.NetMarkups.IsVEqGDP, Econ.NetMarkups.vEq_shares, Econ.NetMarkups.vEq_exists,
+  Econ.NetMarkups.vEq_closed_forms, Econ.NetMarkups.vSalesShare1, Econ.NetMarkups.vCostShare1, Econ.NetMarkups.vHulten,
+  Econ.NetMarkups.vHulten2, Econ.NetMarkups.vLogY_eq, Econ.NetMarkups.vElasticity_eq_mul,
+  Econ.NetMarkups.vHulten_fails_iff, Econ.NetMarkups.vSales_lt_elasticity}
+\leanok
+\uses{def:net_markups}
+In equilibrium $l_1=\omega$, $l_2=1-\omega$ whatever $\mu$, so output is the planner's (no misallocation). Upstream sales
+over GDP (wages plus profits; with markup pricing GDP is $\mu$ times downstream cost) are $\omega/\mu$, while scaling $A_1$ by $e^t$ raises $\log Y$ by exactly $\omega t$. Sales-based Hulten holds iff
+$\mu=1$; with $\mu>1$ the sales share understates the elasticity, which equals the cost-based weight $\omega$, the
+downstream cost share of the upstream input.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct computation.
+\end{proof}
+
 \section{Mean field games with forbidden transitions}
 \label{sec:mfg_forbidden}
 

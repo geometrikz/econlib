@@ -286,6 +286,8 @@ public import EconLean.Bridges.Information.EfficientUse
 public import EconLean.Audit.Statements.EfficientUse
 public import EconLean.Bridges.PublicFinance.RamseyMirrlees
 public import EconLean.Audit.Statements.RamseyMirrlees
+public import EconLean.Bridges.Networks.Markups
+public import EconLean.Audit.Statements.NetMarkups
 public import EconLean.Audit.Statements.HAStochastic
 public import EconLean.Bridges.Aggregation.Tatonnement
 public import EconLean.Bridges.Aggregation.TatonnementSup
