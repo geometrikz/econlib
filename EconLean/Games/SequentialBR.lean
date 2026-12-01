@@ -1,10 +1,10 @@
 /-
 # Sequential best-response dynamics in supermodular games
 
-Topkis (1979), §3; Vives (1990); Vives (2000), §2.5; Milgrom–Roberts (1990), Thm. 8: in a game
-with strategic complements, the **least** (or **greatest**) best-response selection started
-below (above) the best responses moves monotonically. Here players revise
-**one at a time** (asynchronous, or Gauss–Seidel, updating) according to a schedule
+Topkis (1979), §3; Vives (1990); Vives (1999), *Oligopoly Pricing*, §2.5; Milgrom–Roberts
+(1990), Thm. 8: in a game with strategic complements, the **least** (or **greatest**)
+best-response selection started below (above) the best responses moves monotonically. Here
+players revise **one at a time** (asynchronous, or Gauss–Seidel, updating) according to a schedule
 `σ : ℕ → I`; at step `n` player `σ n` switches to her least best response to the current profile
 and everyone else keeps her strategy. Setting of `Games/Supermodular.lean`: finitely many
 players, finite chains of strategies, increasing differences.
@@ -34,7 +34,7 @@ arbitrary selection need not move monotonically or converge. Nothing is claimed 
 points that are not below (or above) their best responses (for bounds from any start see
 `Games/AdaptiveLearning.lean`). Finitely many players (needed only for convergence), finite
 chains of strategies, pure strategies, cardinal increasing differences (the ordinal version
-with single crossing is not stated here).
+with single crossing is in `Games/SequentialBROrdinal.lean`).
 -/
 module
 

@@ -27,8 +27,8 @@ is the moving-average part. Stacking `s_t = (x_t, …, x_{t−p})` gives a VAR(1
   `arma_unique`).
 
 **Scope.** `IsARMA` is the AR(p+1) recursion with an intercept and a forcing term
-`w`; the MA polynomial enters only through `w`, and the ψ-weights `θ(z)/φ(z)` are
-not computed. The solution results are pathwise for bounded inputs, as in
+`w`; the MA polynomial enters only through `w`; the ψ-weights `θ(z)/φ(z)` are
+computed in `PsiWeights.lean`. The solution results are pathwise for bounded inputs, as in
 `VAR.lean`: they cover bounded noise but not i.i.d. Gaussian noise, whose paths
 are a.s. unbounded; the L² "unique stationary solution" of Brockwell–Davis
 Thm 3.1.1 is not stated.

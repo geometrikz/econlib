@@ -253,13 +253,13 @@ $G(a) = \{z : e(a) + z \ge 0,\ e(a) + z \succ_a x(a)\} \cup \{0\}$.
 \lean{Econ.Continuum.ContinuumEconomy.improve, Econ.Continuum.ContinuumEconomy.InCore.not_integral_neg}
 \leanok
 \uses{thm:continuum_we_core}
-If preferences are a.e.\ transitive and strongly monotone and $\{a : y(a) \succ_a x(a)\}$ is null-measurable for every
+If preferences are a.e.\ transitive and monotone (strictly more of every good is strictly better) and $\{a : y(a) \succ_a x(a)\}$ is null-measurable for every
 a.e.-measurable $y$, no integrable selection $g$ of $G$ has $\int g \ll 0$.
 \end{lemma}
 \begin{proof}
 \leanok
 Let $S$ be (a measurable version of) the set where $g(a) \ne 0$ lies in the first part of $G(a)$; $\int_S g = \int g \ll 0$,
-so $\mu(S) > 0$. Give each member of $S$ the bundle $e(a) + g(a) + w$ with $w = -\int g / \mu(S) \gg 0$. By strong
+so $\mu(S) > 0$. Give each member of $S$ the bundle $e(a) + g(a) + w$ with $w = -\int g / \mu(S) \gg 0$. By
 monotonicity and transitivity each member strictly prefers it to $x(a)$, and $\int_S$ of it equals $\int_S e$: $S$ blocks.
 \end{proof}
 
@@ -1154,26 +1154,32 @@ aggregate-endowment theorem applies; push the result forward along the inclusion
 
 \begin{theorem}[Equilibrium distributions with integrable endowments]
 \label{thm:integrable_endowment}
-\lean{Econ.DistExistence.exists_equilibriumDistribution_of_integrable}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_integrable_of_monotone,
+  Econ.DistExistence.exists_equilibriumDistribution_of_integrable}
 \leanok
-\uses{lem:trunc_stage, lem:integrable_of_min}
+\uses{lem:trunc_stage, lem:integrable_of_min, lem:free_good}
 Let $K$ be compact metric and $U:K\times\mathbb{R}^\iota\to\mathbb{R}$ jointly continuous with every $U(t,\cdot)$ strongly
 monotone (not necessarily quasiconcave). Let $\nu$ be a Borel probability measure on $K\times\mathbb{R}^\iota$ with
 $e\ge 0$ a.s., $e$ integrable and $\int e\,d\nu\gg 0$. Then there are $p\gg 0$ and a probability measure $\rho$ on
 $(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$ with characteristic marginal $\nu$, $\rho$-a.e.\ $x$ in the demand of
-type $t$ at $p$ with wealth $p\cdot e$, and $\int x\,d\rho=\int e\,d\nu$. This is the distributional form
+type $t$ at $p$ with wealth $p\cdot e$, and $\int x\,d\rho=\int e\,d\nu$. More generally, strong monotonicity can be
+replaced by monotonicity together with the free-good property of Lemma~\ref{lem:free_good} (Cobb--Douglas-type
+utilities). This is the distributional form
 (Hart--Hildenbrand--Kohlberg) for a compact family of utilities; the allocation form of Aumann (1966) with unbounded
 endowments is not derived here.
 \end{theorem}
 \begin{proof}
 \leanok
-Take equilibrium distributions $\rho_k$ of the economies truncated at level $k+1$ with prices $P_k$ in the simplex.
+Take equilibrium distributions $\rho_k$ of the economies truncated at level $k+1$, with utilities perturbed to
+$U(t,x)+\frac1{k+1}\sum_ix_i$ (strongly monotone), with prices $P_k$ in the simplex.
 A limit price $p$ of $(P_k)$ is strictly positive: otherwise a set $A$ of agents of positive measure, with bounded
 endowment of value at least $\eta>0$ at $p$, would for prices near $p$ demand more than $(\sum_i\int e_i+1)/\nu(A)$
-units each, exceeding total resources. Markov's inequality gives tightness, so a subsequence converges weakly to some
+units each, exceeding total resources (Lemma~\ref{lem:free_good}, applied to the compact family of perturbed types
+$(t,s)$, $s\in[0,1]$). Markov's inequality gives tightness, so a subsequence converges weakly to some
 $\rho$; the characteristic marginals converge to $\nu$ by dominated convergence. The portmanteau theorem and the closed
-demand graph put $\rho$ on demand pairs at $p$. Bounded truncations of the bundle pass to the limit, so
-$\int x_i\,d\rho\le\int e_i\,d\nu$ for every $i$; Walras' law gives $p\cdot\int x=p\cdot\int e$, and $p\gg 0$ forces
+demand graph, with the perturbation level as a coordinate, put $\rho$ on demand pairs at $p$ of the unperturbed
+utilities. Bounded truncations of the bundle pass to the limit, so
+$\int x_i\,d\rho\le\int e_i\,d\nu$ for every $i$; Walras' law (monotone preferences are locally nonsatiated) gives $p\cdot\int x=p\cdot\int e$, and $p\gg 0$ forces
 equality.
 \end{proof}
 
@@ -1208,17 +1214,20 @@ $c_2\ge 0$ integrable, trader $a$ has utility $U(c_1(a),\cdot)$ and endowment $c
 \begin{theorem}[Aumann 1966 with integrable endowments]
 \label{thm:integrable_allocation}
 \lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_of_monotone,
   Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn, Econ.DistExistence.charEconomyOn_core}
 \leanok
-\uses{def:char_economy_on, thm:integrable_endowment, thm:aumann_population}
-Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ compact metric, $U$ jointly continuous with every
+\uses{def:char_economy_on, thm:integrable_endowment, thm:polish_types, thm:aumann_population}
+Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ Polish (complete separable metric; not necessarily
+compact), $U$ jointly continuous with every
 $U(t,\cdot)$ strongly monotone (not necessarily quasiconcave), and $c$ measurable with $c_2\ge0$ integrable (possibly
 unbounded) and $\int c_2\,d\mu\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the
-core equals the set of Walrasian allocations.
+core equals the set of Walrasian allocations. Existence holds more generally for monotone utilities with the
+free-good property.
 \end{theorem}
 \begin{proof}
 \leanok
-Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:integrable_endowment}) and purify it as in
+Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:polish_types}) and purify it as in
 Theorem~\ref{thm:aumann_population}: disintegrate, represent the kernel on $[0,1]$, and average the selections
 using Lyapunov convexity and the barycenter lemma. Demanded bundles of trader $a$ are bounded by
 $p\cdot c_2(a)/\min_i p_i$, an integrable function, which justifies Fubini. A finite $\mu$ is rescaled to a probability.
@@ -1333,7 +1342,7 @@ Budget sets, blocking bundles and feasible allocations all lie in the orthant.
 \lean{Econ.DistExistence.relEconomyOn, Econ.DistExistence.relEconomyOn_core}
 \leanok
 \uses{lem:pref_orthant, thm:continuous_utility_family, thm:integrable_allocation}
-Let $K$ be compact metric and $(\succsim_t)_{t\in K}$ rational, strongly monotone preferences with closed graph
+Let $K$ be Polish and $(\succsim_t)_{t\in K}$ rational, strongly monotone preferences with closed graph
 $\{(t,x,y):x,y\ge0,\ x\succsim_t y\}$. On a finite nonatomic population with measurable characteristics
 $a\mapsto(t(a),e(a))$, $e\ge0$ integrable and $\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is
 nonempty and equals the set of Walrasian allocations.
@@ -1356,4 +1365,686 @@ good: equilibrium exists and the core equals the Walrasian allocations.
 \begin{proof}
 \leanok
 The graph is closed by continuity of $(a,x)\mapsto\tilde u_a(x)$.
+\end{proof}
+
+\section{Finitely many preference types}
+\label{sec:aumann_finite_types}
+
+\begin{lemma}[Closed graph from per-type continuity]
+\label{lem:closed_graph_finite}
+\lean{Econ.DistExistence.isClosed_orthant_graph, Econ.DistExistence.isClosed_graph_of_finite}
+\leanok
+\uses{thm:continuous_utility}
+If $\succsim$ is rational, monotone and continuous, $\{(x,y):x,y\ge0,\ x\succsim y\}$ is closed. Hence for a finite
+$T_1$ type space $K$ with each $\succsim_t$ rational, monotone and continuous, the family graph
+$\{(t,x,y):x,y\ge0,\ x\succsim_t y\}$ is closed.
+\end{lemma}
+\begin{proof}
+\leanok
+By MWG 3.C.1, $\succsim$ agrees on the orthant with a continuous utility $u$, so the set is
+$\{x\ge0\}\cap\{y\ge0\}\cap\{u(y)\le u(x)\}$. The family graph is the finite union of the closed sets $\{t\}\times G_t$.
+\end{proof}
+
+\begin{theorem}[Aumann with finitely many types]
+\label{thm:aumann_finite_types}
+\lean{Econ.DistExistence.relEconomyOn_core_of_finite}
+\leanok
+\uses{lem:closed_graph_finite, thm:aumann_relations}
+Let $K$ be a finite metric space of types, each $\succsim_t$ rational, strongly monotone and continuous (no convexity).
+On a finite nonatomic population with measurable characteristics $a\mapsto(t(a),e(a))$, $e\ge0$ integrable and
+$\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty and equals the set of Walrasian
+allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+$K$ is compact, and Lemma~\ref{lem:closed_graph_finite} gives the closed graph; apply
+Theorem~\ref{thm:aumann_relations}.
+\end{proof}
+
+\begin{theorem}[Witness: two types]
+\label{thm:aumann_two_types}
+\lean{Econ.DistExistence.twoType, Econ.DistExistence.twoChar, Econ.DistExistence.twoRel,
+  Econ.DistExistence.twoTypes_core}
+\leanok
+\uses{thm:aumann_finite_types}
+Traders $a\in[0,1]$ have the non-convex preference $\tilde u_0$ if $a\le\frac12$ and $\tilde u_1$ otherwise, and $-\log a$
+of each good: equilibrium exists and the core equals the Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Each $\tilde u_t$ is continuous and strongly monotone, and $\int_0^1-\log a\,da=1$.
+\end{proof}
+
+\section{Core equivalence without boundary monotonicity}
+\label{sec:aumann_interior}
+
+\begin{definition}[Interior monotonicity and the boundary condition]
+\label{def:interior_monotone}
+\lean{Econ.InteriorStronglyMonotone, Econ.BoundaryWorse, Econ.monotonePref_of_interior,
+  Econ.StronglyMonotone.interiorStronglyMonotone}
+\leanok
+$\succsim$ is strictly monotone in the interior if $x\gg0$, $y\ge x$, $y\ne x$ imply $y\succ x$; it satisfies the
+boundary condition if every $y\gg0$ is strictly preferred to every $x\ge0$ with some $x_i=0$. Together they imply
+monotonicity; strong monotonicity implies the first.
+\end{definition}
+
+\begin{theorem}[Core $\subseteq$ Walrasian for monotone preferences]
+\label{thm:aumann_core_monotone}
+\lean{Econ.Continuum.ContinuumEconomy.InCore.isWalrasianEquilibrium_of_monotone}
+\leanok
+\uses{lem:aumann_price, def:interior_monotone}
+In a finite nonatomic economy with $e(a)\gg0$ a.e.\ and preferences a.e.\ rational, monotone and continuous (with the
+measurability of Theorem~\ref{thm:aumann_core}), every core allocation is Walrasian at some $p\ge0$, $p\ne0$
+(Hildenbrand 1974, Ch.~3).
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:aumann_price} needs only monotonicity. Budgets are exhausted as before, and since $p\ge0$, $p\ne0$,
+$e(a)\gg0$, every trader has positive wealth, so the cheaper-point argument applies to every trader.
+\end{proof}
+
+\begin{theorem}[Core equivalence for Cobb--Douglas-type preferences]
+\label{thm:aumann_core_interior}
+\lean{Econ.Continuum.ContinuumEconomy.pos_of_mem_demand_of_interior,
+  Econ.Continuum.ContinuumEconomy.InCore.isWalrasianEquilibrium_of_interior,
+  Econ.Continuum.ContinuumEconomy.inCore_iff_of_interior,
+  Econ.Continuum.ContinuumEconomy.InCore.isWalrasianEquilibrium_of_interior_agg,
+  Econ.Continuum.ContinuumEconomy.inCore_iff_of_interior_agg}
+\leanok
+\uses{thm:aumann_core_monotone, thm:continuum_we_core}
+If moreover preferences are strictly monotone in the interior and satisfy the boundary condition, the prices are
+$p\gg0$, and the core equals the set of Walrasian allocations. Under these two conditions $e(a)\gg0$ can be
+weakened to $\int e\gg0$.
+\end{theorem}
+\begin{proof}
+\leanok
+If $\mu=0$ any $p\gg0$ works. Otherwise take a trader whose bundle $d$ is demanded with positive wealth $w$. A cheap
+interior bundle $c\mathbf 1$ is affordable, so by the boundary condition $d\gg0$. If $p_i=0$, then $d+e_i$ is
+affordable and strictly better by interior monotonicity, a contradiction. With only $\int e\gg0$: traders with
+positive wealth still demand their bundles, a positive-measure set of them exists since $p\cdot\int e>0$, so $p\gg0$;
+traders with zero wealth then own and receive nothing.
+\end{proof}
+
+\begin{theorem}[Witness: Cobb--Douglas traders]
+\label{thm:aumann_cobb_witness}
+\lean{Econ.Continuum.ContinuumEconomy.interiorStronglyMonotone_cobbDouglas,
+  Econ.Continuum.ContinuumEconomy.boundaryWorse_cobbDouglas, Econ.Continuum.ContinuumEconomy.cobbContinuum,
+  Econ.Continuum.ContinuumEconomy.cobbContinuum_inCore_iff,
+  Econ.Continuum.ContinuumEconomy.cobbContinuum_not_stronglyMonotone,
+  Econ.Continuum.ContinuumEconomy.cobbAlloc, Econ.Continuum.ContinuumEconomy.cobbAlloc_mem_demand,
+  Econ.Continuum.ContinuumEconomy.integral_quad,
+  Econ.Continuum.ContinuumEconomy.cobbContinuum_isWalrasianEquilibrium,
+  Econ.Continuum.ContinuumEconomy.cobbContinuum_inCore}
+\leanok
+\uses{thm:aumann_core_interior}
+Traders $a\in[0,1]$ with $u(x)=x_0x_1$ and endowment $(1+a^2,1)$: an allocation is in the core iff it is Walrasian at
+some $p\gg0$. The preferences are not strongly monotone. The core is nonempty: at $p=(3,4)$ trader $a$ has
+wealth $7+3a^2$ and demands $\big((7+3a^2)/6,(7+3a^2)/8\big)$, which clears the market (mean endowment $(4/3,1)$).
+\end{theorem}
+\begin{proof}
+\leanok
+$x_0x_1$ is strictly increasing on the interior and vanishes on the boundary. For the equilibrium,
+$3y_0\cdot4y_1\le((3y_0+4y_1)/2)^2\le w^2/4$ on the budget set.
+\end{proof}
+
+\section{Aumann's existence theorem for Cobb--Douglas-type preferences}
+\label{sec:aumann_interior_existence}
+
+\begin{lemma}[Demand near a free good]
+\label{lem:free_good}
+\lean{Econ.DistExistence.FreeGoodImproves, Econ.DistExistence.exists_cheaper_better,
+  Econ.DistExistence.freeGoodImproves_of_stronglyMonotone, Econ.DistExistence.freeGoodImproves_of_interior,
+  Econ.MonotonePref.locallyNonsatiated, Econ.DistExistence.le_of_monotonePref,
+  Econ.DistExistence.stronglyMonotone_pert, Econ.DistExistence.eventually_lt_sum_of_mem_demand_of_better}
+\leanok
+\uses{def:interior_monotone}
+Say $u$ has the free-good property if, whenever some good is free at $p\ge0$ and wealth $w>0$, every affordable
+$d\ge0$ is beaten by some $y\ge0$ with $p\cdot y<w$. Continuous strongly monotone utilities have it, and so do
+continuous utilities that are strictly monotone in the interior and rank interior above boundary bundles. Monotone
+preferences are locally nonsatiated; a continuous monotone utility is weakly increasing, and $u+s\sum_ix_i$ is strongly
+monotone for $s>0$. For a compact family of jointly continuous utilities with the free-good property at $p$ and
+continuous endowments of positive value, demand at prices near $p$ exceeds any bound.
+\end{lemma}
+\begin{proof}
+\leanok
+An affordable strictly better bundle $d_1$ is shrunk to $s d_1$, $s<1$, which stays better by continuity. For the
+free-good property take $d_1=d+e_i$ (strong or interior monotonicity), or a cheap interior bundle if $d$ is on the
+boundary. The explosion argument is that of Lemma~\ref{lem:dist_boundary}, with the free-good property in place of strong
+monotonicity.
+\end{proof}
+
+\begin{theorem}[Aumann 1964, 1966 for Cobb--Douglas-type preferences]
+\label{thm:aumann_interior_existence}
+\lean{Econ.DistExistence.interiorStronglyMonotone_congr, Econ.DistExistence.boundaryWorse_congr,
+  Econ.DistExistence.relEconomyOn_interior_core}
+\leanok
+\uses{thm:integrable_allocation, thm:aumann_core_interior, thm:continuous_utility_family, lem:pref_orthant}
+Let $K$ be Polish and $(\succsim_t)_{t\in K}$ rational, strictly monotone in the interior, with interior bundles
+strictly preferred to boundary ones, and with closed graph. On a finite nonatomic population with measurable
+characteristics, $e\ge0$ integrable and $\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is
+nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The canonical utilities are jointly continuous, agree with $\succsim_t$ on the orthant and inherit both conditions, so
+they are monotone with the free-good property; apply Theorem~\ref{thm:integrable_allocation} and
+Theorem~\ref{thm:aumann_core_interior}, and transfer with Lemma~\ref{lem:pref_orthant}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_interior_witness}
+\lean{Econ.DistExistence.cdTilt, Econ.DistExistence.cdRel, Econ.DistExistence.continuous_cdTilt,
+  Econ.DistExistence.interiorStronglyMonotone_cdRel, Econ.DistExistence.boundaryWorse_cdRel,
+  Econ.DistExistence.rational_cdRel, Econ.DistExistence.isClosed_cdRel_graph,
+  Econ.DistExistence.not_stronglyMonotone_cdRel, Econ.DistExistence.cdRel_zero_ne_one,
+  Econ.DistExistence.cdTilt_logCharC_core}
+\leanok
+\uses{thm:aumann_interior_existence}
+Traders $a\in[0,1]$ of type $a$ with utility $x_0x_1(1+a x_0)$ (not strongly monotone, genuinely heterogeneous) and
+$-\log a$ of each good: an equilibrium exists, the core is nonempty and equals the Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The utility vanishes on the boundary, is strictly increasing in the interior, and is jointly continuous.
+\end{proof}
+
+\section{Non-compact (Polish) type spaces}
+\label{sec:polish_types}
+
+\begin{lemma}[Type truncation]
+\label{lem:type_trunc}
+\lean{Econ.DistExistence.typeTrunc, Econ.DistExistence.measurable_typeTrunc, Econ.DistExistence.typeTrunc_mem,
+  Econ.DistExistence.typeTrunc_of_mem, Econ.DistExistence.exists_typeStage}
+\leanok
+\uses{thm:integrable_endowment}
+For $C\subseteq K$ and $t_0\in C$ let $T_C(t,e)=(t,e)$ if $t\in C$ and $(t_0,e)$ otherwise. If $C$ is compact and
+$\nu$ is a probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable and $\int e\,d\nu\gg0$, then the law of
+$T_C$ under $\nu$ has an equilibrium distribution with prices in the simplex, $p\gg0$, and mean endowment
+$\int e\,d\nu$.
+\end{lemma}
+\begin{proof}
+\leanok
+$T_C$ is measurable and leaves endowments unchanged; apply Theorem~\ref{thm:integrable_endowment} on the compact
+metric space $C$ and push forward along the inclusion.
+\end{proof}
+
+\begin{theorem}[Equilibrium distributions on a Polish type space]
+\label{thm:polish_types}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_polish}
+\leanok
+\uses{lem:type_trunc, lem:free_good, thm:integrable_endowment}
+Let $K$ be a Polish space, $U:K\times\mathbb{R}^\iota\to\mathbb{R}$ jointly continuous with every $U(t,\cdot)$ monotone
+and with the free-good property, and $\nu$ a Borel probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable
+and $\int e\,d\nu\gg0$. Then there are $p\gg0$ and a probability $\rho$ on $(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$
+with first marginal $\nu$, $\rho$-a.e.\ $x\in$ demand of type $t$ at $p$ and wealth $p\cdot e$, $x$ integrable and
+$\int x\,d\rho=\int e\,d\nu$ (Hildenbrand 1974, without compactness of the type space).
+\end{theorem}
+\begin{proof}
+\leanok
+By Ulam's theorem the type marginal is tight: take compact $C_n$, increasing, containing $t_0$, with
+$\nu(t\notin C_n)\le 1/(n+1)$. Stage $n$ is Lemma~\ref{lem:type_trunc} for $C_n$. The stage distributions are tight:
+the types lie in $C_n$ except for mass $\le 1/(n+1)$, and endowments and bundles are bounded in mean (Markov). Along a
+subsequence prices converge in the simplex and the distributions converge weakly (Prokhorov). The limit prices are
+$\gg0$: otherwise demand explodes on a compact set of types of positive mass (Lemma~\ref{lem:free_good}),
+contradicting the mean bound. The type marginal converges to $\nu$ since truncation eventually does nothing, by
+dominated convergence; the limit is supported in the closed demand graph (portmanteau), and Fatou plus market
+clearing give $\int x\,d\rho=\int e\,d\nu$ as in Theorem~\ref{thm:integrable_endowment}.
+\end{proof}
+
+\begin{theorem}[Witness: unbounded types]
+\label{thm:polish_types_witness}
+\lean{Econ.DistExistence.cdSq, Econ.DistExistence.cdSqRel, Econ.DistExistence.continuous_cdSq,
+  Econ.DistExistence.interiorStronglyMonotone_cdSqRel, Econ.DistExistence.boundaryWorse_cdSqRel,
+  Econ.DistExistence.rational_cdSqRel, Econ.DistExistence.isClosed_cdSqRel_graph,
+  Econ.DistExistence.not_stronglyMonotone_cdSqRel, Econ.DistExistence.cdSqRel_zero_ne_one,
+  Econ.DistExistence.polChar, Econ.DistExistence.measurable_polChar, Econ.DistExistence.polChar_nonneg,
+  Econ.DistExistence.integrable_polChar, Econ.DistExistence.not_ae_le_polType,
+  Econ.DistExistence.cdSq_polChar_core}
+\leanok
+\uses{thm:aumann_interior_existence}
+Traders $a\in[0,1]$ have type $t=-\log a\in\mathbb{R}$ (essentially unbounded, so no compact subset of $\mathbb{R}$
+carries the type law; the same preferences could be reparametrized over $[0,1]$ by $\tau=1/(1+t^2)$),
+utility $x_0x_1(1+t^2x_0)$ (not strongly monotone, heterogeneous) and $-\log a$ of each good. A Walrasian equilibrium
+exists, the core is nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+As for Theorem~\ref{thm:aumann_interior_witness} with $t^2\ge0$ in place of $t\in[0,1]$; apply
+Theorem~\ref{thm:aumann_interior_existence} with $K=\mathbb{R}$.
+\end{proof}
+
+\section{Arbitrary measurable assignments of preferences}
+\label{sec:aumann_measurable}
+
+\begin{theorem}[Types in a $G_\delta$ subset]
+\label{thm:polish_subspace}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_of_isGδ,
+  Econ.DistExistence.charEconomyOn_core_of_isGδ}
+\leanok
+\uses{thm:integrable_allocation}
+Let $K$ be Polish, $U$ jointly continuous on $K\times\mathbb{R}^\iota$, and $S\subseteq K$ a $G_\delta$ set on which every
+$U(t,\cdot)$ is monotone with the free-good property (resp.\ strongly monotone). If every trader's type lies in $S$,
+the conclusions of Theorem~\ref{thm:integrable_allocation} hold.
+\end{theorem}
+\begin{proof}
+\leanok
+A $G_\delta$ subset of a Polish space is Polish; give $S$ a compatible complete metric and apply
+Theorem~\ref{thm:integrable_allocation} with type space $S$.
+\end{proof}
+
+\begin{lemma}[Strongly monotone utilities form a $G_\delta$]
+\label{lem:sm_gdelta}
+\lean{Econ.DistExistence.smSet, Econ.DistExistence.mem_smSet, Econ.DistExistence.monoSet,
+  Econ.DistExistence.isClosed_monoSet, Econ.DistExistence.stepBox, Econ.DistExistence.isCompact_stepBox,
+  Econ.DistExistence.axisSet, Econ.DistExistence.isOpen_axisSet, Econ.DistExistence.smSet_eq,
+  Econ.DistExistence.isGδ_smSet, Econ.DistExistence.continuous_evalUtil}
+\leanok
+In $C(\mathbb{R}^\iota,\mathbb{R})$ with the compact-open topology (a Polish space), the utilities strongly monotone on
+the orthant form a $G_\delta$ set.
+\end{lemma}
+\begin{proof}
+\leanok
+Weak monotonicity on the orthant is closed. A weakly monotone $f$ is strongly monotone iff
+$f(x)<f(x+s e_i)$ for all $i$, $x\ge0$, $s>0$; for $x\in[0,n]^\iota$, $s\in[1/(n+1),n]$ this is an open condition, since its
+failure set is the projection of a closed set along a compact factor.
+\end{proof}
+
+\begin{theorem}[Aumann for measurable utility assignments]
+\label{thm:util_economy}
+\lean{Econ.DistExistence.utilEconomy, Econ.DistExistence.utilEconomy_core}
+\leanok
+\uses{thm:polish_subspace, lem:sm_gdelta}
+On a finite nonatomic population, let $a\mapsto u_a\in C(\mathbb{R}^\iota,\mathbb{R})$ be measurable with every $u_a$ strongly
+monotone on the orthant, and $e\ge0$ measurable, integrable, $\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$
+exists, the core is nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:polish_subspace} with $K=C(\mathbb{R}^\iota,\mathbb{R})$, $U(f,x)=f(x)$ (continuous, $\mathbb{R}^\iota$ locally compact)
+and $S$ the strongly monotone utilities.
+\end{proof}
+
+\begin{theorem}[Aumann 1964, 1966: measurable preference assignments]
+\label{thm:aumann_measurable}
+\lean{Econ.DistExistence.measurable_continuousMap_of_eval, Econ.DistExistence.continuous_diagUtility_posVec,
+  Econ.DistExistence.prefUtil, Econ.DistExistence.prefUtil_apply, Econ.DistExistence.prefOf_prefUtil_iff,
+  Econ.DistExistence.measurable_prefUtil, Econ.DistExistence.prefEconomy, Econ.DistExistence.prefEconomy_core}
+\leanok
+\uses{thm:util_economy, thm:continuous_utility_family, lem:pref_orthant}
+On a finite nonatomic population, let trader $a$ have a rational, strongly monotone, continuous preference $\succsim_a$
+(no convexity, no parametrized family) with $\{a: x\succsim_a y\}$ measurable for all bundles $x,y\ge0$, and an endowment
+$e(a)\ge0$, measurable and integrable with $\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is
+nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+A map into $C(\mathbb{R}^\iota,\mathbb{R})$ (Borel $\sigma$-algebra of the compact-open topology) is measurable once all
+evaluations are (Mathlib).
+The canonical utility $u_a(x)=u_{\succsim_a}(x^+)$ has $\{a: u_a(x)\le s\}=\{a: s\mathbb{1}\succsim_a x^+\}$, so it is measurable.
+Apply Theorem~\ref{thm:util_economy} and transfer with Lemma~\ref{lem:pref_orthant}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_measurable_witness}
+\lean{Econ.DistExistence.jumpType, Econ.DistExistence.measurable_jumpType, Econ.DistExistence.jumpPref,
+  Econ.DistExistence.measurableSet_jumpPref, Econ.DistExistence.measurable_logEndowC,
+  Econ.DistExistence.prefEconomy_witness_core}
+\leanok
+\uses{thm:aumann_measurable}
+Traders $a\in[0,1]$ with the non-convex, strongly monotone utility $u_{t(a)}$, $t(a)=\operatorname{fract}(2a)$ (which jumps
+at $a=1/2$), and $-\log a$ of each good: an equilibrium exists, the core is nonempty and equals the Walrasian
+allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The level sets $\{a: u_{t(a)}(y)\le u_{t(a)}(x)\}$ are measurable because $a\mapsto u_{t(a)}(x)$ is.
+\end{proof}
+
+\begin{lemma}[Cobb--Douglas-type utilities form a $G_\delta$]
+\label{lem:cd_gdelta}
+\lean{Econ.DistExistence.isOpen_forall_lt, Econ.DistExistence.cdSet, Econ.DistExistence.mem_cdSet,
+  Econ.DistExistence.intMonoSet, Econ.DistExistence.isClosed_intMonoSet, Econ.DistExistence.intStepBox,
+  Econ.DistExistence.bdBox, Econ.DistExistence.isCompact_bdBox, Econ.DistExistence.cdSet_eq,
+  Econ.DistExistence.isGδ_cdSet}
+\leanok
+\uses{def:interior_monotone}
+In $C(\mathbb{R}^\iota,\mathbb{R})$, the utilities strictly monotone in the interior and ranking every interior bundle above
+every boundary bundle form a $G_\delta$ set.
+\end{lemma}
+\begin{proof}
+\leanok
+For compact $B$ and continuous $g,h$, $\{f:\forall z\in B,\ f(g z)<f(h z)\}$ is open (its complement is a projection
+along a compact factor). The class is weak interior monotonicity (closed), strict increase along axes from interior
+points of $[1/(n+1),n]^\iota$ by steps in $[1/(n+1),n]$, and $f(x)<f(y)$ for $x$ on the boundary of $[0,n]^\iota$ and
+$y\in[1/(n+1),n]^\iota$, over all $n$.
+\end{proof}
+
+\begin{theorem}[Aumann for measurable Cobb--Douglas-type assignments]
+\label{thm:aumann_interior_measurable}
+\lean{Econ.DistExistence.utilEconomy_interior_core, Econ.DistExistence.prefEconomy_interior_core}
+\leanok
+\uses{lem:cd_gdelta, thm:polish_subspace, lem:free_good, thm:aumann_core_interior, thm:aumann_measurable}
+On a finite nonatomic population, let trader $a$ have a rational, continuous preference $\succsim_a$ (or a continuous
+utility $u_a$), strictly monotone in the interior and ranking interior above boundary bundles, with
+$\{a:x\succsim_a y\}$ measurable for $x,y\ge0$ (resp.\ $a\mapsto u_a$ measurable), and $e\ge0$ measurable, integrable,
+$\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the core equals the set of
+Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Existence: Theorem~\ref{thm:polish_subspace} with $S$ the $G_\delta$ of Lemma~\ref{lem:cd_gdelta}; these utilities are
+monotone with the free-good property (Lemma~\ref{lem:free_good}). Core equivalence: Theorem~\ref{thm:aumann_core_interior}.
+Relations are handled through canonical utilities as in Theorem~\ref{thm:aumann_measurable}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_interior_measurable_witness}
+\lean{Econ.DistExistence.jumpCD, Econ.DistExistence.measurableSet_jumpCD,
+  Econ.DistExistence.prefEconomy_interior_witness_core, Econ.DistExistence.bdEndow,
+  Econ.DistExistence.bdEndow_nonneg, Econ.DistExistence.bdEndow_one_of_gt, Econ.DistExistence.measurable_bdEndow,
+  Econ.DistExistence.integrable_bdEndow, Econ.DistExistence.integral_bdEndow_pos,
+  Econ.DistExistence.prefEconomy_interior_boundary_witness_core}
+\leanok
+\uses{thm:aumann_interior_measurable}
+Traders $a\in[0,1]$ with utility $x_0x_1(1+t x_0)$, $t=\operatorname{fract}(2a)$ (jumping at $a=1/2$, not strongly
+monotone), and $-\log a$ of each good: an equilibrium exists, the core is nonempty and equals the Walrasian allocations.
+The same holds when trader $a$ owns $-\log a$ of good $0$ and one unit of good $1$ only if $a\le1/2$, so that half
+the population holds boundary endowments and only $\int e\gg0$ holds.
+\end{theorem}
+\begin{proof}
+\leanok
+Measurability of the level sets follows from measurability of $a\mapsto t(a)$ and joint continuity of the utility.
+\end{proof}
+
+\section{Incomplete preferences (Schmeidler)}
+\label{sec:incomplete_prefs}
+
+\begin{definition}[Maximal-element demand and equilibrium]
+\label{def:max_demand}
+\lean{Econ.maxDemand, Econ.demand_subset_maxDemand, Econ.maxDemand_eq_demand, Econ.cost_gt_of_mem_maxDemand,
+  Econ.Continuum.ContinuumEconomy.IsMaxEquilibrium,
+  Econ.Continuum.ContinuumEconomy.IsWalrasianEquilibrium.isMaxEquilibrium}
+\leanok
+\uses{thm:continuum_we_core}
+The maximal demand at $(p,w)$ is the set of affordable $x$ with no affordable $y\succ x$. An equilibrium with
+incomplete preferences is a feasible allocation with $x(a)$ maximal in $a$'s budget set for almost every $a$. Every
+demanded bundle is maximal; for complete preferences the two notions coincide.
+\end{definition}
+
+\begin{theorem}[Equilibria are in the core]
+\label{thm:max_eq_core}
+\lean{Econ.Continuum.ContinuumEconomy.IsMaxEquilibrium.inCore}
+\leanok
+\uses{def:max_demand}
+An equilibrium with incomplete preferences is in the core (blocking by strict preference).
+\end{theorem}
+\begin{proof}
+\leanok
+A strictly preferred bundle is unaffordable, so a blocking coalition's bundles cost more than its endowments on a set of
+positive measure, contradicting $\int_S y=\int_S e$.
+\end{proof}
+
+\begin{theorem}[Schmeidler 1969 via an order-preserving utility]
+\label{thm:schmeidler}
+\lean{Econ.DistExistence.prefEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:util_economy, thm:max_eq_core}
+On a finite nonatomic population, let $\succsim_a$ be any relations (possibly incomplete; strict part acyclic, as forced by the hypothesis) whose
+strict parts on the orthant are contained in those of continuous, strongly monotone utilities $u_a$ with $a\mapsto u_a$
+measurable, and $e\ge0$ measurable, integrable, $\int e\gg0$. Then an equilibrium with incomplete preferences exists at
+$p\gg0$, and it is in the core. (The order-preserving utilities are assumed, not derived as in Schmeidler 1969.)
+\end{theorem}
+\begin{proof}
+\leanok
+An equilibrium for the complete preferences $u_a$ (Theorem~\ref{thm:util_economy}) is one for $\succsim_a$: a bundle $y\succ_a x(a)$
+would have $u_a(y)>u_a(x(a))$. Apply Theorem~\ref{thm:max_eq_core}.
+\end{proof}
+
+\begin{theorem}[Bewley multi-utility preferences]
+\label{thm:bewley}
+\lean{Econ.DistExistence.unanimity, Econ.DistExistence.sum_lt_of_unanimity, Econ.DistExistence.stronglyMonotone_sum,
+  Econ.DistExistence.bewleyEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:schmeidler}
+If $x\succsim_a y$ iff $v_{a,k}(y)\le v_{a,k}(x)$ for all $k$ in a finite nonempty set, with each $v_{a,k}$ continuous,
+strongly monotone and measurable in $a$, the conclusion of Theorem~\ref{thm:schmeidler} holds.
+\end{theorem}
+\begin{proof}
+\leanok
+$u_a=\sum_k v_{a,k}$ is strongly monotone, measurable, and strictly increases along the strict unanimity order.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:bewley_witness}
+\lean{Econ.DistExistence.bwV0, Econ.DistExistence.bwV1, Econ.DistExistence.bwV, Econ.DistExistence.stronglyMonotone_lin,
+  Econ.DistExistence.stronglyMonotone_bwV, Econ.DistExistence.measurable_bwV, Econ.DistExistence.bewley_incomplete,
+  Econ.DistExistence.bewley_witness}
+\leanok
+\uses{thm:bewley}
+Traders $a\in[0,1]$ with the unanimity preference of $(2+\operatorname{fract}(2a))x_0+x_1$ and $x_0+2x_1$ (every trader's
+preference is incomplete: $(1,0)$ and $(0,1)$ are incomparable) and $-\log a$ of each good: an equilibrium with
+incomplete preferences exists at $p\gg0$ and is in the core.
+\end{theorem}
+\begin{proof}
+\leanok
+Linear utilities with positive coefficients are strongly monotone.
+\end{proof}
+
+\section{Zero prices: quasi-equilibrium and free disposal}
+\label{sec:quasi_equilibrium}
+
+\begin{lemma}[Quasi-demand]
+\label{lem:quasi_demand}
+\lean{Econ.DistExistence.quasiDemand, Econ.DistExistence.demand_subset_quasiDemand, Econ.DistExistence.continuous_cost,
+  Econ.DistExistence.isClosed_quasiDemand_graph, Econ.DistExistence.cost_eq_of_mem_quasiDemand,
+  Econ.DistExistence.mem_demand_of_mem_quasiDemand}
+\leanok
+The quasi-demand at $(p,w)$ is the set of affordable $x\ge0$ such that every strictly better $y\ge0$ costs at least $w$. It
+contains the demand; its graph over prices, types and wealth is closed with no positivity of prices; under monotonicity
+$p\cdot x=w$; and for a continuous utility, $p\ge0$ and $w>0$ it equals the demand.
+\end{lemma}
+\begin{proof}
+\leanok
+Closedness: the condition is an intersection over $y$ of closed sets $\{u(y)\le u(x)\}\cup\{w\le p\cdot y\}$. Walras: $x+\delta\mathbb{1}$
+is better, so $w\le p\cdot x+\delta\sum|p_i|$ for all $\delta>0$. Positive wealth: shrink a better affordable $y$ to $sy$, $s<1$.
+\end{proof}
+
+\begin{theorem}[Quasi-equilibrium distributions, Hildenbrand 1974 \S2.2, distribution level]
+\label{thm:quasi_eq_dist}
+\lean{Econ.DistExistence.exists_quasiEquilibriumDistribution}
+\leanok
+\uses{lem:quasi_demand, thm:integrable_endowment}
+Let $K$ be compact metric, $U$ jointly continuous with every $U(t,\cdot)$ monotone (no free-good property, no convexity), and
+$\nu$ a probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable and $\int e\gg0$. There are $p$ in the simplex and $\rho$
+with first marginal $\nu$ such that a.e.\ $x$ is in the quasi-demand and $p\cdot x=p\cdot e$, $\int x\le\int e$, and
+$p_i(\int e_i-\int x_i)=0$ for every good (free disposal).
+\end{theorem}
+\begin{proof}
+\leanok
+As in Theorem~\ref{thm:integrable_endowment}, with perturbed utilities $U+s\sum x$ and truncated endowments, but without
+the positivity argument for limit prices: the quasi-demand graph is closed for all prices in the simplex, so it passes
+to the limit. Fatou gives $\int x\le\int e$; Walras' law gives $p\cdot\int x=p\cdot\int e$, so each term
+$p_i(\int e_i-\int x_i)\ge0$ vanishes.
+\end{proof}
+
+\begin{theorem}[Free-disposal equilibrium distributions]
+\label{thm:free_disposal_eq}
+\lean{Econ.DistExistence.exists_freeDisposalEquilibriumDistribution}
+\leanok
+\uses{thm:quasi_eq_dist}
+If moreover $e\gg0$ almost surely, a.e.\ $x$ is in the demand: an equilibrium distribution with free disposal at prices
+in the simplex.
+\end{theorem}
+\begin{proof}
+\leanok
+$p\ge0$, $p\ne0$ and $e\gg0$ give $p\cdot e>0$; apply Lemma~\ref{lem:quasi_demand}.
+\end{proof}
+
+\begin{theorem}[Witness: Leontief]
+\label{thm:leontief_witness}
+\lean{Econ.DistExistence.leontief, Econ.DistExistence.continuous_leontief, Econ.DistExistence.monotonePref_leontief,
+  Econ.DistExistence.not_freeGoodImproves_leontief, Econ.DistExistence.leontief_demand_eq, Econ.DistExistence.leoLaw,
+  Econ.DistExistence.integrable_leoLaw, Econ.DistExistence.integral_leoLaw, Econ.DistExistence.leoLaw_pos,
+  Econ.DistExistence.leontief_exists, Econ.DistExistence.leontief_no_positive_equilibrium}
+\leanok
+\uses{thm:free_disposal_eq}
+Traders with utility $\min(x_0,x_1)$ (monotone, without the free-good property) owning $(1,2)$: an equilibrium distribution
+with free disposal exists, but none with $p\gg0$ and exact clearing, since at $p\gg0$ demand has $x_0=x_1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:free_disposal_eq}; at $p\gg0$ a bundle with $x_0<x_1$ is beaten by an equally costly diagonal bundle.
+\end{proof}
+
+\section{Peleg utilities for incomplete preferences}
+\label{sec:peleg_utility}
+
+\begin{definition}[Spacious strict preference]
+\label{def:spacious_pref}
+\lean{Econ.SpaciousPref}
+\leanok
+On the orthant, the strict part $\succ$ of a relation is transitive, has relatively open upper and lower contour sets,
+and is spacious (Peleg 1970): if $y\succ x$ and $v\in\overline{\{w\ge0 : w\succ y\}}$, then $v\succ x$.
+\end{definition}
+
+\begin{lemma}[Ray utilities]
+\label{lem:ray_utility}
+\lean{Econ.rayT, Econ.rayU, Econ.rayU_nonneg, Econ.rayU_le_one, Econ.mem_rayT_of_le, Econ.rayU_le_rayU,
+  Econ.isOpen_strictUpper, Econ.isOpen_strictLower, Econ.continuous_rayU}
+\leanok
+\uses{def:spacious_pref}
+For monotone spacious $\succ$ and $b\ge0$, $r_b(v)=\sup\{t\in[0,1] : v\succ b+t\mathbf 1\}$ (zero if empty) is weakly
+order-preserving, and $z\mapsto r_b(z^+)$ is continuous.
+\end{lemma}
+\begin{proof}
+\leanok
+The set of such $t$ is a down-set by monotonicity and transitivity, so $r_b$ is weakly order-preserving. The set
+$\{r_b>s\}$ is a union of open strict upper sets. For $0<s\le1$, $\{r_b\ge s\}$ is the intersection over $t<s$ of the
+closures of the strict upper sets of $b+t\mathbf 1$, by spaciousness, hence closed.
+\end{proof}
+
+\begin{theorem}[A Peleg-type theorem on the orthant]
+\label{thm:peleg}
+\lean{Econ.pelegBase, Econ.exists_pos_ray, Econ.exists_rayU_sep, Econ.pelegFun, Econ.summable_pelegTerms,
+  Econ.continuous_pelegFun, Econ.pelegFun_lt, Econ.pelegUtil, Econ.pelegUtil_apply,
+  Econ.exists_continuous_orderPreserving}
+\leanok
+\uses{lem:ray_utility}
+A monotone spacious strict preference has a continuous utility $u$ with $y\succ x\Rightarrow u(x)<u(y)$ on the orthant.
+This is a variant of Peleg (1970), who assumes only open upper sections and gets an order-preserving function; open
+lower sections and monotonicity give continuity here.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $(b_n)$ be the positive parts of a dense sequence and $u(z)=\sum_n2^{-n}r_{b_n}(z^+)$, continuous by uniform
+convergence. If $y\succ x$, the open set of $b\gg x$ with $y\succ b$ is nonempty (move $x$ up the diagonal), so it contains
+some $b_n$. Then $r_{b_n}(x)=0$, since $b_n+t\mathbf 1\gg x$, while $r_{b_n}(y)>0$ by openness of the strict lower set of $y$.
+\end{proof}
+
+\begin{theorem}[Measurable Peleg utilities]
+\label{thm:measurable_peleg}
+\lean{Econ.measurableSet_P, Econ.measurable_rayU, Econ.measurable_pelegUtil}
+\leanok
+\uses{thm:peleg}
+If $\{a : x\succ_a y\}$ is measurable for all $x,y\ge0$, then $a\mapsto u_a$ is measurable into $C(\mathbb{R}^\iota,\mathbb{R})$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\{a : r^a_b(v)>s\}$ is the countable union over rationals $q\in(s,1]$ of $\{a : v\succ_a b+q\mathbf 1\}$; the utility is a
+pointwise limit of finite sums.
+\end{proof}
+
+\begin{theorem}[A special case of Schmeidler with derived utilities]
+\label{thm:peleg_economy}
+\lean{Econ.DistExistence.pelegEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:measurable_peleg, thm:schmeidler}
+On a finite nonatomic population with strongly monotone, spacious strict preferences that depend measurably on the
+trader, and integrable endowments with $\int e\gg0$, an equilibrium in maximal elements exists at $p\gg0$ and lies in the
+core. No completeness and no utility are assumed; spaciousness is an extra assumption relative to Schmeidler (1969).
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the representation-based existence theorem to the Peleg utilities; strong monotonicity of $u_a$ follows from
+strict order preservation.
+\end{proof}
+
+\begin{theorem}[Witness: Bewley strict unanimity]
+\label{thm:peleg_witness}
+\lean{Econ.DistExistence.strictUnanimity, Econ.DistExistence.P_strictUnanimity,
+  Econ.DistExistence.spaciousPref_strictUnanimity, Econ.DistExistence.stronglyMonotone_strictUnanimity,
+  Econ.DistExistence.measurableSet_strictUnanimity, Econ.DistExistence.not_rational_strictUnanimity_bwV,
+  Econ.DistExistence.peleg_witness}
+\leanok
+\uses{thm:peleg_economy}
+Strict unanimity of finitely many continuous strongly monotone utilities is spacious. For $(2+\operatorname{fract}(2a))x_0+x_1$
+and $x_0+2x_1$ its strict part is not that of any complete transitive relation, and the economy with endowments $-\log a$
+has an equilibrium in maximal elements. (The sum of the two utilities is already order-preserving here; the witness
+certifies that the hypotheses admit incomplete preferences.)
+\end{theorem}
+\begin{proof}
+\leanok
+Spaciousness: the closure of $\{w : v_k(w)>v_k(y)\ \forall k\}$ lies in $\{v_k\ge v_k(y)\}$. Incompleteness: $(1,0)$ and
+$(0,1)$, and $(0,1)$ and $(5/4,1/4)$, are incomparable, yet $(5/4,1/4)\succ(1,0)$, which completeness and transitivity forbid.
+\end{proof}
+
+\section{Quasi-equilibrium allocations}
+\label{sec:quasi_allocation}
+
+\begin{definition}[Quasi- and free-disposal equilibrium allocations]
+\label{def:quasi_allocation}
+\lean{Econ.DistExistence.IsQuasiEquilibrium, Econ.DistExistence.IsFreeDisposalEquilibrium}
+\leanok
+\uses{lem:quasi_demand}
+$(p,x)$ is a quasi-equilibrium if $p$ is in the simplex, $x$ is integrable, almost every $x(a)$ is in the quasi-demand at
+wealth $p\cdot e(a)$, $\int x\le\int e$, and $p_i(\int e_i-\int x_i)=0$ for every good. It is a free-disposal equilibrium
+if moreover almost every $x(a)$ is in the demand.
+\end{definition}
+
+\begin{theorem}[Quasi-equilibrium allocations]
+\label{thm:quasi_allocation}
+\lean{Econ.DistExistence.exists_quasiEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_quasiEquilibrium_charEconomyOn}
+\leanok
+\uses{def:quasi_allocation, thm:quasi_eq_dist, thm:integrable_allocation}
+Let preferences come from a compact metric family of jointly continuous monotone utilities. On a finite nonatomic
+population with measurable characteristics and integrable endowments with $\int e\gg0$, a quasi-equilibrium allocation
+exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Take a quasi-equilibrium distribution $\rho$ of the pushed-forward characteristics, disintegrate it, and represent the
+kernel by a map $g$ on $[0,1]$. Since $\int\|y\|\,d\rho<\infty$, the draws are jointly integrable (Tonelli), although demand
+is not bounded by wealth at zero prices. For almost every draw $u$, $a\mapsto g(c(a),u)$ is an integrable selection of
+the quasi-demand. By Lyapunov the selection integrals form a convex set, which contains their average $\int y\,d\rho$.
+Normalize a finite measure to a probability.
+\end{proof}
+
+\begin{theorem}[Free-disposal equilibrium allocations]
+\label{thm:free_disposal_allocation}
+\lean{Econ.DistExistence.exists_freeDisposalEquilibrium_charEconomyOn}
+\leanok
+\uses{thm:quasi_allocation}
+If moreover $e\gg0$ almost everywhere, a free-disposal equilibrium allocation exists.
+\end{theorem}
+\begin{proof}
+\leanok
+$p\cdot e(a)>0$, so quasi-demand is demand (Lemma~\ref{lem:quasi_demand}).
+\end{proof}
+
+\begin{theorem}[Witness: a Leontief population]
+\label{thm:leontief_allocation}
+\lean{Econ.DistExistence.leoChar, Econ.DistExistence.leoChar_nonneg, Econ.DistExistence.integrable_leoChar,
+  Econ.DistExistence.integral_leoChar, Econ.DistExistence.leontief_allocation_exists,
+  Econ.DistExistence.leontief_allocation_no_positive, Econ.DistExistence.leontief_allocation_exact}
+\leanok
+\uses{thm:free_disposal_allocation, thm:leontief_witness}
+Traders $a\in[0,1]$ with utility $\min(x_0,x_1)$ owning $(1,2)$ have a free-disposal equilibrium allocation but no
+Walrasian equilibrium with $p\gg0$. Exact clearing is attainable at $p=(1,0)$ with $x=e$, so the example shows that zero
+prices, not free disposal, are needed.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:free_disposal_allocation}. At $p\gg0$ demand has $x_0=x_1$, so $\int x_0=\int x_1$, contradicting
+$\int x=(1,2)$. At $p=(1,0)$ and wealth $1$, any affordable $y$ has $\min(y_0,y_1)\le y_0\le1=\min(1,2)$.
 \end{proof}

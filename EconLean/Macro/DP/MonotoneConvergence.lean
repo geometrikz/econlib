@@ -3,8 +3,9 @@
 
 Hopenhayn–Prescott (1992, Theorem 2); Bhattacharya–Lee (1988);
 Stokey–Lucas–Prescott ch. 12.4; Kamihigashi–Stachurski (2014). The version
-here is the uniform-splitting one of Bhattacharya–Lee and
-Kamihigashi–Stachurski.
+here is the uniform-splitting one of Bhattacharya–Lee (Kamihigashi–Stachurski
+use a weaker order-mixing condition with boundedness in probability, without
+a rate).
 
 `MonotoneMixing` proves that a monotone Markov kernel satisfying a splitting
 condition has at most one invariant distribution. This file proves the other
@@ -39,10 +40,10 @@ increasing `f` with values in `[m, m + l]`,
 aggregate wealth converges to its stationary level from any initial wealth
 distribution.
 
-**Scope.** Existence of the invariant distribution is assumed (it comes from
-compactness in `StationaryDist`); Hopenhayn–Prescott also derive it from the
-contraction via completeness of the upper-set metric, which is not
-formalized. The rate is in the upper-set distance, not total variation.
+**Scope.** Existence of the invariant distribution is assumed here (it comes
+from compactness in `StationaryDist`); on `ℝ`, `MonotoneExistence` derives it
+from the contraction via completeness of the upper-set metric. The rate is in
+the upper-set distance, not total variation.
 -/
 module
 
@@ -118,8 +119,9 @@ theorem upperDist_iterComp_le {K : Kernel X X} [IsMarkovKernel K]
     exact h
 
 /-- **Convergence under monotone mixing**, the uniform-splitting form of
-Hopenhayn–Prescott (1992, Theorem 2) due to Bhattacharya–Lee (1988) and
-Kamihigashi–Stachurski (2014): Hopenhayn–Prescott work on a compact box, prove
+Hopenhayn–Prescott (1992, Theorem 2) due to Bhattacharya–Lee (1988)
+(cf. Kamihigashi–Stachurski 2014 for weaker conditions without a rate):
+Hopenhayn–Prescott work on a compact box, prove
 existence, and get weak convergence; here the invariant `π` is assumed and the
 rate is geometric in the upper-set distance. Let `κ` be a monotone Markov kernel on a preordered space
 with the splitting condition at `c`: from every state, after `N` steps the

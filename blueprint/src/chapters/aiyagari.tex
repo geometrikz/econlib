@@ -2048,3 +2048,592 @@ $m$ (split on $\|\hat\mu-m\|<\delta$ and use Chebyshev's inequality with the var
 Theorem~\ref{thm:mfg_limit_finite} applies with this bound. In the limit, $J(a,m^a)\le J(\beta,m^a)+2(T+1)\eta$ for all
 $\eta>0$.
 \end{proof}
+
+\section{Bounded rationality and general-equilibrium feedback}
+\label{sec:bounded_ge}
+
+In the linear system $u = b + Au$ of Section~\ref{sec:pe_ge}, reduced-form behavioral departures act on different
+objects.
+
+\begin{definition}[Finite rounds of feedback and attenuated feedback]
+\label{def:bounded_ge}
+\lean{Econ.PEGE.levelK, Econ.PEGE.attnGE}
+\leanok
+\uses{def:pe_ge}
+$u_0 = b$ and $u_{k+1} = b + Au_k$: $u_k$ contains $k$ rounds of feedback (the level-$(k+1)$ outcome when level-$0$
+beliefs are the steady state, as in García-Schmidt and Woodford 2019 and Farhi and Werning 2019, reading $A$ as the
+expectational feedback). Uniform attenuation: $u^\theta = \sum_n (\theta A)^n b$, the response when agents act as if the
+feedback were $\theta A$ (in the spirit of Gabaix 2020 and Angeletos and Lian 2018; Gabaix's horizon-dependent
+discounting is not formalized).
+\end{definition}
+
+\begin{theorem}[Finite rounds of feedback]
+\label{thm:levelk}
+\lean{Econ.PEGE.levelK_succ, Econ.PEGE.levelK_eq_sum, Econ.PEGE.norm_sub_levelK_le, Econ.PEGE.tendsto_levelK,
+  Econ.PEGE.levelK_not_tendsto_of_isGE, Econ.PEGE.levelK_invariant, Econ.PEGE.levelK_mono, Econ.PEGE.levelK_le_ge}
+\leanok
+\uses{def:bounded_ge, thm:pe_ge, thm:pe_ge_order, thm:pe_ge_invariant}
+$u_k = \sum_{n\le k}A^nb$. If $\|A\|<1$ and $u$ is the GE response, $\|u-u_k\|\le\|A\|^{k+1}\|b\|/(1-\|A\|)$, so
+$u_k\to u$. Without contraction this can fail even when a GE response exists: on $\mathbb R$ with $A=2$, $b=1$, the
+GE response is $u=-1$ but $u_k = 2^{k+1}-1$ diverges. Separately, if $\varphi\circ A=\varphi$ then
+$\varphi(u_k) = (k+1)\varphi(b)$; when $\varphi(b)\ne0$ no GE response exists (Theorem~\ref{thm:pe_ge_invariant}). With
+$A$ order-preserving, $\|A\|<1$ and $b\ge0$: $u_k$ increases in $k$ and $b\le u_k\le u$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction; $u - u_{k+1} = A(u-u_k)$; the Neumann series has nonnegative terms.
+\end{proof}
+
+\begin{theorem}[Attention to feedback amplifies monotonically]
+\label{thm:cog_discount}
+\lean{Econ.PEGE.norm_smul_lt, Econ.PEGE.isGE_attnGE, Econ.PEGE.attnGE_zero, Econ.PEGE.attnGE_one,
+  Econ.PEGE.attnGE_mono}
+\leanok
+\uses{def:bounded_ge, thm:pe_ge, thm:pe_ge_order}
+If $\|A\|<1$ and $0\le\theta\le1$, $u^\theta$ is the GE response under feedback $\theta A$; $u^0 = b$ and $u^1 = u$. In
+an ordered vector space with $A$ order-preserving and $b\ge0$, $\theta\mapsto u^\theta$ is monotone.
+\end{theorem}
+\begin{proof}
+\leanok
+Compare the Neumann series term by term: $\theta^nA^nb\le\theta'^nA^nb$.
+\end{proof}
+
+\begin{theorem}[Additive biases: exact offsets cancel, common biases pass through the multiplier]
+\label{thm:bias_agg}
+\lean{Econ.PEGE.isGE_add, Econ.PEGE.isGE_sub, Econ.PEGE.isGE_smul, Econ.PEGE.isGE_of_mean_zero_bias,
+  Econ.PEGE.bias_amplified}
+\leanok
+\uses{def:pe_ge, thm:pe_ge_order}
+GE responses are linear in the impulse. With a common feedback, additive biases $e_i$ with $\sum_i w_ie_i=0$
+($\sum w_i = 1$) leave the aggregate response unchanged (an accounting identity); a common bias $c$ moves it by exactly
+the GE response to $c$, which is at least $c$ when $c\ge0$, $A$ is order-preserving and $\|A\|<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Linearity of $u\mapsto u - Au$, and Theorem~\ref{thm:pe_ge_order}.
+\end{proof}
+
+\section{Consumption-equivalent welfare across fields}
+\label{sec:ce_welfare}
+
+Macroeconomists measure welfare by the consumption equivalent (Lucas 1987; the total cost of Alvarez and Jermann 2004), microeconomists by
+Pareto, behavioral welfare economics by unambiguous choice (Bernheim and Rangel 2009). This section proves when they agree.
+
+\begin{definition}[Consumption equivalent]
+\label{def:ce_welfare}
+\lean{Econ.CEWelfare.IsCE, Econ.CEWelfare.ParetoImproves}
+\leanok
+Let $w(\lambda)$ be an agent's utility of the status quo with consumption scaled by $1+\lambda$, $\lambda>-1$, and $v$ the
+utility of an alternative. $\lambda$ is the consumption-equivalent gain if $\lambda>-1$ and $w(\lambda)=v$: a
+proportional, quantity-based analogue of equivalent variation.
+\end{definition}
+
+\begin{theorem}[Existence, uniqueness, sign and ordinality]
+\label{thm:ce_basic}
+\lean{Econ.CEWelfare.isCE_unique, Econ.CEWelfare.exists_isCE, Econ.CEWelfare.isCE_nonneg_iff,
+  Econ.CEWelfare.isCE_pos_iff, Econ.CEWelfare.isCE_comp_iff}
+\leanok
+\uses{def:ce_welfare}
+If $w$ is strictly increasing on $(-1,\infty)$ the CE is unique; if $w$ is continuous and $w(a)\le v\le w(b)$ with
+$-1<a\le b$ it exists in $[a,b]$. The CE is nonnegative (positive) iff the alternative is weakly (strictly) better, and it
+is unchanged by any transformation of utility injective on the relevant utility values (in particular any strictly increasing one there).
+\end{theorem}
+\begin{proof}
+\leanok
+Injectivity of a strictly monotone function; the intermediate value theorem; compare $w(\lambda)$ with $w(0)$.
+\end{proof}
+
+\begin{theorem}[Pareto and CE gains]
+\label{thm:ce_pareto}
+\lean{Econ.CEWelfare.pareto_iff_ce, Econ.CEWelfare.welfare_criteria_disagree}
+\leanok
+\uses{thm:ce_basic}
+An alternative Pareto-improves on the status quo iff every agent's CE gain is nonnegative and some agent's is positive.
+Beyond unanimity the criteria disagree: with CE gains $1$ and $-\tfrac12$, the utilitarian sum of utility gains is
+positive in one representation and negative after the increasing transform $t\mapsto t/4$ of agent $0$'s utility, while
+the CE gains are unchanged; and the sum of CE gains is positive without a Pareto improvement.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:ce_basic} agent by agent; the example is checked by arithmetic.
+\end{proof}
+
+\begin{theorem}[CE under log and power utility]
+\label{thm:ce_formulas}
+\lean{Econ.CEWelfare.logUtility_scale, Econ.CEWelfare.strictMonoOn_log, Econ.CEWelfare.isCE_log,
+  Econ.CEWelfare.isCE_logUtility, Econ.CEWelfare.crraUtility_scale, Econ.CEWelfare.strictMonoOn_crra,
+  Econ.CEWelfare.isCE_crra, Econ.CEWelfare.isCE_crraUtility}
+\leanok
+\uses{def:ce_welfare}
+With positive consumption over a finite horizon, scaling consumption by $1+\lambda$ adds $B\log(1+\lambda)$ to $\sum_t\beta_t\log c_t$ ($B=\sum_t\beta_t$) and multiplies
+$\sum_t a_tc_t^k$ by $(1+\lambda)^k$. Hence the CE is $e^{(v-w(0))/B}-1$ under log utility ($B>0$) and
+$(v/w(0))^{1/k}-1$ under power utility ($k\ne0$, $v/w(0)>0$); power utility increases in the scaling when $k\,w(0)>0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\log((1+\lambda)c)=\log(1+\lambda)+\log c$ and $((1+\lambda)c)^k=(1+\lambda)^kc^k$; solve.
+\end{proof}
+
+\begin{theorem}[Unambiguous choice and CE gains]
+\label{thm:ce_br}
+\lean{Econ.CEWelfare.pstar_iff_ce, Econ.CEWelfare.pstar_status_quo_iff}
+\leanok
+\uses{thm:ce_basic, thm:beh-br}
+In the standard special case of Bernheim--Rangel's framework, where frame-independent choices maximize $u$ on a rich domain and $s(\mu)$ is the status quo scaled by $1+\mu$, then $y$ is
+unambiguously chosen over $s(\mu)$ iff $\mu$ is below the CE gain of $y$; in particular $y\,P^*\,s(0)$ iff the CE gain is
+positive.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:beh-br} gives $y\,P^*\,s(\mu)\iff u(s(\mu))<u(y)=u(s(\lambda))$, and $u\circ s$ is strictly increasing.
+\end{proof}
+
+\section{Efficient use of information and higher-order reasoning}
+\label{sec:efficient_use}
+
+In the beauty contest of Definition~\ref{def:morris_shin}, compare the equilibrium use of information with its efficient
+use, and with finitely many rounds of reasoning about others.
+
+\begin{theorem}[Efficient use is Bayesian under Morris--Shin welfare]
+\label{thm:efficient_use}
+\lean{Econ.MorrisShin.lossOf_eq_sq, Econ.MorrisShin.lossOf_ge, Econ.MorrisShin.lossOf_eq_min_iff,
+  Econ.MorrisShin.lossOf_bayes, Econ.MorrisShin.efficient_anti_alpha, Econ.MorrisShin.efficient_anti_beta,
+  Econ.MorrisShin.loss_decomp, Econ.MorrisShin.public_info_harmful_imp,
+  Econ.MorrisShin.kappa_eq_bayes_iff, Econ.MorrisShin.loss_gt_efficient_iff}
+\leanok
+\uses{def:morris_shin, thm:morris_shin}
+$E(a_i-\theta)^2 = \frac{\alpha+\beta}{\alpha\beta}\big(\kappa-\frac{\alpha}{\alpha+\beta}\big)^2+\frac1{\alpha+\beta}$, so
+among linear strategies the loss is minimized exactly at the Bayesian weight $\alpha/(\alpha+\beta)$, with loss
+$1/(\alpha+\beta)$, decreasing in both precisions (Angeletos and Pavan 2007; Svensson 2006). The equilibrium loss is this
+minimum plus a misallocation term, so it exceeds the minimum iff $r\neq0$, and public information can be locally harmful
+only when $r>\tfrac12$.
+\end{theorem}
+\begin{proof}
+\leanok
+Complete the square.
+\end{proof}
+
+\begin{theorem}[Over-reaction relative to an optimal degree of coordination]
+\label{thm:ap_overreaction}
+\lean{Econ.MorrisShin.kappa_strictMonoOn, Econ.MorrisShin.kappa_lt_kappa_iff}
+\leanok
+\uses{def:morris_shin}
+$\kappa(r)=\alpha/(\alpha+\beta(1-r))$ is strictly increasing on $r<1$; hence for $r,r^*<1$, $\kappa(r)>\kappa(r^*)$ iff
+$r>r^*$. Reading $r^*$ as Angeletos--Pavan's socially optimal degree of coordination is interpretation.
+\end{theorem}
+\begin{proof}
+\leanok
+The denominator is positive and strictly decreasing in $r$.
+\end{proof}
+
+\begin{theorem}[Higher-order reasoning]
+\label{thm:ms_levelk}
+\lean{Econ.MorrisShin.bestResp, Econ.MorrisShin.isEqWeight_iff_bestResp, Econ.MorrisShin.levelW,
+  Econ.MorrisShin.levelW_zero, Econ.MorrisShin.levelW_succ, Econ.MorrisShin.bestResp_sub,
+  Econ.MorrisShin.levelW_sub_kappa, Econ.MorrisShin.tendsto_levelW, Econ.MorrisShin.levelW_le_kappa,
+  Econ.MorrisShin.levelW_mono, Econ.MorrisShin.lossOf_levelW_mono, Econ.MorrisShin.levelW_strictMono,
+  Econ.MorrisShin.lossOf_levelW_strictMono}
+\leanok
+\uses{def:morris_shin, thm:efficient_use, thm:levelk}
+Let $\kappa_0=\alpha/(\alpha+\beta)$ and $\kappa_{k+1}$ be the best response to $\kappa_k$. Then
+$\kappa_k-\kappa=(r\beta/(\alpha+\beta))^k(\kappa_0-\kappa)$, so $\kappa_k\to\kappa$ for $|r|<1$. For $0\le r<1$,
+$\kappa_0\le\kappa_k\le\kappa_{k+1}\le\kappa$ and the social loss rises with $k$, strictly if $r>0$. Since $\kappa_0$ is the
+efficient weight under Morris--Shin welfare, this is largely built in; it can fail under other welfare criteria or
+level-0 choices.
+\end{theorem}
+\begin{proof}
+\leanok
+The best response is affine with slope $r\beta/(\alpha+\beta)$ and fixed point $\kappa$; combine with
+Theorem~\ref{thm:efficient_use}.
+\end{proof}
+
+\section{Ramsey versus Mirrlees}
+\label{sec:ramsey_mirrlees}
+
+Ramsey taxation (linear taxes) and Mirrleesian taxation (any schedule subject to incentive compatibility) study the same
+planner with nested instrument sets; compare Theorems~\ref{thm:ramsey_tax} and~\ref{thm:mirrlees2}.
+
+\begin{definition}[Menus, implementation and incentive compatibility]
+\label{def:ramsey_mirrlees}
+\lean{Econ.RamseyMirrlees.IsIC, Econ.RamseyMirrlees.ImplementedBy, Econ.RamseyMirrlees.menuOf,
+  Econ.RamseyMirrlees.linearMenu}
+\leanok
+An allocation $a:\Theta\to X$ is incentive compatible if $U_\theta(a(\theta'))\le U_\theta(a(\theta))$ for all
+$\theta,\theta'$; a menu $M$ implements $a$ if each $a(\theta)\in M$ is optimal for $\theta$ in $M$. A tax schedule $T$
+gives the menu $\{(c,y): c\le y-T(y)\}$; the linear (Ramsey) menu is $T(y)=\tau y-L$.
+\end{definition}
+
+\begin{theorem}[Taxation principle and nesting]
+\label{thm:ramsey_mirrlees}
+\lean{Econ.RamseyMirrlees.taxation_principle, Econ.RamseyMirrlees.isIC_of_schedule, Econ.RamseyMirrlees.punishment_of_schedule,
+  Econ.RamseyMirrlees.cons_eq_of_income_eq, Econ.RamseyMirrlees.taxation_principle_schedule,
+  Econ.RamseyMirrlees.linearMenu_eq, Econ.RamseyMirrlees.isIC_of_linear,
+  Econ.RamseyMirrlees.ramsey_subset_mirrlees, Econ.RamseyMirrlees.ramsey_mem_mirrlees, Econ.RamseyMirrlees.ramsey_value_le}
+\leanok
+\uses{def:ramsey_mirrlees}
+An allocation is implementable by some menu iff it is incentive compatible. If utility strictly increases in
+consumption and every income admits a punishing consumption level, every IC allocation is implemented by a nonlinear
+income-tax schedule (Hammond 1979; Rochet 1985; Guesnerie 1995); conversely schedule-implemented allocations are IC and
+satisfy the punishment condition. Linear tax systems are particular
+schedules, so every feasible Ramsey allocation is a feasible schedule-implementable allocation, and the supremum of
+welfare over the former is at most that over the latter.
+\end{theorem}
+\begin{proof}
+\leanok
+If $M$ implements $a$, each $a(\theta')\in M$, so type $\theta$ weakly prefers $a(\theta)$; conversely the range of an
+IC allocation implements it. For schedules, IC and strict monotonicity force equal consumption at equal income; tax
+each chosen income at the implied consumption and other incomes at the punishing level.
+\end{proof}
+
+\begin{theorem}[A strict gap: the excess burden of Ramsey taxation]
+\label{thm:ramsey_gap}
+\lean{Econ.RamseyMirrlees.util, Econ.RamseyMirrlees.Feasible, Econ.RamseyMirrlees.ramsey_allocation,
+  Econ.RamseyMirrlees.ramsey_implemented, Econ.RamseyMirrlees.ramsey_feasible_iff, Econ.RamseyMirrlees.ramsey_exists,
+  Econ.RamseyMirrlees.ramsey_welfare_eq, Econ.RamseyMirrlees.ramsey_welfare_le, Econ.RamseyMirrlees.lumpSum_implemented,
+  Econ.RamseyMirrlees.linear_lumpSum, Econ.RamseyMirrlees.mirrlees_gt_ramsey}
+\leanok
+\uses{thm:ramsey_mirrlees}
+One type, wage $1$, utility $c-y^2/2$, revenue requirement $g>0$ ($c+g\le y$). Under a linear tax $\tau$ without
+lump-sum component the allocation is $y=1-\tau$, $c=(1-\tau)^2$, with utility $\tfrac12-\tau(1-\tau)-\tau^2/2$
+(revenue plus excess burden $\tau^2/2$); it is feasible iff $g\le\tau(1-\tau)$, so feasible Ramsey allocations exist iff
+$g\le\tfrac14$; a feasible one has utility at most $\tfrac12-g-\tau^2/2$. The lump-sum
+schedule $T\equiv g$ implements the feasible allocation $(1-g,1)$ with utility $\tfrac12-g$, which beats every feasible
+no-lump-sum Ramsey allocation by at least $g^2/2$. A linear system with lump-sum component $L=-g$ reaches the same
+allocation, so the gap comes entirely from banning lump-sum taxes.
+\end{theorem}
+\begin{proof}
+\leanok
+The type maximizes $(1-\tau)y-y^2/2$; feasibility gives $0<g\le\tau(1-\tau)\le\tau$, so $\tau^2\ge g^2$.
+\end{proof}
+
+\section{Hulten's theorem with markups}
+\label{sec:net_markups}
+
+Hulten's theorem (Section~\ref{sec:hulten_horizontal}) concerns efficient economies. With markups, two things change
+(Baqaee and Farhi 2020).
+
+\begin{definition}[Economies with markups]
+\label{def:net_markups}
+\lean{Econ.NetMarkups.labor, Econ.NetMarkups.logY, Econ.NetMarkups.logYEff, Econ.NetMarkups.sales,
+  Econ.NetMarkups.IsHEq, Econ.NetMarkups.IsVEq,
+  Econ.NetMarkups.vLabor1, Econ.NetMarkups.vLabor2, Econ.NetMarkups.vLogY, Econ.NetMarkups.vSales1, Econ.NetMarkups.vGDP}
+\leanok
+\uses{def:hulten_horizontal}
+Horizontal: sectors $x_i=A_il_i$ feed $Y=\prod_ix_i^{a_i}$; sector $i$ charges markup $\mu_i$ over the unit wage, and
+equilibrium requires Cobb--Douglas spending shares and labour clearing. Vertical: a competitive upstream sector
+$x_1=A_1l_1$ sells to a downstream producer $Y=A_2l_2^{1-\omega}x_1^\omega$ with markup $\mu$; equilibrium requires
+Cobb--Douglas cost shares, upstream marginal-cost pricing and labour clearing.
+\end{definition}
+
+\begin{theorem}[Horizontal economy: Hulten survives, levels are misallocated]
+\label{thm:net_markups_h}
+\lean{Econ.NetMarkups.sum_a_div_mu_pos, Econ.NetMarkups.labor_pos, Econ.NetMarkups.sum_labor,
+  Econ.NetMarkups.isHEq_labor, Econ.NetMarkups.labor_isHEq, Econ.NetMarkups.salesShare_eq,
+  Econ.NetMarkups.hulten_markups, Econ.NetMarkups.logY_sub_efficient, Econ.NetMarkups.misallocation_le,
+  Econ.NetMarkups.misallocation_eq_iff, Econ.NetMarkups.logYEff_eq, Econ.NetMarkups.logY_eq_log_output}
+\leanok
+\uses{def:net_markups}
+The equilibrium labour allocation is $l_i=(a_i/\mu_i)/\sum_ja_j/\mu_j$. Sales shares equal $a_i$ and $\log Y(A')-\log Y(A)=\sum_ia_i(\log A'_i-\log A_i)$. Output is below the efficient level by
+$\sum_ia_i\log(l_i/a_i)\le0$, with equality iff all markups are equal.
+\end{theorem}
+\begin{proof}
+\leanok
+Labour does not depend on $A$; $\log x\le x-1$ with equality only at $x=1$, and $\sum_il_i=\sum_ia_i=1$.
+\end{proof}
+
+\begin{theorem}[Vertical economy: sales shares understate]
+\label{thm:net_markups_v}
+\lean{Econ.NetMarkups.isVEq_labor, Econ.NetMarkups.IsVEqGDP, Econ.NetMarkups.vEq_shares, Econ.NetMarkups.vEq_exists,
+  Econ.NetMarkups.vEq_closed_forms, Econ.NetMarkups.vSalesShare1, Econ.NetMarkups.vCostShare1, Econ.NetMarkups.vHulten,
+  Econ.NetMarkups.vHulten2, Econ.NetMarkups.vLogY_eq, Econ.NetMarkups.vElasticity_eq_mul,
+  Econ.NetMarkups.vHulten_fails_iff, Econ.NetMarkups.vSales_lt_elasticity}
+\leanok
+\uses{def:net_markups}
+In equilibrium $l_1=\omega$, $l_2=1-\omega$ whatever $\mu$, so output is the planner's (no misallocation). Upstream sales
+over GDP (wages plus profits; with markup pricing GDP is $\mu$ times downstream cost) are $\omega/\mu$, while scaling $A_1$ by $e^t$ raises $\log Y$ by exactly $\omega t$. Sales-based Hulten holds iff
+$\mu=1$; with $\mu>1$ the sales share understates the elasticity, which equals the cost-based weight $\omega$, the
+downstream cost share of the upstream input.
+\end{theorem}
+\begin{proof}
+\leanok
+Direct computation.
+\end{proof}
+
+\section{Mean field games with forbidden transitions}
+\label{sec:mfg_forbidden}
+
+Some moves are impossible: one-way roads, irreversible investment, a graph of feasible migrations. Their cost is
+$+\infty$. Let $A_t(x)\subseteq X$ be the set of allowed destinations from $x$ at date $t<T$, and let the
+\emph{face} $\Delta_t^A(x)=\{p\in\Delta(X): p_y=0 \text{ for } y\notin A_t(x)\}$ be the set of rows that use only
+allowed moves. The control cost $L_t(x,\cdot)$ is only required to be finite, continuous and convex on this face;
+its values elsewhere are irrelevant (they stand for $+\infty$). A policy \emph{respects} $A$ if its rows lie in
+the faces at every date $t<T$. A \emph{constrained mean field equilibrium} is an admissible policy $\alpha$
+respecting $A$ that generates the path $m$ and minimizes the population's cost against $m$ among admissible
+policies respecting $A$.
+
+\begin{definition}[Redirecting forbidden mass]
+\label{def:mfg_redirect}
+\lean{Econ.MFG.forbMass, Econ.MFG.redirect, Econ.MFG.forbMass_apply, Econ.MFG.redirect_apply, Econ.MFG.Game.face, Econ.MFG.Game.Respects,
+  Econ.MFG.Game.IsConstrainedEquilibrium, Econ.MFG.Game.penalize}
+\leanok
+\uses{def:mfg}
+The forbidden mass of a row is $f_A(p)=\sum_{y\notin A}p_y$, and $r_{A,y_0}(p)$ moves it to the allowed state
+$y_0$. Both are linear; $r$ maps the simplex onto the face and fixes the face. The \emph{penalized game} has control
+cost $L^K_t(x,p)=L_t(x,r(p))+K f_{A_t(x)}(p)$ for $t<T$, with allowed states $y_0(t,x)\in A_t(x)$.
+\end{definition}
+
+\begin{lemma}[Penalized and original costs agree on constrained policies]
+\label{lem:mfg_penalize}
+\lean{Econ.MFG.forbMass_eq_zero, Econ.MFG.forbMass_nonneg, Econ.MFG.le_forbMass, Econ.MFG.redirect_eq_self,
+  Econ.MFG.forbMass_redirect, Econ.MFG.sum_redirect_mul, Econ.MFG.sum_redirect_mul_le,
+  Econ.MFG.Game.isCompact_face, Econ.MFG.Game.face_subset, Econ.MFG.Game.continuousOn_penalize,
+  Econ.MFG.Game.convexOn_penalize, Econ.MFG.Game.redirect_mem_face,
+  Econ.MFG.Game.penalize_L, Econ.MFG.Game.penalize_L_of_zero, Econ.MFG.Game.J_congr,
+  Econ.MFG.Game.flow_penalize, Econ.MFG.Game.J_penalize, Econ.MFG.Game.cost_penalize}
+\leanok
+\uses{def:mfg_redirect, thm:mfg_bellman}
+The penalized and original games have the same flows, and on policies respecting $A$ the same costs-to-go and
+population costs. If $|W|\le C$ and $p\ge 0$, redirecting changes $\sum_y p_yW_y$ by at most $2Cf_A(p)$.
+\end{lemma}
+\begin{proof}
+\leanok
+On a face $r$ is the identity and $f_A=0$, so $L^K=L$ along constrained rows; costs-to-go depend only on the rows
+from the current date on (backward induction), and population costs are $m_0$-averages of costs-to-go. For the
+bound, $\sum_y r(p)_yW_y-\sum_y p_yW_y=f_A(p)W_{y_0}-\sum_{y\notin A}p_yW_y\le 2Cf_A(p)$.
+\end{proof}
+
+\begin{theorem}[Exact penalty]
+\label{thm:mfg_penalty}
+\lean{Econ.MFG.Game.J_ge_of_bound, Econ.MFG.Game.J_le_of_bound, Econ.MFG.exists_common_bound,
+  Econ.MFG.Game.penalty_exact, Econ.MFG.Game.penalty_exact_iff}
+\leanok
+\uses{lem:mfg_penalize}
+Suppose $y_0(t,x)\in A_t(x)$ for $t<T$, each $L_t(x,\cdot)$ is continuous on its face and each $F_t$ ($t<T$) and $G$
+is continuous on the simplex. There is $K_0$ such that for every $K>K_0$, every Bellman-optimal policy of the
+penalized game against any path of distributions respects $A$; $K_0$ does not depend on the path. For such $K$ the
+Bellman-optimal policies of the penalized game are exactly the policies respecting $A$ that are optimal among
+constrained policies from every date and state.
+\end{theorem}
+\begin{proof}
+\leanok
+By compactness $|F_t|\le c_F$, $|L_t(x,\cdot)|\le c_L$ on the faces and $|G|\le c_G$. Let $c=c_F+c_L$ and
+$C=Tc+c_G$; take $K_0=2C$. Every cost-to-go of a Bellman-optimal policy $\alpha$ lies in $[-C,C]$: from below
+because $L^K_t(x,p)\ge L_t(x,r(p))\ge -c_L$, from above because $\alpha$ does at least as well as the policy that
+always moves to $y_0$, whose penalized and original costs coincide (backward induction in both cases). If
+$\alpha_t(x)$ had forbidden mass $f>0$, replacing that one row by its redirection lowers the control cost by $Kf$,
+leaves the continuation values (which depend only on later rows) unchanged, and raises the expected continuation by
+at most $2Cf<Kf$, contradicting Bellman optimality at $(t,x)$. Conversely a constrained-optimal policy does at least
+as well as a penalized Bellman-optimal one (which respects $A$), so it is itself penalized Bellman-optimal.
+\end{proof}
+
+\begin{theorem}[Existence with forbidden transitions]
+\label{thm:mfg_forbidden}
+\lean{Econ.MFG.Game.exists_constrained_equilibrium, Econ.MFG.Game.not_respects_of_empty,
+  Econ.MFG.Game.not_exists_constrained_equilibrium, Econ.MFG.Game.isConstrainedEquilibrium_true_iff,
+  Econ.MFG.Game.face_true}
+\leanok
+\uses{thm:mfg_penalty, thm:mfg_weak}
+If $A_t(x)\neq\emptyset$ for all $t<T$ and $x$, each $L_t(x,\cdot)$ ($t<T$) is continuous and convex on its face,
+and each $F_t$ ($t<T$) and $G$ is continuous on the simplex, a constrained mean field equilibrium $(\alpha,m)$ exists,
+and $\alpha$ is optimal among constrained policies for an individual starting at any date $t\le T$ and any state.
+The nonemptiness hypothesis is necessary: if $A_t(x)=\emptyset$ for some $t<T$, no admissible policy respects $A$,
+so no constrained equilibrium exists. With nothing forbidden, constrained equilibria are the mean field equilibria of
+Definition~\ref{def:mfg}.
+\end{theorem}
+\begin{proof}
+\leanok
+Choose $y_0(t,x)\in A_t(x)$ and $K>K_0$. The penalized costs are continuous and convex on the whole simplex (a
+convex continuous function composed with a linear map into the face, plus a linear term), so by
+Theorem~\ref{thm:mfg_weak} the penalized game has a Bellman-optimal equilibrium. By Theorem~\ref{thm:mfg_penalty} its
+policy respects $A$; by Lemma~\ref{lem:mfg_penalize} its costs and those of every competing constrained policy are the
+original ones.
+\end{proof}
+
+\begin{theorem}[Uniqueness of the constrained path]
+\label{thm:mfg_forbidden_unique}
+\lean{Econ.MFG.Game.constrained_sum_nonpos, Econ.MFG.Game.constrained_lasryLions, Econ.MFG.Game.constrained_common_path,
+  Econ.MFG.Game.exists_unique_constrained_path}
+\leanok
+\uses{thm:mfg_forbidden, thm:lasry_lions}
+If moreover every $F_t$ ($t<T$) and $G$ are strictly monotone on distributions, all constrained equilibria have the
+same distribution path up to the horizon.
+\end{theorem}
+\begin{proof}
+\leanok
+The Lasry--Lions duality argument only compares each equilibrium policy with the other one, and both respect $A$.
+\end{proof}
+
+\begin{remark}[A one-way road]
+\label{ex:mfg_one_way}
+\lean{Econ.MFG.oneWay, Econ.MFG.oneWayA, Econ.MFG.oneWay_cost, Econ.MFG.oneWay_flow_stay,
+  Econ.MFG.oneWay_constrained}
+\leanok
+\uses{thm:mfg_forbidden}
+Two states, one period, uniform start, terminal cost $1$ in state $1$ and no other costs; from state $1$ the only
+allowed move is to stay. Staying put is a constrained equilibrium, and no constrained equilibrium is an unconstrained
+one: without the constraint everyone would move to state $0$ at zero cost, while a constrained policy leaves at least
+half the population in state $1$.
+\end{remark}
+
+\section{Existence of the stationary distribution for monotone processes}
+\label{sec:monotone_existence}
+
+Theorem~\ref{thm:hp_convergence} assumes an invariant distribution. On the real line it can instead be constructed as
+the limit of the iterates, using completeness of the space of distributions in the upper-set (Kolmogorov) distance (Dubins--Freedman,
+Bhattacharya--Lee). Hopenhayn and Prescott work on a compact box in $\mathbb R^n$ with mixing between the extreme
+points; in one dimension their condition is the uniform splitting used here, which requires transitions with bounded
+range.
+
+\begin{lemma}[Monotone mixing is a contraction]
+\label{lem:monotone_contraction}
+\lean{Econ.iterComp_add, Econ.iterComp_of_invariant, Econ.upperDist_iterComp_le₂, Econ.monotone_contraction}
+\leanok
+\uses{lem:upper_dist_step}
+Under the splitting condition, from any two initial distributions $\mu,\nu$ the distributions after $n$ periods
+satisfy $|(\mu\kappa^n)(U)-(\nu\kappa^n)(U)|\le(1-\delta)^{\lfloor n/N\rfloor}$ for every measurable upper set $U$.
+\end{lemma}
+\begin{proof}
+\leanok
+As in Lemma~\ref{lem:upper_dist_step}, with $\nu$ in place of the invariant $\pi$: the distance starts at most $1$
+and each block of $N$ steps contracts it by $1-\delta$; the remaining steps do not expand it.
+\end{proof}
+
+\begin{lemma}[Upper sets of the real line]
+\label{lem:real_upper_sets}
+\lean{Econ.upperSet_Ioi_sInf_subset_subset_Ici, Econ.abs_real_Ici_le, Econ.abs_real_upperSet_le,
+  Econ.real_Iic_eq, Econ.eq_of_real_Ioi}
+\leanok
+A nonempty upper set $U\neq\mathbb R$ satisfies $(\inf U,\infty)\subseteq U\subseteq[\inf U,\infty)$. Hence if
+$|\mu(b,\infty)-\nu(b,\infty)|\le\varepsilon$ for all $b$, then $|\mu(U)-\nu(U)|\le\varepsilon$ for every upper set $U$,
+and probability measures that agree on all $(b,\infty)$ are equal.
+\end{lemma}
+\begin{proof}
+\leanok
+An element outside $U$ is a lower bound of $U$. The sets $[a,\infty)$ are decreasing limits of $(a-1/(k+1),\infty)$,
+so the bound passes to them by continuity from above. Agreement on $(b,\infty)$ is agreement of the CDFs.
+\end{proof}
+
+\begin{theorem}[Hopenhayn--Prescott existence and uniqueness on $\mathbb R$]
+\label{thm:hp_existence}
+\lean{Econ.exists_invariant_of_monotone_mixing, Econ.hopenhayn_prescott}
+\leanok
+\uses{lem:monotone_contraction, lem:real_upper_sets, thm:hp_convergence}
+Let $\kappa$ be a monotone Markov kernel on $\mathbb R$ such that, for some $N\ge1$, $\delta>0$ and $c$, from every
+state after $N$ steps the state is $\le c$ with probability at least $\delta$ and $\ge c$ with probability at least
+$\delta$. Then $\kappa$ has a unique invariant distribution $\pi$, and for every initial distribution $\mu$, every $n$
+and every measurable upper set $U$, $|(\mu\kappa^n)(U)-\pi(U)|\le(1-\delta)^{\lfloor n/N\rfloor}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\mu_n=\delta_0\kappa^n$ and $F_n(x)=\mu_n(-\infty,x]$. Applying Lemma~\ref{lem:monotone_contraction} to $\delta_0$
+and $\delta_0\kappa^k$ gives $\sup_x|F_n-F_{n+k}|\le(1-\delta)^{\lfloor n/N\rfloor}$, so the $F_n$ converge uniformly to
+some $F$. A uniform limit of CDFs is increasing and right-continuous with limits $0$ and $1$ at $\mp\infty$, so it is the
+CDF of a probability measure $\pi$, and $\mu_n\to\pi$ in the upper-set distance by Lemma~\ref{lem:real_upper_sets}.
+A monotone kernel does not expand that distance, so $\mu_{n+1}=\kappa\mu_n\to\kappa\pi$ and $\kappa\pi=\pi$. Convergence
+is Theorem~\ref{thm:hp_convergence}. Two invariant distributions are within $(1-\delta)^{\lfloor n/N\rfloor}$ of each
+other for every $n$ (Lemma~\ref{lem:monotone_contraction}), so they agree on every $(b,\infty)$ and are equal.
+\end{proof}
+
+\begin{remark}[A binary shock]
+\label{ex:binary_shock}
+\lean{Econ.clamp01, Econ.monotone_clamp01, Econ.measurable_clamp01, Econ.clamp01_mem, Econ.binaryShock,
+  Econ.binaryShock_apply, Econ.binaryShock_real, Econ.binaryShock_monotone, Econ.binaryShock_split,
+  Econ.binaryShock_stationary}
+\leanok
+\uses{thm:hp_existence}
+Let next period's state be half of today's state clamped to $[0,1]$, plus $1/2$ with probability $1/2$. The kernel is
+monotone, and from every state the next state is $\le1/2$ with probability at least $1/2$ and $\ge1/2$ with
+probability at least $1/2$. So there is a unique stationary distribution, and the distribution after $n$ periods is
+within $2^{-n}$ of it on every measurable upper set. (The stationary law is uniform on $[0,1]$; this is not
+formalized. From a point mass the iterates are discrete, so total-variation convergence fails.)
+\end{remark}
+
+\section{Markups in production networks: cost-based Domar weights}
+\label{sec:markup_network}
+
+Section~\ref{sec:net_markups} showed with two examples that, with markups, sales weights fail and cost weights work in
+Hulten's formula. Here this is proved for every Cobb--Douglas network of Chapter~\ref{chap:prod_networks} with
+sector-specific markups $\mu_i\ge1$ (Baqaee--Farhi 2020, Theorem~1 with Cobb--Douglas and fixed markups).
+
+\begin{definition}[Markup economy]
+\label{def:markup_network}
+\lean{Econ.ProdNetworks.Network.withMarkups, Econ.ProdNetworks.Network.withMarkups_Ω,
+  Econ.ProdNetworks.Network.revDomar, Econ.ProdNetworks.Network.laborShare,
+  Econ.ProdNetworks.Network.IsMarkupPrice, Econ.ProdNetworks.Network.IsMarkupEq,
+  Econ.ProdNetworks.Network.logY}
+\leanok
+\uses{def:pn_network}
+Sector $i$ prices at $\mu_i$ times unit cost: $\pi_i=\log\mu_i-\log z_i+k_i+\sum_j\omega_{ij}\pi_j$. It spends the
+share $\omega_{ij}/\mu_i$ of its revenue on input $j$ and $\alpha_i/\mu_i$ on labour. The revenue-based network has
+input--output matrix $\Omega/\mu$ and Domar weights $\lambda=\beta'(I-\Omega/\mu)^{-1}$; the cost-based weights are
+$\tilde\lambda=\beta'(I-\Omega)^{-1}$. In equilibrium sales $S$ and nominal GDP $E$ satisfy
+$S_i=\beta_iE+\sum_j(\omega_{ji}/\mu_j)S_j$ and $\sum_i\alpha_iS_i/\mu_i=1$; real GDP is $\log Y=\log E-\log\mathrm{CPI}$.
+\end{definition}
+
+\begin{theorem}[Equilibrium with markups]
+\label{thm:markup_network_eq}
+\lean{Econ.ProdNetworks.Network.isMarkupPrice_iff, Econ.ProdNetworks.Network.existsUnique_markupPrice,
+  Econ.ProdNetworks.Network.nonneg_of_eq_add, Econ.ProdNetworks.Network.revDomar_nonneg,
+  Econ.ProdNetworks.Network.laborShare_pos, Econ.ProdNetworks.Network.markupEq_iff,
+  Econ.ProdNetworks.Network.existsUnique_markupEq, Econ.ProdNetworks.Network.salesShare_eq,
+  Econ.ProdNetworks.Network.income_eq, Econ.ProdNetworks.Network.laborShare_le_one}
+\leanok
+\uses{def:markup_network, lem:pn_prices, thm:pn_sales}
+Prices exist and are unique. The equilibrium is unique: $S=E\lambda$ and $E=1/\sum_i\alpha_i\lambda_i/\mu_i$, the
+inverse of labour's share of GDP, which is positive and at most one. Sales shares $S_i/E$ are the revenue-based weights
+$\lambda_i$. Nominal GDP is wages plus profits: $E=1+\sum_i(1-1/\mu_i)S_i$. The equilibrium conditions do not involve
+productivity.
+\end{theorem}
+\begin{proof}
+\leanok
+Prices: replace $z_i$ by $z_i/\mu_i$ in Lemma~\ref{lem:pn_prices}. Sales: if $(S,E)$ clears goods markets then
+$S+(1-E)\lambda$ solves the sales equations of the revenue-based network with $E=1$, so it equals $\lambda$
+(Theorem~\ref{thm:pn_sales}). Labour clearing then pins down $E$. Positivity: $\sum_i\lambda_i\alpha'_i=1$ for the
+revenue-based labour shares, so some $\lambda_i>0$.
+\end{proof}
+
+\begin{theorem}[Hulten with markups]
+\label{thm:markup_network_hulten}
+\lean{Econ.ProdNetworks.Network.hulten_cost_based, Econ.ProdNetworks.Network.hulten_sales_fails,
+  Econ.ProdNetworks.Network.logY_change}
+\leanok
+\uses{thm:markup_network_eq, thm:pn_hulten}
+With markups held fixed, for any two productivity vectors and their equilibria,
+$\log Y(z')-\log Y(z)=\sum_i\tilde\lambda_i(\log z'_i-\log z_i)$ with the cost-based weights. When only sector $i$'s
+productivity changes, the sales-weighted prediction $\lambda_i\Delta\log z_i$ is wrong whenever
+$\lambda_i\neq\tilde\lambda_i$. When markups change too,
+$\Delta\log Y=\sum_i\tilde\lambda_i(\Delta\log z_i-\Delta\log\mu_i)-\Delta\log(\text{labour share})$.
+\end{theorem}
+\begin{proof}
+\leanok
+$E$ does not depend on $z$, and log prices are those of the competitive network with productivities $z_i/\mu_i$, so
+Theorem~\ref{thm:pn_hulten} applies; $\log(z'_i/\mu_i)-\log(z_i/\mu_i)=\log z'_i-\log z_i$. With changing markups,
+the same argument applies to $z_i/\mu_i$, and $\log E=-\log(\text{labour share})$.
+\end{proof}
+
+\begin{theorem}[Sales weights understate cost weights]
+\label{thm:markup_network_le}
+\lean{Econ.ProdNetworks.Network.revDomar_le_domar, Econ.ProdNetworks.Network.revDomar_lt_domar,
+  Econ.ProdNetworks.Network.revDomar_one}
+\leanok
+\uses{thm:markup_network_eq}
+With $\mu\ge1$, $\lambda\le\tilde\lambda$ componentwise, strictly for a sector $i$ that sells to a sector $j$ with
+$\mu_j>1$, $\omega_{ji}>0$ and $\tilde\lambda_j>0$. Without markups $\lambda=\tilde\lambda$.
+\end{theorem}
+\begin{proof}
+\leanok
+$w=\tilde\lambda-\lambda$ solves $w_i=f_i+\sum_j(\omega_{ji}/\mu_j)w_j$ with
+$f_i=\sum_j\omega_{ji}(1-1/\mu_j)\tilde\lambda_j\ge0$, so $w\ge0$ (the sales-nonnegativity argument with final demand
+$f$), and $w_i\ge f_i>0$ in the strict case.
+\end{proof}
+
+\begin{remark}[The vertical economy]
+\label{ex:markup_network_vertical}
+\lean{Econ.ProdNetworks.Network.vertical, Econ.ProdNetworks.Network.verticalMarkup,
+  Econ.ProdNetworks.Network.one_le_verticalMarkup, Econ.ProdNetworks.Network.vertical_weights}
+\leanok
+\uses{thm:markup_network_le, thm:net_markups_v}
+In the vertical economy of Section~\ref{sec:net_markups} (sector $1$ uses input $0$ with cost share $\omega$, the household
+buys only good $1$, markup $\mu$ downstream), the upstream cost weight is $\omega$, its sales weight is $\omega/\mu$ (strictly
+smaller when $\omega>0$, $\mu>1$), and labour's share of GDP is $1/\mu$.
+\end{remark}

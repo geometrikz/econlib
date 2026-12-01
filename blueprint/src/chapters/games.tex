@@ -735,6 +735,62 @@ from $\bar x$) is the least equilibrium above $\bar x$, the join of $E$. Meets a
 opponent profile of $s\vee s'$ equals that of $s$ or $s'$, and the strong set order applies.
 \end{proof}
 
+\begin{theorem}[Greatest and least equilibria on complete lattices (Milgrom--Shannon 1994; Vives 1990; Milgrom--Roberts 1990)]
+\label{thm:nash-tarski}
+\lean{Econ.ownPayoff, Econ.HasGreatestBR, Econ.HasLeastBR, Econ.bestResponse_inf_sup, Econ.greatestBRMap, Econ.leastBRMap, Econ.exists_greatest_nash, Econ.exists_least_nash, Econ.nash_le_of_bestResponse_up, Econ.le_nash_of_bestResponse_up, Econ.exists_bestResponse_of_finite, Econ.hasGreatestBR_of_finite, Econ.hasLeastBR_of_finite, Econ.exists_greatest_least_nash_finite, Econ.coordGame2, Econ.coordGame2_own, Econ.coordGame2_conditions, Econ.coordGame2_isNash_iff, Econ.bestResponse_inf_sup_self, Econ.capTbl, Econ.capGame, Econ.capGame_own, Econ.capGame_conditions, Econ.capGame_isNash_iff, Econ.capGame_extremal, Econ.paramPayoff, Econ.bestResponse_inf_sup_param, Econ.conditions_of_param, Econ.nash_le_greatest_nash_param, Econ.least_nash_le_nash_param}
+\leanok
+\uses{thm:milgrom-shannon-lattice, thm:nash-lattice}
+Let each player's strategy set be a complete lattice, and let each payoff be quasisupermodular in the own strategy with
+single crossing in (own strategy; profile). Then best responses rise in the strong set order. If greatest (least) best
+responses exist, which holds automatically for finite strategy sets, there is a greatest (least) pure Nash equilibrium.
+If best responses rise from one game to another in the strong set order, the greatest and least equilibria rise.
+\end{theorem}
+\begin{proof}
+\leanok
+If $a$ is best against $s$ and $b$ against $s'\ge s$, then $a$ beats $a\wedge b$, so by quasisupermodularity $a\vee b$
+beats $b$ at $s$, and by single crossing at $s'$. The strict versions give the dual. Hence the greatest-best-response
+map $s\mapsto(\sup BR_i(s))_i$ is monotone, and its greatest fixed point (Tarski) is an equilibrium. Every equilibrium
+$y$ satisfies $y\le \bar b(y)$, so it lies below the greatest fixed point. For comparative statics, an equilibrium of the
+lower game satisfies $x\le\bar b'(x)$, so it lies below the greatest fixed point of $\bar b'$.
+\end{proof}
+
+\begin{theorem}[Zhou's theorem on complete lattices (Zhou 1994)]
+\label{thm:nash-zhou-complete}
+\lean{Econ.HasSubcompleteBR, Econ.hasGreatestBR_of_subcomplete, Econ.hasLeastBR_of_subcomplete, Econ.hasSubcompleteBR_of_finite, Econ.nash_isLeast_upperBounds_complete, Econ.nash_isGreatest_lowerBounds_complete, Econ.nashCompleteLatticeOn, Econ.nashCompleteLatticeOn_le_iff, Econ.nashCompleteLatticeOn_sSup_isLeast, Econ.nashCompleteLatticeOn_sInf_isGreatest, Econ.nash_isLeast_upperBounds_finite, Econ.nash_isGreatest_lowerBounds_finite}
+\leanok
+\uses{thm:nash-tarski, thm:nash-lattice}
+With complete lattice strategy sets, payoffs quasisupermodular in the own strategy with single crossing in
+(own strategy; profile), and best-response sets that are nonempty subcomplete sublattices (automatic for finite strategy
+sets), every set of pure equilibria has a least upper bound and a greatest lower bound within the set of pure equilibria.
+Hence the pure equilibria form a complete lattice in the componentwise order.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\bar x=\sup E$. For a profile $x$ let $\Psi(x)_i$ be the least best response to $x\vee\bar x$ that lies above
+$\bar x_i$. It exists: for a best response $b$ and $e\in E$, $e_i\vee b$ is a best response, and the supremum of these
+is one above $\bar x_i$. Strong-set monotonicity of best responses makes $\Psi$ monotone. Its least fixed point $z$
+lies above $\bar x$, so $z\vee\bar x=z$ and $z$ is an equilibrium. Any equilibrium $y$ above $E$ satisfies
+$\Psi(y)\le y$, so $z\le y$. Infima are suprema of the equilibrium lower bounds.
+\end{proof}
+
+\begin{theorem}[Point-rationalizable strategies lie between the extremal equilibria (special case of Milgrom--Roberts 1990, Thm.~5)]
+\label{thm:point-rationalizable-bounds}
+\lean{Econ.IsPointBRSet, Econ.PointRationalizable, Econ.pointRationalizable_of_nash, Econ.pointRationalizable_le_greatest_nash, Econ.least_nash_le_pointRationalizable, Econ.isGreatest_pointRationalizable, Econ.isLeast_pointRationalizable, Econ.pointRationalizable_eq_of_unique, Econ.rpTarget, Econ.rpTbl, Econ.rpGame, Econ.rpGame_own, Econ.rpGame_conditions, Econ.rpGame_isNash_iff, Econ.rpGame_two_bestResponse_not_pointRationalizable}
+\leanok
+\uses{thm:nash-tarski}
+Under the hypotheses of Theorem~\ref{thm:nash-tarski}, every point-rationalizable strategy of player $i$ (Bernheim 1984:
+a member of a set closed under best responses to pure profiles from the set) lies between the $i$-th components of the
+least and greatest pure equilibria, and these bounds are themselves point-rationalizable. With a unique equilibrium, its
+strategies are the only point-rationalizable ones.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $R$ be a point best-response set and $\bar x_i=\sup R_i$. Each $b\in R_i$ is a best response to some $s\le\bar x$, so
+by strong-set monotonicity $b\vee\bar b_i(\bar x)$ is a best response to $\bar x$, whence $b\le\bar b_i(\bar x)$. So
+$\bar x\le\bar b(\bar x)$, and Tarski gives $\bar x\le$ the greatest fixed point, the greatest equilibrium. Dually for
+the least. Equilibrium strategies form singleton best-response sets.
+\end{proof}
+
 \begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
 \label{thm:sequential-br}
 \lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}
@@ -754,4 +810,20 @@ least best responses are monotone, so everyone's least best response weakly rise
 $x_n\le s$ for an equilibrium $s$, the reviser's new strategy is $\underline{BR}_i(x_n)\le\underline{BR}_i(s)\le s_i$.
 A rising sequence in a finite order is eventually constant; at a later step where player $i$ revises, constancy
 says $x_i=\underline{BR}_i(x)$, so the limit is an equilibrium, which lies below every equilibrium above the start.
+\end{proof}
+
+\begin{theorem}[Sequential best responses under ordinal complements]
+\label{thm:sequential-br-ordinal}
+\lean{Econ.seqLeastBR_le_leastBR_ord, Econ.seqLeastBR_monotone_ord, Econ.seqLeastBR_le_nash_ord, Econ.seqLeastBR_eventually_least_nash_ord, Econ.seqLeastBR_bot_eventually_least_nash_ord, Econ.greatestBR_le_seqGreatestBR_ord, Econ.seqGreatestBR_antitone_ord, Econ.nash_le_seqGreatestBR_ord, Econ.seqGreatestBR_eventually_greatest_nash_ord, Econ.seqGreatestBR_top_eventually_greatest_nash_ord, Econ.scTable, Econ.scGame, Econ.scGame_update_self, Econ.scGame_ordinal, Econ.scGame_not_strategic, Econ.scGame_isNash_one, Econ.scGame_isNash_two, Econ.scGame_one_le_of_isNash, Econ.scGame_seqLeastBR}
+\leanok
+\uses{thm:sequential-br, thm:ordinal-supermodular}
+The conclusions of Theorem~\ref{thm:sequential-br} hold under ordinal strategic complements (single crossing),
+which survive strictly increasing transformations of payoffs. In a symmetric $3\times3$ game with ordinal but not
+cardinal complements and equilibria $(1,1)$, $(2,2)$, alternating least-best-response updating from $(0,0)$ settles
+at $(1,1)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The proof of Theorem~\ref{thm:sequential-br} uses increasing differences only through monotonicity of the least
+and greatest best responses, which also holds under single crossing (Theorem~\ref{thm:ordinal-supermodular}).
 \end{proof}

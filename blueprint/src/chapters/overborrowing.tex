@@ -1,0 +1,44 @@
+% Lean: EconLean/Macro/Open/Overborrowing.lean
+\chapter{Overborrowing and Sudden Stops}
+\label{chap:overborrowing}
+
+Sources: Bianchi (2011); Mendoza (2010); Korinek (2018); Jeanne--Korinek (2010).
+
+\begin{definition}[Collateral economy]
+\label{def:overb}
+\lean{Econ.Overborrowing.Params, Econ.Overborrowing.Params.IsEq1, Econ.Overborrowing.Params.c1b, Econ.Overborrowing.Params.bb, Econ.Overborrowing.Params.dbar, Econ.Overborrowing.Params.hhC1}
+\leanok
+Date 1: \(c_1=y_1-d+b\), \(p=c_1\), \(b\le\kappa(y_1+p)\), \(c_2=y_2-b\), and the household's Kuhn--Tucker condition \(1/c_2\le1/c_1\) with equality when slack; \(0<\kappa<1\).
+\end{definition}
+
+\begin{theorem}[Crises and Fisherian amplification]
+\label{thm:overb_amp}
+\uses{def:overb}
+\lean{Econ.Overborrowing.Params.binding_of_constrained, Econ.Overborrowing.Params.c1_binding, Econ.Overborrowing.Params.crisis_iff, Econ.Overborrowing.Params.eq1_of_crisis, Econ.Overborrowing.Params.eq1_unique_of_crisis, Econ.Overborrowing.Params.amplification, Econ.Overborrowing.Params.private_effect}
+\leanok
+A crisis (\(c_1<c_2\)) occurs iff \(d>\bar d\); the constraint then binds, the equilibrium is unique, and \(c_1=((1+\kappa)y_1-d)/(1-\kappa)\). Inherited debt lowers consumption and the collateral price by \(1/(1-\kappa)>1\) per unit, while a price-taking household perceives \(1\).
+\end{theorem}
+\begin{proof}
+\leanok
+If the constraint were slack, Kuhn--Tucker would force \(c_1=c_2\). Solve the binding constraint with \(p=c_1\). If \(c_1=c_2\) the slack solution violates the constraint when \(d>\bar d\).
+\end{proof}
+
+\begin{definition}[Competitive and planner choices of debt]
+\label{def:overb_ce}
+\uses{def:overb}
+\lean{Econ.Overborrowing.Params.W, Econ.Overborrowing.Params.Wprime, Econ.Overborrowing.Params.welfare, Econ.Overborrowing.Params.IsCE0, Econ.Overborrowing.Params.IsPlannerOpt}
+\leanok
+Competitive: \(1/c_0=1/c_1\) with date 1 in equilibrium. Planner: chooses \(d\), leaves date 1 to the market, maximizes equilibrium welfare.
+\end{definition}
+
+\begin{theorem}[Overborrowing]
+\label{thm:overb}
+\uses{thm:overb_amp, def:overb_ce}
+\lean{Econ.Overborrowing.Params.wedge, Econ.Overborrowing.Params.W_le_tangent, Econ.Overborrowing.Params.hasDerivAt_W, Econ.Overborrowing.Params.overborrowing, Econ.Overborrowing.Params.planner_borrows_less, Econ.Overborrowing.Params.planner_example}
+\leanok
+The social marginal cost of debt exceeds the private one by \(\kappa/(1-\kappa)(1/c_1-1/c_2)>0\). If competitive debt leads to a crisis, every larger debt level lowers welfare, and the planner borrows strictly less; a calibration with \(d_{CE}=7/15\) and \(d_{SP}=0\) shows the hypotheses hold.
+\end{theorem}
+\begin{proof}
+\leanok
+Welfare is a sum of logs of affine functions of \(d\) in the crisis region, hence below its tangent; at \(d_{CE}\) its slope equals minus the wedge. Just below \(d_{CE}\) the negative slope makes welfare strictly higher.
+\end{proof}

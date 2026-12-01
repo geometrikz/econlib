@@ -3,6 +3,7 @@ module
 
 public import EconLean.GE.AggregateEndowment
 public import EconLean.GE.AumannGivenTypes
+public import EconLean.GE.FreeGoodDemand
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 @[expose] public section
@@ -69,6 +70,19 @@ theorem exists_truncStage [Fintype ι] [Nonempty ι] [DecidableEq ι] {K : Type*
       PositivePrices P ∧ IsProbabilityMeasure ρ ∧ ρ.map Prod.fst = ν.map (truncType M) ∧
       (∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1.1)) P (cost P (posEndow z.1.2))) ∧
       Integrable (fun z => z.2) ρ ∧ ∫ z, z.2 ∂ρ = ∫ t, clampEndow M t.2 ∂ν := by
+  sorry
+
+theorem exists_equilibriumDistribution_of_integrable_of_monotone [Fintype ι] [Nonempty ι]
+    [DecidableEq ι]
+    {K : Type*} [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
+    (hmono : ∀ t, MonotonePref (prefOf (U t))) (hfree : ∀ t, FreeGoodImproves (U t))
+    (ν : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ν] (hν0 : ∀ᵐ t ∂ν, 0 ≤ t.2)
+    (hint : Integrable (fun t => t.2) ν) (hagg : ∀ i, 0 < ∫ t, t.2 i ∂ν) :
+    ∃ (p : ι → ℝ) (ρ : Measure ((K × (ι → ℝ)) × (ι → ℝ))), PositivePrices p ∧
+      IsProbabilityMeasure ρ ∧ ρ.map Prod.fst = ν ∧
+      (∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1.1)) p (cost p z.1.2)) ∧
+      Integrable (fun z => z.2) ρ ∧ ∫ z, z.2 ∂ρ = ∫ t, t.2 ∂ν := by
   sorry
 
 theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] [DecidableEq ι]

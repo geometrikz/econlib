@@ -129,6 +129,23 @@ stable. A stable mechanism choosing $\mu_W$ is manipulated by $m_0$, one choosin
 acceptance is men-optimal, so it chooses $\mu_M$.
 \end{proof}
 
+\begin{theorem}[Roth's impossibility on larger markets]
+\label{thm:roth-impossibility-general}
+\lean{Econ.not_stable_strategyproof_of_card, Econ.extU, Econ.extU_choose_emb, Econ.extU_emb, Econ.extU_lt_of_not_emb, Econ.extU_lt_of_not_emb_left, Econ.extU_injective, Econ.extU_row, Econ.extU_restrict_stable, Econ.not_stable_strategyproof_of_embedding}
+\leanok
+\uses{thm:roth-impossibility}
+On any finite market with at least three men and three women, no stable matching mechanism is strategy-proof (everybody acceptable, strict preferences).
+\end{theorem}
+\begin{proof}
+\leanok
+Embed the $3\times3$ example: three men and three women keep its rankings and rank everyone else below each other;
+all other agents rank arbitrarily. In a stable matching every embedded man is matched to an embedded woman:
+otherwise, since at most two embedded women are held by embedded men, some embedded woman is free of embedded men
+and forms a blocking pair with him. So the embedded agents are matched among themselves, and the restriction is
+stable in the $3\times3$ market, hence one of its two stable matchings. The two deviations of the $3\times3$ proof
+change only the deviator's ranking and work verbatim.
+\end{proof}
+
 
 \begin{theorem}[Men-optimal is women-pessimal; rural hospitals (Knuth 1976; McVitie--Wilson 1970; Roth 1984)]
 \label{thm:rural-hospitals}
@@ -146,6 +163,71 @@ then $m$ weakly prefers $\mu$ to $\nu$, strictly since $\nu(m)\ne w$, so $(m,w)$
 Hence matched men under $\nu$ are matched under $\mu$, and matched women under $\mu$ are matched
 under $\nu$. Each matching matches equally many men and women, so
 $|W_\nu|=|M_\nu|\le|M_\mu|=|W_\mu|\le|W_\nu|$ and both inclusions are equalities.
+\end{proof}
+
+
+\begin{theorem}[Lattice of stable matchings (Conway; Knuth 1976)]
+\label{thm:stable-lattice}
+\lean{Econ.menJoin_isStable, Econ.menMeet_isStable, Econ.MenPrefers, Econ.menJoin, Econ.menMeet, Econ.knuth_lemma_gen, Econ.knuth_lemma, Econ.prefSetM, Econ.prefSetW, Econ.prefSetM_maps, Econ.prefSetW_back, Econ.stable_decomposition, Econ.menJoin_spec, Econ.menMeet_spec, Econ.menJoin_ge_left, Econ.menJoin_ge_right, Econ.menJoin_le, Econ.MenPrefers_antisymm, Econ.menMeet_le_left, Econ.menMeet_le_right, Econ.le_menMeet, Econ.exists_partner_of_stable, Econ.menJoin_isMatching, Econ.menMeet_comm, Econ.menMeet_isMatching, Econ.menMeet_aux, Econ.latMen, Econ.latWomen, Econ.latNu₁, Econ.latNu₂, Econ.latBot, Econ.latTop, Econ.latMen_injective, Econ.latWomen_injective, Econ.latEx_stable_iff, Econ.latNu₁_stable, Econ.latNu₂_stable, Econ.latEx_menMeet, Econ.latBot_stable, Econ.latEx_stable_iff_four, Econ.latEx_menJoin}
+\leanok
+\uses{thm:rural-hospitals}
+With strict preferences and everybody acceptable, let $\mu,\nu$ be stable. Giving every man the better
+(resp.\ worse) of his two partners yields a stable matching $\mu\vee\nu$ (resp.\ $\mu\wedge\nu$). These are the
+least upper and greatest lower bounds of $\mu,\nu$ in the men's pointwise order, which is a partial order;
+hence the stable matchings form a lattice. In a $4\times4$ market with exactly four stable matchings, the meet
+and the join of two stable matchings are two further stable matchings.
+\end{theorem}
+\begin{proof}
+\leanok
+Knuth's lemma: if $\nu$ is stable and $m$ strictly prefers $w$ to $\nu(m)$, then $w$ strictly prefers $\nu(w)$ to $m$,
+else $(m,w)$ blocks $\nu$. Decomposition lemma: let $A$ be the men preferring $\mu$ and $B$ the women preferring $\nu$.
+Knuth's lemma shows $\mu(A)\subseteq B$; with rural hospitals it shows every $w\in B$ is $\nu(m)$ for some $m\in A$.
+Both maps are injective, so $|A|=|B|$ and $\mu,\nu$ are bijections $A\to B$. If two men got the same woman in the join,
+one through $\mu$ and one through $\nu$, the decomposition lemma would put both in $A$ and force them equal. A pair
+blocking the join or meet is traced, using Knuth's lemma in both matchings, to a pair blocking $\mu$ or $\nu$. The
+bound properties are pointwise. The example's claims are checked by computation.
+\end{proof}
+
+
+\begin{theorem}[Men's join is women's meet (Conway; Knuth 1976)]
+\label{thm:stable-lattice-dual}
+\lean{Econ.menJoin_eq_some_iff, Econ.menMeet_eq_some_iff, Econ.menJoin_comm, Econ.woman_prefers_right_of_man_prefers_left, Econ.woman_prefers_left_of_man_prefers_right, Econ.WomenPrefers, Econ.menPrefers_iff_womenPrefers, Econ.menJoin_of_worst_left, Econ.menMeet_of_best_left, Econ.latEx_menJoin_womenMeet}
+\leanok
+\uses{thm:stable-lattice}
+For stable $\mu,\nu$ (strict preferences, everybody acceptable), man $m$ is matched to $w$ in $\mu\vee\nu$ iff $m$ is
+one of $w$'s partners under $\mu$ or $\nu$ and the one she likes less; dually $\mu\wedge\nu$ gives every woman the
+partner she likes more. On stable matchings, all men weakly prefer $\mu$ to $\nu$ iff all women weakly prefer $\nu$ to $\mu$.
+\end{theorem}
+\begin{proof}
+\leanok
+If $m$ strictly prefers $\mu(m)=w$ to $\nu(m)$, Knuth's lemma and uniqueness of $w$'s $\nu$-partner show that $w$
+strictly prefers that partner to $m$. If $m$ strictly prefers $\nu(m)$ to $\mu(m)=w$, the decomposition lemma
+(applied to $\nu,\mu$) puts $w$ among the women preferring $\mu$, so her $\nu$-partner is worse for her than $m$.
+Both directions of each equivalence follow by cases on which partner the man takes, using rural hospitals to get
+both partners and the symmetry of join and meet in $\mu,\nu$.
+\end{proof}
+
+
+\begin{theorem}[Stable strategy-proof matching exists iff one side has at most two agents]
+\label{thm:stable-sp-small}
+\lean{Econ.exists_stable_strategyproof_iff, Econ.daMatching_women_strategyproof_of_card_le_two, Econ.daMatching_isMatchingStrategyProof_of_card_le_two, Econ.womenDA, Econ.isStableMatchingMechanism_womenDA, Econ.womenDA_isMatchingStrategyProof_of_card_le_two, Econ.transposeMatching, Econ.transposeMatching_eq_some_iff, Econ.isStableMatching_transpose, Econ.improves_transpose, Econ.wImproves_transpose, Econ.injective_of_agree, Econ.not_wImproves_self, Econ.eq_or_eq_of_card_le_two, Econ.daMatching_menPrefers, Econ.daMatching_eq_tops, Econ.exists_partner_of_commonTop, Econ.partner_best_of_commonTop, Econ.isStable_of_change_of_commonTop}
+\leanok
+\uses{thm:roth-impossibility-general, thm:stable-lattice}
+With strict preferences, everybody acceptable and reports that are strict rankings, a stable matching mechanism
+that is strategy-proof for both sides exists if and only if there are at most two men or at most two women.
+With at most two men, men-proposing deferred acceptance is such a mechanism. With at most two women,
+women-proposing deferred acceptance is such a mechanism. (This converse to Roth's impossibility is proved here
+for the no-truncation model.)
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: Theorem~\ref{thm:roth-impossibility-general}. If: DA is strategy-proof for proposers (Dubins--Freedman).
+Suppose there are at most two men and a woman $w$ misreports. If the men's favourite women differ, every stable
+matching, so DA under any reports, gives each man his favourite. Otherwise both men rank some $w_0$ first. In
+every stable matching $w_0$ is matched to her favourite man, so $w_0$ cannot gain. For $w\ne w_0$, changing
+$w$'s ranking preserves stability: a blocking pair $(m,w)$ would have $m$ not matched to $w_0$, and $w$ unmatched,
+so it blocks under the true ranking too. Hence the truthful and the manipulated DA outcomes are men-optimal for
+the same set of stable matchings and coincide by antisymmetry. The women-proposing case follows by transposing.
 \end{proof}
 \section{Assortative matching}
 

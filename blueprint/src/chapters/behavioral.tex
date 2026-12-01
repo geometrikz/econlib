@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean % also EconLean/Networks/PublicGoodsStar.lean % also EconLean/Networks/CoAuthor.lean % also EconLean/Networks/CoAuthorStability.lean % also EconLean/Networks/CoAuthorComplete.lean % also EconLean/Networks/MyersonValue.lean % also EconLean/Networks/ImprovingPaths.lean % also EconLean/Networks/ImprovingCycle.lean % also EconLean/Networks/DegreeLinkStable.lean % also EconLean/Networks/BestShotDegree.lean % also EconLean/Networks/BestShotExistence.lean % also EconLean/Networks/ComplementsDegree.lean % also EconLean/Behavioral/FriedkinJohnsen.lean % also EconLean/Behavioral/FriedkinJohnsenInfluence.lean % also EconLean/Networks/PublicGoodsStability.lean % also EconLean/Networks/MyersonExistence.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1688,6 +1688,438 @@ If $i$ and $j$ are unconnected, $i$ can link to $j$ and gain at least $1-c>0$. I
 dropping its link to $j$, it reaches everyone it reached before and saves $c>0$. In the star the center reaches at
 most $k+1$ agents with $k$ links, and $k+1-ck\le n-c(n-1)$ when $c\le1$; a peripheral agent already reaches all $n$ at no
 cost. In the empty network a deviation to $k$ links reaches at most $k+1$ agents, and $k+1-ck\le1$ when $c\ge1$.
+\end{proof}
+
+\begin{theorem}[Bala--Goyal: strict Nash networks and the periphery-sponsored star]
+\label{thm:bg-strict}
+\lean{Econ.BalaGoyal.IsStrictNash, Econ.BalaGoyal.IsStrictNash.isNash, Econ.BalaGoyal.centerStar_strict, Econ.BalaGoyal.empty_strict, Econ.BalaGoyal.periStar, Econ.BalaGoyal.reach_periStar, Econ.BalaGoyal.reach_periStar_isolated, Econ.BalaGoyal.periStar_nash}
+\leanok
+\uses{thm:bg-two-way}
+In the two-way flow model, the center-sponsored star is a strict Nash network for $0<c<1$ and the empty network is a
+strict Nash network for $c>1$ (existence only). The periphery-sponsored star, where every other agent links to the
+center, is a Nash network for $0\le c\le n-1$.
+\end{theorem}
+\begin{proof}
+\leanok
+A center keeping $k<n-1$ links reaches at most $k+1$ agents, and $k+1-ck<n-c(n-1)$ when $c<1$; keeping all links plus a
+self-link costs $c>0$ more. Any nonempty deviation of a peripheral agent costs at least $c>0$ and cannot raise its
+reach $n$. In the empty network a deviation to $k\ge1$ links reaches at most $k+1$ agents and $k+1-ck<1$ when $c>1$. In
+the periphery-sponsored star a leaf linking to someone else gets at most $n-c$, and otherwise it is isolated and gets
+at most $1\le n-c$; the center reaches everyone at no cost.
+\end{proof}
+
+\begin{theorem}[Bala--Goyal: the wheel in the one-way flow model]
+\label{thm:bg-wheel}
+\lean{Econ.BalaGoyalOneWay.Profile, Econ.BalaGoyalOneWay.Observes, Econ.BalaGoyalOneWay.reach, Econ.BalaGoyalOneWay.payoff, Econ.BalaGoyalOneWay.IsStrictNash, Econ.BalaGoyalOneWay.wheel, Econ.BalaGoyalOneWay.reach_le, Econ.BalaGoyalOneWay.observes_wheel, Econ.BalaGoyalOneWay.reach_wheel, Econ.BalaGoyalOneWay.reach_update_empty, Econ.BalaGoyalOneWay.not_observes_next, Econ.BalaGoyalOneWay.wheel_strict}
+\leanok
+\uses{thm:bg-two-way}
+With one-way flow (agent $i$ observes $j$ if a chain of links $i\to\cdots\to j$, each paid by its tail, leads from $i$ to
+$j$) and payoff equal to the number of agents observed minus $c$ per own link, the wheel ($k$ links to $k+1$) lets
+everyone observe everyone and is a strict Nash network for $0<c<n-1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Walking along the wheel reaches every agent. Agent $i$'s payoff is $n-c$. With no links it observes only itself
+($1<n-c$). If it does not link to $i+1$, it cannot observe $i+1$, since only $i$ links to $i+1$, so it gets at most
+$n-1-c$. If it links to $i+1$ and to someone else, it pays at least $2c$ for at most $n$.
+\end{proof}
+
+\begin{theorem}[Bala--Goyal: strict Nash networks are stars or empty]
+\label{thm:bg-characterize}
+\lean{Econ.BalaGoyal.reach_switch, Econ.BalaGoyal.strict_target_leaf, Econ.BalaGoyal.no_self_link, Econ.BalaGoyal.sponsor_not_target, Econ.BalaGoyal.strict_iff_centerStar, Econ.BalaGoyal.strict_iff_empty}
+\leanok
+\uses{thm:bg-strict}
+In the two-way flow model, for $0<c<1$ and $n\ge2$ a profile is a strict Nash network iff it is a center-sponsored
+star; for $c>1$ it is a strict Nash network iff it is the empty network (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+If $i$ pays for a link to $j$ and $j$ has another neighbour $l\ne i$, moving the link to $l$ keeps every agent $i$
+reached (each was reached through $i$ or through $j$, and $j$ is now reached through $l$) at no extra cost; so in a
+strict Nash network every link's target is a leaf. Self-links cost $c>0$ for nothing, and a sponsor that is also a
+target would be a leaf with a link paid twice, so sponsors are not targets. For $c<1$ the network is connected, so
+the closed set $\{o\}\cup g_o$ around any sponsor $o$ is everyone, and nobody else sponsors. For $c>1$ a sponsor
+dropping a link to a leaf loses one contact and saves $c>1$.
+\end{proof}
+
+\begin{theorem}[Bala--Goyal one-way flow: Nash networks for $c<1$]
+\label{thm:bg-oneway-nash}
+\lean{Econ.BalaGoyalOneWay.wheel_nash, Econ.BalaGoyalOneWay.observes_all_of_nash, Econ.BalaGoyalOneWay.nash_sponsors_link, Econ.BalaGoyalOneWay.reach_from_empty, Econ.BalaGoyalOneWay.empty_strict_iff}
+\leanok
+\uses{thm:bg-wheel}
+In the one-way flow model with $n\ge2$ agents, the wheel is a Nash network for $0<c<n-1$. If $c<1$, in every Nash
+network every agent observes every other agent, so every agent sponsors at least one link. The empty network is a
+strict Nash network iff $c>1$ (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+The wheel is strict Nash, hence Nash. If $i$ does not observe $j$ in a Nash network, adding the link $i\to j$ costs
+$c<1$ and adds at least $j$ to what $i$ observes, a profitable deviation. Observing everyone with $n\ge2$ requires a
+link of one's own. Against the empty network, a deviation to a set $s$ of links reaches at most $|s\setminus\{i\}|+1$
+agents at cost $c|s|$, so it is unprofitable iff $c>1$ (for $c\le1$ a single link is weakly profitable).
+\end{proof}
+
+\begin{theorem}[Bala--Goyal one-way flow: strict Nash networks are wheels or empty]
+\label{thm:bg-oneway-strict}
+\lean{Econ.BalaGoyalOneWay.IsWheel, Econ.BalaGoyalOneWay.strict_wheel_or_empty, Econ.BalaGoyalOneWay.wheel_isWheel, Econ.BalaGoyalOneWay.isWheel_strict, Econ.BalaGoyalOneWay.isWheel_not_strict, Econ.BalaGoyalOneWay.strict_iff, Econ.BalaGoyalOneWay.strict_iff_empty, Econ.BalaGoyalOneWay.strict_iff_pos}
+\leanok
+\uses{thm:bg-wheel, thm:bg-oneway-nash}
+Call a network a wheel if every agent sponsors exactly one link, to $\sigma(i)$, where the permutation $\sigma$ has a
+single orbit. In the one-way flow model with $n\ge2$ agents and $c\ge0$, every strict Nash network is a wheel or the
+empty network. For $c>0$ a network is strict Nash iff it is empty and $c>1$, or it is a wheel and $c<n-1$. In
+particular for $0<c\le1$ the wheels are exactly the strict Nash networks (Bala and Goyal 2000).
+\end{theorem}
+\begin{proof}
+\leanok
+In a strict Nash network nobody links to itself, and no agent $j$ is the target of two links: if $i$ and $k$ both link to
+$j$, then $i$ could link to $k$ instead of $j$, still observing $j$ through $k$, at no extra cost. If some agent $l$
+sponsors a link, so does everyone: an agent $k$ without links has payoff $1$, but by linking to $l$ alone it would
+observe everyone $l$ observes, and $l$'s payoff exceeds $1$ only if $l$ observes more than $1+c$ agents. Since each agent
+has at least one link and each is targeted at most once, counting links shows that each agent has exactly one, along a
+permutation $\sigma$; then observation is symmetric. If $i$ and $j$ did not observe each other, $i$ relinking to $j$
+would observe $j$'s whole orbit plus itself, so $|O_i|>|O_j|+1$, and symmetrically $|O_j|>|O_i|+1$, a contradiction.
+So $\sigma$ has a single orbit. Conversely a wheel is strict for $0<c<n-1$ as for the labelled wheel (the only link to
+$\sigma(i)$ is $i$'s), and for $c\ge n-1$ dropping one's link is weakly profitable. The empty case is
+Theorem~\ref{thm:bg-oneway-nash}.
+\end{proof}
+
+\begin{theorem}[Bramoull\'e--Kranton: public goods in networks]
+\label{thm:bk-specialized}
+\lean{Econ.PublicGoodsNetwork.isNash_iff, Econ.PublicGoodsNetwork.spec_isNash_iff, Econ.PublicGoodsNetwork.exists_maximalIndep, Econ.PublicGoodsNetwork.exists_spec_nash, Econ.PublicGoodsNetwork.complete_isNash_iff, Econ.PublicGoodsNetwork.quadratic_singlePeaked}
+\leanok
+Agents on a finite simple graph choose efforts $x_i\ge0$ with payoff $b(x_i+s_i)-cx_i$, $s_i=\sum_{j\in N(i)}x_j$, where
+$f(y)=b(y)-cy$ is single-peaked at $e$. Then $x$ is a Nash equilibrium iff $x_i=\max(0,e-s_i)$ for all $i$. For $e>0$, a
+specialized profile ($x_i=e$ on $S$, $0$ elsewhere) is Nash iff $S$ is a maximal independent set, so a Nash equilibrium
+always exists; in the complete network with at least one agent, $x$ is Nash iff $x\ge0$ and $\sum_i x_i=e$
+(Bramoull\'e and Kranton 2007, Theorem 1).
+\end{theorem}
+\begin{proof}
+\leanok
+The payoff is $f(x_i+s_i)+cs_i$, and over $z=x_i+s_i\ge s_i\ge0$ the single-peaked $f$ has the unique maximizer
+$\max(s_i,e)$, i.e.\ $x_i=\max(0,e-s_i)$. For a specialized profile $s_i=e\,|N(i)\cap S|$: a specialist needs
+$s_i=0$ (no neighbour in $S$), a non-specialist needs $s_i\ge e$ (some neighbour in $S$). An independent set of maximum
+size is maximal. In the complete network $s_i=\sum_jx_j-x_i$; some $x_i>0$ gives $\sum_jx_j=e$, and $x=0$ is impossible
+since then $0=\max(0,e)=e$.
+\end{proof}
+
+\begin{theorem}[Bramoull\'e--Kranton: equilibrium structure and the star]
+\label{thm:bk-star}
+\lean{Econ.PublicGoodsNetwork.nash_cover, Econ.PublicGoodsNetwork.nash_active, Econ.PublicGoodsNetwork.nash_full_nbr, Econ.PublicGoodsNetwork.nash_full_indep, Econ.PublicGoodsNetwork.bot_isNash_iff, Econ.PublicGoodsNetwork.star_one_eq_top, Econ.PublicGoodsNetwork.star_isNash_iff}
+\leanok
+\uses{thm:bk-specialized}
+In the model of Theorem~\ref{thm:bk-specialized}, in every Nash equilibrium each closed neighbourhood provides at
+least $e$, and exactly $e$ for an agent with positive effort. For $e>0$, agents contributing $e$ form an independent set
+and their neighbours contribute nothing; in the empty network everyone contributes $e$; and in a star with $k\ge2$
+peripheral agents there are exactly two equilibria: the centre contributes $e$ and the periphery nothing, or the
+reverse.
+\end{theorem}
+\begin{proof}
+\leanok
+All follows from $x_i=\max(0,e-s_i)$. For the star, each leaf plays $\max(0,e-x_0)$. If $x_0\ge e$ the leaves give
+nothing and the centre's best response is $e$. Otherwise each leaf gives $e-x_0$, so the centre faces $k(e-x_0)$; a
+positive $x_0$ would satisfy $x_0=e-k(e-x_0)$, i.e.\ $(k-1)(e-x_0)=0$, impossible; so $x_0=0$ and the leaves give $e$.
+Both profiles are specialized on maximal independent sets.
+\end{proof}
+
+\begin{theorem}[Jackson--Wolinsky co-author model: efficiency]
+\label{thm:jw-coauthor-efficient}
+\lean{Econ.CoAuthor.value_eq, Econ.CoAuthor.value_le, Econ.CoAuthor.value_eq_iff, Econ.CoAuthor.efficient_iff, Econ.CoAuthor.value_lt_of_odd, Econ.CoAuthor.pairs_degree, Econ.CoAuthor.pairs_efficient, Econ.CoAuthor.efficient_iff_of_fin_two}
+\leanok
+In the co-author model, $u_i=\sum_{j\in N(i)}(1/n_i+1/n_j+1/(n_in_j))$ with $n_i$ the degree of $i$, the total value of
+any network on $n$ agents is at most $3n$, with equality iff every agent has exactly one link. Hence, when a perfect
+matching exists (for instance with $n$ even), the efficient networks are exactly the perfect matchings into $n/2$
+pairs, and with $n$ odd no network reaches $3n$ (Jackson and Wolinsky 1996).
+\end{theorem}
+\begin{proof}
+\leanok
+Summing $\sum_{j\in N(i)}1/n_j$ over $i$ counts each non-isolated $j$ once, so the value is
+$2\,\#\{i:n_i>0\}+\sum_i\frac1{n_i}\sum_{j\in N(i)}\frac1{n_j}$, and each last term is at most $1$ (each $1/n_j\le1$),
+and $0$ for isolated agents. Equality forces every agent to be non-isolated and every neighbour to have degree $1$, so
+every degree is $1$. With all degrees $1$ the sum of degrees $n$ is twice the number of links, hence even.
+\end{proof}
+
+\begin{theorem}[Jackson--Wolinsky co-author model: efficiency versus stability]
+\label{thm:jw-coauthor-unstable}
+\lean{Econ.CoAuthor.IsPairwiseStable, Econ.CoAuthor.matching_gain, Econ.CoAuthor.matching_not_stable, Econ.CoAuthor.matching_not_stable_of_card, Econ.CoAuthor.efficient_not_stable, Econ.CoAuthor.pair_stable}
+\leanok
+\uses{thm:jw-coauthor-efficient}
+A network is pairwise stable if no agent gains by deleting one of its links, and whenever two unlinked agents would add
+a link from which one strictly gains, the other strictly loses. In the co-author model a perfect matching gives every
+agent $3$, while two agents from different pairs each get $13/4$ by linking. Hence with at least four agents no perfect
+matching, and so (when one exists) no efficient network, is pairwise stable; with two agents the single link is
+pairwise stable (Jackson and Wolinsky 1996).
+\end{theorem}
+\begin{proof}
+\leanok
+After linking, $i$ has degree $2$, its partner $p$ degree $1$ and the new co-author $k$ degree $2$, so
+$u_i=(\tfrac12+1+\tfrac12)+(\tfrac12+\tfrac12+\tfrac14)=\tfrac{13}4$, and symmetrically for $k$. With at least four
+agents and all degrees $1$, an agent outside $i$'s pair exists and is not linked to $i$. Efficient networks are
+perfect matchings by Theorem~\ref{thm:jw-coauthor-efficient}.
+\end{proof}
+
+\begin{theorem}[Jackson--Wolinsky co-author model: the complete network]
+\label{thm:jw-coauthor-complete}
+\lean{Econ.CoAuthor.utility_top, Econ.CoAuthor.utility_top_delete_le, Econ.CoAuthor.top_stable, Econ.CoAuthor.value_top, Econ.CoAuthor.value_top_lt, Econ.CoAuthor.top_not_efficient}
+\leanok
+\uses{thm:jw-coauthor-unstable}
+In the co-author model with $n\ge2$ agents, each agent in the complete network gets $2+1/(n-1)$, and at most $2$ after
+deleting one of its links. Hence the complete network is pairwise stable for every $n$. Its value $n(2+1/(n-1))$ is
+below $3n$ for $n\ge3$, so when a perfect matching exists it is pairwise stable but not efficient (Jackson and Wolinsky
+1996).
+\end{theorem}
+\begin{proof}
+\leanok
+With all degrees $n-1$, $u_i=(n-1)\bigl(\frac2{n-1}+\frac1{(n-1)^2}\bigr)$. After deleting $ij$, $i$ has degree $a=n-2$
+and its neighbours degree $a+1$, so $u_i=a\bigl(\frac1a+\frac1{a+1}+\frac1{a(a+1)}\bigr)=2$ for $a>0$, and $0$ for
+$a=0$. No link can be added. A perfect matching has value $3n$ by Theorem~\ref{thm:jw-coauthor-efficient}.
+\end{proof}
+
+\begin{theorem}[Myerson; Jackson--Wolinsky: equal bonding pins down the allocation rule]
+\label{thm:myerson-network-unique}
+\lean{Econ.NetworkAllocation.ComponentBalanced, Econ.NetworkAllocation.EqualBonding, Econ.NetworkAllocation.unique, Econ.NetworkAllocation.linkSplit_balanced, Econ.NetworkAllocation.linkSplit_bonding, Econ.NetworkAllocation.linkSplit_unique}
+\leanok
+An allocation rule $Y$ is component balanced for a value function $v$ if in every network the payoffs in each
+component sum to that component's value, and satisfies equal bonding if deleting any link $ij$ changes $Y_i$ and $Y_j$
+by the same amount. Any two allocation rules that are component balanced for the same $v$ and satisfy equal bonding
+coincide (Myerson 1977; Jackson and Wolinsky 1996). When each link is worth $1$, giving each agent half its number of
+links is such a rule, hence the only one.
+\end{theorem}
+\begin{proof}
+\leanok
+Induct on the number of links. If the two rules agree on every network with one link fewer, equal bonding makes their
+difference $D$ equal across each link, hence constant on each component; component balance makes $D$ sum to $0$ on the
+component, so $D=0$. For the example, deleting $ij$ lowers both degrees by $1$.
+\end{proof}
+
+\begin{theorem}[Jackson--Watts: improving paths and pairwise stable networks]
+\label{thm:jw-improving-paths}
+\lean{Econ.NetworkFormation.IsPairwiseStable, Econ.NetworkFormation.Improves, Econ.NetworkFormation.stable_iff, Econ.NetworkFormation.exists_stable_of_acyclic, Econ.NetworkFormation.exists_stable_of_potential, Econ.NetworkFormation.degree_potential, Econ.NetworkFormation.top_stable_degree}
+\leanok
+For any utility $u_i(g)$ on networks over a finite set of agents, a network is pairwise stable iff no improving
+deviation (deleting a link one endpoint strictly prefers to delete, or adding a link both endpoints weakly prefer, one
+strictly) leaves it. If there is no improving cycle, in particular if some function of networks strictly increases
+along every improving deviation, a pairwise stable network exists (a consequence of Jackson and Watts 2002). With
+utility equal to one's number of links, the number of links is such a potential and the complete network is pairwise
+stable.
+\end{theorem}
+\begin{proof}
+\leanok
+The equivalence is a restatement. There are finitely many networks, so the transitive closure of the improving
+relation, being irreflexive, is well founded in the reverse direction; a network with no improving successor is
+pairwise stable. Under the degree utility deleting a link lowers the deleter's degree, and adding a link raises the
+number of links.
+\end{proof}
+
+\begin{theorem}[An improving cycle: no pairwise stable network]
+\label{thm:jw-improving-cycle}
+\lean{Econ.NetworkFormation.not_stable, Econ.NetworkFormation.improving_cycle}
+\leanok
+\uses{thm:jw-improving-paths}
+Three agents $0,1,2$ sit on a circle, agent $i$ having successor $i+1$ and
+predecessor $i-1$ (mod $3$). Agent $i$ gets utility $1$ in exactly two
+networks, the single link $\{i,i+1\}$ and the path $\{i,i-1\},\{i-1,i+1\}$,
+and $0$ otherwise. Then no network is pairwise stable, and there is an
+improving cycle through the single link $\{0,1\}$. So the acyclicity
+hypothesis of Theorem~\ref{thm:jw-improving-paths} cannot be dropped.
+\end{theorem}
+
+\begin{proof}
+By pairwise stability's characterisation, it suffices to exhibit an improving
+deviation from each of the $8$ networks. From the empty network $0$ links to
+$1$ ($0$ gains, $1$ is indifferent). From a single link $\{i,i+1\}$ the outside
+agent $i+2$ links to its predecessor $i+1$: it moves from $0$ to $1$ (it is now
+the end of a path centred at its predecessor) and $i+1$ stays at $0$. From the
+path centred at $c$, agent $c$ cuts its link to $c-1$ and is left with the
+single link $\{c,c+1\}$, worth $1$ to it instead of $0$. From the complete
+network, where everyone has $0$, agent $0$ cuts $\{0,1\}$ and becomes the end
+of the path centred at $2$. Chaining the single-link and path moves gives
+$\{01\}\to\{01,12\}\to\{12\}\to\{12,20\}\to\{20\}\to\{20,01\}\to\{01\}$.
+\end{proof}
+
+\begin{theorem}[Three agents with degree-and-links utilities: a stable network exists]
+\label{thm:jw-three-stable}
+\lean{Econ.NetworkFormation.exists_stable_three, Econ.NetworkFormation.degN_eq,
+  Econ.NetworkFormation.linkN_eq}
+\leanok
+\uses{thm:jw-improving-cycle}
+Let three agents have utility $u_i(g)=f(d_i(g),m(g))$, where $d_i(g)$ is the
+number of links of $i$, $m(g)$ the number of links of $g$, and
+$f:\mathbb N\times\mathbb N\to\mathbb R$ is arbitrary. Then some network
+(empty, a single link, a path, or complete) is pairwise stable. In contrast with
+Theorem~\ref{thm:jw-improving-cycle}, where utilities depend on who is linked.
+\end{theorem}
+
+\begin{proof}
+If $f(1,1)\le f(0,0)$ the empty network is stable. Otherwise a single link is
+stable unless an outsider and an insider both weakly and one strictly gain by
+linking, which forces $f(2,2)\ge f(1,1)$ and $f(1,2)\ge f(0,1)$. Then in the path
+no one gains by cutting a link, so the path is stable unless its ends gain by
+linking, $f(2,3)>f(1,2)$; but then no one gains by cutting a link of the
+complete network, which is therefore stable. The Lean proof checks each case on
+explicit networks over $\mathrm{Fin}\,3$.
+\end{proof}
+
+\begin{theorem}[Best-shot network game with unknown neighbours: action falls with degree]
+\label{thm:ggjvy-best-shot}
+\lean{Econ.NetworkGames.p_pos, Econ.NetworkGames.p_le_one, Econ.NetworkGames.p_lt_one,
+  Econ.NetworkGames.full_of_lt, Econ.NetworkGames.antitone,
+  Econ.NetworkGames.mixed_unique, Econ.NetworkGames.example_isEquilibrium}
+\leanok
+Agents know only their own degree $k$; each neighbour independently acts with
+probability $p$. Acting pays $1-c$ ($0<c<1$); not acting pays $1-(1-p)^k$. Let
+$\sigma$ be a symmetric equilibrium, with $p=\sum_{k\in D} w_k\sigma_k$ for a
+neighbour-degree distribution $w$ on $D\subseteq\{1,2,\dots\}$. Then $0<p<1$;
+if $\sigma_{k'}>0$ and $k<k'$ then $\sigma_k=1$; hence $\sigma$ is non-increasing
+in degree and mixes at at most one degree (a threshold strategy). Such
+equilibria exist, e.g.\ $D=\{1\}$, $\sigma_1=1-c$.
+\end{theorem}
+
+\begin{proof}
+If $p=0$, not acting pays $0<1-c$, so everyone acts and $p=1$. If $p=1$, not
+acting pays $1>1-c$ at every degree in $D$, so no neighbour acts and $p=0$. With
+$0<1-p<1$, $(1-p)^k$ is strictly decreasing in $k$. If degree $k'$ acts with
+positive probability then $c\le(1-p)^{k'}<(1-p)^k$ for $k<k'$, so not acting is
+strictly worse at $k$ and $\sigma_k=1$. Monotonicity and uniqueness of the
+mixing degree follow. For the example, degree $1$ is indifferent when
+$p=1-c$, and $c^k\le c$ for $k\ge2$.
+\end{proof}
+
+\begin{theorem}[Best-shot network game: a symmetric equilibrium exists]
+\label{thm:ggjvy-best-shot-exists}
+\lean{Econ.NetworkGames.exists_equilibrium, Econ.NetworkGames.hUp_eventually_le,
+  Econ.NetworkGames.hLo_le_hUp_eventually}
+\leanok
+\uses{thm:ggjvy-best-shot}
+For every cost $c$ and every neighbour-degree distribution $w\ge0$ on a finite set
+$D$ with $\sum w=1$, the best-shot game of Theorem~\ref{thm:ggjvy-best-shot} has a
+symmetric equilibrium.
+\end{theorem}
+
+\begin{proof}
+Let $H^+(p)$ ($H^-(p)$) be the $w$-mass of degrees $k\in D$ with
+$c\le(1-p)^k$ ($c<(1-p)^k$), and $p^*=\sup\{p\in[0,1]: p\le H^+(p)\}$. By
+continuity of $p\mapsto(1-p)^k$, near $p^*$ we have $H^+(p)\le H^+(p^*)$ and
+$H^-(p^*)\le H^+(p)$. The first gives $p^*\le H^+(p^*)$ (approach $p^*$ from the
+set), the second $H^-(p^*)\le p^*$ (points just above $p^*$ are not in the set).
+Let strict preferrers act, strict non-preferrers not act, and indifferent
+degrees act with probability $(p^*-H^-)/(H^+-H^-)\in[0,1]$ (or $0$ if
+$H^+=H^-$); then $\sum_D w\sigma=p^*$ and all optimality conditions hold.
+\end{proof}
+
+\begin{theorem}[Complements network game with unknown neighbours: action rises with degree]
+\label{thm:ggjvy-complements}
+\lean{Econ.NetworkGames.comp_one_of_lt, Econ.NetworkGames.comp_monotone,
+  Econ.NetworkGames.comp_mixed_unique, Econ.NetworkGames.zero_isEquilibrium,
+  Econ.NetworkGames.full_isEquilibrium}
+\leanok
+\uses{thm:ggjvy-best-shot}
+In the setting of Theorem~\ref{thm:ggjvy-best-shot}, let acting pay
+$1-(1-p)^k-c$ (the benefit $1$ arrives only if some neighbour also acts) and not
+acting $0$, with $0<c<1$. In every symmetric equilibrium, if $\sigma_k>0$ and
+$k<k'$ then $\sigma_{k'}=1$; so $\sigma$ is non-decreasing in degree and mixes at
+at most one degree. Both ``nobody acts'' ($p=0$) and, when $D\subseteq\{1,2,\dots\}$,
+``every agent of positive degree acts'' ($p=1$) are equilibria.
+\end{theorem}
+
+\begin{proof}
+Let $q=1-p\in[0,1]$. If $\sigma_k>0$ and $\sigma_{k'}<1$ then
+$q^k\le 1-c\le q^{k'}\le q^k$, so $q^k=q^{k'}=1-c\in(0,1)$. This rules out
+$q=1$ and $q=0$, and for $0<q<1$ we have $q^{k'}<q^k$, a contradiction. The two
+equilibria are checked directly: at $p=0$ acting pays $-c<0$; at $p=1$ acting
+pays $1-c>0$ at every positive degree and $-c$ at degree $0$.
+\end{proof}
+
+\begin{theorem}[Friedkin--Johnsen: stubborn agents and persistent disagreement]
+\label{thm:friedkin-johnsen}
+\lean{Econ.DeGroot.fjStep_lipschitz, Econ.DeGroot.fjStep_contracting,
+  Econ.DeGroot.fj_converges, Econ.DeGroot.fj_fix_mem, Econ.DeGroot.swap_disagree}
+\leanok
+\uses{thm:beh-degroot}
+Let $T$ be row-stochastic and let agent $i$ update
+$x_i\mapsto a_i(Tx)_i+(1-a_i)x^0_i$ with $0\le a_i\le\bar a<1$. The update is an
+$\bar a$-contraction in the sup norm, so there is a unique equilibrium opinion
+vector $x=\Lambda Tx+(I-\Lambda)x^0$ and the dynamics converge to it from any
+start. If each $a_i<1$, equilibrium opinions lie in $[\min x^0,\max x^0]$. Two
+agents listening only to each other with $a_i=1/2$ and $x^0=(1,0)$ converge to
+$(2/3,1/3)$: no consensus.
+\end{theorem}
+
+\begin{proof}
+$|(Tx)_i-(Ty)_i|\le\|x-y\|_\infty$ by stochasticity, so the update moves
+coordinate $i$ by at most $a_i\|x-y\|_\infty$; apply the Banach fixed-point
+theorem. For the bounds, at a maximising coordinate $m$,
+$x_m\le a_m x_m+(1-a_m)x^0_m$, so $x_m\le x^0_m$; similarly at a minimiser. In the
+example $(2/3,1/3)$ is a fixed point, hence the limit.
+\end{proof}
+
+\begin{theorem}[Friedkin--Johnsen influence matrix]
+\label{thm:friedkin-johnsen-influence}
+\lean{Econ.DeGroot.fj_fix_unique, Econ.DeGroot.fj_influence}
+\leanok
+\uses{thm:friedkin-johnsen}
+Under the hypotheses of Theorem~\ref{thm:friedkin-johnsen}, there is one
+row-stochastic matrix $W$, depending only on $T$ and $a$, such that for every
+initial opinion vector $x^0$, $Wx^0$ is an equilibrium and the only one. Thus
+each final opinion is a weighted average of all initial opinions, with weights
+independent of those opinions. (In closed form
+$W=(I-\Lambda T)^{-1}(I-\Lambda)$, which is not formalized.)
+\end{theorem}
+
+\begin{proof}
+Uniqueness follows from the contraction. Let column $j$ of $W$ be the equilibrium
+for $x^0=e_j$. The update is jointly linear in $(x^0,x)$, so
+$Wx^0=\sum_j x^0_j W e_j$ is an equilibrium for $x^0$. Entries of $W$ are
+nonnegative because equilibria lie in the range $[0,1]$ of $e_j$, and rows sum to
+one because the equilibrium for the constant vector $1$ is $1$.
+\end{proof}
+
+\begin{theorem}[Bramoull\'e--Kranton: stable specialized equilibria]
+\label{thm:bk-stable}
+\lean{Econ.PublicGoodsNetwork.br_eq_spec, Econ.PublicGoodsNetwork.br_br_eq,
+  Econ.PublicGoodsNetwork.stable_of_two, Econ.PublicGoodsNetwork.pair_not_stable}
+\leanok
+\uses{thm:bk-specialized}
+Consider the best-response dynamics $x\mapsto br(x)$,
+$br(x)_i=\max(0,e-\sum_{j\in N(i)}x_j)$, and call $x$ stable if for some
+$\rho>0$ the dynamics converge to $x$ from every nonnegative profile within
+$\rho$ of $x$ in each coordinate. If $S$ is independent and every agent outside
+$S$ has at least two neighbours in $S$, the specialized profile ($e$ on $S$, $0$
+elsewhere) is stable: from within $\rho=e/(2(|V|+1))$ the dynamics reach it in two
+rounds. With two linked agents, the specialized profile $(e,0)$ is not stable.
+\end{theorem}
+
+\begin{proof}
+After one round, a specialist's neighbours (all outside $S$) have effort at most
+$\rho$, so it chooses at least $e-|V|\rho\ge e/2$; a non-specialist has at least
+two neighbours with effort at least $e-\rho$, so it chooses $0$. In the second
+round specialists see only non-specialists, now at $0$, and choose $e$; non-specialists
+see at least two efforts $\ge e/2$ and choose $0$. The specialized profile is a
+fixed point. For two agents, $(e-\delta,\delta)$ is a fixed point for every
+$0<\delta<e$, arbitrarily close to $(e,0)$.
+\end{proof}
+
+\begin{theorem}[Myerson value: existence and characterization]
+\label{thm:myerson-value}
+\lean{Econ.NetworkAllocation.restrict_congr, Econ.NetworkAllocation.restrict_decomp,
+  Econ.NetworkAllocation.myerson_bonding, Econ.NetworkAllocation.myerson_balanced,
+  Econ.NetworkAllocation.myerson_iff}
+\leanok
+\uses{thm:myerson-network-unique}
+Let $u$ be a TU game and, for a network $g$, let $u^g(S)=\sum_P u(P)$ over the
+pieces $P$ into which $g$ splits $S$ (using only links inside $S$). The Myerson
+value $Y(g)=\mathrm{Sh}(u^g)$ is component balanced ($\sum_{j\in C}Y_j(g)=u(C)$ for
+every component $C$ of $g$) and satisfies equal bonding. Hence an allocation rule is
+component balanced and satisfies equal bonding iff it is the Myerson value.
+\end{theorem}
+
+\begin{proof}
+Equal bonding: $w=u^g-u^{g-ij}$ vanishes on coalitions missing $i$ or $j$, since
+$u^g(S)$ depends only on links inside $S$; so $i,j$ are symmetric in $w$, and
+additivity of the Shapley value gives the equal change. Component balance:
+$u^g=\sum_D w_D$ over components $D$, with $w_D(S)=u^g(S\cap D)$; players outside $D$
+are null in $w_D$, so for a component $C$,
+$\sum_{j\in C}Y_j(g)=\sum_j\mathrm{Sh}(w_C)_j=w_C(V)-w_C(\emptyset)=u^g(C)=u(C)$, as $C$ is
+connected. The characterization follows with Theorem~\ref{thm:myerson-network-unique}.
 \end{proof}
 
 \section{Information design: the number of messages}

@@ -1,4 +1,4 @@
-% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean, CramerRaoGaussian.lean, CramerRaoSample.lean, CramerRaoVariance.lean
+% Lean: EconLean/Econometrics/NormalLinear.lean, NormalLinearMoments.lean, RestrictedLS.lean, NormalLinearCI.lean, NormalLinearVariance.lean, NoncentralChiSq.lean, CramerRaoGaussian.lean, CramerRaoSample.lean, CramerRaoVariance.lean, CramerRaoTwoParameter.lean
 \chapter{Econometrics: the normal linear model and exact \texorpdfstring{$t$}{t} and \texorpdfstring{$F$}{F} tests}
 \label{chap:econometrics11}
 
@@ -638,4 +638,50 @@ For $\mu=0$, $v=1$, the estimator $n^{-1}\sum_ix_i^2$ is square-integrable, unbi
 \begin{proof}
 \leanok
 $E_w[x^2] = w$, and $\operatorname{Var}(Z^2) = 2$ for $Z\sim N(0,1)$; the coordinates are independent.
+\end{proof}
+
+\section{Cramér--Rao in the two-parameter Gaussian model}
+\label{sec:cramer-rao-two-parameter}
+% Lean: EconLean/Econometrics/CramerRaoTwoParameter.lean
+
+\begin{theorem}[Unknown nuisance parameter costs nothing]
+\label{thm:cramer-rao-two-parameter}
+\lean{Econ.Estimation.cramerRao_mean_unknown_variance, Econ.Estimation.cramerRao_variance_unknown_mean}
+\leanok
+\uses{thm:cramer-rao-sample, thm:cramer-rao-variance}
+Let $X_i$ be i.i.d.\ $N(\theta,v)$ with both parameters unknown, $n\ge1$, $v>0$. If $T$ is unbiased for $\theta$ under every $(t,w)$,
+$w>0$, and square-integrable at $(\theta,v)$, then $\operatorname{Var}(T)\ge v/n$. If $T$ is unbiased for $v$ under every $(t,w)$, then
+$\operatorname{Var}(T)\ge 2v^2/n$. Each is a restriction of the one-parameter bound; because the Fisher information matrix is diagonal, these equal the diagonal entries of its inverse
+$\operatorname{diag}(n/v, n/(2v^2))$ (Lehmann--Casella \S2.6).
+\end{theorem}
+\begin{proof}
+\leanok
+Fix the other parameter at its true value and apply Theorem~\ref{thm:cramer-rao-sample} or Theorem~\ref{thm:cramer-rao-variance}.
+\end{proof}
+
+\begin{lemma}[Fourth moment of a centred Gaussian]
+\label{lem:var-sq-sub-gaussian}
+\lean{Econ.Estimation.gaussianReal_eq_map_std, Econ.Estimation.memLp_sq_sub_gaussianReal,
+  Econ.Estimation.integral_sq_sub_gaussianReal, Econ.Estimation.variance_sq_sub_gaussianReal}
+\leanok
+$N(\theta,v)$ is the law of $\theta+\sqrt v Z$ with $Z\sim N(0,1)$. Hence $(X-\theta)^2\in L^2$, $E_{\theta,w}[(X-\theta)^2] = w$, and
+$\operatorname{Var}_{\theta,v}((X-\theta)^2) = 2v^2$.
+\end{lemma}
+\begin{proof}
+\leanok
+Push $N(0,1)$ forward by scaling and translation. Then $(X-\theta)^2 = vZ^2$ and $\operatorname{Var}(Z^2) = 2$.
+\end{proof}
+
+\begin{theorem}[Efficiency of the known-mean variance estimator]
+\label{thm:known-mean-var-efficient}
+\lean{Econ.Estimation.knownMeanVar, Econ.Estimation.knownMeanVar_efficient, Econ.Estimation.twoParameter_witness}
+\leanok
+\uses{lem:var-sq-sub-gaussian, thm:cramer-rao-variance, thm:cramer-rao-two-parameter, thm:sample-mean-witness}
+For every $\theta$ and $v>0$, $n^{-1}\sum_i(x_i-\theta)^2$ is square-integrable, unbiased for $w$ under every $N(\theta,w)^{\otimes n}$, and
+has variance exactly $2v^2/n$, so it attains the bound of Theorem~\ref{thm:cramer-rao-variance}. The sample mean is unbiased under
+every $(t,w)$ and attains $v/n$. (The feasible $s^2$ has variance $2v^2/(n-1)$ and does not attain the bound.)
+\end{theorem}
+\begin{proof}
+\leanok
+Linearity, Lemma~\ref{lem:var-sq-sub-gaussian}, and additivity of variance over independent coordinates.
 \end{proof}

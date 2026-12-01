@@ -162,3 +162,775 @@ With $Z_n = \sqrt n(T_n-\theta)$ and the normalised remainder $\rho(t) = (g(t)-g
 Lemma~\ref{lem:const-vec}, $\rho(T_n)\to_p 0$, and Slutsky's theorem for the continuous map $(z,u)\mapsto g'(z) + \|z\|u$
 gives the limit. The Gaussian case is Lemma~\ref{lem:gaussian-linear}.
 \end{proof}
+
+\section{ARMA \texorpdfstring{$\psi$}{psi}-weights}
+\label{sec:psi-weights}
+% Lean: EconLean/Econometrics/TimeSeries/PsiWeights.lean
+
+\begin{definition}[The \texorpdfstring{$\psi$}{psi}-recursion]
+\label{def:psi-weights}
+\lean{Econ.TimeSeries.ARMA.psiW, Econ.TimeSeries.ARMA.psiW_eq, Econ.TimeSeries.ARMA.psiW_unique}
+\leanok
+For AR coefficients $\varphi_0,\dots,\varphi_p$ and MA coefficients $\theta_0,\theta_1,\dots$ let
+$\psi_j = \theta_j + \sum_{k+1\le j}\varphi_k\psi_{j-k-1}$. This recursion has exactly one solution.
+\end{definition}
+
+\begin{theorem}[\texorpdfstring{$\psi(z) = \theta(z)/\varphi(z)$}{psi = theta/phi}]
+\label{thm:psi-power-series}
+\lean{Econ.TimeSeries.ARMA.lagPS, Econ.TimeSeries.ARMA.psiW_powerSeries}
+\leanok
+\uses{def:psi-weights}
+As formal power series, $\bigl(\sum_j\psi_jz^j\bigr)\bigl(1-\sum_k\varphi_kz^{k+1}\bigr) = \sum_j\theta_jz^j$
+(Hamilton \S3.5; Brockwell--Davis eq.~(3.3.3)).
+\end{theorem}
+\begin{proof}
+\leanok
+The coefficient of $z^j$ on the left is $\psi_j - \sum_{k+1\le j}\varphi_k\psi_{j-k-1}$, which is $\theta_j$ by the recursion.
+\end{proof}
+
+\begin{theorem}[Closed forms]
+\label{thm:psi-closed-forms}
+\lean{Econ.TimeSeries.ARMA.psiW_ar1, Econ.TimeSeries.ARMA.psiW_arma11}
+\leanok
+\uses{def:psi-weights}
+For the AR(1) $x_t = ax_{t-1}+\varepsilon_t$, $\psi_j = a^j$. For the ARMA(1,1) $x_t = ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$,
+$\psi_0 = 1$ and $\psi_{j+1} = a^j(a+b)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on $j$ using the recursion.
+\end{proof}
+
+\begin{theorem}[The MA(\texorpdfstring{$\infty$}{infinity}) series solves the ARMA recursion]
+\label{thm:psi-ma-arma}
+\lean{Econ.TimeSeries.ARMA.psi_ma_isARMA, Econ.TimeSeries.ARMA.psi_ar1_witness}
+\leanok
+\uses{def:psi-weights, thm:arma-ma}
+If $\sum_j|\psi_j|<\infty$ and $\varepsilon$ is bounded, then $x_t = \sum_j\psi_j\varepsilon_{t-j}$ satisfies
+$x_t = \sum_k\varphi_kx_{t-1-k} + \sum_j\theta_j\varepsilon_{t-j}$. For $a = 1/2$ the AR(1) weights $(1/2)^j$ are absolutely
+summable. (Summability is assumed here, not derived from the root condition of Theorem~\ref{thm:arma-stationary}.)
+\end{theorem}
+\begin{proof}
+\leanok
+Substitute the series into $\sum_k\varphi_kx_{t-1-k}$, shift each inner series by $k+1$ so that it runs over $j\ge k+1$, and
+combine with $\sum_j\psi_j\varepsilon_{t-j}$ term by term. The coefficient of $\varepsilon_{t-j}$ is
+$\psi_j - \sum_{k+1\le j}\varphi_k\psi_{j-k-1} = \theta_j$. All series converge absolutely since $\varepsilon$ is bounded.
+\end{proof}
+
+\section{Summability of AR \texorpdfstring{$\psi$}{psi}-weights from the root condition}
+\label{sec:psi-summable}
+% Lean: EconLean/Econometrics/TimeSeries/PsiSummable.lean
+
+\begin{lemma}[\texorpdfstring{$\psi$}{psi}-weights from the companion matrix]
+\label{lem:psi-companion}
+\lean{Econ.TimeSeries.ARMA.delta0, Econ.TimeSeries.ARMA.compIter, Econ.TimeSeries.ARMA.compIter_succ,
+  Econ.TimeSeries.ARMA.compIter_apply, Econ.TimeSeries.ARMA.psiW_ar_eq_companion, Econ.TimeSeries.ARMA.abs_psiW_ar_le}
+\leanok
+\uses{def:psi-weights}
+For a pure AR ($\theta = \delta_0$) with companion matrix $C$, $\psi_j = (C^je_0)_0$, and hence $|\psi_j|\le\|C^j\|$ (Hamilton \S1.2).
+\end{lemma}
+\begin{proof}
+\leanok
+By induction, $(C^je_0)_i = (C^{j-i}e_0)_0$ for $i\le j$ and $0$ otherwise, since $C$ shifts coordinates down. The first row of $C$
+then gives $(C^{j+1}e_0)_0 = \sum_{k\le j}\varphi_k(C^{j-k}e_0)_0$, which is the $\psi$-recursion; uniqueness identifies the two.
+\end{proof}
+
+\begin{theorem}[Root condition implies summable weights and a causal representation]
+\label{thm:psi-summable}
+\lean{Econ.TimeSeries.ARMA.summable_psiW_ar, Econ.TimeSeries.ARMA.summable_psiW_ar_of_roots,
+  Econ.TimeSeries.ARMA.ar_ma_isARMA_of_roots}
+\leanok
+\uses{lem:psi-companion, thm:arma-stationary, thm:psi-ma-arma}
+If every root of $\varphi(z)$ lies outside the unit circle, then $\sum_j|\psi_j|<\infty$, and for every bounded $\varepsilon$ the series
+$x_t = \sum_j\psi_j\varepsilon_{t-j}$ solves $x_t = \sum_k\varphi_kx_{t-1-k} + \varepsilon_t$.
+\end{theorem}
+\begin{proof}
+\leanok
+The root condition is equivalent to $\sum_j\|C^j\|<\infty$ (Theorem~\ref{thm:arma-stationary}); compare with Lemma~\ref{lem:psi-companion}.
+Then apply Theorem~\ref{thm:psi-ma-arma} with $\theta = \delta_0$.
+\end{proof}
+
+\begin{theorem}[Examples]
+\label{thm:psi-summable-witness}
+\lean{Econ.TimeSeries.ARMA.psiW_arma11_summable, Econ.TimeSeries.ARMA.psi_summable_witness}
+\leanok
+\uses{thm:psi-summable, thm:psi-closed-forms}
+The AR(1) with $\varphi = 1/2$ satisfies the root condition (root $z=2$). For $|a|<1$ and any $b$, the ARMA(1,1) weights are absolutely
+summable.
+\end{theorem}
+\begin{proof}
+\leanok
+Solve $1 - z/2 = 0$. For ARMA(1,1), $|\psi_{j+1}| = |a|^j|a+b|$ is geometric.
+\end{proof}
+
+\section{\texorpdfstring{$\psi$}{psi}-weights of a general ARMA and the causal representation}
+\label{sec:psi-arma}
+% Lean: EconLean/Econometrics/TimeSeries/PsiARMA.lean
+
+\begin{lemma}[Linearity and shift equivariance]
+\label{lem:psi-linear-shift}
+\lean{Econ.TimeSeries.ARMA.shiftBy, Econ.TimeSeries.ARMA.psiW_add, Econ.TimeSeries.ARMA.psiW_mul,
+  Econ.TimeSeries.ARMA.psiW_zero, Econ.TimeSeries.ARMA.psiW_finsetSum, Econ.TimeSeries.ARMA.psiW_shiftBy}
+\leanok
+\uses{def:psi-weights}
+The map $\theta\mapsto\psi$ is linear, and commutes with the lag shift $(L^mf)_j = f_{j-m}$ ($j\ge m$), $0$ otherwise.
+\end{lemma}
+\begin{proof}
+\leanok
+In each case the candidate sequence satisfies the $\psi$-recursion for the transformed $\theta$; conclude by uniqueness. For the shift,
+$k+1\le j-m$ holds iff $k+1\le j$ and $m\le j-k-1$.
+\end{proof}
+
+\begin{theorem}[ARMA weights as shifted AR weights]
+\label{thm:psi-finite-ma}
+\lean{Econ.TimeSeries.ARMA.finite_ma_decomp, Econ.TimeSeries.ARMA.psiW_finite_ma}
+\leanok
+\uses{lem:psi-linear-shift, lem:psi-companion}
+If $\theta_j = 0$ for $j>q$, then $\psi = \sum_{m\le q}\theta_m L^m\psi^{\mathrm{AR}}$, where $\psi^{\mathrm{AR}}$ are the weights of
+the pure AR with the same $\varphi$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\theta = \sum_{m\le q}\theta_mL^m\delta_0$; apply Lemma~\ref{lem:psi-linear-shift}.
+\end{proof}
+
+\begin{theorem}[Causal ARMA representation under the root condition]
+\label{thm:arma-causal}
+\lean{Econ.TimeSeries.ARMA.summable_abs_shiftBy, Econ.TimeSeries.ARMA.summable_psiW_of_roots,
+  Econ.TimeSeries.ARMA.arma_ma_isARMA_of_roots}
+\leanok
+\uses{thm:psi-finite-ma, thm:psi-summable, thm:psi-ma-arma}
+If every root of $\varphi(z)$ lies outside the unit circle and the MA part is finite, then $\sum_j|\psi_j|<\infty$, and for every
+bounded $\varepsilon$, $x_t = \sum_j\psi_j\varepsilon_{t-j}$ solves $x_t = \sum_k\varphi_kx_{t-1-k} + \sum_{j\le q}\theta_j\varepsilon_{t-j}$.
+(Existence only, pathwise for bounded noise.)
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:psi-finite-ma}, $|\psi_j|\le\sum_{m\le q}|\theta_m||\psi^{\mathrm{AR}}_{j-m}|$, a finite sum of shifted summable sequences
+(Theorem~\ref{thm:psi-summable}). Then apply Theorem~\ref{thm:psi-ma-arma}.
+\end{proof}
+
+\begin{theorem}[Example: ARMA(1,1)]
+\label{thm:arma11-witness}
+\lean{Econ.TimeSeries.ARMA.arma11_witness}
+\leanok
+\uses{thm:arma-causal, thm:psi-summable-witness}
+For $\varphi = 1/2$ and every $b$, the ARMA(1,1) $x_t = x_{t-1}/2 + \varepsilon_t + b\varepsilon_{t-1}$ satisfies the root condition, so
+its weights are absolutely summable and its causal representation holds for every bounded $\varepsilon$, by Theorem~\ref{thm:arma-causal}.
+\end{theorem}
+\begin{proof}
+\leanok
+The only root of $1-z/2$ is $z=2$; take $q = 1$.
+\end{proof}
+
+\section{Autocovariances of a finite moving average}
+\label{sec:ma-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/MAAutocov.lean
+Hamilton (1994), \S3.3, eq.~(3.3.12)--(3.3.13); Brockwell and Davis (1991), \S3.3.
+
+\begin{definition}[White noise and the MA($q$) process]
+\label{def:ma-process}
+\lean{Econ.TimeSeries.MA.IsWhiteNoise, Econ.TimeSeries.MA.maProc, Econ.TimeSeries.MA.maAutocov}
+\leanok
+\uses{def:yule-walker}
+$\varepsilon$ is white noise with variance $\sigma^2$ if each $\varepsilon_t\in L^2$, $E[\varepsilon_t]=0$, and $E[\varepsilon_s\varepsilon_t]=\sigma^2$ if $s=t$ and $0$
+otherwise. The MA($q$) process is $x_t=\sum_{j\le q}\theta_j\varepsilon_{t-j}$ ($\theta_0$ is not normalised; take $\theta_0=1$ for the textbook model), and $\gamma(h)=\sigma^2\sum_{j\le q}\theta_j\theta_{j+|h|}$.
+\end{definition}
+
+\begin{lemma}[Mean and second-moment expansion]
+\label{lem:ma-expansion}
+\lean{Econ.TimeSeries.MA.integrable_noise_mul, Econ.TimeSeries.MA.integrable_noise, Econ.TimeSeries.MA.ma_mean, Econ.TimeSeries.MA.ma_integral_mul, Econ.TimeSeries.MA.double_sum_collapse}
+\leanok
+\uses{def:ma-process}
+$E[x_t]=0$ and $E[x_tx_s]=\sigma^2\sum_{i,k\le q}\theta_i\theta_k\,\mathbf 1[t-i=s-k]$. If $\theta_j=0$ for $j>q$, then for $s=t+n$ this
+equals $\sigma^2\sum_{j\le q}\theta_j\theta_{j+n}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Products of $L^2$ variables are integrable (H\"older), so expectation passes through the finite double sum. For $s=t+n$ the
+indicator selects $k=i+n$; if $i+n>q$ then $\theta_{i+n}=0$.
+\end{proof}
+
+\begin{theorem}[MA($q$) autocovariances]
+\label{thm:ma-autocov}
+\lean{Econ.TimeSeries.MA.ma_autocov, Econ.TimeSeries.MA.maAutocov_zero, Econ.TimeSeries.MA.maAutocov_cutoff, Econ.TimeSeries.MA.maAutocov_last}
+\leanok
+\uses{lem:ma-expansion}
+If $\theta_j=0$ for $j>q$, then $E[x_tx_s]=\gamma(t-s)$ with $\gamma(h)=\sigma^2\sum_{j\le q}\theta_j\theta_{j+|h|}$. In particular
+$\gamma(0)=\sigma^2\sum_j\theta_j^2$, $\gamma(h)=0$ for $|h|>q$, and $\gamma(q)=\sigma^2\theta_0\theta_q$, so the cutoff is sharp when $\sigma^2\theta_0\theta_q\ne0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $s=t+n$ or $t=s+n$ with $n\ge0$ and use symmetry of $E[x_tx_s]$ together with Lemma~\ref{lem:ma-expansion}. For $|h|>q$
+every $\theta_{j+|h|}$ vanishes.
+\end{proof}
+
+\begin{theorem}[Example: MA(1) with Rademacher noise]
+\label{thm:ma1-witness}
+\lean{Econ.TimeSeries.MA.ma1_witness}
+\leanok
+\uses{thm:ma-autocov, def:white-noise}
+With Rademacher white noise ($\sigma^2=1$), $x_t=\varepsilon_t+b\varepsilon_{t-1}$ has $\gamma(0)=1+b^2$, $\gamma(\pm1)=b$, and
+$\gamma(h)=0$ for $|h|\ge2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Rademacher signs are white noise with $\sigma^2=1$; apply Theorem~\ref{thm:ma-autocov} with $q=1$.
+\end{proof}
+
+\section{Autocovariances of a linear process}
+\label{sec:linear-process-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/LinearProcessAutocov.lean
+Hamilton (1994), \S3.3 (eq.~3.3.17--3.3.18), \S3.4, \S3.5; Brockwell and Davis (1991), Prop.~3.1.1.
+
+\begin{definition}[Linear process]
+\label{def:linear-process}
+\lean{Econ.TimeSeries.MA.linProc, Econ.TimeSeries.MA.linAutocov, Econ.TimeSeries.MA.truncW}
+\leanok
+\uses{def:ma-process}
+For weights $\psi$, $x_t=\sum_{j\ge0}\psi_j\varepsilon_{t-j}$ and $\gamma(h)=\sigma^2\sum_{j}\psi_j\psi_{j+|h|}$. The truncation is
+$\psi^N_j=\psi_j\mathbf 1[j\le N]$.
+\end{definition}
+
+\begin{lemma}[Truncation]
+\label{lem:linear-process-trunc}
+\lean{Econ.TimeSeries.MA.truncW_vanish, Econ.TimeSeries.MA.maProc_truncW, Econ.TimeSeries.MA.summable_lin, Econ.TimeSeries.MA.tendsto_maProc_truncW, Econ.TimeSeries.MA.abs_maProc_truncW_le, Econ.TimeSeries.MA.aestronglyMeasurable_maProc, Econ.TimeSeries.MA.tendsto_truncW_autocov}
+\leanok
+\uses{def:linear-process}
+Let $\sum_j|\psi_j|<\infty$ and $|\varepsilon_t(\omega)|\le K$. The MA($N$) truncations $x^N_t=\sum_{j\le N}\psi_j\varepsilon_{t-j}$ converge
+pointwise to $x_t$, satisfy $|x^N_t|\le K\sum_j|\psi_j|$, and $\sum_j\psi^N_j\psi^N_{j+n}\to\sum_j\psi_j\psi_{j+n}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Partial sums of an absolutely convergent series; for the last claim, dominated convergence for series with bound
+$|\psi_j|\sup_k|\psi_k|$.
+\end{proof}
+
+\begin{theorem}[Autocovariances of a linear process]
+\label{thm:linear-process-autocov}
+\lean{Econ.TimeSeries.MA.linProc_integral_mul, Econ.TimeSeries.MA.linProc_autocov, Econ.TimeSeries.MA.linProc_mean}
+\leanok
+\uses{lem:linear-process-trunc, thm:ma-autocov}
+On a finite (e.g.\ probability) measure space, let $\varepsilon$ be white noise with variance $\sigma^2$ and $|\varepsilon_t|\le K$, and let $\sum_j|\psi_j|<\infty$.
+Then $E[x_t]=0$ and $E[x_tx_s]=\sigma^2\sum_j\psi_j\psi_{j+|t-s|}$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:ma-autocov}, $E[x^N_tx^N_{t+n}]=\sigma^2\sum_j\psi^N_j\psi^N_{j+n}$. Pass to the limit on the left by dominated
+convergence (constant bound $(K\sum|\psi|)^2$) and on the right by Lemma~\ref{lem:linear-process-trunc}. The mean is analogous.
+\end{proof}
+
+\begin{theorem}[AR(1) and ARMA(1,1) autocovariances]
+\label{thm:ar1-arma11-autocov}
+\lean{Econ.TimeSeries.MA.ar1_linAutocov, Econ.TimeSeries.MA.arma11_linAutocov_zero, Econ.TimeSeries.MA.arma11_psiW_closed, Econ.TimeSeries.MA.arma11_psiW_autocov_zero}
+\leanok
+\uses{def:linear-process, thm:psi-closed-forms}
+For $|a|<1$: with $\psi_j=a^j$, $\gamma(h)=\sigma^2a^{|h|}/(1-a^2)$; with $\psi_0=1$, $\psi_{j+1}=a^j(a+b)$,
+$\gamma(0)=\sigma^2(1+2ab+b^2)/(1-a^2)$. The latter are exactly the $\psi$-weights of $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Geometric series: $\sum_ja^ja^{j+n}=a^n/(1-a^2)$ and $\sum_j\psi_j^2=1+(a+b)^2/(1-a^2)$.
+\end{proof}
+
+\begin{theorem}[Example: causal AR(1) with Rademacher noise]
+\label{thm:ar1-causal-witness}
+\lean{Econ.TimeSeries.MA.ar1_causal_witness}
+\leanok
+\uses{thm:linear-process-autocov, thm:ar1-arma11-autocov, thm:psi-ma-arma, def:white-noise, def:yule-walker}
+With Rademacher white noise, $x_t=\sum_j2^{-j}\varepsilon_{t-j}$ solves $x_t=x_{t-1}/2+\varepsilon_t$ pathwise, has mean zero, and
+$E[x_tx_s]=\tfrac43 2^{-|t-s|}$; in particular $\gamma(1)=\gamma(0)/2$, as Yule--Walker predicts.
+\end{theorem}
+\begin{proof}
+\leanok
+The AR(1) $\psi$-weights are $2^{-j}$ (Theorem~\ref{thm:psi-ma-arma}); apply Theorems~\ref{thm:linear-process-autocov}
+and~\ref{thm:ar1-arma11-autocov} with $\sigma^2=K=1$.
+\end{proof}
+
+\section{Autocovariances of a causal ARMA process}
+\label{sec:arma-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/ARMAAutocov.lean
+Hamilton (1994), \S3.5--3.6; Brockwell and Davis (1991), \S3.3.
+
+\begin{theorem}[Causal ARMA is stationary]
+\label{thm:arma-causal-autocov}
+\lean{Econ.TimeSeries.MA.memLp_linProc, Econ.TimeSeries.MA.arma_causal_autocov}
+\leanok
+\uses{thm:arma-causal, thm:linear-process-autocov}
+Under the root condition, with $\theta_j=0$ for $j>q$ and white noise $\varepsilon$ bounded by $K$ on a finite measure space, the causal
+solution $x_t=\sum_j\psi_j\varepsilon_{t-j}$ solves the ARMA($p+1$, $q$) recursion pathwise, is in $L^2$, has mean zero, and
+$E[x_tx_s]=\sigma^2\sum_j\psi_j\psi_{j+|t-s|}$.
+\end{theorem}
+\begin{proof}
+\leanok
+The $\psi$-weights are absolutely summable (Theorem~\ref{thm:arma-causal}); apply Theorem~\ref{thm:linear-process-autocov}.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) autocovariances]
+\label{thm:arma11-autocov}
+\lean{Econ.TimeSeries.MA.arma11_linAutocov_succ, Econ.TimeSeries.MA.arma11_linAutocov_rec}
+\leanok
+\uses{thm:ar1-arma11-autocov}
+For $|a|<1$ and the weights $\psi_0=1$, $\psi_{j+1}=a^j(a+b)$: $\gamma(n+1)=\sigma^2a^n(a+b)(1+ab)/(1-a^2)$, hence $\gamma(h)=a\gamma(h-1)$ for
+$h\ge2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\sum_j\psi_j\psi_{j+n+1}=a^n(a+b)+(a+b)^2a^{n+1}/(1-a^2)$, which simplifies to the formula.
+\end{proof}
+
+\begin{theorem}[Example: causal ARMA(1,1) with Rademacher noise]
+\label{thm:arma11-causal-witness}
+\lean{Econ.TimeSeries.MA.arma11_causal_witness}
+\leanok
+\uses{thm:arma-causal-autocov, thm:arma11-autocov, thm:psi-summable-witness, def:white-noise}
+For $a=1/2$ and any $b$, with Rademacher noise, the causal ARMA(1,1) solves $x_t=x_{t-1}/2+\varepsilon_t+b\varepsilon_{t-1}$ pathwise, is
+stationary, and $\gamma(0)=\tfrac43(1+b+b^2)$, $\gamma(1)=\tfrac43(\tfrac12+b)(1+\tfrac b2)$, $\gamma(2)=\gamma(1)/2$.
+\end{theorem}
+\begin{proof}
+\leanok
+The root condition holds (Theorem~\ref{thm:psi-summable-witness}); apply Theorems~\ref{thm:arma-causal-autocov} and~\ref{thm:arma11-autocov}.
+\end{proof}
+
+\section{The causal AR satisfies the Yule--Walker equations}
+\label{sec:ar-yule-walker-causal}
+% Lean: EconLean/Econometrics/TimeSeries/ARYuleWalkerCausal.lean
+Hamilton (1994), \S3.4; Brockwell and Davis (1991), \S3.3 and \S8.1.
+
+\begin{theorem}[Innovation moments of a linear process]
+\label{thm:linproc-innovation}
+\lean{Econ.TimeSeries.MA.integral_noise_mul_maProc, Econ.TimeSeries.MA.sum_cross_eq, Econ.TimeSeries.MA.linProc_cross, Econ.TimeSeries.MA.linProc_innovation}
+\leanok
+\uses{lem:linear-process-trunc, def:yule-walker}
+With bounded white noise and $\sum|\psi_j|<\infty$, $E[\varepsilon_ux_s]=\sigma^2\psi_{s-u}$ if $u\le s$ and $0$ if $u>s$. In particular
+$E[\varepsilon_tx_s]=0$ for $s<t$ and $E[\varepsilon_tx_t]=\sigma^2\psi_0$.
+\end{theorem}
+\begin{proof}
+\leanok
+For the truncation, $E[\varepsilon_ux^N_s]=\sigma^2\sum_{j\le N}\psi_j\mathbf 1[u=s-j]$, which equals the claim once $N\ge s-u$. Pass to the limit by
+dominated convergence with constant bound $K^2\sum|\psi_j|$.
+\end{proof}
+
+\begin{theorem}[Yule--Walker for the causal AR]
+\label{thm:ar-causal-yule-walker}
+\lean{Econ.TimeSeries.MA.psiW_delta0_zero, Econ.TimeSeries.MA.ar_causal_yule_walker}
+\leanok
+\uses{thm:linproc-innovation, thm:linear-process-autocov, thm:arma-causal-autocov, thm:psi-summable, thm:yule-walker}
+Under the root condition, with bounded white noise on a finite measure space, the causal AR($p+1$) solution satisfies the AR recursion,
+the stationarity and innovation hypotheses of Theorem~\ref{thm:yule-walker} (with $\psi_0=1$), and hence $\gamma(h)=\sum_j\varphi_j\gamma(h-1-j)$
+for $h\ge1$, $\gamma(0)=\sum_j\varphi_j\gamma(1+j)+\sigma^2$, and $\Gamma\varphi=(\gamma(1),\dots,\gamma(p+1))$.
+\end{theorem}
+\begin{proof}
+\leanok
+Combine Theorems~\ref{thm:linproc-innovation} and~\ref{thm:arma-causal-autocov} (which also gives $L^2$ membership, hence the integrability
+hypotheses) with Theorem~\ref{thm:yule-walker}.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with Rademacher noise]
+\label{thm:ar1-yule-walker-witness}
+\lean{Econ.TimeSeries.MA.ar1_yule_walker_witness}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:psi-summable-witness, def:white-noise}
+For $\varphi=1/2$ with Rademacher noise, the causal AR(1) satisfies the AR recursion, stationarity and the innovation conditions with $\sigma^2=1$, and
+$\gamma(1)=\gamma(0)/2$, $(1-\tfrac14)\gamma(0)=1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:ar-causal-yule-walker} at $h=1$ and $h=0$.
+\end{proof}
+
+\section{The autocorrelation function}
+\label{sec:acf}
+% Lean: EconLean/Econometrics/TimeSeries/Autocorrelation.lean
+Hamilton (1994), \S3.1, \S3.4, \S3.5.
+
+\begin{theorem}[Bounds on autocovariances and autocorrelations]
+\label{thm:acf-bound}
+\lean{Econ.TimeSeries.MA.autocov_abs_le, Econ.TimeSeries.MA.acf, Econ.TimeSeries.MA.acf_abs_le_one, Econ.TimeSeries.MA.acf_zero, Econ.TimeSeries.MA.acf_neg}
+\leanok
+\uses{def:yule-walker}
+If $E[x_tx_s]=\gamma(t-s)$ (uncentred moments; these are autocovariances for a mean-zero process) with integrable products, then $|\gamma(h)|\le\gamma(0)$. Hence $\rho(h)=\gamma(h)/\gamma(0)$ satisfies $|\rho(h)|\le1$,
+$\rho(0)=1$ when $\gamma(0)\ne0$, and $\rho(-h)=\rho(h)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$0\le E[(x_h\pm x_0)^2]=2\gamma(0)\pm2\gamma(h)$.
+\end{proof}
+
+\begin{theorem}[Autocorrelations of AR(1) and ARMA(1,1)]
+\label{thm:acf-ar1-arma11}
+\lean{Econ.TimeSeries.MA.linAutocov_zero_ge, Econ.TimeSeries.MA.ar1_acf, Econ.TimeSeries.MA.arma11_acf_succ}
+\leanok
+\uses{thm:acf-bound, thm:ar1-arma11-autocov, thm:arma11-autocov}
+For a linear process, $\gamma(0)\ge\sigma^2\psi_0^2$. For $|a|<1$ and $\sigma^2\ne0$: AR(1) has $\rho(h)=a^{|h|}$, and ARMA(1,1) has
+$\rho(n+1)=a^n(a+b)(1+ab)/(1+2ab+b^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Divide the formulas of Theorems~\ref{thm:ar1-arma11-autocov} and~\ref{thm:arma11-autocov}; $1+2ab+b^2=(1-a^2)+(a+b)^2>0$.
+\end{proof}
+
+\begin{theorem}[Autocorrelation recursion for the causal AR]
+\label{thm:ar-acf-rec}
+\lean{Econ.TimeSeries.MA.ar_causal_acf_rec}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:acf-bound}
+Under the hypotheses of Theorem~\ref{thm:ar-causal-yule-walker}, $\rho(h)=\sum_j\varphi_j\rho(h-1-j)$ for $h\ge1$; for AR(2) this gives
+$\rho_1=\varphi_1/(1-\varphi_2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Divide the Yule--Walker equations by $\gamma(0)$.
+\end{proof}
+
+\begin{theorem}[Example: a causal AR(2)]
+\label{thm:ar2-acf-witness}
+\lean{Econ.TimeSeries.MA.ar2φ, Econ.TimeSeries.MA.ar2_lagPoly_roots, Econ.TimeSeries.MA.ar2_acf_witness}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:ar-acf-rec, thm:acf-ar1-arma11, def:white-noise}
+The lag polynomial of $x_t=\tfrac56x_{t-1}-\tfrac16x_{t-2}+\varepsilon_t$ is $(1-z/2)(1-z/3)$, so the root condition holds. With Rademacher
+noise the causal solution has mean zero and autocovariance $\gamma$ with $\gamma(0)\ge1$, and the Yule--Walker equations give $\rho(1)=5/7$, $\rho(2)=3/7$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\gamma(1)=\tfrac56\gamma(0)-\tfrac16\gamma(1)$ and $\gamma(2)=\tfrac56\gamma(1)-\tfrac16\gamma(0)$ (Theorem~\ref{thm:ar-causal-yule-walker}).
+\end{proof}
+
+\section{The spectral density of a finite moving average}
+\label{sec:ma-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/MASpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.3--4.4.
+
+\begin{lemma}[Double-sum form of the MA($q$) autocovariance]
+\label{lem:ma-autocov-double}
+\lean{Econ.TimeSeries.MA.lagDouble, Econ.TimeSeries.MA.lagDouble_natCast, Econ.TimeSeries.MA.lagDouble_neg, Econ.TimeSeries.MA.maAutocov_eq_double}
+\leanok
+\uses{def:ma-process}
+If $\theta_j=0$ for $j>q$, then $\gamma(h)=\sigma^2\sum_{j,k\le q}\theta_j\theta_k\mathbf 1[k-j=h]$ for every $h\in\mathbb Z$.
+\end{lemma}
+\begin{proof}
+\leanok
+For $h=n\ge0$ the indicator selects $k=j+n$; the double sum is symmetric under $h\mapsto-h$ (swap $j,k$).
+\end{proof}
+
+\begin{theorem}[MA($q$) spectrum]
+\label{thm:ma-spectrum}
+\lean{Econ.TimeSeries.MA.maSpec, Econ.TimeSeries.MA.sum_lagDouble_cos, Econ.TimeSeries.MA.maSpec_eq, Econ.TimeSeries.MA.maSpec_nonneg}
+\leanok
+\uses{lem:ma-autocov-double, thm:ma-autocov}
+Let $\theta_j=0$ for $j>q$, so that $\gamma$ is the autocovariance of the MA($q$) process (Theorem~\ref{thm:ma-autocov}) and vanishes for $|h|>q$. Its spectrum $s(\omega)=\frac1{2\pi}\sum_{|h|\le q}\gamma(h)\cos(h\omega)$ equals
+$\frac{\sigma^2}{2\pi}\big[(\sum_j\theta_j\cos j\omega)^2+(\sum_j\theta_j\sin j\omega)^2\big]=\frac{\sigma^2}{2\pi}|\theta(e^{-i\omega})|^2$, so it is
+nonnegative when $\sigma^2\ge0$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Lemma~\ref{lem:ma-autocov-double}, $\sum_h\gamma(h)\cos h\omega=\sigma^2\sum_{j,k}\theta_j\theta_k\cos((k-j)\omega)$; expand
+$\cos((k-j)\omega)=\cos k\omega\cos j\omega+\sin k\omega\sin j\omega$.
+\end{proof}
+
+\begin{theorem}[Total spectral mass]
+\label{thm:ma-spectrum-integral}
+\lean{Econ.TimeSeries.MA.integral_cos_int, Econ.TimeSeries.MA.integral_maSpec}
+\leanok
+\uses{thm:ma-spectrum}
+$\int_{-\pi}^{\pi}s(\omega)\,d\omega=\gamma(0)$ (no condition on $\theta$ is needed).
+\end{theorem}
+\begin{proof}
+\leanok
+$\int_{-\pi}^{\pi}\cos(h\omega)\,d\omega=2\pi\mathbf 1[h=0]$ for $h\in\mathbb Z$, since $\sin(h\pi)=0$.
+\end{proof}
+
+\begin{theorem}[Example: MA(1) spectrum]
+\label{thm:ma1-spectrum-witness}
+\lean{Econ.TimeSeries.MA.ma1_spec_witness}
+\leanok
+\uses{thm:ma-spectrum, thm:ma-spectrum-integral, thm:ma1-witness}
+For $x_t=\varepsilon_t+b\varepsilon_{t-1}$ with Rademacher noise ($\sigma^2=1$), $\gamma$ is its autocovariance, $s(\omega)=(1+b^2+2b\cos\omega)/(2\pi)$, and $\int_{-\pi}^{\pi}s=1+b^2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$(1+b\cos\omega)^2+(b\sin\omega)^2=1+2b\cos\omega+b^2$.
+\end{proof}
+
+\section{Spectral inversion for a finite moving average}
+\label{sec:ma-spectral-inversion}
+% Lean: EconLean/Econometrics/TimeSeries/MASpectralInversion.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.3.
+
+\begin{theorem}[Spectral inversion]
+\label{thm:ma-spectral-inversion}
+\lean{Econ.TimeSeries.MA.integral_cos_mul_cos, Econ.TimeSeries.MA.maSpec_inversion}
+\leanok
+\uses{thm:ma-spectrum, thm:ma-spectrum-integral, thm:ma-autocov}
+For $h,k\in\mathbb Z$, $\int_{-\pi}^{\pi}\cos(h\omega)\cos(k\omega)\,d\omega=\pi(\mathbf 1[h=k]+\mathbf 1[h=-k])$. Hence, if $\theta_j=0$ for $j>q$,
+$\int_{-\pi}^{\pi}s(\omega)\cos(k\omega)\,d\omega=\gamma(k)$ for every $k\in\mathbb Z$.
+\end{theorem}
+\begin{proof}
+\leanok
+Product-to-sum and $\int\cos(m\omega)=2\pi\mathbf 1[m=0]$. Then $\int s\cos k\omega=\frac1{2\pi}\pi(\gamma(k)+\gamma(-k))=\gamma(k)$ if $|k|\le q$;
+otherwise both sides vanish (cutoff).
+\end{proof}
+
+\begin{theorem}[Example: MA(1)]
+\label{thm:ma1-inversion-witness}
+\lean{Econ.TimeSeries.MA.ma1_inversion_witness}
+\leanok
+\uses{thm:ma-spectral-inversion, thm:ma1-witness}
+For $x_t=\varepsilon_t+b\varepsilon_{t-1}$, $\int s(\omega)\cos\omega\,d\omega=b$ and $\int s(\omega)\cos2\omega\,d\omega=0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ma-spectral-inversion} with $\gamma(1)=b$, $\gamma(2)=0$.
+\end{proof}
+
+\section{The lag-2 partial autocorrelation}
+\label{sec:pacf2}
+% Lean: EconLean/Econometrics/TimeSeries/PACF.lean
+Hamilton (1994), \S4.8; Brockwell and Davis (1991), \S3.4.
+
+\begin{theorem}[Lag-2 PACF and the AR(2) Yule--Walker equations]
+\label{thm:pacf2-yw}
+\lean{Econ.TimeSeries.MA.pacf2, Econ.TimeSeries.MA.pacf2_of_yw, Econ.TimeSeries.MA.ar2_causal_pacf2}
+\leanok
+\uses{thm:ar-acf-rec, thm:acf-ar1-arma11}
+Let $\alpha_2=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$. If $\rho(1)=\varphi_1+\varphi_2\rho(1)$, $\rho(2)=\varphi_1\rho(1)+\varphi_2$ and $\rho(1)^2\ne1$,
+then $\alpha_2=\varphi_2$. In particular this holds for the causal AR(2) with bounded white noise, $\sigma^2>0$, under the same assumption $\rho(1)^2\ne1$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\rho(2)-\rho(1)^2=\varphi_2(1-\rho(1)^2)$ using the first equation. For the causal AR(2), apply Theorem~\ref{thm:ar-acf-rec} at $h=1,2$
+with $\rho(0)=1$ ($\gamma(0)\ge\sigma^2>0$) and $\rho(-1)=\rho(1)$.
+\end{proof}
+
+\begin{theorem}[Lag-2 PACF of AR(1) and MA(1)]
+\label{thm:pacf2-ar1-ma1}
+\lean{Econ.TimeSeries.MA.ar1_pacf2, Econ.TimeSeries.MA.ma1_pacf2, Econ.TimeSeries.MA.ma1_pacf2_ne_zero}
+\leanok
+\uses{thm:pacf2-yw, thm:acf-ar1-arma11, thm:ma1-witness}
+For AR(1) autocovariances $\alpha_2=0$. For the MA(1) $x_t=\varepsilon_t+b\varepsilon_{t-1}$, $\alpha_2=-b^2/(1+b^2+b^4)$, nonzero for $b\ne0$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\rho(h)=a^{|h|}$ gives $\rho(2)=\rho(1)^2$. For MA(1), $\rho(1)=b/(1+b^2)$, $\rho(2)=0$.
+\end{proof}
+
+\begin{theorem}[Example: causal AR(2)]
+\label{thm:ar2-pacf2-witness}
+\lean{Econ.TimeSeries.MA.ar2_pacf2_witness, Econ.TimeSeries.MA.ar2_pacf2_witness_general}
+\leanok
+\uses{thm:pacf2-yw, thm:ar2-acf-witness}
+For $\varphi=(5/6,-1/6)$ with Rademacher noise, $\alpha_2=-1/6=\varphi_2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$(3/7-25/49)/(1-25/49)=-1/6$; the general theorem applies since $\rho(1)^2=25/49\ne1$.
+\end{proof}
+
+\section{Innovation variance bounds}
+\label{sec:innovation-bound}
+% Lean: EconLean/Econometrics/TimeSeries/InnovationBound.lean
+Hamilton (1994), \S3.4, \S4.2; Brockwell and Davis (1991), \S5.1.
+
+\begin{theorem}[Innovation quadratic]
+\label{thm:innovation-quadratic}
+\lean{Econ.TimeSeries.MA.innovation_quadratic, Econ.TimeSeries.MA.innovation_var_le, Econ.TimeSeries.MA.innovation_acf1_sq_lt}
+\leanok
+\uses{def:yule-walker, thm:acf-bound}
+Let $E[x_tx_s]=\gamma(t-s)$, let $\varepsilon$ satisfy the innovation conditions ($E[\varepsilon_tx_s]=0$ for $s<t$, $E[\varepsilon_tx_t]=\sigma^2$; only $t=1$ is used), let $E[\varepsilon_1^2]=\sigma^2$, and assume integrable products. Then
+$0\le(a^2+b^2)\gamma(0)-2ab\gamma(1)-a^2\sigma^2$ for all $a,b$. Hence $\sigma^2\le\gamma(0)$, and if $\sigma^2>0$ then $\rho(1)^2<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Expand $0\le E[(ax_1-bx_0-a\varepsilon_1)^2]$. Take $(a,b)=(1,0)$, then $(a,b)=(\gamma(0),\gamma(1))$, which gives
+$\gamma(0)(\gamma(0)^2-\gamma(1)^2-\gamma(0)\sigma^2)\ge0$.
+\end{proof}
+
+\begin{theorem}[Causal AR: $\rho(1)^2<1$ and the AR(2) PACF]
+\label{thm:ar-causal-acf1}
+\lean{Econ.TimeSeries.MA.ar_causal_acf1_sq_lt, Econ.TimeSeries.MA.ar2_causal_pacf2'}
+\leanok
+\uses{thm:innovation-quadratic, thm:ar-causal-yule-walker, thm:pacf2-yw}
+For the causal AR($p+1$) with bounded white noise and $\sigma^2>0$, $\rho(1)^2<1$. Hence for the causal AR(2), $\alpha_2=\varphi_2$ with no
+further assumption.
+\end{theorem}
+\begin{proof}
+\leanok
+The hypotheses of Theorem~\ref{thm:innovation-quadratic} hold by Theorem~\ref{thm:ar-causal-yule-walker}; then apply
+Theorem~\ref{thm:pacf2-yw}.
+\end{proof}
+
+\section{The spectral density of an AR(1)}
+\label{sec:ar-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/ARSpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.4.
+
+\begin{lemma}[A cosine geometric series]
+\label{lem:pow-cos}
+\lean{Econ.TimeSeries.MA.one_sub_two_mul_cos_pos, Econ.TimeSeries.MA.hasSum_pow_cos, Econ.TimeSeries.MA.tsum_pow_succ_cos}
+\leanok
+For $|a|<1$: $1-2a\cos\omega+a^2>0$, $\sum_{n\ge0}a^n\cos(n\omega)=(1-a\cos\omega)/(1-2a\cos\omega+a^2)$ and
+$\sum_{h\ge0}a^{h+1}\cos((h+1)\omega)=(a\cos\omega-a^2)/(1-2a\cos\omega+a^2)$.
+\end{lemma}
+\begin{proof}
+\leanok
+Real part of $\sum(ae^{i\omega})^n=1/(1-ae^{i\omega})$; $|1-ae^{i\omega}|^2=1-2a\cos\omega+a^2\ge(1-|a|)^2$.
+\end{proof}
+
+\begin{definition}[Spectrum of an even autocovariance]
+\label{def:spec-of}
+\lean{Econ.TimeSeries.MA.specOf}
+\leanok
+For $\gamma:\mathbb Z\to\mathbb R$ (meaningful when $\gamma$ is even with summable tail; otherwise the series is $0$ by convention), $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$, the real form of
+$\frac1{2\pi}\sum_{h\in\mathbb Z}\gamma(h)e^{-ih\omega}$.
+\end{definition}
+
+\begin{theorem}[AR(1) spectrum]
+\label{thm:ar1-spectrum}
+\lean{Econ.TimeSeries.MA.ar1_specOf, Econ.TimeSeries.MA.ar1_specOf_pos}
+\leanok
+\uses{lem:pow-cos, def:spec-of, thm:ar1-arma11-autocov}
+With $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$ and $\gamma(h)=\sigma^2a^{|h|}/(1-a^2)$, $|a|<1$:
+$s(\omega)=\sigma^2/(2\pi(1-2a\cos\omega+a^2))$, which is positive when $\sigma^2>0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Lemma~\ref{lem:pow-cos}: $1+2(a\cos\omega-a^2)/D=(1-a^2)/D$ with $D=1-2a\cos\omega+a^2$.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with $a=1/2$]
+\label{thm:ar1-spec-witness}
+\lean{Econ.TimeSeries.MA.ar1_spec_witness}
+\leanok
+\uses{thm:ar1-spectrum, thm:ar1-causal-witness}
+For the causal AR(1) with $a=1/2$ and Rademacher noise, $\gamma$ is its autocovariance, $s(\omega)=1/(2\pi(5/4-\cos\omega))$, $s(0)=2/\pi$, $s(\pi)=2/(9\pi)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ar1-spectrum} with $\sigma^2=1$.
+\end{proof}
+
+\section{Spectra of MA and ARMA(1,1) processes}
+\label{sec:arma-spectrum}
+% Lean: EconLean/Econometrics/TimeSeries/ARMASpectrum.lean
+Hamilton (1994), \S6.1; Brockwell and Davis (1991), \S4.4.
+
+\begin{theorem}[The two spectrum definitions agree for MA($q$)]
+\label{thm:specof-maspec}
+\lean{Econ.TimeSeries.MA.sum_Icc_even, Econ.TimeSeries.MA.specOf_eq_maSpec}
+\leanok
+\uses{def:spec-of, thm:ma-spectrum, thm:ma-autocov}
+For even $f$, $\sum_{|h|\le q}f(h)=f(0)+2\sum_{h<q}f(h+1)$. Hence, if $\theta_j=0$ for $j>q$, $\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$
+equals $\frac1{2\pi}\sum_{|h|\le q}\gamma(h)\cos h\omega$.
+\end{theorem}
+\begin{proof}
+\leanok
+Induction on $q$ for the folding identity; the tail $\sum_{h\ge q}$ vanishes by the cutoff.
+\end{proof}
+
+\begin{lemma}[Sine and shifted cosine series]
+\label{lem:pow-sin}
+\lean{Econ.TimeSeries.MA.hasSum_pow_sin, Econ.TimeSeries.MA.hasSum_pow_cos_succ}
+\leanok
+\uses{lem:pow-cos}
+For $|a|<1$ and $D=1-2a\cos\omega+a^2$: $\sum_ha^h\sin(h\omega)=a\sin\omega/D$ and $\sum_ha^h\cos((h+1)\omega)=(\cos\omega-a)/D$.
+\end{lemma}
+\begin{proof}
+\leanok
+Imaginary part of the geometric series in $ae^{i\omega}$; then $\cos((h+1)\omega)=\cos h\omega\cos\omega-\sin h\omega\sin\omega$.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) spectrum]
+\label{thm:arma11-spectrum}
+\lean{Econ.TimeSeries.MA.arma11_specOf, Econ.TimeSeries.MA.arma11_psiW_specOf, Econ.TimeSeries.MA.arma11_specOf_cancel}
+\leanok
+\uses{lem:pow-sin, def:spec-of, thm:ar1-arma11-autocov, thm:arma11-autocov}
+For $|a|<1$, the autocovariances of the ARMA(1,1) $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$ (MA sign $+b$) give $s(\omega)=\sigma^2(1+2b\cos\omega+b^2)/(2\pi(1-2a\cos\omega+a^2))$. With $b=-a$ (so $\psi=\delta_0$, white noise),
+$s(\omega)=\sigma^2/(2\pi)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\gamma(h+1)=\sigma^2a^h(a+b)(1+ab)/(1-a^2)$ and Lemma~\ref{lem:pow-sin}; the identity
+$(1+2ab+b^2)D+2(a+b)(1+ab)(\cos\omega-a)=(1-a^2)(1+2b\cos\omega+b^2)$.
+\end{proof}
+
+\begin{theorem}[Example: causal ARMA(1,1)]
+\label{thm:arma11-spec-witness}
+\lean{Econ.TimeSeries.MA.arma11_spec_witness}
+\leanok
+\uses{thm:arma11-spectrum, thm:arma11-causal-witness}
+For $a=1/2$, any $b$ and Rademacher noise, the causal solution satisfies the ARMA(1,1) recursion, $\gamma$ is its autocovariance, and
+$s(\omega)=(1+2b\cos\omega+b^2)/(2\pi(5/4-\cos\omega))$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:arma11-spectrum} with $\sigma^2=1$.
+\end{proof}
+
+\section{Spectral inversion for AR(1) and ARMA(1,1)}
+\label{sec:arma-spectral-inversion}
+
+\begin{theorem}[Spectral inversion, absolutely summable case]
+\label{thm:specof-inversion}
+\lean{Econ.TimeSeries.MA.integral_cos_succ_mul_cos, Econ.TimeSeries.MA.specOf_inversion}
+\leanok
+\uses{def:spec-of, thm:ma-spectral-inversion}
+If $\sum_{h\ge1}|\gamma(h)|<\infty$, then for every $k\in\mathbb N$,
+$\int_{-\pi}^{\pi}s(\omega)\cos(k\omega)\,d\omega=\gamma(k)$, where $s(\omega)=\frac1{2\pi}(\gamma(0)+2\sum_{h\ge1}\gamma(h)\cos h\omega)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The terms $\gamma(h)\cos(h\omega)$ are bounded by $|\gamma(h)|$, so the series converges uniformly to a continuous function and, by dominated convergence, may be integrated against $\cos(k\omega)$ term by term. By orthogonality, $\int_{-\pi}^{\pi}\cos(h\omega)\cos(k\omega)\,d\omega=\pi\mathbf 1[h=k]$ for $h\ge1$, $k\ge0$, and $\int_{-\pi}^{\pi}\cos(k\omega)\,d\omega=2\pi\mathbf 1[k=0]$. Hence the integral is $\frac1{2\pi}\cdot2\pi\gamma(0)=\gamma(0)$ when $k=0$, and $\frac1{2\pi}\cdot2\pi\gamma(k)=\gamma(k)$ when $k\ge1$.
+\end{proof}
+
+\begin{theorem}[AR(1) inversion and a classical integral]
+\label{thm:ar1-inversion}
+\lean{Econ.TimeSeries.MA.ar1_summable, Econ.TimeSeries.MA.ar1_inversion, Econ.TimeSeries.MA.integral_cos_div_poisson}
+\leanok
+\uses{thm:specof-inversion, thm:ar1-spectrum, thm:ar1-arma11-autocov}
+For $|a|<1$ and $k\in\mathbb N$,
+$\int_{-\pi}^{\pi}\frac{\sigma^2\cos(k\omega)}{2\pi(1-2a\cos\omega+a^2)}\,d\omega=\frac{\sigma^2a^k}{1-a^2}$. Taking $\sigma^2=2\pi$ gives
+$\int_{-\pi}^{\pi}\frac{\cos(k\omega)}{1-2a\cos\omega+a^2}\,d\omega=\frac{2\pi a^k}{1-a^2}$.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $|\gamma(h+1)|=|\sigma^2a/(1-a^2)|\,|a|^h$ is summable. Apply Theorem~\ref{thm:specof-inversion} and substitute the closed form from Theorem~\ref{thm:ar1-spectrum}.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) inversion]
+\label{thm:arma11-inversion}
+\lean{Econ.TimeSeries.MA.arma11_summable, Econ.TimeSeries.MA.arma11_inversion}
+\leanok
+\uses{thm:specof-inversion, thm:arma11-spectrum, thm:arma11-autocov, thm:ar1-arma11-autocov}
+For $|a|<1$, the spectrum $s(\omega)=\sigma^2(1+2b\cos\omega+b^2)/(2\pi(1-2a\cos\omega+a^2))$ of the ARMA(1,1) $x_t=ax_{t-1}+\varepsilon_t+b\varepsilon_{t-1}$ (MA sign $+b$, Theorem~\ref{thm:arma11-spectrum}) satisfies
+$\int_{-\pi}^{\pi}s=\sigma^2(1+2ab+b^2)/(1-a^2)$ and, for $n \ge 0$,
+$\int_{-\pi}^{\pi}s(\omega)\cos((n+1)\omega)\,d\omega=\sigma^2a^n(a+b)(1+ab)/(1-a^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $|\gamma(n+1)|=|\sigma^2(a+b)(1+ab)/(1-a^2)|\,|a|^n$ is summable. Apply Theorem~\ref{thm:specof-inversion} with $k=0$ and with $k=n+1$.
+\end{proof}
+
+\begin{theorem}[Example: AR(1) with $a=1/2$]
+\label{thm:ar1-inversion-witness}
+\lean{Econ.TimeSeries.MA.ar1_inversion_witness}
+\leanok
+\uses{thm:ar1-inversion, thm:ar1-causal-witness}
+For the causal AR(1) with $a=1/2$ and Rademacher noise, $\gamma$ is its autocovariance and
+$\int_{-\pi}^{\pi}\frac{\cos(k\omega)}{2\pi(5/4-\cos\omega)}\,d\omega=\gamma(k)=\frac43(1/2)^k$. In particular, the integral against $\cos\omega$ equals $2/3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:ar1-inversion} with $\sigma^2=1$ and $a=1/2$.
+\end{proof}
+
+\begin{theorem}[Example: ARMA(1,1) with $a=1/2$, $b=1$]
+\label{thm:arma11-inversion-witness}
+\lean{Econ.TimeSeries.MA.arma11_inversion_witness}
+\leanok
+\uses{thm:arma11-inversion, thm:arma11-causal-witness}
+For the causal ARMA(1,1) with $a=1/2$, $b=1$ and Rademacher noise, $\gamma$ is its autocovariance, and the spectrum $(2+2\cos\omega)/(2\pi(5/4-\cos\omega))$ integrates to $\gamma(0)=4$ and, against $\cos\omega$, to $\gamma(1)=3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:arma11-inversion} with $\sigma^2=1$; $\gamma(0)=3/(3/4)$, $\gamma(1)=(3/2)(3/2)/(3/4)$.
+\end{proof}

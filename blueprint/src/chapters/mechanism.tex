@@ -170,6 +170,68 @@ $\sum_j q_j w_j \le \sum_{j \ge m} w_j$ term by term. Under regularity, types be
 value have negative virtual weights and types above it nonnegative ones, by monotonicity.
 \end{proof}
 
+\begin{theorem}[Myerson's revenue bound with many bidders, discrete types (Myerson 1981, Lemma 3 analogue)]
+\label{thm:optimal-auction-bound}
+\lean{Econ.profProb, Econ.discInterimQ, Econ.discInterimP, Econ.IsBICAuction, Econ.IsIRAuction, Econ.auctionRevenue, Econ.virtualValue, Econ.sum_profProb_filter, Econ.sum_Ico_succ_sub, Econ.envelopeP, Econ.rentFloor_sub, Econ.envelopeP_isIC, Econ.envelopeP_isIR, Econ.envelopeP_revenue, Econ.bidder_revenue_le, Econ.auctionRevenue_le_virtualSurplus, Econ.maxVirtualValue, Econ.virtualValue_le_maxVirtualValue, Econ.zero_le_maxVirtualValue, Econ.auctionRevenue_le_max_virtualValue}
+\leanok
+With finitely many bidders whose types are drawn independently from a common distribution with positive masses, the
+expected revenue of every Bayesian IC and interim IR auction is at most its expected virtual surplus
+$E[\sum_b Q_b(t)\varphi(t_b)]$, hence, if the object is allocated at most once, at most $E[\max(0,\max_b\varphi(t_b))]$.
+For a single agent, a nondecreasing allocation with envelope payments is IC and IR and earns exactly the virtual surplus.
+\end{theorem}
+\begin{proof}
+\leanok
+Bidder $b$'s expected payment equals $\sum_k f_k \bar p_b(k)$ for its interim mechanism $(\bar q_b,\bar p_b)$, which is
+IC and IR, so the single-buyer bound gives at most $\sum_k \bar q_b(k)w_k=E[Q_b(t)\varphi(t_b)]$. Sum over bidders and
+bound $\sum_b Q_b\varphi(t_b)\le(\sum_b Q_b)\max(0,\max_b\varphi)$. Envelope payments make every rent equal its floor, so
+the revenue identity holds with equality; IC follows by telescoping with a monotone allocation.
+\end{proof}
+
+\begin{theorem}[Myerson's optimal auction, discrete types (Myerson 1981, \S6)]
+\label{thm:optimal-auction-attain}
+\uses{thm:optimal-auction-bound}
+\lean{Econ.joinT, Econ.restT, Econ.joinT_self, Econ.restT_joinT, Econ.joinT_restT, Econ.joinT_eq_update, Econ.sum_split, Econ.restProb, Econ.profProb_joinT, Econ.restProb_nonneg, Econ.discInterimQ_eq, Econ.ownQ, Econ.envelopeAuctionP, Econ.ownQ_fin, Econ.envelopeAuctionP_joinT, Econ.IsOwnMonotone, Econ.ownQ_mono, Econ.envelopeAuction_dsic, Econ.envelopeAuction_isBIC, Econ.envelopeAuction_isIR, Econ.envelopeAuction_expostIR, Econ.envelopeAuction_revenue_bidder, Econ.envelopeAuction_revenue, Econ.vvWinners, Econ.myersonQ, Econ.myersonQ_nonneg, Econ.card_mul_inv_le_one, Econ.myersonQ_sum_le, Econ.myersonQ_virtualSurplus, Econ.myersonQ_mono, Econ.myerson_optimal_auction, Econ.myerson_witness_regular, Econ.myerson_witness_tie, Econ.myerson_witness_reserve}
+\leanok
+If each bidder's allocation $Q_b(t)$ is nondecreasing in its own type, the ex post envelope payments
+$P_b(t)=\theta_{t_b}Q_b(t)-\sum_{i<t_b}(\theta_{i+1}-\theta_i)Q_b(i,t_{-b})$ make truth-telling a dominant strategy,
+the auction is ex post and interim IR when $Q\ge0$, and its revenue equals the expected virtual surplus. Under regularity
+(nondecreasing virtual values), giving the object to a bidder with the highest positive virtual value (ties split
+equally) is own-type monotone and attains $\sum_b Q_b\varphi(t_b)=\max(0,\max_b\varphi(t_b))$ pointwise. Hence this
+auction is dominant-strategy IC, ex post IR, Bayesian IC and interim IR, allocates at most one object, earns $E[\max(0,\max_b\varphi(t_b))]$, and earns
+at least as much as every Bayesian IC, interim IR auction that allocates at most one object.
+\end{theorem}
+\begin{proof}
+\leanok
+Split each profile into the own type and the others' types. For fixed others, the payments are the single-agent
+envelope payments of the own-type allocation, so the single-agent IC, IR and revenue identity apply for every $t_{-b}$;
+averaging with the others' probabilities gives Bayesian IC, interim IR and the revenue identity. If $b$ wins at type
+$j$ and $k\ge j$, its virtual value weakly rises while the others' stay fixed, so $b$ still wins and the set of tied
+winners can only shrink: its share weakly rises. Optimality follows from Theorem~\ref{thm:optimal-auction-bound}.
+\end{proof}
+
+\begin{theorem}[Myerson's optimal auction with asymmetric bidders, discrete types (Myerson 1981)]
+\label{thm:optimal-auction-asym}
+\uses{thm:optimal-auction-bound, thm:optimal-auction-attain}
+\lean{Econ.AsymAuction.profProb, Econ.AsymAuction.discInterimQ, Econ.AsymAuction.IsBICAuction, Econ.AsymAuction.IsIRAuction, Econ.AsymAuction.auctionRevenue, Econ.AsymAuction.virtualValue, Econ.AsymAuction.maxVirtualValue, Econ.AsymAuction.profProb_const, Econ.AsymAuction.isBICAuction_const, Econ.AsymAuction.isIRAuction_const, Econ.AsymAuction.auctionRevenue_const, Econ.AsymAuction.virtualValue_const, Econ.AsymAuction.maxVirtualValue_const, Econ.AsymAuction.myersonQ_const, Econ.AsymAuction.envelopeAuctionP_const, Econ.AsymAuction.bidder_revenue_le, Econ.AsymAuction.auctionRevenue_le_virtualSurplus, Econ.AsymAuction.virtualValue_le_maxVirtualValue, Econ.AsymAuction.zero_le_maxVirtualValue, Econ.AsymAuction.auctionRevenue_le_max_virtualValue, Econ.AsymAuction.restProb, Econ.AsymAuction.profProb_joinT, Econ.AsymAuction.restProb_nonneg, Econ.AsymAuction.discInterimQ_eq, Econ.AsymAuction.envelopeAuctionP, Econ.AsymAuction.envelopeAuctionP_joinT, Econ.AsymAuction.envelopeAuction_dsic, Econ.AsymAuction.envelopeAuction_expostIR, Econ.AsymAuction.envelopeAuction_isBIC, Econ.AsymAuction.envelopeAuction_isIR, Econ.AsymAuction.envelopeAuction_revenue_bidder, Econ.AsymAuction.envelopeAuction_revenue, Econ.AsymAuction.vvWinners, Econ.AsymAuction.myersonQ, Econ.AsymAuction.myersonQ_nonneg, Econ.AsymAuction.myersonQ_sum_le, Econ.AsymAuction.myersonQ_virtualSurplus, Econ.AsymAuction.myersonQ_mono, Econ.AsymAuction.myerson_optimal_auction, Econ.AsymAuction.asymθ, Econ.AsymAuction.asymF, Econ.AsymAuction.asym_hypotheses, Econ.AsymAuction.myerson_inefficient}
+\leanok
+Let bidder $b$ have types $j<n$ with probabilities $f_b(j)>0$ and values $\theta_b(j)$, independent across
+bidders, and let $\varphi_b$ be bidder $b$'s own discrete virtual value. Every Bayesian IC, interim IR auction earns
+at most $E[\sum_b Q_b(t)\varphi_b(t_b)]$, hence at most $E[\max(0,\max_b\varphi_b(t_b))]$ if at most one object is
+allocated. If every $\theta_b$ is nondecreasing and every $\varphi_b$ is nondecreasing (regularity), selling to a bidder
+with the highest positive $\varphi_b(t_b)$ (ties split equally) with ex post envelope payments is dominant-strategy IC,
+ex post and interim IR, and attains this bound. The symmetric case (Theorem~\ref{thm:optimal-auction-attain}) is
+the special case of constant $\theta_b$, $f_b$. This auction can be inefficient: with values $3,5$ for bidder~0 and
+$1,2$ for bidder~1, all types equally likely, at the profile (low, high) the virtual values are $1$ and $2$, both
+positive, so the object goes to bidder~1, whose value $2$ is below bidder~0's value $3$.
+\end{theorem}
+\begin{proof}
+\leanok
+The proofs of Theorems~\ref{thm:optimal-auction-bound} and~\ref{thm:optimal-auction-attain} go through bidder by
+bidder: each bidder's interim mechanism is a single-agent mechanism for its own $(\theta_b,f_b)$, the envelope
+payments for fixed others are single-agent envelope payments, and the allocation monotonicity argument only uses
+that $b$'s own virtual value rises with its type while the others' are fixed.
+\end{proof}
+
 \section{Bilateral trade}
 \label{sec:bilateral-trade}
 
@@ -233,6 +295,60 @@ hypotheses hold for uniform $[0,1]$ types (expected gain $1/6$).
 \leanok
 By the lemma and IR, an efficient IC IR mechanism collects at most the VCG buyer payments and pays at least the
 VCG seller receipts; VCG runs an expected deficit of exactly $E[(v-c)^+] > 0$ (Krishna, Ch.~5).
+\end{proof}
+
+
+\begin{theorem}[Myerson--Satterthwaite with separate supports (Myerson--Satterthwaite 1983; Krishna Ch.~5)]
+\label{thm:ms-supports}
+\lean{Econ.myerson_satterthwaite_supports, Econ.myerson_satterthwaite_supports_expost, Econ.gains_pos_of_separated, Econ.myerson_satterthwaite_supports_of_common, Econ.postedPrice, Econ.postedPrice_ok, Econ.vcg_isICMech_any, Econ.vcg_rent_eq, Econ.payment_eq_vcg_gen, Econ.TradeMechanism.IsEfficientOn, Econ.TradeMechanism.IsBICOn, Econ.TradeMechanism.IsInterimIROn}
+\leanok
+\uses{thm:ms}
+Let values $v\in[a_B,b_B]$ and costs $c\in[a_S,b_S]$ be independent and atomless. If
+$E[(a_B-c)^+]+E[(v-b_S)^+]<E[(v-c)^+]$, no mechanism is efficient, Bayesian IC and interim IR on the supports and
+ex ante budget balanced. When $a_B\le a_S$ and $b_B\le b_S$ the left side vanishes, so positive expected gains
+suffice. When $b_S\le a_B$ a posted price in $[b_S,a_B]$ has all four properties.
+\end{theorem}
+\begin{proof}
+\leanok
+By Myerson's lemma an IC mechanism with VCG's allocation pays VCG's interim payment minus the worst type's rent
+plus the VCG rent of that type, $E[(a_B-c)^+]$ for the buyer and $E[(v-b_S)^+]$ for the seller. Interim IR makes
+the worst types' rents nonnegative, so budget balance gives
+$E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$, since VCG's expected deficit is $E[(v-c)^+]$.
+\end{proof}
+
+
+\begin{theorem}[Converse of Myerson--Satterthwaite: VCG with fees (Krishna Ch.~5; Williams 1999)]
+\label{thm:ms-converse}
+\lean{Econ.exists_efficient_mechanism_iff, Econ.exists_efficient_mechanism_of_le, Econ.exists_efficient_mechanism_exact, Econ.vcgFees_budget_eq, Econ.vcgFees, Econ.vcgFees_efficient, Econ.integrable_ite_lin, Econ.vcgFees_buyer, Econ.vcgFees_seller, Econ.vcgFees_isBIC, Econ.vcgFees_isInterimIR, Econ.vcgFees_budget_iff}
+\leanok
+\uses{thm:ms-supports}
+With independent atomless values in $[a_B,b_B]$ and costs in $[a_S,b_S]$, a mechanism that is efficient, Bayesian IC and
+interim IR on these intervals and ex ante budget balanced exists if and only if
+$E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$. VCG with participation fees equal to the worst types' VCG rents is one.
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: Theorem~\ref{thm:ms-supports}. If: trade iff $c<v$, the buyer pays $c$ plus the fee $F_B=E[(a_B-c)^+]$, and the
+seller receives $v$ minus $F_S=E[(v-b_S)^+]$. Interim payoffs are $E[(\theta-c)^+]-F_B$ and $E[(v-c)^+]-F_S$ up to
+the report, so IC holds pointwise and IR holds because the payoff is smallest at the worst type, where it is $0$.
+The expected surplus of the designer is $F_B+F_S-E[(v-c)^+]\ge0$.
+\end{proof}
+
+\begin{theorem}[Myerson--Satterthwaite with ex post budget balance (d'Aspremont--G\'erard-Varet 1979; Krishna Ch.~5)]
+\label{thm:ms-expost}
+\lean{Econ.exists_efficient_mechanism_expost_iff, Econ.exists_efficient_mechanism_expost_of_le, Econ.TradeMechanism.agv, Econ.TradeMechanism.agv_tB_eq_tS, Econ.TradeMechanism.agv_QB, Econ.TradeMechanism.agv_QS, Econ.TradeMechanism.agv_PB, Econ.TradeMechanism.agv_RS, Econ.TradeMechanism.agv_isEfficientOn, Econ.TradeMechanism.agv_isBICOn, Econ.TradeMechanism.agv_isInterimIROn, Econ.TradeMechanism.agv_integrable, Econ.TradeMechanism.agv_sections_integrable, Econ.vcgFees_PB_integrable, Econ.vcgFees_RS_integrable}
+\leanok
+\uses{thm:ms-converse}
+Under the hypotheses of Theorem~\ref{thm:ms-converse}, a mechanism that is efficient, Bayesian IC and interim IR, in which
+the buyer pays exactly what the seller receives at every report profile (with integrable transfers), exists if and only
+if $E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$.
+\end{theorem}
+\begin{proof}
+\leanok
+Only if: ex post balance with integrable transfers implies ex ante balance (Theorem~\ref{thm:ms-supports}). If: take VCG
+with fees and replace both transfers by $P_B(v)+R_S(c)-E[P_B]$, where $P_B$, $R_S$ are its interim payment and receipt
+(AGV). The allocation is unchanged, the seller's interim receipt is $R_S(c)$, and the buyer's interim payment is
+$P_B(v)-(E[P_B]-E[R_S])$, a constant shift by the nonnegative expected surplus. So IC is kept and IR is kept.
 \end{proof}
 
 \section{The first-price auction}

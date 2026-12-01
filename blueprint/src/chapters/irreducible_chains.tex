@@ -1,0 +1,60 @@
+% Lean: EconLean/Macro/DP/Irreducible.lean
+\chapter{Irreducible Markov Chains and the Lake Model}
+\label{chap:irreducible_chains}
+
+Sources: Norris (1997) \S1.7; Levin--Peres--Wilmer Prop.~1.14, Cor.~1.17, \S1.3; Stokey--Lucas ch.~11; Ljungqvist--Sargent (lake model).
+
+\begin{definition}[Irreducibility, lazy chain, Ces\`aro averages]
+\label{def:irred_defs}
+\lean{Econ.IsIrreducible, Econ.lazy, Econ.lazy_apply, Econ.one_apply_nonneg', Econ.IsStochastic.lazy, Econ.cesaroAvg, Econ.le_one_of_mem_distributions, Econ.cesaroAvg_mem}
+\leanok
+\(Q\) is irreducible if for all \(z,z'\) some \((Q^n)_{zz'}>0\). The lazy chain is \(R=(I+Q)/2\). The Ces\`aro average is \(A_n=\frac1{n+1}\sum_{k\le n}\mu Q^k\).
+\end{definition}
+
+\begin{theorem}[Unique positive invariant distribution]
+\label{thm:irred_unique}
+\uses{def:irred_defs}
+\lean{Econ.isInvariant_lazy_iff, Econ.lazy_pow_ge, Econ.IsIrreducible.exists_pos_pow_lazy, Econ.IsIrreducible.unique_invariant}
+\leanok
+An irreducible stochastic matrix on a finite nonempty set has a unique invariant distribution, and it is strictly positive.
+\end{theorem}
+\begin{proof}
+\leanok
+\(R\) has the same invariant distributions as \(Q\) and \(R^m\ge 2^{-m}Q^k\) for \(k\le m\), so some \(R^N\) is entrywise positive; apply Doeblin's theorem to \(R\). Positivity: \(\pi=\pi R^N\ge\varepsilon\).
+\end{proof}
+
+\begin{theorem}[Mean ergodic theorem]
+\label{thm:irred_cesaro}
+\uses{thm:irred_unique}
+\lean{Econ.cesaroAvg_drift, Econ.tendsto_cesaroAvg_drift, Econ.IsIrreducible.tendsto_cesaro}
+\leanok
+For irreducible \(Q\) and any initial distribution \(\mu\), \(A_n\to\pi\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(A_nQ-A_n=(\mu Q^{n+1}-\mu)/(n+1)\to0\), so every limit point of \(A_n\) in the compact simplex is invariant, hence equals \(\pi\).
+\end{proof}
+
+\begin{theorem}[A periodic chain]
+\label{thm:irred_flip}
+\uses{thm:irred_cesaro}
+\lean{Econ.flipChain, Econ.flip_isStochastic, Econ.flip_sq, Econ.flip_isIrreducible, Econ.flip_invariant, Econ.flip_not_tendsto}
+\leanok
+The flip chain is irreducible with invariant \((1/2,1/2)\); from \((1,0)\), \(\mu Q^n\) does not converge, but \(A_n\to(1/2,1/2)\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(Q^2=I\), so \(\mu Q^n\) alternates between \((1,0)\) and \((0,1)\).
+\end{proof}
+
+\begin{theorem}[Stationary unemployment and the lake model]
+\label{thm:irred_lake}
+\uses{thm:irred_cesaro}
+\lean{Econ.employment, Econ.employmentDist, Econ.employment_isStochastic, Econ.employment_isIrreducible, Econ.employment_stationary, Econ.employment_unemployment_law, Econ.employment_tendsto}
+\leanok
+With separation probability \(s\) and job-finding probability \(f\) in \((0,1]\), the unique stationary unemployment rate is \(u^*=s/(s+f)\); \(u_t-u^*=(1-s-f)^t(u_0-u^*)\), so \(u_t\to u^*\) when \(s+f<2\), and time averages converge in all cases.
+\end{theorem}
+\begin{proof}
+\leanok
+\(u_{t+1}=s(1-u_t)+(1-f)u_t\) and \(u^*=s+u^*(1-s-f)\).
+\end{proof}

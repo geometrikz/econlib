@@ -36,16 +36,17 @@ Main results:
 * `monetaryEquilibrium_eq_golden_and_dominates`: its allocation strictly
   Pareto-dominates autarky.
 
-Not yet formalized: Pareto *optimality* of the golden-rule/monetary allocation
-and of autarky when `ω₂ ≥ β ω₁` (Balasko–Shell); non-stationary monetary
+Pareto *optimality* of the golden rule and of autarky when `ω₂ ≥ β ω₁`
+(Balasko–Shell) is in `Macro/OLG/CassCriterion.lean` (`golden_isParetoOptimal`,
+`autarky_isParetoOptimal_iff`). Not yet formalized: non-stationary monetary
 equilibria.
 
 **Deviations from the textbook.** Log utility (Ljungqvist–Sargent's and
 Acemoglu's leading example), constant population and stationary endowments.
 Only *stationary* monetary equilibria are
 covered (the continuum of non-stationary ones with `p_t → ∞`, converging to
-autarky, is not). We prove the failure direction only; the converse (autarky is optimal when
-`ω₂ ≥ β ω₁`, Balasko–Shell) is not formalized. The nonmonetary equilibrium is
+autarky, is not). This file proves the failure direction; the converse (autarky is optimal when
+`ω₂ ≥ β ω₁`) is `autarky_isParetoOptimal_iff` in `Macro/OLG/CassCriterion.lean`. The nonmonetary equilibrium is
 written in its reduced form (the representative young agent's optimal net
 saving is zero at the market interest rate), which is how market clearing
 among identical young agents reads.

@@ -1,0 +1,36 @@
+% Lean: EconLean/Macro/Growth/ParetoIdeas.lean
+\chapter{Cobb--Douglas from Pareto Ideas}
+\label{chap:pareto_ideas}
+
+Sources: Houthakker (1955); Jones (2005); Kortum (1997).
+
+\begin{definition}[Ideas and the global production function]
+\label{def:pideas}
+\lean{Econ.ParetoIdeas.index, Econ.ParetoIdeas.out, Econ.ParetoIdeas.IsPareto, Econ.ParetoIdeas.globalPF, Econ.ParetoIdeas.frechetScale}
+\leanok
+An idea produces \(\min(aK,bL)\) with independent \(P(a\ge x)=x^{-\alpha}\), \(P(b\ge x)=x^{-\beta}\) for \(x\ge1\). The global production function is the best of \(N\) ideas, \(G_N(K,L)\); its scale is \(F_N(K,L)=(NK^\alpha L^\beta)^{1/(\alpha+\beta)}\).
+\end{definition}
+
+\begin{theorem}[Tail of a single idea]
+\label{thm:pideas_tail}
+\uses{def:pideas}
+\lean{Econ.ParetoIdeas.rpow_tail, Econ.ParetoIdeas.out_ge_iff, Econ.ParetoIdeas.idea_tail, Econ.ParetoIdeas.same_index_same_tail, Econ.ParetoIdeas.none_reach}
+\leanok
+For \(y\ge\max(K,L)\), \(P(\min(aK,bL)\ge y)=K^\alpha L^\beta y^{-(\alpha+\beta)}\); with \(N\) independent ideas none reaches \(y\) with probability \((1-K^\alpha L^\beta y^{-(\alpha+\beta)})^N\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(\{\min(aK,bL)\ge y\}=\{a\ge y/K\}\cap\{b\ge y/L\}\); use independence within and across ideas.
+\end{proof}
+
+\begin{theorem}[Cobb--Douglas global production function]
+\label{thm:pideas_frechet}
+\uses{thm:pideas_tail}
+\lean{Econ.ParetoIdeas.frechet_limit, Econ.ParetoIdeas.globalPF_lt_iff, Econ.ParetoIdeas.best_idea_frechet, Econ.ParetoIdeas.globalPF_crs, Econ.ParetoIdeas.frechetScale_crs, Econ.ParetoIdeas.frechetScale_exponents}
+\leanok
+For each \((K,L)\), \(G_N/F_N\) converges in distribution to Fr\'echet\((\alpha+\beta)\); \(F_N\) is Cobb--Douglas with exponents \(\alpha/(\alpha+\beta)\), \(\beta/(\alpha+\beta)\), and \(G_N\) has constant returns pathwise.
+\end{theorem}
+\begin{proof}
+\leanok
+At \(y_N=F_Nz\), \(K^\alpha L^\beta y_N^{-(\alpha+\beta)}=z^{-(\alpha+\beta)}/N\) and \((1-t/N)^N\to e^{-t}\); \(y_N\to\infty\), so eventually \(y_N\ge\max(K,L)\).
+\end{proof}

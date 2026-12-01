@@ -52,6 +52,7 @@ module
 
 public import EconLean.GE.AggregateEndowment
 public import EconLean.GE.AumannGivenTypes
+public import EconLean.GE.FreeGoodDemand
 public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 
 @[expose] public section
@@ -223,25 +224,28 @@ theorem exists_truncStage [Fintype ι] [Nonempty ι] [DecidableEq ι] {K : Type*
     funext i
     rw [eval_integral hωi, eval_integral hci, hint' i]
 
-/-- **Existence of an equilibrium distribution with integrable endowments**
-(the distributional existence theorem of Hart–Hildenbrand–Kohlberg 1974 and
-Hildenbrand 1974, §2.1, for preferences restricted to a compact metric family of
-jointly continuous, strongly monotone, not necessarily convex utilities;
-Hildenbrand allows any measurable field of monotone preferences). This is the
-distributional form: `ν` may have atoms, and an atom's mass may be split over
-several demanded bundles. Individual allocations on an atomless population
-(Aumann 1966) are not derived here. An agent's
-characteristic is a pair `(t, e)` of a preference type `t ∈ K` and an
-endowment `e ∈ ℝ^ι`; the economy is a Borel probability measure `ν` on
-`K × ℝ^ι` with `e ≥ 0` almost surely, `e` integrable (possibly unbounded) and
+/-- **Existence of an equilibrium distribution with integrable endowments and
+monotone preferences** (Hart–Hildenbrand–Kohlberg 1974, Hildenbrand 1974, §2.1,
+for preferences from a compact metric family of jointly continuous, not
+necessarily convex utilities). Types need only be **monotone** (strictly more
+of every good is strictly better) and satisfy `FreeGoodImproves` (no demand when
+a good is free and wealth is positive); this covers strongly monotone and
+Cobb–Douglas-type utilities. This is the distributional form: `ν` may have
+atoms. An agent's characteristic is a pair `(t, e)` of a type `t ∈ K` and an
+endowment `e ∈ ℝ^ι`; `e ≥ 0` almost surely, integrable (possibly unbounded),
 `∫ e dν ≫ 0`. Then there is a price `p ≫ 0` and a probability measure `ρ` on
-characteristics × bundles whose characteristic marginal is `ν`, almost every
+characteristics × bundles with characteristic marginal `ν`, almost every
 `((t, e), x)` has `x` in type `t`'s demand at `p` with wealth `p · e`, and the
-mean bundle equals the mean endowment. -/
-theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] [DecidableEq ι]
+mean bundle equals the mean endowment.
+
+Proof: perturb the utilities to `U t + s · Σ x` (strongly monotone for `s > 0`),
+truncate endowments, and pass to the limit along `s → 0`, truncation level `→ ∞`;
+the perturbation level is a coordinate of the (closed) demand graph. -/
+theorem exists_equilibriumDistribution_of_integrable_of_monotone [Fintype ι] [Nonempty ι]
+    [DecidableEq ι]
     {K : Type*} [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
     {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
-    (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    (hmono : ∀ t, MonotonePref (prefOf (U t))) (hfree : ∀ t, FreeGoodImproves (U t))
     (ν : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ν] (hν0 : ∀ᵐ t ∂ν, 0 ≤ t.2)
     (hint : Integrable (fun t => t.2) ν) (hagg : ∀ i, 0 < ∫ t, t.2 i ∂ν) :
     ∃ (p : ι → ℝ) (ρ : Measure ((K × (ι → ℝ)) × (ι → ℝ))), PositivePrices p ∧
@@ -282,8 +286,30 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
   have haggk : ∀ (k : ℕ) i, 0 < ∫ t, clampEndow ((k : ℝ) + 1) t.2 i ∂ν := fun k i =>
     lt_of_lt_of_le (hc1 i) (integral_mono (hci 1 i zero_le_one) (hci _ i (hlev k))
       fun t => clampEndow_mono (by linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]) t.2 i)
+  -- perturbed utilities `Wp (t, s) = U t + s · Σ x`
+  set Wp : K × ℝ → (ι → ℝ) → ℝ := fun z x => U z.1 x + z.2 * ∑ j, x j with hWpdef
+  have hWpc : Continuous (Function.uncurry Wp) := by
+    have h1 : Continuous fun w : (K × ℝ) × (ι → ℝ) => U w.1.1 w.2 :=
+      hU.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd)
+    have h2 : Continuous fun w : (K × ℝ) × (ι → ℝ) => w.1.2 * ∑ j, w.2 j :=
+      (continuous_snd.comp continuous_fst).mul
+        (continuous_finsetSum _ fun j _ => (continuous_apply j).comp continuous_snd)
+    exact h1.add h2
+  have hWp0 : ∀ t, Wp (t, 0) = U t := fun t => by funext x; simp [hWpdef]
+  have hUt : ∀ t, Continuous (U t) := fun t => hU.comp (Continuous.prodMk_right t)
+  have hWpt : ∀ z, Continuous (Wp z) := fun z => hWpc.comp (Continuous.prodMk_right z)
+  set sk : ℕ → ℝ := fun k => 1 / ((k : ℝ) + 1) with hskdef
+  have hsk0 : ∀ k, 0 < sk k := fun k => by simp only [hskdef]; positivity
+  have hsk1 : ∀ k, sk k ≤ 1 := fun k => by
+    simp only [hskdef]
+    rw [div_le_one (by positivity)]
+    linarith [(k.cast_nonneg : (0 : ℝ) ≤ k)]
+  have hUkc : ∀ k, Continuous (Function.uncurry fun t => Wp (t, sk k)) := fun k =>
+    hWpc.comp ((continuous_fst.prodMk continuous_const).prodMk continuous_snd)
+  have hUkm : ∀ k t, StronglyMonotone (prefOf (Wp (t, sk k))) := fun k t =>
+    stronglyMonotone_pert (hUt t) (hmono t) (hsk0 k)
   choose P ρ hPΔ hPpos hprob hmarg hdem hint' hmean using fun k : ℕ =>
-    exists_truncStage hU hmono ν (hlev k) (haggk k)
+    exists_truncStage (hUkc k) (hUkm k) ν (hlev k) (haggk k)
   have hmeanj : ∀ k j, ∫ z, z.2 j ∂(ρ k) = ∫ t, clampEndow ((k : ℝ) + 1) t.2 j ∂ν := by
     intro k j
     rw [← eval_integral (fun i => (hint' k).eval i), hmean k,
@@ -364,12 +390,24 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
     set B : ℝ := (Mt + 1) / ν.real A with hBdef
     have hcostA : ∀ z : A, 0 < cost p (z : K × (ι → ℝ)).2 := fun z =>
       lt_of_lt_of_le hη z.2.1
-    have hev := eventually_lt_sum_of_mem_demand_of_cost_pos (K := A)
-      (U := fun z => U (z : K × (ι → ℝ)).1)
-      (hU.comp ((continuous_fst.comp (continuous_subtype_val.comp continuous_fst)).prodMk
-        continuous_snd))
-      (fun z => hmono _) (ω := fun z => (z : K × (ι → ℝ)).2)
-      (continuous_snd.comp continuous_subtype_val) hcostA hpi B
+    have hev := eventually_lt_sum_of_mem_demand_of_better (K := A × Icc (0 : ℝ) 1)
+      (U := fun z => Wp ((z.1 : K × (ι → ℝ)).1, (z.2 : ℝ)))
+      (hWpc.comp (((continuous_fst.comp (continuous_subtype_val.comp
+        (continuous_fst.comp continuous_fst))).prodMk
+        (continuous_subtype_val.comp (continuous_snd.comp continuous_fst))).prodMk continuous_snd))
+      (ω := fun z => (z.1 : K × (ι → ℝ)).2)
+      (continuous_snd.comp (continuous_subtype_val.comp continuous_fst)) (p := p)
+      (fun z d hd hdc => by
+        have hW := hcostA z.1
+        rcases eq_or_lt_of_le z.2.2.1 with h0 | hs
+        · obtain ⟨y, hy0, hcy, huy⟩ :=
+            hfree (z.1 : K × (ι → ℝ)).1 p (fun j => hpΔ.1 j) i hpi _ hW d hd hdc
+          refine ⟨y, hy0, hcy, ?_⟩
+          rw [← h0, hWp0]
+          exact huy
+        · exact freeGoodImproves_of_stronglyMonotone (hWpt _)
+            (stronglyMonotone_pert (hUt _) (hmono _) hs) p (fun j => hpΔ.1 j) i hpi _ hW d hd hdc)
+      B
     obtain ⟨k, hk, hkL⟩ := ((hP.eventually hev).and (hφtop.eventually_ge_atTop L)).exists
     set n := φ k
     have hAm : MeasurableSet A := hAc.measurableSet
@@ -379,7 +417,7 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
       by_cases hzA : z.1 ∈ A
       · rw [indicator_of_mem (show z ∈ Prod.fst ⁻¹' A from hzA)]
         rw [posEndow_of_nonneg hzA.2.1] at hz
-        exact (hk ⟨z.1, hzA⟩ z.2 hz).le
+        exact (hk ⟨⟨z.1, hzA⟩, ⟨sk n, (hsk0 n).le, hsk1 n⟩⟩ z.2 hz).le
       · rw [indicator_of_notMem (show z ∉ Prod.fst ⁻¹' A from hzA)]
         exact Finset.sum_nonneg fun j _ => hz.1.1 j
     have hint1 : Integrable ((Prod.fst ⁻¹' A).indicator fun _ => B) (ρ n) :=
@@ -556,44 +594,53 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
   have hPsetc : IsClosed Pset :=
     isCompact_priceSimplex.isClosed.inter (isClosed_le continuous_const continuous_id)
   have hPsetpos : ∀ q ∈ Pset, PositivePrices q := fun q hq i => lt_of_lt_of_le hπ0 (hq.2 i)
-  have hD := isClosed_demand_graph_of_nonneg (K := K × (ι → ℝ)) (U := fun t => U t.1)
-    (hU.comp ((continuous_fst.comp continuous_fst).prodMk continuous_snd))
-    (ω := fun t => posEndow t.2) (continuous_posEndow.comp continuous_snd)
-    (fun t => posEndow_nonneg _) hPsetc hPsetpos
+  have hD := isClosed_demand_graph_of_nonneg (K := (K × (ι → ℝ)) × ℝ)
+    (U := fun w => Wp (w.1.1, w.2))
+    (hWpc.comp (((continuous_fst.comp (continuous_fst.comp continuous_fst)).prodMk
+      (continuous_snd.comp continuous_fst)).prodMk continuous_snd))
+    (ω := fun w => posEndow w.1.2) (continuous_posEndow.comp (continuous_snd.comp continuous_fst))
+    (fun w => posEndow_nonneg _) hPsetc hPsetpos
   set G : ℝ → Set ((K × (ι → ℝ)) × (ι → ℝ)) := fun δ => {z | ∃ q ∈ Pset ∩ Metric.closedBall p δ,
-    z.2 ∈ demand (prefOf (U z.1.1)) q (cost q (posEndow z.1.2))} with hGdef
+    ∃ s ∈ Icc (0 : ℝ) δ, z.2 ∈ demand (prefOf (Wp (z.1.1, s))) q (cost q (posEndow z.1.2))}
+    with hGdef
   have hGc : ∀ δ, IsClosed (G δ) := by
     intro δ
-    set Q := Pset ∩ Metric.closedBall p δ with hQ
-    have hQc : IsCompact Q := isCompact_priceSimplex.inter_right
-      (isClosed_le continuous_const continuous_id) |>.inter_right Metric.isClosed_closedBall
+    set Q := (Pset ∩ Metric.closedBall p δ) ×ˢ Icc (0 : ℝ) δ with hQ
+    have hQc : IsCompact Q := ((isCompact_priceSimplex.inter_right
+      (isClosed_le continuous_const continuous_id)).inter_right
+        Metric.isClosed_closedBall).prod isCompact_Icc
     have : CompactSpace Q := isCompact_iff_compactSpace.1 hQc
-    set H : Set (Q × ((K × (ι → ℝ)) × (ι → ℝ))) := {w | ((w.1 : ι → ℝ), w.2.1, w.2.2) ∈
-      {z : (ι → ℝ) × (K × (ι → ℝ)) × (ι → ℝ) |
-        z.1 ∈ Pset ∧ z.2.2 ∈ demand (prefOf (U z.2.1.1)) z.1 (cost z.1 (posEndow z.2.1.2))}}
+    set H : Set (Q × ((K × (ι → ℝ)) × (ι → ℝ))) :=
+      {w | ((w.1 : (ι → ℝ) × ℝ).1, ((w.2.1, (w.1 : (ι → ℝ) × ℝ).2), w.2.2)) ∈
+        {z : (ι → ℝ) × ((K × (ι → ℝ)) × ℝ) × (ι → ℝ) | z.1 ∈ Pset ∧
+          z.2.2 ∈ demand (prefOf (Wp (z.2.1.1.1, z.2.1.2))) z.1 (cost z.1 (posEndow z.2.1.1.2))}}
       with hH
     have hHc : IsClosed H := by
       have c2 : Continuous fun w : Q × ((K × (ι → ℝ)) × (ι → ℝ)) =>
-          ((w.1 : ι → ℝ), w.2.1, w.2.2) :=
-        (continuous_subtype_val.comp continuous_fst).prodMk
-          ((continuous_fst.comp continuous_snd).prodMk (continuous_snd.comp continuous_snd))
+          ((w.1 : (ι → ℝ) × ℝ).1, ((w.2.1, (w.1 : (ι → ℝ) × ℝ).2), w.2.2)) :=
+        (continuous_fst.comp (continuous_subtype_val.comp continuous_fst)).prodMk
+          (((continuous_fst.comp continuous_snd).prodMk
+            (continuous_snd.comp (continuous_subtype_val.comp continuous_fst))).prodMk
+            (continuous_snd.comp continuous_snd))
       exact hD.preimage c2
     have hGH : G δ = Prod.snd '' H := by
       ext z
       constructor
-      · rintro ⟨q, hq, hdem⟩
-        exact ⟨(⟨q, hq⟩, z), ⟨hq.1, hdem⟩, rfl⟩
-      · rintro ⟨⟨⟨q, hq⟩, z'⟩, ⟨-, hdem⟩, rfl⟩
-        exact ⟨q, hq, hdem⟩
+      · rintro ⟨q, hq, s, hs, hdem⟩
+        exact ⟨(⟨(q, s), hq, hs⟩, z), ⟨hq.1, hdem⟩, rfl⟩
+      · rintro ⟨⟨⟨⟨q, s⟩, hq, hs⟩, z'⟩, ⟨-, hdem⟩, rfl⟩
+        exact ⟨q, hq, s, hs, hdem⟩
     rw [hGH]
     exact isClosedMap_snd_of_compactSpace H hHc
   have hGfull : ∀ δ > 0, (ρl : Measure ((K × (ι → ℝ)) × (ι → ℝ))) (G δ)ᶜ = 0 := by
     intro δ hδ
     have hev : ∀ᶠ k in atTop, (ρP (ψ k) : Measure ((K × (ι → ℝ)) × (ι → ℝ))) (G δ) = 1 := by
-      filter_upwards [hPθ (Metric.closedBall_mem_nhds p hδ)] with k hk
+      have hskδ : ∀ᶠ k in atTop, sk (θ k) < δ :=
+        (tendsto_one_div_add_atTop_nhds_zero_nat.comp hθtop).eventually (gt_mem_nhds hδ)
+      filter_upwards [hPθ (Metric.closedBall_mem_nhds p hδ), hskδ] with k hk hks
       rw [← prob_compl_eq_zero_iff (hGc δ).measurableSet]
       refine measure_eq_zero_iff_ae_notMem.2 ((hdem (θ k)).mono fun z hz hc => hc ?_)
-      exact ⟨P (θ k), ⟨⟨hPΔ _, fun i => hPπ (ψ k) i⟩, hk⟩, hz⟩
+      exact ⟨P (θ k), ⟨⟨hPΔ _, fun i => hPπ (ψ k) i⟩, hk⟩, sk (θ k), ⟨(hsk0 _).le, hks.le⟩, hz⟩
     have hls : (atTop.limsup fun k =>
         (ρP (ψ k) : Measure ((K × (ι → ℝ)) × (ι → ℝ))) (G δ)) ≤
         (ρl : Measure ((K × (ι → ℝ)) × (ι → ℝ))) (G δ) :=
@@ -611,15 +658,21 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
       ae_all_iff.2 fun m => (measure_eq_zero_iff_ae_notMem.1 (hGfull _ (hεpos m))).mono
         fun z hz => not_not.1 hz
     filter_upwards [hall] with z hz
-    choose q hq hdemz using hz
+    choose q hq s hs hdemz using hz
     have hlim0 : Tendsto (fun m : ℕ => (1 : ℝ) / (m + 1)) atTop (𝓝 0) :=
       tendsto_one_div_add_atTop_nhds_zero_nat
     have hqp : Tendsto q atTop (𝓝 p) := by
       rw [tendsto_iff_dist_tendsto_zero]
       exact squeeze_zero (fun _ => dist_nonneg) (fun m => (hq m).2) hlim0
-    have hmem := hD.mem_of_tendsto (hqp.prodMk_nhds (tendsto_const_nhds (x := (z.1, z.2))))
+    have hs0 : Tendsto s atTop (𝓝 0) :=
+      squeeze_zero (fun m => (hs m).1) (fun m => (hs m).2) hlim0
+    have hmem := hD.mem_of_tendsto (hqp.prodMk_nhds
+      (((tendsto_const_nhds (x := z.1)).prodMk_nhds hs0).prodMk_nhds
+        (tendsto_const_nhds (x := z.2))))
       (Eventually.of_forall fun m => ⟨(hq m).1, hdemz m⟩)
-    exact hmem.2
+    have h2 := hmem.2
+    rw [hWp0] at h2
+    exact h2
   have hν0l : ∀ᵐ z ∂(ρl : Measure ((K × (ι → ℝ)) × (ι → ℝ))), 0 ≤ z.1.2 :=
     ae_of_ae_map measurable_fst.aemeasurable (by rw [hmargl]; exact hν0)
   have hae : ∀ᵐ z ∂(ρl : Measure ((K × (ι → ℝ)) × (ι → ℝ))),
@@ -699,6 +752,25 @@ theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] 
   funext i
   rw [eval_integral (fun i => (hxl i).1), eval_integral hei]
   exact hxe i
+
+/-- **Existence of an equilibrium distribution with integrable endowments**
+(Hart–Hildenbrand–Kohlberg 1974, Hildenbrand 1974, §2.1) for a compact metric
+family of jointly continuous, strongly monotone, not necessarily convex
+utilities: the strongly monotone case of
+`exists_equilibriumDistribution_of_integrable_of_monotone`. -/
+theorem exists_equilibriumDistribution_of_integrable [Fintype ι] [Nonempty ι] [DecidableEq ι]
+    {K : Type*} [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    {U : K → (ι → ℝ) → ℝ} (hU : Continuous (Function.uncurry U))
+    (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    (ν : Measure (K × (ι → ℝ))) [IsProbabilityMeasure ν] (hν0 : ∀ᵐ t ∂ν, 0 ≤ t.2)
+    (hint : Integrable (fun t => t.2) ν) (hagg : ∀ i, 0 < ∫ t, t.2 i ∂ν) :
+    ∃ (p : ι → ℝ) (ρ : Measure ((K × (ι → ℝ)) × (ι → ℝ))), PositivePrices p ∧
+      IsProbabilityMeasure ρ ∧ ρ.map Prod.fst = ν ∧
+      (∀ᵐ z ∂ρ, z.2 ∈ demand (prefOf (U z.1.1)) p (cost p z.1.2)) ∧
+      Integrable (fun z => z.2) ρ ∧ ∫ z, z.2 ∂ρ = ∫ t, t.2 ∂ν :=
+  exists_equilibriumDistribution_of_integrable_of_monotone hU (fun t => (hmono t).monotonePref)
+    (fun t => freeGoodImproves_of_stronglyMonotone (hU.comp (Continuous.prodMk_right t))
+      (hmono t)) ν hν0 hint hagg
 
 /-! ### Witness: unbounded endowments -/
 

@@ -25,8 +25,8 @@ automatically.
   (`exists_monotone_greatest_nash_ord`, `exists_monotone_least_nash_ord`).
 * `ordinalComplements_comp`: ordinal complements survive strictly increasing transformations
   of each player's payoff; increasing differences do not (`kinkGame`, a concave transformation
-  of a coordination game with increasing differences, has ordinal but not cardinal
-  complements).
+  of a game with increasing differences, has ordinal but not cardinal complements; in it
+  action `1` is strictly dominant, so it only separates the definitions).
 
 `HasOrdinalComplements` quantifies over full profiles, including the player's own coordinate,
 which `update` overwrites; this is the same convention as `HasStrategicComplements`.
@@ -252,8 +252,8 @@ end Param
 
 /-! ### Witnesses -/
 
-/-- A coordination game with increasing differences: payoff `0` if both play `0`, `1` if
-exactly one player (either one) plays `1`, `3` if both play `1`. -/
+/-- A game with increasing differences: payoff `0` if both play `0`, `1` if exactly one player
+(either one) plays `1`, `3` if both play `1` (action `1` is strictly dominant). -/
 noncomputable def kinkBase (i : Bool) (s : Bool → Bool) : ℝ :=
   (if s i then 1 else 0) + (if s (!i) then 1 else 0) + if s i && s (!i) then 1 else 0
 

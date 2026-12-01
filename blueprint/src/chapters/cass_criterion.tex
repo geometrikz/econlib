@@ -1,0 +1,80 @@
+% Lean: EconLean/Macro/OLG/CassCriterion.lean
+\chapter{The Cass--Balasko--Shell Criterion}
+\label{chap:cass_criterion}
+
+Sources: Cass (1972); Balasko and Shell (1980), Prop.~5.6 and Thm.~5.7; Okuno and Zilcha (1980); Ljungqvist--Sargent ch.~9.
+
+\begin{definition}[Pareto optimality and supporting prices]
+\label{def:cbs_po}
+\uses{def:samuelson}
+\lean{Econ.OLG.Samuelson.IsParetoOptimal, Econ.OLG.Samuelson.mrsPrice, Econ.OLG.Samuelson.mrsPrice_pos, Econ.OLG.Samuelson.mrsPrice_succ_mul, Econ.OLG.Samuelson.mrsPrice_stationary}
+\leanok
+In the Samuelson economy (endowments \(\omega_1,\omega_2\), utility \(\log c_1+\beta\log c_2\)), an allocation is Pareto optimal if it is feasible and no feasible allocation Pareto-dominates it (initial old included). Its supporting prices are \(p_0=1\), \(p_{t+1}=p_t\,\beta\,x^y_t/x^o_{t+1}\), so that \(p_{t+1}x^o_{t+1}=\beta x^y_t p_t\).
+\end{definition}
+
+\begin{lemma}[Bounds on the logarithm]
+\label{lem:cbs_log}
+\lean{Econ.OLG.Samuelson.cass_log_le, Econ.OLG.Samuelson.cass_log_ge, Econ.OLG.Samuelson.cass_log_curv, Econ.OLG.Samuelson.cass_step, Econ.OLG.Samuelson.cass_inv_gap, Econ.OLG.Samuelson.cass_balance}
+\leanok
+\((a-b)/a\le\log a-\log b\le(a-b)/b\), and for \(0\le d<A\), \(\log(A-d)-\log A\le -d/(2A)-d/(2A-d)\).
+\end{lemma}
+\begin{proof}
+\leanok
+Use \(\log z\le z-1\); for the curvature bound apply it twice through the midpoint \(A-d/2\).
+\end{proof}
+
+\begin{theorem}[Efficiency when \(\sum 1/p_t=\infty\)]
+\label{thm:cbs_eff}
+\uses{def:cbs_po, lem:cbs_log}
+\lean{Econ.OLG.Samuelson.isParetoOptimal_of_not_summable}
+\leanok
+An interior allocation that exhausts the endowment at every date and whose supporting prices satisfy \(\sum_t 1/p_t=\infty\) is Pareto optimal.
+\end{theorem}
+\begin{proof}
+\leanok
+Let a feasible \(y\) dominate \(x\), \(\delta_t=y^o_t-x^o_t\) and \(v_t=p_t\delta_t\). Feasibility gives \(y^y_t\le x^y_t-\delta_t\). Generation \(t\) not losing, with the curvature bound, gives \(v_{t+1}\ge v_t+v_t^2/(4p_tx^y_t)\), so \(\delta_t\ge0\) and \(v\) is nondecreasing. Someone gains strictly, so \(v_k>0\) for some \(k\). Then \(1/v_t-1/v_{t+1}\ge 1/(8wp_t)\) for \(t\ge k\) (split on whether \(v_{t+1}\le 2v_t\)), and telescoping bounds \(\sum_{t\ge k}1/p_t\), a contradiction.
+\end{proof}
+
+\begin{theorem}[Inefficiency when \(\sum 1/p_t<\infty\)]
+\label{thm:cbs_ineff}
+\uses{def:cbs_po, lem:cbs_log}
+\lean{Econ.OLG.Samuelson.not_isParetoOptimal_of_summable, Econ.OLG.Samuelson.isParetoOptimal_iff_not_summable}
+\leanok
+If young consumption is bounded below by \(m>0\) and \(\sum_t 1/p_t<\infty\), the allocation is not Pareto optimal. Hence, for such allocations, Pareto optimality holds iff \(\sum_t 1/p_t=\infty\).
+\end{theorem}
+\begin{proof}
+\leanok
+Let \(c_t=(1+\beta)/(\beta x^y_tp_t)\), summable with sum \(C>0\), and \(u_t=2C-\sum_{s<t}c_s\ge C\). Transfer \(\delta_t=1/(u_tp_t)<x^y_t\) from each young to each old. Since \(u_t-u_{t+1}=c_t\), the lower log bounds show each generation's first-order loss and gain balance exactly, so no generation loses, while the initial old gain \(\delta_0>0\).
+\end{proof}
+
+\begin{definition}[Competitive equilibrium with outside money]
+\label{def:cbs_ce}
+\uses{def:cbs_po}
+\lean{Econ.OLG.Samuelson.IsWalrasEquilibrium, Econ.OLG.Samuelson.IsWalrasEquilibrium.isFeasible}
+\leanok
+Date prices \(q_t>0\) and nonnegative outside money \(M\ge0\) (fiat money, in units of the numeraire) held by the initial old, with \(q_0x^o_0=q_0\omega_2+M\), market clearing at every date, and each generation maximizing utility over its lifetime budget \(q_tc_1+q_{t+1}c_2\le q_t\omega_1+q_{t+1}\omega_2\).
+\end{definition}
+
+\begin{theorem}[Cass criterion for competitive equilibria]
+\label{thm:cbs_ce}
+\uses{def:cbs_ce, thm:cbs_eff, thm:cbs_ineff}
+\lean{Econ.OLG.Samuelson.foc_of_optimal, Econ.OLG.Samuelson.budget_binds, Econ.OLG.Samuelson.optimal_of_foc, Econ.OLG.Samuelson.price_eq_of_isWalrasEquilibrium, Econ.OLG.Samuelson.young_ge_of_isWalrasEquilibrium, Econ.OLG.Samuelson.cass_criterion}
+\leanok
+In equilibrium \(q_t=q_0p_t\) and \(x^y_t\ge\omega_1/(1+\beta)\). A competitive equilibrium allocation is Pareto optimal iff \(\sum_t1/q_t=\infty\).
+\end{theorem}
+\begin{proof}
+\leanok
+The first-order condition \(q_{t+1}x^o_{t+1}=\beta q_tx^y_t\) follows from a local maximum along the budget line; the budget binds; together they bound the young's consumption. Apply the allocation criterion.
+\end{proof}
+
+\begin{theorem}[Autarky, the golden rule, and Samuelson's case]
+\label{thm:cbs_samuelson}
+\uses{thm:cbs_ce, thm:samuelson_monetary}
+\lean{Econ.OLG.Samuelson.autarky_isWalrasEquilibrium, Econ.OLG.Samuelson.autarky_isParetoOptimal_iff, Econ.OLG.Samuelson.golden_isParetoOptimal, Econ.OLG.Samuelson.golden_isWalrasEquilibrium, Econ.OLG.Samuelson.golden_isWalrasEquilibrium_iff, Econ.OLG.Samuelson.isWalrasEquilibrium_of_isMonetaryEquilibrium, Econ.OLG.Samuelson.samuelson_case}
+\leanok
+Autarky is an equilibrium and is Pareto optimal iff \(\beta\omega_1\le\omega_2\). The golden rule is always Pareto optimal and is an equilibrium (with constant prices and money \(M=\beta(\omega_1+\omega_2)/(1+\beta)-\omega_2\)) iff \(\omega_2\le\beta\omega_1\). In Samuelson's case \(\omega_2<\beta\omega_1\), autarky is an inefficient equilibrium and the golden rule an efficient one with \(M>0\).
+\end{theorem}
+\begin{proof}
+\leanok
+Stationary allocations have \(p_t=(\beta a/b)^t\), so \(\sum 1/p_t\) is geometric with ratio \(b/(\beta a)\).
+\end{proof}

@@ -30,8 +30,9 @@ nothing, so for `c > 0` it never occurs in a Nash network.
   links to everyone, nobody else sponsors) is a Nash network.
 * `empty_nash_iff`: with `n ≥ 2`, the empty network is Nash iff `c ≥ 1`.
 
-Not formalized: strictness of these equilibria, the periphery-sponsored star
-for `1 < c < n − 1`, the one-way flow model (wheels), decay, and dynamics.
+Strict Nash networks and the periphery-sponsored star are in
+`BalaGoyalStrict.lean`. Not formalized: the one-way flow model (wheels),
+decay, and dynamics.
 -/
 module
 

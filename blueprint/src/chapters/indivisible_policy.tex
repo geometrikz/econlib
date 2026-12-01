@@ -1,0 +1,59 @@
+% Lean: EconLean/Macro/Labor/Rogerson.lean, EconLean/Macro/Monetary/PolicyIneffectiveness.lean
+\chapter{Indivisible Labor and Policy Ineffectiveness}
+\label{chap:indivisible_policy}
+
+Sources: Rogerson (1988); Hansen (1985); Sargent--Wallace (1975, 1976); Lucas (1972).
+
+\section{Indivisible labor and lotteries}
+
+\begin{definition}[Lottery economy]
+\label{def:rogerson}
+\lean{Econ.Rogerson.Params, Econ.Rogerson.Params.EU, Econ.Rogerson.Params.B, Econ.Rogerson.Params.EUlot, Econ.Rogerson.Params.LaborOpt, Econ.Rogerson.Params.W}
+\leanok
+Each agent works \(h_0\) with probability \(\pi\) and is insured; \(v(0)=0\), \(v(h_0)=v_0\); \(B=v_0/h_0\); planner welfare \(W(\pi)=\log(A\pi h_0)-\pi v_0\).
+\end{definition}
+
+\begin{theorem}[Aggregation]
+\label{thm:rogerson_agg}
+\uses{def:rogerson}
+\lean{Econ.Rogerson.Params.rep_agent, Econ.Rogerson.Params.aggregate_depends_only_on_v0, Econ.Rogerson.Params.divisible_contrast}
+\leanok
+Ex-ante utility equals \(\log c-BH\) with \(H=\pi h_0\), whatever \(v\) is away from \(\{0,h_0\}\); for strictly convex \(v\), \(v(H)<BH\) on \((0,h_0)\).
+\end{theorem}
+\begin{proof}
+\leanok
+Expand the lottery; strict convexity on the chord from \(0\) to \(h_0\).
+\end{proof}
+
+\begin{theorem}[Elastic aggregate labor supply and the planner]
+\label{thm:rogerson_supply}
+\uses{thm:rogerson_agg}
+\lean{Econ.Rogerson.Params.labor_supply, Econ.Rogerson.Params.planner_opt, Econ.Rogerson.Params.planner_corner, Econ.Rogerson.Params.lottery_beats_full_employment, Econ.Rogerson.Params.IsCE, Econ.Rogerson.Params.CE_iff}
+\leanok
+Optimal hours are all of \([0,h_0]\) when \(\lambda w=B\), \(h_0\) when above and \(0\) when below. The planner chooses \(\pi^*=1/v_0\) if \(v_0\ge1\) and \(\pi^*=1\) if \(v_0\le1\); with \(\lambda=1/c^*\) and \(w=A\), \(\lambda w=B\), and the competitive equilibrium is unique and equals the planner's choice \(H=h_0/\max(v_0,1)\).
+\end{theorem}
+\begin{proof}
+\leanok
+The objective is linear in \(H\). For the planner, \(W(\pi)-W(\pi^*)=\log(\pi v_0)-(\pi v_0-1)<0\) unless \(\pi v_0=1\), by \(\log x<x-1\).
+\end{proof}
+
+\section{Policy ineffectiveness}
+
+\begin{definition}[Lucas--Sargent--Wallace economy]
+\label{def:swallace}
+\lean{Econ.PolicyIneffectiveness.IsEq}
+\leanok
+\(y=a(p-E[p\mid F])+u\), \(m-p=y\), \(m=gx+e\), with \(E[e\mid F]=E[u\mid F]=0\).
+\end{definition}
+
+\begin{theorem}[Sargent--Wallace]
+\label{thm:swallace}
+\uses{def:swallace}
+\lean{Econ.PolicyIneffectiveness.condExp_y, Econ.PolicyIneffectiveness.expected_price_general, Econ.PolicyIneffectiveness.output_eq_general, Econ.PolicyIneffectiveness.information_advantage, Econ.PolicyIneffectiveness.expected_price, Econ.PolicyIneffectiveness.output_eq, Econ.PolicyIneffectiveness.policy_ineffective, Econ.PolicyIneffectiveness.only_surprises_matter, Econ.PolicyIneffectiveness.price_eq, Econ.PolicyIneffectiveness.exists_eq_general, Econ.PolicyIneffectiveness.exists_eq}
+\leanok
+If \(x\) is \(F\)-measurable, every equilibrium has \(y=(ae+u)/(1+a)\) and \(E p=gx\): output depends on money only through \(m-E m\), with coefficient \(a/(1+a)\in(0,1)\). If \(x\) is private, two rules differ in output by \(a(g-g')(x-E x)/(1+a)\). An equilibrium exists for every rule, public or private signal.
+\end{theorem}
+\begin{proof}
+\leanok
+Conditioning the supply curve gives \(E y=0\); conditioning demand gives \(E p=gE x\). Then \(p-Ep=g(x-Ex)+e-y\) and the supply curve solves for \(y\).
+\end{proof}

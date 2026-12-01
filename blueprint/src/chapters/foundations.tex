@@ -463,3 +463,39 @@ $a = \max(a,b) \in S'$. Then $f(b,t) \le f(a,t)$, so $f(b,t') \le f(a,t')$ and $
 $f(a,t) \le f(b,t)$, else strict single crossing contradicts maximality of $b$, so $b$ maximizes on $S$. The converse
 takes $S = S'$ and uses Theorem~\ref{thm:milgrom-shannon}.
 \end{proof}
+
+\begin{theorem}[Milgrom--Shannon with infinite choice sets]
+\label{thm:milgrom-shannon-infinite}
+\uses{thm:milgrom-shannon, thm:milgrom-shannon-joint}
+\lean{Econ.argmaxSet, Econ.StrongSetLESet, Econ.strongSetLESet_refl, Econ.milgrom_shannon_set, Econ.argmaxSet_nonempty, Econ.isCompact_argmaxSet, Econ.exists_greatest_argmaxSet, Econ.exists_least_argmaxSet, Econ.greatest_argmaxSet_mono, Econ.least_argmaxSet_mono, Econ.exists_argmaxSet_mono, Econ.strongSetLESet_Icc, Econ.moving_witness, Econ.infinite_witness, Econ.argmaxSet_eq_empty_witness, Econ.not_upperSemicontinuousOn_witness, Econ.argmaxSet_Ico_eq_empty_witness}
+\leanok
+On a chain $X$, $f$ has the single crossing property iff for all (possibly infinite) choice sets $S\le_s S'$ and
+parameters $t\le t'$, $\arg\max_S f(\cdot,t)\le_s\arg\max_{S'}f(\cdot,t')$. If $X$ carries the order topology, $S$ is
+nonempty and compact and $f(\cdot,t)$ is upper semicontinuous on $S$, the maximizers form a nonempty compact set
+with a greatest and a least element; under single crossing these rise with $(t,S)$. Without upper semicontinuity,
+or without compactness, maximizers need not exist; monotonicity itself needs no topology.
+\end{theorem}
+\begin{proof}
+\leanok
+The finite-set argument of Theorem~\ref{thm:milgrom-shannon-joint} uses only membership in the argmax sets, so it
+applies verbatim; the converse uses two-point sets. An upper semicontinuous function attains its maximum on a
+nonempty compact set, and the argmax is the compact overlevel set $S\cap\{f(\cdot,t)\ge\max\}$, which in the order
+topology has a greatest and a least element. Comparing $\max(a,b)$ and $\min(a,b)$ gives monotonicity.
+\end{proof}
+
+
+\begin{theorem}[Milgrom--Shannon on lattices (1994, Thm.~4)]
+\label{thm:milgrom-shannon-lattice}
+\lean{Econ.milgrom_shannon_lattice, Econ.QuasiSupermodular, Econ.SingleCrossingOn, Econ.LatticeStrongSetLE, Econ.quasiSupermodular_of_linearOrder, Econ.latticeStrongSetLE_iff, Econ.singleCrossingOn_iff, Econ.xorPayoff, Econ.xorPayoff_not_quasiSupermodular, Econ.xorPayoff_argmax_not_monotone, Econ.topPayoff, Econ.topPayoff_quasiSupermodular_singleCrossing, Econ.argmax_sup'_inf'_mono, Econ.sup'_mem_of_self, Econ.inf'_mem_of_self, Econ.milgrom_shannon_joint_of_lattice, Econ.risePayoff, Econ.risePayoff_quasiSupermodular_singleCrossing}
+\leanok
+Let $X$ be a lattice and $T$ a preorder. A payoff $f$ is quasisupermodular in $x$ and has single crossing in
+$(x;t)$ if and only if for all finite $S\le_s S'$ and $t\le t'$, $\arg\max_S f(\cdot,t)\le_s\arg\max_{S'}f(\cdot,t')$
+in Veinott's strong set order. On a chain every function is quasisupermodular, which recovers the chain theorem. Hence on nonempty finite sublattices the greatest and least maximizers are nondecreasing in $(t,S)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Sufficiency: for maximizers $a$ (of $S$ at $t$) and $b$ (of $S'$ at $t'$), $a\wedge b\in S$, so $f(a\wedge b,t)\le f(a,t)$ and
+quasisupermodularity gives $f(b,t)\le f(a\vee b,t)$; single crossing transfers this to $t'$, so $a\vee b$ maximizes.
+If $a\wedge b$ did not maximize, the strict parts would make $a\vee b$ strictly beat $b$ at $t'$. Necessity: apply the
+condition to $S=\{x,x\wedge y\}\le_s S'=\{y,x\vee y\}$ at a fixed $t$, and to $S=S'=\{x,x'\}$ with $x\le x'$.
+\end{proof}

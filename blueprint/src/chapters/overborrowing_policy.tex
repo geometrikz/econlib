@@ -1,0 +1,53 @@
+% Lean: EconLean/Macro/Open/OverborrowingPolicy.lean
+\chapter{Overborrowing: Efficiency and the Macroprudential Tax}
+\label{chap:overborrowing_policy}
+
+Sources: Bianchi (2011); Jeanne and Korinek (2010); Korinek (2018); D\'avila and Korinek (2018).
+
+\begin{theorem}[No crisis, no inefficiency]
+\label{thm:obpol_slack}
+\uses{chap:overborrowing}
+\lean{Econ.Overborrowing.Params.ob_log_le_tangent, Econ.Overborrowing.Params.ob_log_add_log_le, Econ.Overborrowing.Params.slack_ce_isPlannerOpt, Econ.Overborrowing.Params.isPlannerOpt_iff_no_crisis}
+\leanok
+If competitive date-0 debt leads to no crisis (\(c_1=c_2\)), the competitive allocation solves the constrained planner's problem. Hence a competitive equilibrium is constrained efficient iff it does not lead to a crisis.
+\end{theorem}
+\begin{proof}
+\leanok
+With \(c_0=c_1=c_2\) and total resources \(y_0+y_1+y_2\) fixed across debt levels, the allocation is first best: \(\log c_1'+\log c_2'\le 2\log\frac{c_1'+c_2'}2\) and tangent bounds at the competitive point. The converse is \texttt{planner\_borrows\_less}.
+\end{proof}
+
+\begin{lemma}[Date-1 equilibrium is unique and monotone]
+\label{lem:obpol_min}
+\uses{chap:overborrowing}
+\lean{Econ.Overborrowing.Params.c1_eq_min, Econ.Overborrowing.Params.c1_strictAnti, Econ.Overborrowing.Params.continuous_c1b, Econ.Overborrowing.Params.continuous_bb}
+\leanok
+In every date-1 equilibrium \(c_1=\min\bigl(\frac{(1+\kappa)y_1-d}{1-\kappa},\frac{y_1+y_2-d}2\bigr)\), strictly decreasing in \(d\).
+\end{lemma}
+\begin{proof}
+\leanok
+The collateral constraint and \(c_1\le c_2\) give both upper bounds; one binds according to whether there is a crisis.
+\end{proof}
+
+\begin{theorem}[The macroprudential tax implements the planner]
+\label{thm:obpol_tax}
+\uses{lem:obpol_min}
+\lean{Econ.Overborrowing.Params.tauStar, Econ.Overborrowing.Params.IsCE0Tax, Econ.Overborrowing.Params.planner_isCE0Tax, Econ.Overborrowing.Params.taxed_eq_unique, Econ.Overborrowing.Params.tax_decentralizes}
+\leanok
+If a constrained-optimal debt leads to a crisis, the planner's allocation is the unique competitive equilibrium with the debt tax \(\tau^*=\frac{\kappa}{1-\kappa}(1-c_1/c_2)>0\) (Euler equation \(1/c_0=(1+\tau^*)/c_1\), rebated lump sum).
+\end{theorem}
+\begin{proof}
+\leanok
+An interior optimum in the crisis region is a local maximum of crisis welfare \(W\), so \(W'(d)=0\), which rearranges to the taxed Euler equation. For fixed \(\tau>-1\), \(1/(y_0+d)\) falls and \((1+\tau)/c_1(d)\) rises in \(d\), so the taxed equilibrium is unique.
+\end{proof}
+
+\begin{theorem}[Examples]
+\label{thm:obpol_examples}
+\uses{thm:obpol_slack, thm:obpol_tax}
+\lean{Econ.Overborrowing.Params.slack_example, Econ.Overborrowing.Params.tax_example}
+\leanok
+With \(\kappa=1/2\), \(y=(1,1,1)\) the competitive equilibrium has no crisis and is efficient. With \(\kappa=1/2\), \(y=(8/5,1,26)\) the planner's \(d=0\) (\(c_1=3\), \(c_2=24\)) is implemented by \(\tau^*=7/8\).
+\end{theorem}
+\begin{proof}
+\leanok
+Direct computation.
+\end{proof}

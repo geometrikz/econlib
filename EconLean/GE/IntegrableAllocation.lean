@@ -5,7 +5,7 @@
 theorems on any finite nonatomic population, but with endowments continuous in
 a compact type, hence bounded. Here the endowment becomes a free part of the
 trader's characteristic: trader `a` has a preference type `(c a).1` in a
-compact metric space `K` and an arbitrary nonnegative endowment `(c a).2`,
+Polish (complete separable metric) space `K` and an arbitrary nonnegative endowment `(c a).2`,
 required only to be integrable. Endowments may be unbounded.
 
 ## Main results
@@ -23,7 +23,7 @@ required only to be integrable. Endowments may be unbounded.
 ## Proof
 
 Push the population forward to the law `ν` of characteristics and take an
-equilibrium distribution (`exists_equilibriumDistribution_of_integrable`).
+equilibrium distribution (`exists_equilibriumDistribution_of_polish`).
 Purify it as in `AumannPopulation`: disintegrate, represent the kernel on
 `[0,1]`, and average the resulting selections with Lyapunov's convexity and the
 barycenter lemma. Bundles demanded by trader `a` are bounded by
@@ -32,13 +32,13 @@ bound of the bounded case.
 
 ## Scope
 
-Preferences are still given by a compact metric family of jointly continuous,
-strongly monotone utilities; Aumann (1966) allows any measurable assignment of
+Preferences are still given by a Polish family of jointly continuous utilities
+(monotone with the free-good property, or strongly monotone); Aumann (1966) allows any measurable assignment of
 monotone continuous preference relations.
 -/
 module
 
-public import EconLean.GE.IntegrableEndowment
+public import EconLean.GE.PolishTypes
 public import EconLean.GE.AumannPopulation
 
 @[expose] public section
@@ -65,12 +65,13 @@ def charEconomyOn {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {K : Type*
   endow_integrable := hint
 
 /-- Existence on a nonatomic **probability** space of traders with integrable
-endowments. -/
+endowments, for monotone types with the free-good property. -/
 theorem exists_isWalrasianEquilibrium_charEconomyOn_prob [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
-    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, MonotonePref (prefOf (U t)))
+    (hfree : ∀ t, FreeGoodImproves (U t))
     {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
     (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :
     ∃ p x, PositivePrices p ∧ (charEconomyOn μ U hc0 hint).IsWalrasianEquilibrium p x := by
@@ -88,7 +89,7 @@ theorem exists_isWalrasianEquilibrium_charEconomyOn_prob [Nonempty ι] [Decidabl
       ((continuous_apply i).comp hsnd).aestronglyMeasurable
     rw [hν, this]; exact hagg i
   obtain ⟨p, ρ, hp, hρ, hm, hd, hi, he⟩ :=
-    exists_equilibriumDistribution_of_integrable hU hmono ν hν0 hνint hagg'
+    exists_equilibriumDistribution_of_polish hU hmono hfree ν hν0 hνint hagg'
   -- the demand graph at `p` is closed
   set D : Set ((K × (ι → ℝ)) × (ι → ℝ)) :=
     {z | z.2 ∈ demand (prefOf (U z.1.1)) p (cost p (posEndow z.1.2))} with hD
@@ -228,19 +229,19 @@ theorem exists_isWalrasianEquilibrium_charEconomyOn_prob [Nonempty ι] [Decidabl
   change ∫ a, x a ∂μ = ∫ a, (c a).2 ∂μ
   rw [← hxeq, hval]
 
-/-- **Aumann (1966) with unbounded integrable endowments**, special case:
-preferences come from a compact metric family `K` of jointly continuous,
-strongly monotone utilities (Aumann allows any measurable assignment of
-continuous monotone preferences); Aumann's `∫ e dμ ≫ 0` is kept. For every finite nonatomic measure space
-of traders `(Ω, μ)`, every measurable characteristic map `c` assigning trader
-`a` a type `(c a).1 ∈ K` (continuous, strongly monotone, possibly non-convex
-utility) and an endowment `(c a).2 ≥ 0`, integrable and possibly unbounded,
-with `∫ e dμ ≫ 0`, a Walrasian equilibrium at prices `p ≫ 0` exists. -/
-theorem exists_isWalrasianEquilibrium_charEconomyOn [Nonempty ι] [DecidableEq ι]
+/-- **Aumann (1966) with unbounded integrable endowments and monotone
+preferences**: preferences come from a Polish family `K` of jointly
+continuous utilities, each monotone with the free-good property (strongly
+monotone or Cobb–Douglas-type); Aumann's `∫ e dμ ≫ 0` is kept. For every finite
+nonatomic measure space of traders and every measurable characteristic map `c`
+with `(c a).2 ≥ 0` integrable (possibly unbounded) and `∫ e dμ ≫ 0`, a
+Walrasian equilibrium at prices `p ≫ 0` exists. -/
+theorem exists_isWalrasianEquilibrium_charEconomyOn_of_monotone [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
-    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, MonotonePref (prefOf (U t)))
+    (hfree : ∀ t, FreeGoodImproves (U t))
     {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
     (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :
     ∃ p x, PositivePrices p ∧ (charEconomyOn μ U hc0 hint).IsWalrasianEquilibrium p x := by
@@ -267,7 +268,7 @@ theorem exists_isWalrasianEquilibrium_charEconomyOn [Nonempty ι] [DecidableEq �
     rw [ae_iff] at h ⊢
     simpa [hμ', hcinv0] using h
   obtain ⟨p, x, hp, ⟨hxint, hx0, hxeq⟩, hxd⟩ :=
-    exists_isWalrasianEquilibrium_charEconomyOn_prob hμ'na hU hmono hc hc0 hint' hagg'
+    exists_isWalrasianEquilibrium_charEconomyOn_prob hμ'na hU hmono hfree hc hc0 hint' hagg'
   refine ⟨p, x, hp, ⟨?_, ?_, ?_⟩, ?_⟩
   · exact (integrable_smul_measure hcinv0 hcinvtop).1 hxint
   · exact hae hx0
@@ -277,14 +278,35 @@ theorem exists_isWalrasianEquilibrium_charEconomyOn [Nonempty ι] [DecidableEq �
     exact smul_right_injective _ hr.ne' hxeq
   · exact hae hxd
 
+/-- **Aumann (1966) with unbounded integrable endowments**, special case:
+preferences come from a Polish family `K` of jointly continuous,
+strongly monotone utilities (Aumann allows any measurable assignment of
+continuous monotone preferences); Aumann's `∫ e dμ ≫ 0` is kept. For every finite nonatomic measure space
+of traders `(Ω, μ)`, every measurable characteristic map `c` assigning trader
+`a` a type `(c a).1 ∈ K` (continuous, strongly monotone, possibly non-convex
+utility) and an endowment `(c a).2 ≥ 0`, integrable and possibly unbounded,
+with `∫ e dμ ≫ 0`, a Walrasian equilibrium at prices `p ≫ 0` exists. -/
+theorem exists_isWalrasianEquilibrium_charEconomyOn [Nonempty ι] [DecidableEq ι]
+    {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
+    (hμ : Lyapunov.Nonatomic μ) {K : Type*}
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
+    (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
+    {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
+    (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :
+    ∃ p x, PositivePrices p ∧ (charEconomyOn μ U hc0 hint).IsWalrasianEquilibrium p x :=
+  exists_isWalrasianEquilibrium_charEconomyOn_of_monotone hμ hU
+    (fun t => (hmono t).monotonePref)
+    (fun t => freeGoodImproves_of_stronglyMonotone (hU.comp (Continuous.prodMk_right t)) (hmono t))
+    hc hc0 hint hagg
+
 /-- **Aumann's core equivalence and nonempty core with unbounded integrable
-endowments** (Aumann 1964, 1966), special case: preferences from a compact
-metric family of jointly continuous, strongly monotone utilities, and
+endowments** (Aumann 1964, 1966), special case: preferences from a Polish
+family of jointly continuous, strongly monotone utilities, and
 `∫ e dμ ≫ 0`. -/
 theorem charEconomyOn_core [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K] [MeasurableSpace K] [BorelSpace K] {U : K → (ι → ℝ) → ℝ}
     (hU : Continuous (Function.uncurry U)) (hmono : ∀ t, StronglyMonotone (prefOf (U t)))
     {c : Ω → K × (ι → ℝ)} (hc : Measurable c) (hc0 : ∀ a, 0 ≤ (c a).2)
     (hint : Integrable (fun a => (c a).2) μ) (hagg : ∀ i, 0 < ∫ a, (c a).2 i ∂μ) :

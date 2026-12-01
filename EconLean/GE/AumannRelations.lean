@@ -4,7 +4,7 @@
 The Aumann files so far take preferences from a family of **utility
 functions** `U t`. Aumann's traders have preference **relations**. This file
 states existence and core equivalence for a family of preference relations
-`R t`, `t ∈ K` compact metric, each rational, strongly monotone, with the
+`R t`, `t ∈ K` a Polish (complete separable metric) space, each rational, strongly monotone, with the
 family's graph `{(t, x, y) | x, y ≥ 0, x ≿ₜ y}` closed. Endowments are integrable and
 possibly unbounded, the population is any finite nonatomic measure space, and
 no convexity is assumed.
@@ -29,9 +29,10 @@ orthant, so they have the same equilibria and core.
 
 ## Scope
 
-The preference types still range over a compact metric space with a closed
-graph (for complete, strongly monotone families this is continuity in
-Hildenbrand's topology of closed convergence). Strong monotonicity on the closed
+The preference types range over a Polish space with a closed graph (for
+complete, strongly monotone families this is continuity in Hildenbrand's
+topology of closed convergence); the type space need not be compact
+(`GE.PolishTypes`). Strong monotonicity on the closed
 orthant excludes e.g. Cobb–Douglas on the boundary. Aumann (1966) allows any measurable assignment of continuous monotone
 preferences, i.e. a measurable map into the (non-compact) space of such
 preferences.
@@ -105,7 +106,7 @@ def relEconomyOn {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {K : Type*}
   ContinuumEconomy.mk μ (fun a => R (c a).1) (fun a => (c a).2) hc0 hint
 
 /-- **Aumann (1964, 1966) for preference relations**, special case: the types
-range over a compact metric space `K`, every `R t` is rational and strongly
+range over a Polish (complete separable metric) space `K`, every `R t` is rational and strongly
 monotone, and the graph `{(t, x, y) | x, y ≥ 0, x ≿ₜ y}` is closed. On every
 finite nonatomic population with measurable characteristics, integrable
 (possibly unbounded) endowments and `∫ e dμ ≫ 0`, a Walrasian equilibrium with
@@ -116,7 +117,8 @@ covered by Hildenbrand's (1974) interior-monotonicity theorem. -/
 theorem relEconomyOn_core [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K]
+    [MeasurableSpace K] [BorelSpace K]
     {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (hrat : ∀ t, Rational (R t))
     (hmono : ∀ t, StronglyMonotone (R t))
     (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2})
