@@ -11,7 +11,7 @@ single crossing in (own strategy; opponents' strategies).
 * `HasSubcompleteBR u`: every player's best-response set is nonempty and contains the supremum
   and infimum of each nonempty subset (a *subcomplete* sublattice; Zhou's hypothesis, implied on
   complete lattices by order upper semicontinuity of the payoff in the own strategy together
-  with quasisupermodularity, which is not formalized).
+  with quasisupermodularity; derived for complete chains in `Games/NashZhouUSC.lean`).
 * `nash_isLeast_upperBounds_complete` (**Zhou**): every set `E` of pure equilibria has a least
   upper bound **within the set of pure equilibria** (componentwise order); dually
   `nash_isGreatest_lowerBounds_complete`. The proof applies Tarski to the monotone map sending
