@@ -785,5 +785,7 @@ public import EconLean.Networks.FriendshipParadox
 public import EconLean.Audit.Statements.BehavioralLXX
 public import EconLean.Behavioral.GranovetterThreshold
 public import EconLean.Audit.Statements.BehavioralLXXI
+public import EconLean.Behavioral.GranovetterComparative
+public import EconLean.Audit.Statements.BehavioralLXXII
 
 @[expose] public section

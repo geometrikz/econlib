@@ -2161,6 +2161,25 @@ impossible; so the path stops at some $t\le n$ and stays there. In the examples,
 for $r<n$, respectively $F(0)=F(1)=1$.
 \end{proof}
 
+\begin{theorem}[Granovetter: comparative statics and full participation]
+\label{thm:granovetter-comparative}
+\lean{Econ.Granovetter.outcome_le_card, Econ.Granovetter.outcome_anti,
+  Econ.Granovetter.outcome_eq_card_iff, Econ.Granovetter.outcome_eq_zero_iff}
+\leanok
+\uses{thm:granovetter-threshold}
+Let $r^*(\theta)\le n$ be the equilibrium participation of
+Theorem~\ref{thm:granovetter-threshold}. If $\theta'_i\le\theta_i$ for all $i$ then
+$r^*(\theta)\le r^*(\theta')$. Everybody joins, $r^*(\theta)=n$, iff $r<F(r)$ for all $r<n$;
+and nobody joins iff $\theta_i>0$ for all $i$.
+\end{theorem}
+
+\begin{proof}
+Lower thresholds raise $F$ pointwise, so by induction they raise every point of the path.
+Since $r^*$ is the least $m$ with $F(m)\le m$: if $F(r)\le r$ for some $r<n$ then
+$r^*\le r<n$; conversely if $r^*<n$ then $F(r^*)=r^*$ violates $r^*<F(r^*)$. Finally
+$r^*=0$ iff $F(0)=0$ iff no threshold is $0$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
