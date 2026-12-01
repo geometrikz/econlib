@@ -2828,3 +2828,89 @@ kernel is monotone, and the splitting condition holds at $(1/2,0)$ with $N=1$, $
 distribution exists, is unique, and attracts every initial distribution at rate $(3/4)^n$.
 \end{remark}
 
+\section{Nonlinear transition paths near a steady state}
+\label{sec:transition_path}
+
+Section~\ref{sec:pe_ge} studies the linear general-equilibrium response $u=b+Au$ of a path of aggregates. After an
+unanticipated (``MIT'') shock the equilibrium path solves a nonlinear system (Boppart--Krusell--Mitman 2018; Auclert,
+Bard\'oczy, Rognlie and Straub 2021). Near the steady state the nonlinear path exists and is locally unique, the
+standard solvers converge to it, and the linear path is accurate to first order in the shock, and to second order when
+the nonlinearity is quadratically small. All results are local:
+far-away equilibrium paths are not excluded.
+
+\begin{lemma}[Contraction on a ball]
+\label{lem:ball_contraction}
+\lean{Econ.TransPath.IsBallContraction, Econ.TransPath.IsBallContraction.radius_nonneg,
+  Econ.TransPath.IsBallContraction.zero_mem, Econ.TransPath.IsBallContraction.mapsTo,
+  Econ.TransPath.IsBallContraction.fixedPoint_unique, Econ.TransPath.IsBallContraction.exists_fixedPoint,
+  Econ.TransPath.IsBallContraction.iterate_dist_le}
+\leanok
+Let $E$ be a Banach space and $T:E\to E$ a $q$-contraction ($0\le q<1$) on the closed ball $\bar B_\rho$ around $0$ with
+$\|T0\|\le(1-q)\rho$. Then $T$ maps $\bar B_\rho$ into itself, has a unique fixed point $u$ there, and
+$\|T^nx-u\|\le q^n\|x-u\|$ for every $x\in\bar B_\rho$.
+\end{lemma}
+\begin{proof}
+\leanok
+$\|Tu\|\le\|Tu-T0\|+\|T0\|\le q\rho+(1-q)\rho$. The ball is closed, hence complete; apply Banach's fixed-point theorem
+to the restriction. Uniqueness and the rate follow from the contraction inequality.
+\end{proof}
+
+\begin{theorem}[Nonlinear GE in feedback form]
+\label{thm:nlge_feedback}
+\lean{Econ.TransPath.IsNLGE, Econ.TransPath.feedback, Econ.TransPath.FeedbackHyp,
+  Econ.TransPath.FeedbackHyp.contraction, Econ.TransPath.isNLGE_iff, Econ.TransPath.existsUnique_nlge,
+  Econ.TransPath.feedback_iterate_le, Econ.TransPath.FeedbackHyp.norm_N_le, Econ.TransPath.norm_nlge_le,
+  Econ.TransPath.norm_sub_linear_le_N, Econ.TransPath.norm_sub_linear_le, Econ.TransPath.norm_sub_linear_le_sq}
+\leanok
+\uses{lem:ball_contraction, thm:pe_ge}
+Let $u=b+Au+N(u)$ with $A$ continuous linear, $N(0)=0$ and $N$ $\kappa$-Lipschitz on $\bar B_\rho$. If
+$\|A\|+\kappa<1$ and $\|b\|\le(1-\|A\|-\kappa)\rho$, there is a unique equilibrium path $u\in\bar B_\rho$; the rounds of
+feedback $u\mapsto b+Au+N(u)$ converge to it at rate $(\|A\|+\kappa)^n$; $\|u\|\le\|b\|/(1-\|A\|-\kappa)$; and for the
+linear GE response $v=b+Av$,
+\[
+\|u-v\|\le\frac{\kappa\|b\|}{(1-\|A\|)(1-\|A\|-\kappa)}.
+\]
+If moreover $\|N(u)\|\le M\|u\|^2$ on the ball, then $\|u-v\|\le M\|b\|^2/((1-\|A\|)(1-\|A\|-\kappa)^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The feedback map is an $(\|A\|+\kappa)$-contraction on the ball and moves $0$ to $b$; apply
+Lemma~\ref{lem:ball_contraction}. From $u-v=A(u-v)+N(u)$, $\|u-v\|\le\|N(u)\|/(1-\|A\|)$; bound $\|N(u)\|$ by
+$\kappa\|u\|$ or $M\|u\|^2$ and $\|u\|$ as stated.
+\end{proof}
+
+\begin{theorem}[Market clearing with the steady-state Jacobian]
+\label{thm:nlge_newton}
+\lean{Econ.TransPath.newton, Econ.TransPath.NewtonHyp, Econ.TransPath.NewtonHyp.newton_eq,
+  Econ.TransPath.NewtonHyp.contraction, Econ.TransPath.NewtonHyp.newton_fixed_iff, Econ.TransPath.existsUnique_path,
+  Econ.TransPath.newton_iterate_le, Econ.TransPath.NewtonHyp.norm_sub_first_order_le_R,
+  Econ.TransPath.NewtonHyp.norm_path_le, Econ.TransPath.norm_sub_first_order_le,
+  Econ.TransPath.norm_sub_first_order_le_sq}
+\leanok
+\uses{lem:ball_contraction}
+Let $H:E\to E$ with $H(0)=0$, $J$ continuous linear with continuous inverse $L$, and $H-J$ $\kappa$-Lipschitz on
+$\bar B_\rho$. If $q=\|L\|\kappa<1$ and $\|Lb\|\le(1-q)\rho$, a unique $u\in\bar B_\rho$ solves $H(u)=b$; the
+quasi-Newton iteration $u\mapsto u-L(H(u)-b)$ converges to it at rate $q^n$; and the first-order path $Lb$ satisfies
+$\|u-Lb\|\le q\|Lb\|/(1-q)$, or $\|u-Lb\|\le\|L\|M\|Lb\|^2/(1-q)^2$ when $\|H(u)-Ju\|\le M\|u\|^2$ on the ball.
+The statements hold for any invertible $J$; $Lb$ is the first-order path when $J=DH(0)$.
+\end{theorem}
+\begin{proof}
+\leanok
+The quasi-Newton map equals $Lb-L(H(u)-Ju)$, a $q$-contraction with value $Lb$ at $0$; its fixed points are the
+solutions of $H(u)=b$ because $J\circ L$ is the identity. Then $u-Lb=-L(H(u)-Ju)$ and the bounds follow as before.
+\end{proof}
+
+\begin{remark}[A sequence-space example]
+\label{ex:transition_path}
+\lean{Econ.TransPath.exA, Econ.TransPath.exN, Econ.TransPath.exA_norm, Econ.TransPath.exN_lip,
+  Econ.TransPath.example_hyp, Econ.TransPath.example_existsUnique, Econ.TransPath.example_ne_linear,
+  Econ.TransPath.exH, Econ.TransPath.exJ, Econ.TransPath.exL, Econ.TransPath.exL_norm,
+  Econ.TransPath.example_clear_iff, Econ.TransPath.example_newtonHyp, Econ.TransPath.example_N_quadratic,
+  Econ.TransPath.example_R_quadratic}
+\leanok
+\uses{thm:nlge_feedback, thm:nlge_newton}
+On bounded sequences $\ell^\infty$ take $A=\tfrac12$ and $N(u)=u^2/8$ period by period. With $\rho=1$ and
+$\kappa=1/4$ both theorems apply to every shock with $\|b\|\le1/4$ (in market-clearing form $H(u)=u-Au-N(u)$, $J=\tfrac12$,
+$L=2$). Both remainders satisfy the quadratic bound with $M=1/8$, so the second-order estimates apply. For $b\ne0$
+the nonlinear path is not the linear one.
+\end{remark}
