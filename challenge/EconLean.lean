@@ -248,6 +248,7 @@ public import EconLean.Macro.MFG.ExistenceWeak
 public import EconLean.Macro.MFG.NPlayer
 public import EconLean.Macro.MFG.NPlayerCont
 public import EconLean.Macro.HA.AssetBoundUniform
+public import EconLean.Macro.HA.AssetBoundMarkov
 public import EconLean.Bridges.Equilibrium.PartialGeneral
 public import EconLean.Macro.MFG.NPlayerLimit
 public import EconLean.Macro.MFG.NPlayerLimitCont

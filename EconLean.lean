@@ -291,6 +291,8 @@ public import EconLean.Macro.MFG.NPlayerCont
 public import EconLean.Audit.Statements.MFGNPlayerCont
 public import EconLean.Macro.HA.AssetBoundUniform
 public import EconLean.Audit.Statements.AssetBoundUniform
+public import EconLean.Macro.HA.AssetBoundMarkov
+public import EconLean.Audit.Statements.AssetBoundMarkov
 public import EconLean.Bridges.Equilibrium.PartialGeneral
 public import EconLean.Audit.Statements.PartialGeneral
 public import EconLean.Macro.MFG.NPlayerLimit

@@ -52,7 +52,8 @@ gives a contradiction.
 * `R > 1` (`r > 0`) is needed: the bound `C* / (R - 1)` blows up as `r ↓ 0`.
   The case `r ≤ 0` is not covered (for `R < 1` a cruder bound `ȳ / (1 - R)`
   is immediate; `R = 1` is open here).
-* Shocks are i.i.d.; persistent (Markov) income is not covered.
+* Shocks are i.i.d. here; `Macro/HA/AssetBoundMarkov` removes this (any finite
+  Markov chain) with a different minimization argument.
 * The general-equilibrium statement with a slack cap is not packaged: in
   `AiyagariEconomy.exists_stationary_equilibrium` the upper boundary condition
   `hhi` is still a hypothesis, and in our examples it can only be derived (via

@@ -2735,3 +2735,39 @@ $(\hat c,\hat\mu)$, so $C_t=Y_t\hat C$. With constant growth, $\hat\beta_t$ is c
 $x\mapsto x^{1-\sigma}$ is injective on positive reals when $\sigma\ne1$.
 \end{proof}
 
+\section{The endogenous asset bound with Markov income}
+\label{sec:asset_bound_markov}
+
+\begin{theorem}[Asset bound, Markov income]
+\label{thm:asset_bound_markov}
+\lean{Econ.StochSavings.policy_lt_self_markov, Econ.StochSavings.policy_le_max_markov,
+  Econ.StochSavings.policy_lt_kbar_markov, Econ.StochSavings.measure_gt_eq_zero_markov,
+  Econ.AiyagariEconomy.household_cap_slack_markov}
+\leanok
+\uses{lem:asset_bound_steps, thm:asset_bound}
+In the setting of Theorem~\ref{thm:asset_bound} but with an arbitrary income transition matrix, for any $A>0$ with
+$C^*\le(R-1)A$, households with assets $a\ge A$ run them down in every income state, $[0,A]$ is absorbing, the cap is
+slack once $A<\bar k$, and every stationary distribution lives on $[0,A]$. The same holds for the Aiyagari household
+at any $r>0$ satisfying the Euler gap conditions.
+\end{theorem}
+\begin{proof}
+\leanok
+Suppose a state with $a\ge A$ has $g\ge a$. Among such states (a compact set) take $s_0$ minimizing $c-(R-1)a$, with
+consumption $c_0$, assets $a_0$ and minimum $d_0$; $d_0\le\bar y$ because $c\le(R-1)a+\bar y$ when $g\ge a$. Tomorrow,
+from $a_1=g(s_0)\ge a_0$: if assets again do not fall, minimality gives $c'\ge d_0+(R-1)a_1\ge c_0$; if they fall,
+$c'>(R-1)a_1\ge c_0-d_0$. So $c'\ge c_0-\bar y$ in every income state, and if $c_0>C^*$ the Euler gap with income gap
+$\bar y$ is contradicted. Otherwise $c_0\le C^*\le(R-1)a_0$, so $d_0\le0$, $c'\ge c_0$ everywhere, and the Euler gap
+with gap $0$ is contradicted ($c_0>0$ because saving is positive). No comparison across income states is needed.
+\end{proof}
+
+\begin{remark}[Persistent income]
+\label{ex:asset_bound_markov}
+\lean{Econ.StochSavings.persistentHousehold, Econ.StochSavings.persistentHousehold_not_iid,
+  Econ.StochSavings.persistentHousehold_assetBound}
+\leanok
+\uses{thm:asset_bound_markov, lem:sqrt_euler_gap}
+With $u=\sqrt c$, $R=11/10$, $\beta=1/2$, income $y\in\{0,1\}$ that stays in its current state with probability $9/10$,
+and cap $\bar k=20$, the bound $A=15$ applies: assets above $15$ fall, the cap is slack, and every stationary
+distribution lives on $[0,15]$.
+\end{remark}
+
