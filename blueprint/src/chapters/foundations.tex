@@ -464,6 +464,25 @@ $f(a,t) \le f(b,t)$, else strict single crossing contradicts maximality of $b$, 
 takes $S = S'$ and uses Theorem~\ref{thm:milgrom-shannon}.
 \end{proof}
 
+\begin{theorem}[Milgrom--Shannon with infinite choice sets]
+\label{thm:milgrom-shannon-infinite}
+\uses{thm:milgrom-shannon, thm:milgrom-shannon-joint}
+\lean{Econ.argmaxSet, Econ.StrongSetLESet, Econ.strongSetLESet_refl, Econ.milgrom_shannon_set, Econ.argmaxSet_nonempty, Econ.isCompact_argmaxSet, Econ.exists_greatest_argmaxSet, Econ.exists_least_argmaxSet, Econ.greatest_argmaxSet_mono, Econ.least_argmaxSet_mono, Econ.exists_argmaxSet_mono, Econ.strongSetLESet_Icc, Econ.moving_witness, Econ.infinite_witness, Econ.argmaxSet_eq_empty_witness, Econ.not_upperSemicontinuousOn_witness, Econ.argmaxSet_Ico_eq_empty_witness}
+\leanok
+On a chain $X$, $f$ has the single crossing property iff for all (possibly infinite) choice sets $S\le_s S'$ and
+parameters $t\le t'$, $\arg\max_S f(\cdot,t)\le_s\arg\max_{S'}f(\cdot,t')$. If $X$ carries the order topology, $S$ is
+nonempty and compact and $f(\cdot,t)$ is upper semicontinuous on $S$, the maximizers form a nonempty compact set
+with a greatest and a least element; under single crossing these rise with $(t,S)$. Without upper semicontinuity,
+or without compactness, maximizers need not exist; monotonicity itself needs no topology.
+\end{theorem}
+\begin{proof}
+\leanok
+The finite-set argument of Theorem~\ref{thm:milgrom-shannon-joint} uses only membership in the argmax sets, so it
+applies verbatim; the converse uses two-point sets. An upper semicontinuous function attains its maximum on a
+nonempty compact set, and the argmax is the compact overlevel set $S\cap\{f(\cdot,t)\ge\max\}$, which in the order
+topology has a greatest and a least element. Comparing $\max(a,b)$ and $\min(a,b)$ gives monotonicity.
+\end{proof}
+
 
 \begin{theorem}[Milgrom--Shannon on lattices (1994, Thm.~4)]
 \label{thm:milgrom-shannon-lattice}

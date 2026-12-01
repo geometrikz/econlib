@@ -99,6 +99,7 @@ public import EconLean.Foundations.Measure.Barycenter
 public import EconLean.Foundations.ConvexifiedCorrespondence
 public import EconLean.Foundations.MonotoneCS
 public import EconLean.Foundations.MonotoneCSJoint
+public import EconLean.Foundations.MonotoneCSInfinite
 public import EconLean.Foundations.MonotoneCSLattice
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.GE.AumannCore
@@ -446,6 +447,7 @@ public import EconLean.Audit.Statements.Batch45
 public import EconLean.Audit.Statements.Batch46
 public import EconLean.Audit.Statements.Batch47
 public import EconLean.Audit.Statements.Batch48
+public import EconLean.Audit.Statements.Batch49
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
