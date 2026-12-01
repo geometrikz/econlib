@@ -22,9 +22,10 @@ maximize `f x t`, where `t` is a parameter in a preordered set.
 
 The parameter set `T` is only preordered, which is more general than the papers.
 
-On a chain every function is quasisupermodular in `x` (Milgrom–Shannon 1994), so the general
-lattice statement of Milgrom–Shannon reduces to this one. Infinite choice sets (where maximizers
-need not exist) and general lattices are not formalized.
+On a chain every function is quasisupermodular in `x` (Milgrom–Shannon 1994), so the chain
+theorem is the special case of `milgrom_shannon_lattice` (`Foundations/MonotoneCSLattice.lean`)
+via `quasiSupermodular_of_linearOrder`, `latticeStrongSetLE_iff` and `singleCrossingOn_iff`.
+Infinite choice sets (where maximizers need not exist) are not formalized.
 -/
 module
 

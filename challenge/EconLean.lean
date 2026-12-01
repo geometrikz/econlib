@@ -85,6 +85,7 @@ public import EconLean.Foundations.Measure.Barycenter
 public import EconLean.Foundations.ConvexifiedCorrespondence
 public import EconLean.Foundations.MonotoneCS
 public import EconLean.Foundations.MonotoneCSJoint
+public import EconLean.Foundations.MonotoneCSLattice
 public import EconLean.GE.ContinuumEconomy
 public import EconLean.GE.AumannCore
 public import EconLean.GE.ContinuumExistence
