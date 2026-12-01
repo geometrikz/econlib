@@ -1984,6 +1984,28 @@ mixing degree follow. For the example, degree $1$ is indifferent when
 $p=1-c$, and $c^k\le c$ for $k\ge2$.
 \end{proof}
 
+\begin{theorem}[Best-shot network game: a symmetric equilibrium exists]
+\label{thm:ggjvy-best-shot-exists}
+\lean{Econ.NetworkGames.exists_equilibrium, Econ.NetworkGames.hUp_eventually_le,
+  Econ.NetworkGames.hLo_le_hUp_eventually}
+\leanok
+\uses{thm:ggjvy-best-shot}
+For every cost $c$ and every neighbour-degree distribution $w\ge0$ on a finite set
+$D$ with $\sum w=1$, the best-shot game of Theorem~\ref{thm:ggjvy-best-shot} has a
+symmetric equilibrium.
+\end{theorem}
+
+\begin{proof}
+Let $H^+(p)$ ($H^-(p)$) be the $w$-mass of degrees $k\in D$ with
+$c\le(1-p)^k$ ($c<(1-p)^k$), and $p^*=\sup\{p\in[0,1]: p\le H^+(p)\}$. By
+continuity of $p\mapsto(1-p)^k$, near $p^*$ we have $H^+(p)\le H^+(p^*)$ and
+$H^-(p^*)\le H^+(p)$. The first gives $p^*\le H^+(p^*)$ (approach $p^*$ from the
+set), the second $H^-(p^*)\le p^*$ (points just above $p^*$ are not in the set).
+Let strict preferrers act, strict non-preferrers not act, and indifferent
+degrees act with probability $(p^*-H^-)/(H^+-H^-)\in[0,1]$ (or $0$ if
+$H^+=H^-$); then $\sum_D w\sigma=p^*$ and all optimality conditions hold.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

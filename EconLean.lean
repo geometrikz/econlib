@@ -739,5 +739,7 @@ public import EconLean.Networks.DegreeLinkStable
 public import EconLean.Audit.Statements.BehavioralLXII
 public import EconLean.Networks.BestShotDegree
 public import EconLean.Audit.Statements.BehavioralLXIII
+public import EconLean.Networks.BestShotExistence
+public import EconLean.Audit.Statements.BehavioralLXIV
 
 @[expose] public section
