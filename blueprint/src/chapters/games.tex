@@ -735,6 +735,25 @@ from $\bar x$) is the least equilibrium above $\bar x$, the join of $E$. Meets a
 opponent profile of $s\vee s'$ equals that of $s$ or $s'$, and the strong set order applies.
 \end{proof}
 
+\begin{theorem}[Greatest and least equilibria on complete lattices (Milgrom--Shannon 1994; Vives 1990; Milgrom--Roberts 1990)]
+\label{thm:nash-tarski}
+\lean{Econ.ownPayoff, Econ.HasGreatestBR, Econ.HasLeastBR, Econ.bestResponse_inf_sup, Econ.greatestBRMap, Econ.leastBRMap, Econ.exists_greatest_nash, Econ.exists_least_nash, Econ.nash_le_of_bestResponse_up, Econ.le_nash_of_bestResponse_up, Econ.exists_bestResponse_of_finite, Econ.hasGreatestBR_of_finite, Econ.hasLeastBR_of_finite, Econ.exists_greatest_least_nash_finite, Econ.coordGame2, Econ.coordGame2_own, Econ.coordGame2_conditions, Econ.coordGame2_isNash_iff, Econ.bestResponse_inf_sup_self, Econ.capTbl, Econ.capGame, Econ.capGame_own, Econ.capGame_conditions, Econ.capGame_isNash_iff, Econ.capGame_extremal, Econ.paramPayoff, Econ.bestResponse_inf_sup_param, Econ.conditions_of_param, Econ.nash_le_greatest_nash_param, Econ.least_nash_le_nash_param}
+\leanok
+\uses{thm:milgrom-shannon-lattice, thm:nash-lattice}
+Let each player's strategy set be a complete lattice, and let each payoff be quasisupermodular in the own strategy with
+single crossing in (own strategy; profile). Then best responses rise in the strong set order. If greatest (least) best
+responses exist, which holds automatically for finite strategy sets, there is a greatest (least) pure Nash equilibrium.
+If best responses rise from one game to another in the strong set order, the greatest and least equilibria rise.
+\end{theorem}
+\begin{proof}
+\leanok
+If $a$ is best against $s$ and $b$ against $s'\ge s$, then $a$ beats $a\wedge b$, so by quasisupermodularity $a\vee b$
+beats $b$ at $s$, and by single crossing at $s'$. The strict versions give the dual. Hence the greatest-best-response
+map $s\mapsto(\sup BR_i(s))_i$ is monotone, and its greatest fixed point (Tarski) is an equilibrium. Every equilibrium
+$y$ satisfies $y\le \bar b(y)$, so it lies below the greatest fixed point. For comparative statics, an equilibrium of the
+lower game satisfies $x\le\bar b'(x)$, so it lies below the greatest fixed point of $\bar b'$.
+\end{proof}
+
 \begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
 \label{thm:sequential-br}
 \lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}
