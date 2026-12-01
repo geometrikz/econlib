@@ -1700,3 +1700,58 @@ allocations.
 The level sets $\{a: u_{t(a)}(y)\le u_{t(a)}(x)\}$ are measurable because $a\mapsto u_{t(a)}(x)$ is.
 \end{proof}
 
+\begin{lemma}[Cobb--Douglas-type utilities form a $G_\delta$]
+\label{lem:cd_gdelta}
+\lean{Econ.DistExistence.isOpen_forall_lt, Econ.DistExistence.cdSet, Econ.DistExistence.mem_cdSet,
+  Econ.DistExistence.intMonoSet, Econ.DistExistence.isClosed_intMonoSet, Econ.DistExistence.intStepBox,
+  Econ.DistExistence.bdBox, Econ.DistExistence.isCompact_bdBox, Econ.DistExistence.cdSet_eq,
+  Econ.DistExistence.isGδ_cdSet}
+\leanok
+\uses{def:interior_monotone}
+In $C(\mathbb{R}^\iota,\mathbb{R})$, the utilities strictly monotone in the interior and ranking every interior bundle above
+every boundary bundle form a $G_\delta$ set.
+\end{lemma}
+\begin{proof}
+\leanok
+For compact $B$ and continuous $g,h$, $\{f:\forall z\in B,\ f(g z)<f(h z)\}$ is open (its complement is a projection
+along a compact factor). The class is weak interior monotonicity (closed), strict increase along axes from interior
+points of $[1/(n+1),n]^\iota$ by steps in $[1/(n+1),n]$, and $f(x)<f(y)$ for $x$ on the boundary of $[0,n]^\iota$ and
+$y\in[1/(n+1),n]^\iota$, over all $n$.
+\end{proof}
+
+\begin{theorem}[Aumann for measurable Cobb--Douglas-type assignments]
+\label{thm:aumann_interior_measurable}
+\lean{Econ.DistExistence.utilEconomy_interior_core, Econ.DistExistence.prefEconomy_interior_core}
+\leanok
+\uses{lem:cd_gdelta, thm:polish_subspace, lem:free_good, thm:aumann_core_interior, thm:aumann_measurable}
+On a finite nonatomic population, let trader $a$ have a rational, continuous preference $\succsim_a$ (or a continuous
+utility $u_a$), strictly monotone in the interior and ranking interior above boundary bundles, with
+$\{a:x\succsim_a y\}$ measurable for $x,y\ge0$ (resp.\ $a\mapsto u_a$ measurable), and $e\ge0$ measurable, integrable,
+$\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the core equals the set of
+Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Existence: Theorem~\ref{thm:polish_subspace} with $S$ the $G_\delta$ of Lemma~\ref{lem:cd_gdelta}; these utilities are
+monotone with the free-good property (Lemma~\ref{lem:free_good}). Core equivalence: Theorem~\ref{thm:aumann_core_interior}.
+Relations are handled through canonical utilities as in Theorem~\ref{thm:aumann_measurable}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_interior_measurable_witness}
+\lean{Econ.DistExistence.jumpCD, Econ.DistExistence.measurableSet_jumpCD,
+  Econ.DistExistence.prefEconomy_interior_witness_core, Econ.DistExistence.bdEndow,
+  Econ.DistExistence.bdEndow_nonneg, Econ.DistExistence.bdEndow_one_of_gt, Econ.DistExistence.measurable_bdEndow,
+  Econ.DistExistence.integrable_bdEndow, Econ.DistExistence.integral_bdEndow_pos,
+  Econ.DistExistence.prefEconomy_interior_boundary_witness_core}
+\leanok
+\uses{thm:aumann_interior_measurable}
+Traders $a\in[0,1]$ with utility $x_0x_1(1+t x_0)$, $t=\operatorname{fract}(2a)$ (jumping at $a=1/2$, not strongly
+monotone), and $-\log a$ of each good: an equilibrium exists, the core is nonempty and equals the Walrasian allocations.
+The same holds when trader $a$ owns $-\log a$ of good $0$ and one unit of good $1$ only if $a\le1/2$, so that half
+the population holds boundary endowments and only $\int e\gg0$ holds.
+\end{theorem}
+\begin{proof}
+\leanok
+Measurability of the level sets follows from measurability of $a\mapsto t(a)$ and joint continuity of the utility.
+\end{proof}
