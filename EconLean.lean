@@ -371,6 +371,7 @@ public import EconLean.Mechanism.GreenLaffont
 public import EconLean.Mechanism.Myerson
 public import EconLean.Mechanism.AuctionRevenue
 public import EconLean.Mechanism.OptimalMechanism
+public import EconLean.Mechanism.OptimalMechanismIrregular
 public import EconLean.Mechanism.OptimalAuction
 public import EconLean.Mechanism.OptimalAuctionAttain
 public import EconLean.Mechanism.OptimalAuctionAsym
@@ -458,6 +459,7 @@ public import EconLean.Audit.Statements.Batch46
 public import EconLean.Audit.Statements.Batch47
 public import EconLean.Audit.Statements.Batch48
 public import EconLean.Audit.Statements.Batch49
+public import EconLean.Audit.Statements.Batch50
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
