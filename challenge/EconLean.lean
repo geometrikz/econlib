@@ -111,6 +111,7 @@ public import EconLean.GE.PolishSubspace
 public import EconLean.GE.PreferenceSpace
 public import EconLean.GE.AumannMeasurable
 public import EconLean.GE.AumannInteriorMeasurable
+public import EconLean.GE.IncompletePreferences
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

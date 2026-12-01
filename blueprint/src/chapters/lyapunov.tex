@@ -1755,3 +1755,78 @@ the population holds boundary endowments and only $\int e\gg0$ holds.
 \leanok
 Measurability of the level sets follows from measurability of $a\mapsto t(a)$ and joint continuity of the utility.
 \end{proof}
+
+\section{Incomplete preferences (Schmeidler)}
+\label{sec:incomplete_prefs}
+
+\begin{definition}[Maximal-element demand and equilibrium]
+\label{def:max_demand}
+\lean{Econ.maxDemand, Econ.demand_subset_maxDemand, Econ.maxDemand_eq_demand, Econ.cost_gt_of_mem_maxDemand,
+  Econ.Continuum.ContinuumEconomy.IsMaxEquilibrium,
+  Econ.Continuum.ContinuumEconomy.IsWalrasianEquilibrium.isMaxEquilibrium}
+\leanok
+\uses{thm:continuum_we_core}
+The maximal demand at $(p,w)$ is the set of affordable $x$ with no affordable $y\succ x$. An equilibrium with
+incomplete preferences is a feasible allocation with $x(a)$ maximal in $a$'s budget set for almost every $a$. Every
+demanded bundle is maximal; for complete preferences the two notions coincide.
+\end{definition}
+
+\begin{theorem}[Equilibria are in the core]
+\label{thm:max_eq_core}
+\lean{Econ.Continuum.ContinuumEconomy.IsMaxEquilibrium.inCore}
+\leanok
+\uses{def:max_demand}
+An equilibrium with incomplete preferences is in the core (blocking by strict preference).
+\end{theorem}
+\begin{proof}
+\leanok
+A strictly preferred bundle is unaffordable, so a blocking coalition's bundles cost more than its endowments on a set of
+positive measure, contradicting $\int_S y=\int_S e$.
+\end{proof}
+
+\begin{theorem}[Schmeidler 1969 via an order-preserving utility]
+\label{thm:schmeidler}
+\lean{Econ.DistExistence.prefEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:util_economy, thm:max_eq_core}
+On a finite nonatomic population, let $\succsim_a$ be any relations (possibly incomplete; strict part acyclic, as forced by the hypothesis) whose
+strict parts on the orthant are contained in those of continuous, strongly monotone utilities $u_a$ with $a\mapsto u_a$
+measurable, and $e\ge0$ measurable, integrable, $\int e\gg0$. Then an equilibrium with incomplete preferences exists at
+$p\gg0$, and it is in the core. (The order-preserving utilities are assumed, not derived as in Schmeidler 1969.)
+\end{theorem}
+\begin{proof}
+\leanok
+An equilibrium for the complete preferences $u_a$ (Theorem~\ref{thm:util_economy}) is one for $\succsim_a$: a bundle $y\succ_a x(a)$
+would have $u_a(y)>u_a(x(a))$. Apply Theorem~\ref{thm:max_eq_core}.
+\end{proof}
+
+\begin{theorem}[Bewley multi-utility preferences]
+\label{thm:bewley}
+\lean{Econ.DistExistence.unanimity, Econ.DistExistence.sum_lt_of_unanimity, Econ.DistExistence.stronglyMonotone_sum,
+  Econ.DistExistence.bewleyEconomy_exists_maxEquilibrium}
+\leanok
+\uses{thm:schmeidler}
+If $x\succsim_a y$ iff $v_{a,k}(y)\le v_{a,k}(x)$ for all $k$ in a finite nonempty set, with each $v_{a,k}$ continuous,
+strongly monotone and measurable in $a$, the conclusion of Theorem~\ref{thm:schmeidler} holds.
+\end{theorem}
+\begin{proof}
+\leanok
+$u_a=\sum_k v_{a,k}$ is strongly monotone, measurable, and strictly increases along the strict unanimity order.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:bewley_witness}
+\lean{Econ.DistExistence.bwV0, Econ.DistExistence.bwV1, Econ.DistExistence.bwV, Econ.DistExistence.stronglyMonotone_lin,
+  Econ.DistExistence.stronglyMonotone_bwV, Econ.DistExistence.measurable_bwV, Econ.DistExistence.bewley_incomplete,
+  Econ.DistExistence.bewley_witness}
+\leanok
+\uses{thm:bewley}
+Traders $a\in[0,1]$ with the unanimity preference of $(2+\operatorname{fract}(2a))x_0+x_1$ and $x_0+2x_1$ (every trader's
+preference is incomplete: $(1,0)$ and $(0,1)$ are incomparable) and $-\log a$ of each good: an equilibrium with
+incomplete preferences exists at $p\gg0$ and is in the core.
+\end{theorem}
+\begin{proof}
+\leanok
+Linear utilities with positive coefficients are strongly monotone.
+\end{proof}
+
