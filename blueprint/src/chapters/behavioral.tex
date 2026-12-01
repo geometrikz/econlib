@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean % also EconLean/Networks/PublicGoodsStar.lean % also EconLean/Networks/CoAuthor.lean % also EconLean/Networks/CoAuthorStability.lean % also EconLean/Networks/CoAuthorComplete.lean % also EconLean/Networks/MyersonValue.lean % also EconLean/Networks/ImprovingPaths.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -1800,6 +1800,25 @@ $\max(s_i,e)$, i.e.\ $x_i=\max(0,e-s_i)$. For a specialized profile $s_i=e\,|N(i
 $s_i=0$ (no neighbour in $S$), a non-specialist needs $s_i\ge e$ (some neighbour in $S$). An independent set of maximum
 size is maximal. In the complete network $s_i=\sum_jx_j-x_i$; some $x_i>0$ gives $\sum_jx_j=e$, and $x=0$ is impossible
 since then $0=\max(0,e)=e$.
+\end{proof}
+
+\begin{theorem}[Bramoull\'e--Kranton: equilibrium structure and the star]
+\label{thm:bk-star}
+\lean{Econ.PublicGoodsNetwork.nash_cover, Econ.PublicGoodsNetwork.nash_active, Econ.PublicGoodsNetwork.nash_full_nbr, Econ.PublicGoodsNetwork.nash_full_indep, Econ.PublicGoodsNetwork.bot_isNash_iff, Econ.PublicGoodsNetwork.star_one_eq_top, Econ.PublicGoodsNetwork.star_isNash_iff}
+\leanok
+\uses{thm:bk-specialized}
+In the model of Theorem~\ref{thm:bk-specialized}, in every Nash equilibrium each closed neighbourhood provides at
+least $e$, and exactly $e$ for an agent with positive effort. For $e>0$, agents contributing $e$ form an independent set
+and their neighbours contribute nothing; in the empty network everyone contributes $e$; and in a star with $k\ge2$
+peripheral agents there are exactly two equilibria: the centre contributes $e$ and the periphery nothing, or the
+reverse.
+\end{theorem}
+\begin{proof}
+\leanok
+All follows from $x_i=\max(0,e-s_i)$. For the star, each leaf plays $\max(0,e-x_0)$. If $x_0\ge e$ the leaves give
+nothing and the centre's best response is $e$. Otherwise each leaf gives $e-x_0$, so the centre faces $k(e-x_0)$; a
+positive $x_0$ would satisfy $x_0=e-k(e-x_0)$, i.e.\ $(k-1)(e-x_0)=0$, impossible; so $x_0=0$ and the leaves give $e$.
+Both profiles are specialized on maximal independent sets.
 \end{proof}
 
 \section{Information design: the number of messages}

@@ -689,5 +689,7 @@ public import EconLean.Networks.BalaGoyalOneWayStrict
 public import EconLean.Audit.Statements.BehavioralLIII
 public import EconLean.Networks.PublicGoods
 public import EconLean.Audit.Statements.BehavioralLIV
+public import EconLean.Networks.PublicGoodsStar
+public import EconLean.Audit.Statements.BehavioralLV
 
 @[expose] public section
