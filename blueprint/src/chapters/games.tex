@@ -754,6 +754,25 @@ $y$ satisfies $y\le \bar b(y)$, so it lies below the greatest fixed point. For c
 lower game satisfies $x\le\bar b'(x)$, so it lies below the greatest fixed point of $\bar b'$.
 \end{proof}
 
+\begin{theorem}[Zhou's theorem on complete lattices (Zhou 1994)]
+\label{thm:nash-zhou-complete}
+\lean{Econ.HasSubcompleteBR, Econ.hasGreatestBR_of_subcomplete, Econ.hasLeastBR_of_subcomplete, Econ.hasSubcompleteBR_of_finite, Econ.nash_isLeast_upperBounds_complete, Econ.nash_isGreatest_lowerBounds_complete, Econ.nashCompleteLatticeOn, Econ.nashCompleteLatticeOn_le_iff, Econ.nashCompleteLatticeOn_sSup_isLeast, Econ.nashCompleteLatticeOn_sInf_isGreatest, Econ.nash_isLeast_upperBounds_finite, Econ.nash_isGreatest_lowerBounds_finite}
+\leanok
+\uses{thm:nash-tarski, thm:nash-lattice}
+With complete lattice strategy sets, payoffs quasisupermodular in the own strategy with single crossing in
+(own strategy; profile), and best-response sets that are nonempty subcomplete sublattices (automatic for finite strategy
+sets), every set of pure equilibria has a least upper bound and a greatest lower bound within the set of pure equilibria.
+Hence the pure equilibria form a complete lattice in the componentwise order.
+\end{theorem}
+\begin{proof}
+\leanok
+Let $\bar x=\sup E$. For a profile $x$ let $\Psi(x)_i$ be the least best response to $x\vee\bar x$ that lies above
+$\bar x_i$. It exists: for a best response $b$ and $e\in E$, $e_i\vee b$ is a best response, and the supremum of these
+is one above $\bar x_i$. Strong-set monotonicity of best responses makes $\Psi$ monotone. Its least fixed point $z$
+lies above $\bar x$, so $z\vee\bar x=z$ and $z$ is an equilibrium. Any equilibrium $y$ above $E$ satisfies
+$\Psi(y)\le y$, so $z\le y$. Infima are suprema of the equilibrium lower bounds.
+\end{proof}
+
 \begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
 \label{thm:sequential-br}
 \lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}

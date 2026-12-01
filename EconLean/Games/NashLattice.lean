@@ -28,7 +28,10 @@ Main results:
   complete lattice but not a sublattice of the strategy space.
 
 Not formalized: Zhou's general setting (complete lattices of strategies, infinitely many
-strategies, order upper semicontinuous quasisupermodular payoffs with single crossing).
+strategies, order upper semicontinuous quasisupermodular payoffs with single crossing). The
+complete-lattice setting is `Games/NashTarski.lean` (greatest and least equilibria) and
+`Games/NashZhou.lean` (Zhou's theorem, with order upper semicontinuity replaced by subcomplete
+best responses).
 -/
 module
 
