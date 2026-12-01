@@ -27,7 +27,7 @@ densities on a common interval, so full support) this is exactly Prop. 23.E.1. W
 support the theorem remains true but can rule out a mechanism only because of constraints at
 types that never occur: with `v ~ U[2,3]`, `c ~ U[0,1]` and `[a, b] = [0, 3]` the posted
 price `1.5` works for all types that occur. A version with constraints only on the supports
-(and an overlap condition) is not formalized.
+is `myerson_satterthwaite_supports` in `Mechanism/MyersonSatterthwaiteSupports.lean`.
 
 Proof (Krishna's VCG comparison). By Myerson's lemma (`Mechanism/Myerson.lean`) an IC
 mechanism's interim payments are pinned down by the allocation rule up to the payoff of the

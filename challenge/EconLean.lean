@@ -292,6 +292,7 @@ public import EconLean.Mechanism.OptimalMechanism
 public import EconLean.Mechanism.BilateralTrade
 public import EconLean.Matching.GaleShapley
 public import EconLean.Mechanism.MyersonSatterthwaite
+public import EconLean.Mechanism.MyersonSatterthwaiteSupports
 public import EconLean.Mechanism.FirstPrice
 public import EconLean.Mechanism.SecondPrice
 public import EconLean.Mechanism.Implementation

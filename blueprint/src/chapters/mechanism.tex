@@ -235,6 +235,26 @@ By the lemma and IR, an efficient IC IR mechanism collects at most the VCG buyer
 VCG seller receipts; VCG runs an expected deficit of exactly $E[(v-c)^+] > 0$ (Krishna, Ch.~5).
 \end{proof}
 
+
+\begin{theorem}[Myerson--Satterthwaite with separate supports (Myerson--Satterthwaite 1983; Krishna Ch.~5)]
+\label{thm:ms-supports}
+\lean{Econ.myerson_satterthwaite_supports, Econ.myerson_satterthwaite_supports_expost, Econ.gains_pos_of_separated, Econ.myerson_satterthwaite_supports_of_common, Econ.postedPrice, Econ.postedPrice_ok, Econ.vcg_isICMech_any, Econ.vcg_rent_eq, Econ.payment_eq_vcg_gen, Econ.TradeMechanism.IsEfficientOn, Econ.TradeMechanism.IsBICOn, Econ.TradeMechanism.IsInterimIROn}
+\leanok
+\uses{thm:ms}
+Let values $v\in[a_B,b_B]$ and costs $c\in[a_S,b_S]$ be independent and atomless. If
+$E[(a_B-c)^+]+E[(v-b_S)^+]<E[(v-c)^+]$, no mechanism is efficient, Bayesian IC and interim IR on the supports and
+ex ante budget balanced. When $a_B\le a_S$ and $b_B\le b_S$ the left side vanishes, so positive expected gains
+suffice. When $b_S\le a_B$ a posted price in $[b_S,a_B]$ has all four properties.
+\end{theorem}
+\begin{proof}
+\leanok
+By Myerson's lemma an IC mechanism with VCG's allocation pays VCG's interim payment minus the worst type's rent
+plus the VCG rent of that type, $E[(a_B-c)^+]$ for the buyer and $E[(v-b_S)^+]$ for the seller. Interim IR makes
+the worst types' rents nonnegative, so budget balance gives
+$E[(v-c)^+]\le E[(a_B-c)^+]+E[(v-b_S)^+]$, since VCG's expected deficit is $E[(v-c)^+]$.
+\end{proof}
+
+
 \section{The first-price auction}
 
 \begin{definition}[Symmetric IPV first-price auction]
