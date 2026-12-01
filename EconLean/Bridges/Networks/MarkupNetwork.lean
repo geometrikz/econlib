@@ -449,7 +449,8 @@ theorem revDomar_one : N.revDomar (fun _ => 1) (fun _ => le_rfl) = N.domar := by
 /-! ### Example: the vertical economy -/
 
 /-- The network analogue of the **vertical economy** of
-`Bridges/Networks/Markups` (no formal link between the two is proved):
+`Bridges/Networks/Markups` (`Bridges/Networks/MarkupNetworkLink` proves that
+its equilibrium real GDP and weights are the hand-built ones):
 sector `0` uses only labour, sector `1` uses input `0` with cost share `ω` and
 labour, and the household buys only good `1`. -/
 def vertical (ω : ℝ) (hω0 : 0 ≤ ω) (hω1 : ω < 1) : Network (Fin 2) where

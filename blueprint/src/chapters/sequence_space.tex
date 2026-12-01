@@ -1,0 +1,51 @@
+% Lean: EconLean/Macro/HA/SequenceSpace.lean
+\chapter{Sequence-Space Jacobians and the Fake-News Algorithm}
+\label{chap:sequence_space}
+
+Source: Auclert, Bard\'oczy, Rognlie and Straub (2021), Section~3.
+
+\begin{definition}[Linearized heterogeneous-agent block]
+\label{def:ssj_block}
+\lean{Econ.SSJ.Block, Econ.SSJ.Block.dD, Econ.SSJ.Block.J, Econ.SSJ.Block.curlyY, Econ.SSJ.Block.curlyD, Econ.SSJ.Block.expVec, Econ.SSJ.Block.fakeNews}
+\leanok
+A block consists of a steady-state distribution \(D\), a transition matrix \(\Lambda\), an outcome \(y\), and horizon-indexed policy responses \(dy_u, d\Lambda_u\) (time invariance). The linearized responses to a shock at \(s\) are
+\(dD_{t+1}=dD_t\Lambda+[t\le s]\,D\,d\Lambda_{s-t}\) and
+\(J_{t,s}=[t\le s]\,D\cdot dy_{s-t}+dD_t\cdot y\).
+With \(\mathcal Y_u=D\cdot dy_u\), \(\mathcal D_u=D\,d\Lambda_u\) and \(\mathcal P_k=\Lambda^ky\), the fake-news matrix is \(F_{0,s}=\mathcal Y_s\) and \(F_{t+1,s}=\mathcal D_s\cdot\mathcal P_t\).
+\end{definition}
+
+\begin{theorem}[Fake-news algorithm]
+\label{thm:ssj_fake_news}
+\uses{def:ssj_block}
+\lean{Econ.SSJ.Block.dD_zero_shock, Econ.SSJ.Block.dD_succ_succ, Econ.SSJ.Block.fake_news, Econ.SSJ.Block.J_zero_left, Econ.SSJ.Block.J_zero_right, Econ.SSJ.Block.J_eq_sum}
+\leanok
+\(J_{t+1,s+1}=J_{t,s}+F_{t+1,s+1}\), and the first row and column of \(J\) equal those of \(F\). Hence \(J_{t,s}=\sum_{k\le\min(t,s)}F_{t-k,s-k}\).
+\end{theorem}
+\begin{proof}
+\leanok
+By time invariance, \(dD^{s+1}_{t+1}=dD^s_t+\mathcal D_{s+1}\Lambda^t\), by induction on \(t\). Then dot with \(y\).
+\end{proof}
+
+\begin{proposition}[Fake news fades out]
+\label{prop:ssj_decay}
+\uses{thm:ssj_fake_news}
+\lean{Econ.SSJ.Block.curlyD_sum_zero, Econ.SSJ.Block.fakeNews_tendsto_zero, Econ.SSJ.Block.fakeNews_tendsto_zero_of_pow}
+\leanok
+If the rows of \(d\Lambda_s\) sum to zero and \(\Lambda^k\to\mathbf 1\pi\), then \(F_{t,s}\to0\) as \(t\to\infty\).
+\end{proposition}
+\begin{proof}
+\leanok
+\(\mathcal D_s\) sums to zero, and \(\Lambda^ky\to(\pi\cdot y)\mathbf 1\).
+\end{proof}
+
+\begin{proposition}[i.i.d.\ states: Toeplitz Jacobian]
+\label{prop:ssj_iid}
+\uses{thm:ssj_fake_news}
+\lean{Econ.SSJ.Block.iid_fakeNews, Econ.SSJ.Block.iid_toeplitz, Econ.SSJ.Block.iid_first_column, Econ.SSJ.exampleBlock, Econ.SSJ.example_nontoeplitz}
+\leanok
+If every row of \(\Lambda\) equals a distribution \(\pi\), then \(F_{t,s}=0\) for \(t\ge2\). Hence \(J_{t+2,s+2}=J_{t+1,s+1}\) and \(J_{t+2,0}=0\). In a two-state example, \(J_{0,0}=1\) while \(J_{1,1}=J_{2,2}=3/2\).
+\end{proposition}
+\begin{proof}
+\leanok
+\(\Lambda^{k+1}=\Lambda\), so \(\mathcal P_{k+1}\) is constant and is annihilated by \(\mathcal D_s\).
+\end{proof}

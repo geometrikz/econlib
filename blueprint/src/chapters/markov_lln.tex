@@ -1,0 +1,57 @@
+% Lean: EconLean/Macro/DP/MarkovLLN.lean
+\chapter{The Law of Large Numbers for Markov Chains}
+\label{chap:markov_lln}
+
+Sources: cf.\ Norris (1997), Thm~1.10.2 (strong law); Levin, Peres and Wilmer, \S4.7; Meyn and Tweedie, ch.~17 (Poisson equation).
+
+\begin{definition}[Path measure]
+\label{def:mlln_path}
+\lean{Econ.MarkovLLN.pathProb, Econ.MarkovLLN.Ex, Econ.MarkovLLN.pathSum, Econ.MarkovLLN.timeAvg}
+\leanok
+The law of \((X_0,\dots,X_n)\) for the chain \(Q\) started from \(\mu\) is \(P(x)=\mu(x_0)\prod_{i<n}Q(x_i,x_{i+1})\). \(\mathbb E_\mu\) denotes expectation under it, and the time average is \(\frac1{n+1}\sum_{t\le n}f(X_t)\).
+\end{definition}
+
+\begin{lemma}[Markov property and marginals]
+\label{lem:mlln_markov}
+\uses{def:mlln_path}
+\lean{Econ.MarkovLLN.pathProb_nonneg, Econ.MarkovLLN.sum_snoc, Econ.MarkovLLN.ex_last, Econ.MarkovLLN.mulVec_one_of_stochastic, Econ.MarkovLLN.ex_init, Econ.MarkovLLN.ex_one, Econ.MarkovLLN.ex_mono, Econ.MarkovLLN.ex_const, Econ.MarkovLLN.ex_add, Econ.MarkovLLN.ex_smul, Econ.MarkovLLN.ex_last_marginal}
+\leanok
+\(P\) is a probability, and the \(n\)- and \((n+1)\)-step laws are consistent. Moreover \(\mathbb E[F(X_{0..n})G(X_{n+1})]=\mathbb E[F(X_{0..n})(QG)(X_n)]\), and the law of \(X_n\) is \(\mu Q^n\).
+\end{lemma}
+\begin{proof}
+\leanok
+Sum out the last coordinate.
+\end{proof}
+
+\begin{theorem}[Harmonic functions and the Poisson equation]
+\label{thm:mlln_poisson}
+\lean{Econ.MarkovLLN.harmonic_const, Econ.MarkovLLN.poisson_exists, Econ.MarkovLLN.poisson_unique}
+\leanok
+If \(Q\) is stochastic and irreducible, then \(Qu=u\) forces \(u\) to be constant. If moreover \(\pi\) is invariant and \(\pi\cdot g=0\), then \(u-Qu=g\) has a solution, unique up to a constant.
+\end{theorem}
+\begin{proof}
+\leanok
+Use the maximum principle at a maximizer together with \(Q^nu=u\). Then \(\ker(I-Q)\) is the constants, so by rank--nullity \(\operatorname{range}(I-Q)\) has codimension one and lies in \(\pi^\perp\).
+\end{proof}
+
+\begin{theorem}[Ergodic theorem in mean square and in probability]
+\label{thm:mlln_lln}
+\uses{lem:mlln_markov, thm:mlln_poisson}
+\lean{Econ.MarkovLLN.mart, Econ.MarkovLLN.pathSum_succ, Econ.MarkovLLN.pathSum_eq, Econ.MarkovLLN.abs_mulVec_le, Econ.MarkovLLN.ex_mart_sq, Econ.MarkovLLN.lln_L2, Econ.MarkovLLN.lln_prob_uniform, Econ.MarkovLLN.lln_prob}
+\leanok
+For \(Q\) stochastic and irreducible with invariant \(\pi\), and any \(f\), there is \(C\) such that for every initial distribution \(\mu\) and every \(n\),
+\(\mathbb E_\mu\bigl[(\tfrac1{n+1}\sum_{t\le n}f(X_t)-\pi\cdot f)^2\bigr]\le C/(n+1)\).
+Hence \(P_\mu(|\text{avg}-\pi\cdot f|\ge\delta)\le C/(\delta^2(n+1))\to0\).
+\end{theorem}
+\begin{proof}
+\leanok
+Solve \(u-Qu=f-\pi\cdot f\). The centred sum equals \(u(X_0)-Qu(X_n)+M_n\), where \(M_n=\sum_{t=1}^n(u(X_t)-Qu(X_{t-1}))\) has orthogonal increments, so \(\mathbb E M_n^2\le4\|u\|^2n\). Then apply Chebyshev.
+\end{proof}
+
+\begin{corollary}[Realized unemployment; periodic chains]
+\label{cor:mlln_apps}
+\uses{thm:mlln_lln}
+\lean{Econ.MarkovLLN.employment_lln, Econ.MarkovLLN.flip_lln}
+\leanok
+A worker who separates with probability \(s\) and finds a job with probability \(\varphi\), both in \((0,1]\), spends a fraction of periods unemployed that converges in probability to \(s/(s+\varphi)\). The periodic flip chain also obeys the law, with limit \(1/2\).
+\end{corollary}

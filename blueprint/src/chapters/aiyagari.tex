@@ -2637,3 +2637,101 @@ In the vertical economy of Section~\ref{sec:net_markups} (sector $1$ uses input 
 buys only good $1$, markup $\mu$ downstream), the upstream cost weight is $\omega$, its sales weight is $\omega/\mu$ (strictly
 smaller when $\omega>0$, $\mu>1$), and labour's share of GDP is $1/\mu$.
 \end{remark}
+
+\subsection*{Linking the network to the hand-built examples}
+
+\begin{theorem}[The markup network contains the hand-built examples]
+\label{thm:markup_network_link}
+\lean{Econ.ProdNetworks.Network.horizontal, Econ.ProdNetworks.Network.horizontal_logY,
+  Econ.ProdNetworks.Network.vertical_E, Econ.ProdNetworks.Network.vertical_logY,
+  Econ.ProdNetworks.Network.vertical_shares}
+\leanok
+\uses{thm:markup_network_eq, ex:markup_network_vertical, thm:net_markups_h, thm:net_markups_v}
+Let the horizontal network have no intermediate inputs and household shares $a>0$, $\sum_ia_i=1$. With productivities
+$A>0$ and markups $\mu>0$, its equilibrium log real GDP is $\sum_ia_i\log(A_il_i)$ with
+$l_i=(a_i/\mu_i)/\sum_j(a_j/\mu_j)$, the value of Section~\ref{sec:net_markups}. In the vertical network with
+$0<\omega<1$ and markup $\mu\ge1$ downstream, equilibrium nominal GDP is $\mu$, log real GDP is
+$\log A_2+(1-\omega)\log(1-\omega)+\omega\log(A_1\omega)$ (the markup cancels), and the upstream sales and cost-based
+Domar weights equal the hand-built shares.
+\end{theorem}
+\begin{proof}
+\leanok
+Horizontal: $k_i=0$, so $\pi_i=\log\mu_i-\log A_i$; goods clearing gives $S_i=a_iE$ and labour clearing
+$E\sum_ia_i/\mu_i=1$. Expand $\log(A_il_i)$ and use $\sum_ia_i=1$. Vertical: goods clearing for the downstream sector
+gives $S_1=E$, and $E=1+(1-1/\mu)S_1$ gives $E=\mu$. Prices: $\pi_0=-\log A_1$ and
+$\pi_1=\log\mu-\log A_2-(1-\omega)\log(1-\omega)-\omega\log\omega+\omega\pi_0$; $\log Y=-\pi_1+\log\mu$.
+\end{proof}
+
+\section{Werning's as-if result with positive liquidity}
+\label{sec:werning_liquidity}
+
+\begin{definition}[Income-fluctuation equilibrium conditions]
+\label{def:wlq_eq}
+\lean{Econ.WerningLiq.saving, Econ.WerningLiq.integral, Econ.WerningLiq.IsEulerEq, Econ.WerningLiq.aggC,
+  Econ.WerningLiq.IsStationary}
+\leanok
+\uses{def:wer_economy}
+Aggregate income $Y_t>0$ is a deterministic path; a household in idiosyncratic state $e$ (Markov chain $T$) earns
+$Y_ts(e)$, holds bonds $a$, consumes $c$ and saves $a+Y_ts(e)-c\ge-\phi_t$ at gross rate $R_t$. Bonds are in supply
+$B_t$. A policy $c_t(a,e)$ and finitely supported distributions $\mu_t$ satisfy the equilibrium conditions if $c>0$
+and, in every state with cash on hand above the borrowing limit ($a+Y_ts(e)>-\phi_t$), the borrowing limit holds, $c^{-\sigma}\ge\beta_tR_tE[c_{t+1}^{-\sigma}]$ with equality when the limit is
+slack, the bond market clears, $\mu_t$ moves by the policy and $T$ and lives on the feasible domain, and feasible
+states lead with positive probability only to feasible states. A stationary equilibrium has constant $Y=1$, $R$,
+policy and distribution.
+\end{definition}
+
+\begin{lemma}[Non-vacuity]
+\label{lem:wlq_witness}
+\lean{Econ.WerningLiq.witnessC, Econ.WerningLiq.witness_saving, Econ.WerningLiq.exists_stationary}
+\leanok
+\uses{def:wlq_eq}
+For $R>1$ and $a_0>0$, the one-type economy with income $1$, discount $1/R$, natural borrowing limit $1/(R-1)$, policy
+$c(a)=(R-1)a/R+1$ and all mass at $a_0$ is a stationary equilibrium with liquidity $a_0/R>0$ and positive consumption.
+\end{lemma}
+\begin{proof}
+\leanok
+Savings are $a/R$, so wealth stays at $a$ and the Euler equation holds with equality: $(1/R)\,R\,c(a)^{-\sigma}=c(a)^{-\sigma}$.
+On the domain $a>-R/(R-1)$, consumption is positive and $a/R>-1/(R-1)$.
+\end{proof}
+
+\begin{theorem}[Scaling]
+\label{thm:wlq_scale}
+\lean{Econ.WerningLiq.scaleMap, Econ.WerningLiq.scalePolicy, Econ.WerningLiq.scaleDist,
+  Econ.WerningLiq.scaleMap_injective, Econ.WerningLiq.integral_scaleDist, Econ.WerningLiq.saving_scale,
+  Econ.WerningLiq.scale_isEulerEq, Econ.WerningLiq.aggC_scale}
+\leanok
+\uses{def:wlq_eq}
+Let $(\hat c,\hat\mu)$ satisfy the equilibrium conditions of the normalized economy ($Y\equiv1$, limit $\hat\phi_t$,
+supply $\hat B_t$, rate $\hat R_t$, discount $\hat\beta_t$). Let $\gamma_t=Y_{t+1}/Y_t$. If $R_t=\hat R_t\gamma_t$ and
+$\hat\beta_t=\beta\gamma_t^{1-\sigma}$, then $c_t(a,e)=Y_t\hat c_t(a/Y_t,e)$, with wealth, borrowing limit and supply
+scaled by $Y_t$, satisfies the equilibrium conditions of the level economy with discount $\beta$, and aggregate
+consumption is $Y_t$ times the normalized one.
+\end{theorem}
+\begin{proof}
+\leanok
+Savings scale: $a+Y_ts-Y_t\hat c(a/Y_t)=Y_t\hat s$. Next-period normalized wealth is
+$R_tY_t\hat s/Y_{t+1}=\hat R_t\hat s$. Marginal utility scales by $Y_t^{-\sigma}$, and
+$\beta R_tY_{t+1}^{-\sigma}=Y_t^{-\sigma}\beta\gamma_t^{1-\sigma}\hat R_t$, so each Euler condition is the normalized one
+times $Y_t^{-\sigma}>0$. Market clearing and the law of motion follow by pushing $\hat\mu_t$ forward along the
+injective map $(a,e)\mapsto(Y_ta,e)$.
+\end{proof}
+
+\begin{theorem}[Werning's as-if result with positive liquidity]
+\label{thm:wlq_as_if}
+\lean{Econ.WerningLiq.as_if_log, Econ.WerningLiq.as_if_const_growth, Econ.WerningLiq.normDiscount_const_iff}
+\leanok
+\uses{thm:wlq_scale}
+With log utility, a stationary equilibrium of the no-growth economy at rate $\bar R$ gives an equilibrium for any
+income path, with liquidity and the borrowing limit proportional to income, $R_t=\bar RY_{t+1}/Y_t$ and
+$C_{t+1}/C_t=\tilde\beta R_t$, $\tilde\beta=1/\bar R$: the representative-agent Euler equation. For general $\sigma$ the
+along a constant-growth path a stationary equilibrium at discount $\beta\gamma^{1-\sigma}$ and rate $\bar R$ gives an
+equilibrium with rate $\bar R\gamma$ (here $\bar R$ depends on $\gamma$). For $\sigma\ne1$ the normalized discount
+factor changes whenever growth does, so the scaling argument gives no as-if result along varying growth paths.
+\end{theorem}
+\begin{proof}
+\leanok
+With $\sigma=1$, $\hat\beta_t=\beta$ for every growth path; apply Theorem~\ref{thm:wlq_scale} with constant
+$(\hat c,\hat\mu)$, so $C_t=Y_t\hat C$. With constant growth, $\hat\beta_t$ is constant. Finally
+$x\mapsto x^{1-\sigma}$ is injective on positive reals when $\sigma\ne1$.
+\end{proof}
+
