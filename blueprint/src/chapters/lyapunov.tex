@@ -2294,3 +2294,24 @@ An equilibrium allocation exists.
 Lebesgue measure on $[0,1]$ is nonatomic and the type map is measurable; apply Theorem~\ref{thm:open_graph_allocation}.
 \end{proof}
 
+\section{Convexity cannot be dropped for non-transitive preferences}
+\label{sec:open_graph_nonconvex}
+
+\begin{theorem}[Counterexample without convexity]
+\label{thm:convexity_needed}
+\lean{Econ.OpenGraph.neQ, Econ.OpenGraph.isOpen_neQ, Econ.OpenGraph.irrefl_neQ, Econ.OpenGraph.mono_neQ,
+  Econ.OpenGraph.not_convex_neQ, Econ.OpenGraph.neQ_no_maximal, Econ.OpenGraph.neQ_no_equilibriumAllocation,
+  Econ.OpenGraph.convexity_needed}
+\leanok
+\uses{thm:open_graph_allocation}
+Let $y\succ x$ iff $y\neq x$. This relation has an open graph, is irreflexive and monotone, but its upper sections are not
+convex. At any prices in the simplex and positive wealth every bundle has a strictly better affordable bundle, so on any
+nonzero population (in particular Lebesgue measure on $[0,1]$, which is nonatomic) no prices and allocation make almost
+every bundle maximal. Hence the convexity hypothesis of Theorem~\ref{thm:open_graph_allocation} cannot be dropped. The
+relation is not asymmetric; an asymmetric counterexample must have cycles (Bergstrom 1975, Walker 1977) and is not
+formalized.
+\end{theorem}
+\begin{proof}
+\leanok
+At positive wealth the budget contains $0$ and the constant bundle $w\mathbf 1$, which differ.
+\end{proof}

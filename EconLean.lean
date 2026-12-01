@@ -134,6 +134,7 @@ public import EconLean.GE.OpenGraphExistence
 public import EconLean.GE.OpenGraphContinuum
 public import EconLean.GE.OpenGraphDistribution
 public import EconLean.GE.OpenGraphAllocation
+public import EconLean.GE.OpenGraphNonconvex
 public import EconLean.Audit.Statements.Lyapunov
 public import EconLean.Audit.Statements.FixedPoint
 
