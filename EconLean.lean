@@ -793,5 +793,7 @@ public import EconLean.Networks.StructuralBalance
 public import EconLean.Audit.Statements.BehavioralLXXIV
 public import EconLean.Networks.WeakBalance
 public import EconLean.Audit.Statements.BehavioralLXXV
+public import EconLean.Networks.Homophily
+public import EconLean.Audit.Statements.BehavioralLXXVI
 
 @[expose] public section
