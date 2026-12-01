@@ -447,3 +447,48 @@ The AR(1) $\psi$-weights are $2^{-j}$ (Theorem~\ref{thm:psi-ma-arma}); apply The
 and~\ref{thm:ar1-arma11-autocov} with $\sigma^2=K=1$.
 \end{proof}
 
+\section{Autocovariances of a causal ARMA process}
+\label{sec:arma-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/ARMAAutocov.lean
+Hamilton (1994), \S3.5--3.6; Brockwell and Davis (1991), \S3.3.
+
+\begin{theorem}[Causal ARMA is stationary]
+\label{thm:arma-causal-autocov}
+\lean{Econ.TimeSeries.MA.memLp_linProc, Econ.TimeSeries.MA.arma_causal_autocov}
+\leanok
+\uses{thm:arma-causal, thm:linear-process-autocov}
+Under the root condition, with $\theta_j=0$ for $j>q$ and white noise $\varepsilon$ bounded by $K$ on a finite measure space, the causal
+solution $x_t=\sum_j\psi_j\varepsilon_{t-j}$ solves the ARMA($p+1$, $q$) recursion pathwise, is in $L^2$, has mean zero, and
+$E[x_tx_s]=\sigma^2\sum_j\psi_j\psi_{j+|t-s|}$.
+\end{theorem}
+\begin{proof}
+\leanok
+The $\psi$-weights are absolutely summable (Theorem~\ref{thm:arma-causal}); apply Theorem~\ref{thm:linear-process-autocov}.
+\end{proof}
+
+\begin{theorem}[ARMA(1,1) autocovariances]
+\label{thm:arma11-autocov}
+\lean{Econ.TimeSeries.MA.arma11_linAutocov_succ, Econ.TimeSeries.MA.arma11_linAutocov_rec}
+\leanok
+\uses{thm:ar1-arma11-autocov}
+For $|a|<1$ and the weights $\psi_0=1$, $\psi_{j+1}=a^j(a+b)$: $\gamma(n+1)=\sigma^2a^n(a+b)(1+ab)/(1-a^2)$, hence $\gamma(h)=a\gamma(h-1)$ for
+$h\ge2$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\sum_j\psi_j\psi_{j+n+1}=a^n(a+b)+(a+b)^2a^{n+1}/(1-a^2)$, which simplifies to the formula.
+\end{proof}
+
+\begin{theorem}[Example: causal ARMA(1,1) with Rademacher noise]
+\label{thm:arma11-causal-witness}
+\lean{Econ.TimeSeries.MA.arma11_causal_witness}
+\leanok
+\uses{thm:arma-causal-autocov, thm:arma11-autocov, thm:psi-summable-witness, def:white-noise}
+For $a=1/2$ and any $b$, with Rademacher noise, the causal ARMA(1,1) solves $x_t=x_{t-1}/2+\varepsilon_t+b\varepsilon_{t-1}$ pathwise, is
+stationary, and $\gamma(0)=\tfrac43(1+b+b^2)$, $\gamma(1)=\tfrac43(\tfrac12+b)(1+\tfrac b2)$, $\gamma(2)=\gamma(1)/2$.
+\end{theorem}
+\begin{proof}
+\leanok
+The root condition holds (Theorem~\ref{thm:psi-summable-witness}); apply Theorems~\ref{thm:arma-causal-autocov} and~\ref{thm:arma11-autocov}.
+\end{proof}
+
