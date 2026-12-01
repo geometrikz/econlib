@@ -1,0 +1,68 @@
+% Lean: EconLean/Macro/IKCRicardian.lean
+\chapter{Ricardian Equivalence in the Intertemporal Keynesian Cross}
+\label{chap:ikc_ricardian}
+
+Sources: Auclert, Rognlie and Straub (2024), Sections 3--4; Bilbiie (2008, 2020); Gal\'i, L\'opez-Salido and Vall\'es (2007); Barro (1974).
+
+\begin{definition}[Flat-consumption and TANK iMPC matrices]
+\label{def:ikcric_matrices}
+\lean{Econ.IKCRic.IsPV, Econ.IKCRic.raM, Econ.IKCRic.tankM}
+\leanok
+With present-value weights \(q\), the flat-consumption matrix is \(M^{RA}_{ts}=q_s/\sum_u q_u\): income \(dy\) raises consumption at every date by \(q\cdot dy/\sum q\). It is the permanent-income iMPC matrix when \(q_t\propto\beta^t\), \(\beta(1+r)=1\). The TANK matrix is \(\mu I+(1-\mu)M^{RA}\), with a share \(\mu\) of hand-to-mouth households and equal incidence. \(M\) satisfies the present-value condition if \(q^\top M=q^\top\).
+\end{definition}
+
+\begin{lemma}[Present-value condition]
+\label{lem:ikcric_pv}
+\uses{def:ikcric_matrices}
+\lean{Econ.IKCRic.isPV_raM, Econ.IKCRic.isPV_one, Econ.IKCRic.isPV_sum, Econ.IKCRic.isPV_tankM, Econ.IKCRic.raM_mulVec, Econ.IKCRic.tankM_mulVec}
+\leanok
+If \(\sum q\neq0\), both matrices satisfy \(q^\top M=q^\top\), and the condition is preserved by averaging with weights summing to one.
+\end{lemma}
+\begin{proof}
+\leanok
+\((q^\top M^{RA})_s=\sum_t q_t\,q_s/\sum q=q_s\), and \(q^\top I=q^\top\); then use linearity.
+\end{proof}
+
+\begin{theorem}[All equilibria of the TANK and RA crosses]
+\label{thm:ikcric_all}
+\uses{lem:ikcric_pv}
+\lean{Econ.IKCRic.tank_iff, Econ.IKCRic.ra_iff, Econ.IKCRic.tankM_zero, Econ.IKCRic.dotProduct_const}
+\leanok
+For \(\mu\neq1\), \(dY\) solves \(dY=dG+M(dY-dT)\) with the TANK matrix iff \(q\cdot dG=q\cdot dT\) and \(dY=dT+(dG-dT)/(1-\mu)+k\mathbf 1\) for some \(k\). In RA (\(\mu=0\)), iff \(q\cdot dG=q\cdot dT\) and \(dY=dG+k\mathbf 1\).
+\end{theorem}
+\begin{proof}
+\leanok
+\(M^{RA}x\) is the constant \(q\cdot x/\sum q\). Writing \(x=dY-dT\), the cross reads \((1-\mu)x=dG-dT+(1-\mu)c\mathbf 1\). Conversely, the candidate has \(q\cdot x=k\sum q\) under present-value balance.
+\end{proof}
+
+\begin{theorem}[Selection by an inactive date]
+\label{thm:ikcric_terminal}
+\uses{thm:ikcric_all}
+\lean{Econ.IKCRic.tank_terminal_iff, Econ.IKCRic.ra_terminal_iff}
+\leanok
+If \(dG_e=dT_e=0\) and policy balances in present value, the unique equilibrium with \(dY_e=0\) is \(dY=dT+(dG-dT)/(1-\mu)\) in TANK and \(dY=dG\) in RA.
+\end{theorem}
+\begin{proof}
+\leanok
+Evaluating the general solution at \(e\) forces \(k=0\).
+\end{proof}
+
+\begin{corollary}[Ricardian equivalence and its failure]
+\label{cor:ikcric_ricardian}
+\uses{thm:ikcric_terminal}
+\lean{Econ.IKCRic.ra_ricardian, Econ.IKCRic.tank_not_ricardian}
+\leanok
+In RA, for fixed \(dG\), any two equilibrium tax paths give the same selected output. In TANK with \(0<\mu<1\), \(dY-dY'=-\frac{\mu}{1-\mu}(dT-dT')\), so different tax paths give different output.
+\end{corollary}
+\begin{proof}
+\leanok
+Both are equilibria, so both tax paths balance in present value by the budget lemma of the IKC chapter; subtract the two closed forms.
+\end{proof}
+
+\begin{example}[Deficit-financed transfer]
+\label{ex:ikcric_deficit}
+\uses{cor:ikcric_ricardian}
+\lean{Econ.IKCRic.example_deficit}
+\leanok
+Three dates, \(r=0\), \(dT=(-1,1,0)\), \(dG=0\). With \(\mu=1/2\) the unique selected TANK equilibrium is \(dY=(1,-1,0)\); in RA it is \(dY=0\).
+\end{example}

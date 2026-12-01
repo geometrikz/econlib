@@ -170,6 +170,26 @@ $\sum_j q_j w_j \le \sum_{j \ge m} w_j$ term by term. Under regularity, types be
 value have negative virtual weights and types above it nonnegative ones, by monotonicity.
 \end{proof}
 
+\begin{theorem}[A posted price is optimal without regularity (Riley--Zeckhauser 1983)]
+\label{thm:posted-price-irregular}
+\uses{thm:posted-price}
+\lean{Econ.monotone_of_isIC, Econ.allocLayer, Econ.sum_allocLayer, Econ.sum_mul_eq_sum_layers, Econ.postedPrice_revenue_eq_tail, Econ.virtualSurplus_le_best_postedPrice, Econ.postedPrice_isOptimal_of_best, Econ.exists_optimal_postedPrice, Econ.irrF, Econ.irrθ, Econ.irr_virtualWeight, Econ.irr_not_regular_not_singleCrossing, Econ.irr_postedPrice_optimal, Econ.irr_naive_cutoff_worse}
+\leanok
+With one buyer, strictly increasing values $\theta_0<\dots<\theta_{n-1}$ and any type probabilities $f_j\ge0$, a posted
+price $\theta_m$ whose revenue $\sum_{m\le j<n}w_j$ is maximal among the cutoffs $m\le n$ is IC, IR and earns at least as
+much as every IC and IR mechanism with sale probabilities in $[0,1]$. No regularity or single crossing of the
+virtual weights is needed: with values $1,2,3$ and probabilities $53/100,1/50,9/20$ the virtual weights are
+$3/50,-41/100,27/20$; the optimal price is $3$ (revenue $27/20$), while selling to every type with nonnegative virtual
+weight (price $1$) earns only $1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Adding the IC constraints of types $j<k$ gives $(\theta_k-\theta_j)(q_k-q_j)\ge0$, so $q$ is nondecreasing. Summation
+by parts writes $\sum_j q_jw_j=\sum_m(q_m-q_{m-1})R_m$ with $R_m=\sum_{j\ge m}w_j$ the posted-price revenue, and the
+weights $q_m-q_{m-1}\ge0$ sum to $q_{n-1}\le1$. Hence $\sum_j q_jw_j\le\max_m R_m$, and revenue is at most
+$\sum_j q_jw_j$ by Theorem~\ref{thm:posted-price}.
+\end{proof}
+
 \begin{theorem}[Myerson's revenue bound with many bidders, discrete types (Myerson 1981, Lemma 3 analogue)]
 \label{thm:optimal-auction-bound}
 \lean{Econ.profProb, Econ.discInterimQ, Econ.discInterimP, Econ.IsBICAuction, Econ.IsIRAuction, Econ.auctionRevenue, Econ.virtualValue, Econ.sum_profProb_filter, Econ.sum_Ico_succ_sub, Econ.envelopeP, Econ.rentFloor_sub, Econ.envelopeP_isIC, Econ.envelopeP_isIR, Econ.envelopeP_revenue, Econ.bidder_revenue_le, Econ.auctionRevenue_le_virtualSurplus, Econ.maxVirtualValue, Econ.virtualValue_le_maxVirtualValue, Econ.zero_le_maxVirtualValue, Econ.auctionRevenue_le_max_virtualValue}
