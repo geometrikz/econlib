@@ -1613,3 +1613,90 @@ As for Theorem~\ref{thm:aumann_interior_witness} with $t^2\ge0$ in place of $t\i
 Theorem~\ref{thm:aumann_interior_existence} with $K=\mathbb{R}$.
 \end{proof}
 
+\section{Arbitrary measurable assignments of preferences}
+\label{sec:aumann_measurable}
+
+\begin{theorem}[Types in a $G_\delta$ subset]
+\label{thm:polish_subspace}
+\lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_of_isGδ,
+  Econ.DistExistence.charEconomyOn_core_of_isGδ}
+\leanok
+\uses{thm:integrable_allocation}
+Let $K$ be Polish, $U$ jointly continuous on $K\times\mathbb{R}^\iota$, and $S\subseteq K$ a $G_\delta$ set on which every
+$U(t,\cdot)$ is monotone with the free-good property (resp.\ strongly monotone). If every trader's type lies in $S$,
+the conclusions of Theorem~\ref{thm:integrable_allocation} hold.
+\end{theorem}
+\begin{proof}
+\leanok
+A $G_\delta$ subset of a Polish space is Polish; give $S$ a compatible complete metric and apply
+Theorem~\ref{thm:integrable_allocation} with type space $S$.
+\end{proof}
+
+\begin{lemma}[Strongly monotone utilities form a $G_\delta$]
+\label{lem:sm_gdelta}
+\lean{Econ.DistExistence.smSet, Econ.DistExistence.mem_smSet, Econ.DistExistence.monoSet,
+  Econ.DistExistence.isClosed_monoSet, Econ.DistExistence.stepBox, Econ.DistExistence.isCompact_stepBox,
+  Econ.DistExistence.axisSet, Econ.DistExistence.isOpen_axisSet, Econ.DistExistence.smSet_eq,
+  Econ.DistExistence.isGδ_smSet, Econ.DistExistence.continuous_evalUtil}
+\leanok
+In $C(\mathbb{R}^\iota,\mathbb{R})$ with the compact-open topology (a Polish space), the utilities strongly monotone on
+the orthant form a $G_\delta$ set.
+\end{lemma}
+\begin{proof}
+\leanok
+Weak monotonicity on the orthant is closed. A weakly monotone $f$ is strongly monotone iff
+$f(x)<f(x+s e_i)$ for all $i$, $x\ge0$, $s>0$; for $x\in[0,n]^\iota$, $s\in[1/(n+1),n]$ this is an open condition, since its
+failure set is the projection of a closed set along a compact factor.
+\end{proof}
+
+\begin{theorem}[Aumann for measurable utility assignments]
+\label{thm:util_economy}
+\lean{Econ.DistExistence.utilEconomy, Econ.DistExistence.utilEconomy_core}
+\leanok
+\uses{thm:polish_subspace, lem:sm_gdelta}
+On a finite nonatomic population, let $a\mapsto u_a\in C(\mathbb{R}^\iota,\mathbb{R})$ be measurable with every $u_a$ strongly
+monotone on the orthant, and $e\ge0$ measurable, integrable, $\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$
+exists, the core is nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:polish_subspace} with $K=C(\mathbb{R}^\iota,\mathbb{R})$, $U(f,x)=f(x)$ (continuous, $\mathbb{R}^\iota$ locally compact)
+and $S$ the strongly monotone utilities.
+\end{proof}
+
+\begin{theorem}[Aumann 1964, 1966: measurable preference assignments]
+\label{thm:aumann_measurable}
+\lean{Econ.DistExistence.measurable_continuousMap_of_eval, Econ.DistExistence.continuous_diagUtility_posVec,
+  Econ.DistExistence.prefUtil, Econ.DistExistence.prefUtil_apply, Econ.DistExistence.prefOf_prefUtil_iff,
+  Econ.DistExistence.measurable_prefUtil, Econ.DistExistence.prefEconomy, Econ.DistExistence.prefEconomy_core}
+\leanok
+\uses{thm:util_economy, thm:continuous_utility_family, lem:pref_orthant}
+On a finite nonatomic population, let trader $a$ have a rational, strongly monotone, continuous preference $\succsim_a$
+(no convexity, no parametrized family) with $\{a: x\succsim_a y\}$ measurable for all bundles $x,y\ge0$, and an endowment
+$e(a)\ge0$, measurable and integrable with $\int e\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is
+nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+A map into $C(\mathbb{R}^\iota,\mathbb{R})$ (Borel $\sigma$-algebra of the compact-open topology) is measurable once all
+evaluations are (Mathlib).
+The canonical utility $u_a(x)=u_{\succsim_a}(x^+)$ has $\{a: u_a(x)\le s\}=\{a: s\mathbb{1}\succsim_a x^+\}$, so it is measurable.
+Apply Theorem~\ref{thm:util_economy} and transfer with Lemma~\ref{lem:pref_orthant}.
+\end{proof}
+
+\begin{theorem}[Witness]
+\label{thm:aumann_measurable_witness}
+\lean{Econ.DistExistence.jumpType, Econ.DistExistence.measurable_jumpType, Econ.DistExistence.jumpPref,
+  Econ.DistExistence.measurableSet_jumpPref, Econ.DistExistence.measurable_logEndowC,
+  Econ.DistExistence.prefEconomy_witness_core}
+\leanok
+\uses{thm:aumann_measurable}
+Traders $a\in[0,1]$ with the non-convex, strongly monotone utility $u_{t(a)}$, $t(a)=\operatorname{fract}(2a)$ (which jumps
+at $a=1/2$), and $-\log a$ of each good: an equilibrium exists, the core is nonempty and equals the Walrasian
+allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+The level sets $\{a: u_{t(a)}(y)\le u_{t(a)}(x)\}$ are measurable because $a\mapsto u_{t(a)}(x)$ is.
+\end{proof}
+

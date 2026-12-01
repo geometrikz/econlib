@@ -106,6 +106,9 @@ public import EconLean.GE.FreeGoodDemand
 public import EconLean.GE.AumannInteriorExistence
 public import EconLean.GE.PolishTypes
 public import EconLean.GE.AumannPolishWitness
+public import EconLean.GE.PolishSubspace
+public import EconLean.GE.PreferenceSpace
+public import EconLean.GE.AumannMeasurable
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost
