@@ -2048,3 +2048,77 @@ prices, not free disposal, are needed.
 Theorem~\ref{thm:free_disposal_allocation}. At $p\gg0$ demand has $x_0=x_1$, so $\int x_0=\int x_1$, contradicting
 $\int x=(1,2)$. At $p=(1,0)$ and wealth $1$, any affordable $y$ has $\min(y_0,y_1)\le y_0\le1=\min(1,2)$.
 \end{proof}
+
+\section{Equilibrium without transitive or complete preferences}
+\label{sec:open_graph}
+
+\begin{lemma}[Shafer--Sonnenschein utility]
+\label{lem:ss_utility}
+\lean{Econ.OpenGraph.prefGraph, Econ.OpenGraph.ssU, Econ.OpenGraph.continuous_ssU,
+  Econ.OpenGraph.continuous_ssU_of, Econ.OpenGraph.ssU_le_one, Econ.OpenGraph.ssU_pos_iff}
+\leanok
+For a strict preference with open graph $G$ and $x\not\succ x$, $U(x,y)=\min(1,d((x,y),G^c))$ is continuous, and
+$U(x,y)>0$ iff $y\succ x$.
+\end{lemma}
+\begin{proof}
+\leanok
+The distance to a nonempty closed set is continuous and positive exactly off the set.
+\end{proof}
+
+\begin{lemma}[Truncated best responses]
+\label{lem:ss_best}
+\lean{Econ.OpenGraph.continuous_cost_pair, Econ.OpenGraph.continuous_cost_of, Econ.OpenGraph.cost_const,
+  Econ.OpenGraph.box, Econ.OpenGraph.bud, Econ.OpenGraph.isLinearMap_cost, Econ.OpenGraph.convex_costLe,
+  Econ.OpenGraph.convex_costGt, Econ.OpenGraph.isCompact_bud, Econ.OpenGraph.convex_bud, Econ.OpenGraph.zero_mem_bud,
+  Econ.OpenGraph.val, Econ.OpenGraph.best, Econ.OpenGraph.le_val, Econ.OpenGraph.best_subset_bud,
+  Econ.OpenGraph.best_nonempty, Econ.OpenGraph.val_lsc, Econ.OpenGraph.isClosed_graph_best,
+  Econ.OpenGraph.priceBR, Econ.OpenGraph.priceBR_nonempty, Econ.OpenGraph.convex_priceBR,
+  Econ.OpenGraph.isClosed_graph_priceBR, Econ.OpenGraph.cost_pos_of_mem_priceSimplex}
+\leanok
+\uses{lem:ss_utility}
+On a box, the maximizers of $U(x,\cdot)$ over the truncated budget set are nonempty, and with positive wealth they have a
+closed graph in (prices, bundles). The price player's best responses (maximize $q\cdot z$ over the simplex) are nonempty,
+convex, and have a closed graph.
+\end{lemma}
+\begin{proof}
+\leanok
+The value $\sup U$ is lower semicontinuous. A better point can be scaled to be strictly cheaper, so it stays affordable
+nearby. Closedness of the graph follows.
+\end{proof}
+
+\begin{theorem}[A special case of Mas-Colell 1974 and Gale--Mas-Colell 1975]
+\label{thm:open_graph_existence}
+\lean{Econ.OpenGraph.excess, Econ.OpenGraph.excess_apply, Econ.OpenGraph.sset, Econ.OpenGraph.corr,
+  Econ.OpenGraph.exists_fixedPoint_corr, Econ.OpenGraph.exists_equilibrium_openGraph}
+\leanok
+\uses{lem:ss_best}
+In a finite exchange economy, let strict preferences have open graphs, convex upper sections, be irreflexive and monotone,
+and let endowments be strictly positive. Then there are prices in the simplex and affordable bundles with no strictly
+better affordable bundle that exhaust budgets, $\sum x\le\sum e$, and $p_i(\sum e_i-\sum x_i)=0$. Openness and
+convexity are assumed on all of $\mathbb{R}^\iota\times\mathbb{R}^\iota$; pure exchange only.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Kakutani to (price best response) $\times$ (convex hulls of the truncated best responses). At a fixed point a better
+truncated-affordable bundle would put $x_a$ in the convex set of strictly better points. Summing budgets and maximizing
+over the simplex gives $\sum x\le\sum e$. Monotonicity makes budgets bind, which gives complementary slackness. Mixing
+$x_a+\varepsilon\mathbf 1$ with a slightly scaled better bundle removes the truncation.
+\end{proof}
+
+\begin{theorem}[Witness: cyclic preferences]
+\label{thm:cyclic_witness}
+\lean{Econ.OpenGraph.cycV, Econ.OpenGraph.cycP, Econ.OpenGraph.cycP_iff, Econ.OpenGraph.isOpen_cycP,
+  Econ.OpenGraph.convex_cycP, Econ.OpenGraph.irrefl_cycP, Econ.OpenGraph.mono_cycP, Econ.OpenGraph.cycP_cycle,
+  Econ.OpenGraph.cycP_no_utility, Econ.OpenGraph.cycP_exists_equilibrium}
+\leanok
+\uses{thm:open_graph_existence}
+Let $y\succ x$ iff $v(x)\cdot y>v(x)\cdot x$ with $v(x)=(1,\tfrac12+x_0^2/4)$. Then $(1,1)\succ(0,2)$, $(2,0)\succ(1,1)$
+and $(0,2)\succ(2,0)$ (comparisons against tangent half-spaces need not be transitive), so no utility is strictly
+increasing along $\succ$. Yet an economy of two such consumers owning
+$(1,1)$ has an equilibrium.
+\end{theorem}
+\begin{proof}
+\leanok
+Upper sections are open half-spaces; check the hypotheses and the cycle directly.
+\end{proof}
+
