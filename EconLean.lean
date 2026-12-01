@@ -305,6 +305,8 @@ public import EconLean.Macro.MFG.Forbidden
 public import EconLean.Audit.Statements.MFGForbidden
 public import EconLean.Bridges.Equilibrium.IKCLink
 public import EconLean.Audit.Statements.IKCLink
+public import EconLean.Bridges.Equilibrium.TransitionPath
+public import EconLean.Audit.Statements.TransitionPath
 public import EconLean.Bridges.Behavioral.BoundedGE
 public import EconLean.Audit.Statements.BoundedGE
 public import EconLean.Bridges.Welfare.ConsumptionEquivalent
