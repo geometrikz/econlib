@@ -116,6 +116,7 @@ public import EconLean.GE.IncompletePreferences
 public import EconLean.GE.QuasiEquilibrium
 public import EconLean.GE.PelegUtility
 public import EconLean.GE.QuasiAllocation
+public import EconLean.GE.OpenGraphExistence
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost
