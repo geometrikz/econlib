@@ -38,7 +38,8 @@ linear order with measurable singletons, with the product (componentwise)
 order, measurable upper sets generate the σ-algebra.
 
 Only uniqueness is proved; existence comes from compactness elsewhere
-(`StationaryDist`), and convergence of `μ κ^n` is in `MonotoneConvergence`.
+(`StationaryDist`) or, on `ℝ`, from completeness of the upper-set metric
+(`MonotoneExistence`), and convergence of `μ κ^n` is in `MonotoneConvergence`.
 -/
 module
 

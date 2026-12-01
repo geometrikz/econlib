@@ -231,6 +231,7 @@ public import EconLean.Bridges.Representative.Werning
 public import EconLean.Macro.MFG.LasryLions
 public import EconLean.Macro.DP.MonotoneConvergence
 public import EconLean.Macro.HA.StationaryConvergence
+public import EconLean.Macro.DP.MonotoneExistence
 public import EconLean.Macro.DP.CompetitiveGrowth
 public import EconLean.Macro.DP.RecursiveCompetitive
 public import EconLean.Macro.MFG.Existence
