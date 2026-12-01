@@ -538,3 +538,61 @@ $\gamma(1)=\gamma(0)/2$, $(1-\tfrac14)\gamma(0)=1$.
 \leanok
 Apply Theorem~\ref{thm:ar-causal-yule-walker} at $h=1$ and $h=0$.
 \end{proof}
+
+\section{The autocorrelation function}
+\label{sec:acf}
+% Lean: EconLean/Econometrics/TimeSeries/Autocorrelation.lean
+Hamilton (1994), \S3.1, \S3.4, \S3.5.
+
+\begin{theorem}[Bounds on autocovariances and autocorrelations]
+\label{thm:acf-bound}
+\lean{Econ.TimeSeries.MA.autocov_abs_le, Econ.TimeSeries.MA.acf, Econ.TimeSeries.MA.acf_abs_le_one, Econ.TimeSeries.MA.acf_zero, Econ.TimeSeries.MA.acf_neg}
+\leanok
+\uses{def:yule-walker}
+If $E[x_tx_s]=\gamma(t-s)$ (uncentred moments; these are autocovariances for a mean-zero process) with integrable products, then $|\gamma(h)|\le\gamma(0)$. Hence $\rho(h)=\gamma(h)/\gamma(0)$ satisfies $|\rho(h)|\le1$,
+$\rho(0)=1$ when $\gamma(0)\ne0$, and $\rho(-h)=\rho(h)$.
+\end{theorem}
+\begin{proof}
+\leanok
+$0\le E[(x_h\pm x_0)^2]=2\gamma(0)\pm2\gamma(h)$.
+\end{proof}
+
+\begin{theorem}[Autocorrelations of AR(1) and ARMA(1,1)]
+\label{thm:acf-ar1-arma11}
+\lean{Econ.TimeSeries.MA.linAutocov_zero_ge, Econ.TimeSeries.MA.ar1_acf, Econ.TimeSeries.MA.arma11_acf_succ}
+\leanok
+\uses{thm:acf-bound, thm:ar1-arma11-autocov, thm:arma11-autocov}
+For a linear process, $\gamma(0)\ge\sigma^2\psi_0^2$. For $|a|<1$ and $\sigma^2\ne0$: AR(1) has $\rho(h)=a^{|h|}$, and ARMA(1,1) has
+$\rho(n+1)=a^n(a+b)(1+ab)/(1+2ab+b^2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Divide the formulas of Theorems~\ref{thm:ar1-arma11-autocov} and~\ref{thm:arma11-autocov}; $1+2ab+b^2=(1-a^2)+(a+b)^2>0$.
+\end{proof}
+
+\begin{theorem}[Autocorrelation recursion for the causal AR]
+\label{thm:ar-acf-rec}
+\lean{Econ.TimeSeries.MA.ar_causal_acf_rec}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:acf-bound}
+Under the hypotheses of Theorem~\ref{thm:ar-causal-yule-walker}, $\rho(h)=\sum_j\varphi_j\rho(h-1-j)$ for $h\ge1$; for AR(2) this gives
+$\rho_1=\varphi_1/(1-\varphi_2)$.
+\end{theorem}
+\begin{proof}
+\leanok
+Divide the Yule--Walker equations by $\gamma(0)$.
+\end{proof}
+
+\begin{theorem}[Example: a causal AR(2)]
+\label{thm:ar2-acf-witness}
+\lean{Econ.TimeSeries.MA.ar2φ, Econ.TimeSeries.MA.ar2_lagPoly_roots, Econ.TimeSeries.MA.ar2_acf_witness}
+\leanok
+\uses{thm:ar-causal-yule-walker, thm:ar-acf-rec, thm:acf-ar1-arma11, def:white-noise}
+The lag polynomial of $x_t=\tfrac56x_{t-1}-\tfrac16x_{t-2}+\varepsilon_t$ is $(1-z/2)(1-z/3)$, so the root condition holds. With Rademacher
+noise the causal solution has mean zero and autocovariance $\gamma$ with $\gamma(0)\ge1$, and the Yule--Walker equations give $\rho(1)=5/7$, $\rho(2)=3/7$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\gamma(1)=\tfrac56\gamma(0)-\tfrac16\gamma(1)$ and $\gamma(2)=\tfrac56\gamma(1)-\tfrac16\gamma(0)$ (Theorem~\ref{thm:ar-causal-yule-walker}).
+\end{proof}
+
