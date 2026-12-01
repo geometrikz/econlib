@@ -322,3 +322,59 @@ its weights are absolutely summable and its causal representation holds for ever
 \leanok
 The only root of $1-z/2$ is $z=2$; take $q = 1$.
 \end{proof}
+
+\section{Autocovariances of a finite moving average}
+\label{sec:ma-autocov}
+% Lean: EconLean/Econometrics/TimeSeries/MAAutocov.lean
+Hamilton (1994), \S3.3, eq.~(3.3.12)--(3.3.13); Brockwell and Davis (1991), \S3.3.
+
+\begin{definition}[White noise and the MA($q$) process]
+\label{def:ma-process}
+\lean{Econ.TimeSeries.MA.IsWhiteNoise, Econ.TimeSeries.MA.maProc, Econ.TimeSeries.MA.maAutocov}
+\leanok
+\uses{def:yule-walker}
+$\varepsilon$ is white noise with variance $\sigma^2$ if each $\varepsilon_t\in L^2$, $E[\varepsilon_t]=0$, and $E[\varepsilon_s\varepsilon_t]=\sigma^2$ if $s=t$ and $0$
+otherwise. The MA($q$) process is $x_t=\sum_{j\le q}\theta_j\varepsilon_{t-j}$ ($\theta_0$ is not normalised; take $\theta_0=1$ for the textbook model), and $\gamma(h)=\sigma^2\sum_{j\le q}\theta_j\theta_{j+|h|}$.
+\end{definition}
+
+\begin{lemma}[Mean and second-moment expansion]
+\label{lem:ma-expansion}
+\lean{Econ.TimeSeries.MA.integrable_noise_mul, Econ.TimeSeries.MA.integrable_noise, Econ.TimeSeries.MA.ma_mean, Econ.TimeSeries.MA.ma_integral_mul, Econ.TimeSeries.MA.double_sum_collapse}
+\leanok
+\uses{def:ma-process}
+$E[x_t]=0$ and $E[x_tx_s]=\sigma^2\sum_{i,k\le q}\theta_i\theta_k\,\mathbf 1[t-i=s-k]$. If $\theta_j=0$ for $j>q$, then for $s=t+n$ this
+equals $\sigma^2\sum_{j\le q}\theta_j\theta_{j+n}$.
+\end{lemma}
+\begin{proof}
+\leanok
+Products of $L^2$ variables are integrable (H\"older), so expectation passes through the finite double sum. For $s=t+n$ the
+indicator selects $k=i+n$; if $i+n>q$ then $\theta_{i+n}=0$.
+\end{proof}
+
+\begin{theorem}[MA($q$) autocovariances]
+\label{thm:ma-autocov}
+\lean{Econ.TimeSeries.MA.ma_autocov, Econ.TimeSeries.MA.maAutocov_zero, Econ.TimeSeries.MA.maAutocov_cutoff, Econ.TimeSeries.MA.maAutocov_last}
+\leanok
+\uses{lem:ma-expansion}
+If $\theta_j=0$ for $j>q$, then $E[x_tx_s]=\gamma(t-s)$ with $\gamma(h)=\sigma^2\sum_{j\le q}\theta_j\theta_{j+|h|}$. In particular
+$\gamma(0)=\sigma^2\sum_j\theta_j^2$, $\gamma(h)=0$ for $|h|>q$, and $\gamma(q)=\sigma^2\theta_0\theta_q$, so the cutoff is sharp when $\sigma^2\theta_0\theta_q\ne0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $s=t+n$ or $t=s+n$ with $n\ge0$ and use symmetry of $E[x_tx_s]$ together with Lemma~\ref{lem:ma-expansion}. For $|h|>q$
+every $\theta_{j+|h|}$ vanishes.
+\end{proof}
+
+\begin{theorem}[Example: MA(1) with Rademacher noise]
+\label{thm:ma1-witness}
+\lean{Econ.TimeSeries.MA.ma1_witness}
+\leanok
+\uses{thm:ma-autocov, def:white-noise}
+With Rademacher white noise ($\sigma^2=1$), $x_t=\varepsilon_t+b\varepsilon_{t-1}$ has $\gamma(0)=1+b^2$, $\gamma(\pm1)=b$, and
+$\gamma(h)=0$ for $|h|\ge2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Rademacher signs are white noise with $\sigma^2=1$; apply Theorem~\ref{thm:ma-autocov} with $q=1$.
+\end{proof}
+
