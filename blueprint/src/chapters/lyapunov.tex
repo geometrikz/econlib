@@ -1830,3 +1830,69 @@ incomplete preferences exists at $p\gg0$ and is in the core.
 Linear utilities with positive coefficients are strongly monotone.
 \end{proof}
 
+\section{Zero prices: quasi-equilibrium and free disposal}
+\label{sec:quasi_equilibrium}
+
+\begin{lemma}[Quasi-demand]
+\label{lem:quasi_demand}
+\lean{Econ.DistExistence.quasiDemand, Econ.DistExistence.demand_subset_quasiDemand, Econ.DistExistence.continuous_cost,
+  Econ.DistExistence.isClosed_quasiDemand_graph, Econ.DistExistence.cost_eq_of_mem_quasiDemand,
+  Econ.DistExistence.mem_demand_of_mem_quasiDemand}
+\leanok
+The quasi-demand at $(p,w)$ is the set of affordable $x\ge0$ such that every strictly better $y\ge0$ costs at least $w$. It
+contains the demand; its graph over prices, types and wealth is closed with no positivity of prices; under monotonicity
+$p\cdot x=w$; and for a continuous utility, $p\ge0$ and $w>0$ it equals the demand.
+\end{lemma}
+\begin{proof}
+\leanok
+Closedness: the condition is an intersection over $y$ of closed sets $\{u(y)\le u(x)\}\cup\{w\le p\cdot y\}$. Walras: $x+\delta\mathbb{1}$
+is better, so $w\le p\cdot x+\delta\sum|p_i|$ for all $\delta>0$. Positive wealth: shrink a better affordable $y$ to $sy$, $s<1$.
+\end{proof}
+
+\begin{theorem}[Quasi-equilibrium distributions, Hildenbrand 1974 \S2.2, distribution level]
+\label{thm:quasi_eq_dist}
+\lean{Econ.DistExistence.exists_quasiEquilibriumDistribution}
+\leanok
+\uses{lem:quasi_demand, thm:integrable_endowment}
+Let $K$ be compact metric, $U$ jointly continuous with every $U(t,\cdot)$ monotone (no free-good property, no convexity), and
+$\nu$ a probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable and $\int e\gg0$. There are $p$ in the simplex and $\rho$
+with first marginal $\nu$ such that a.e.\ $x$ is in the quasi-demand and $p\cdot x=p\cdot e$, $\int x\le\int e$, and
+$p_i(\int e_i-\int x_i)=0$ for every good (free disposal).
+\end{theorem}
+\begin{proof}
+\leanok
+As in Theorem~\ref{thm:integrable_endowment}, with perturbed utilities $U+s\sum x$ and truncated endowments, but without
+the positivity argument for limit prices: the quasi-demand graph is closed for all prices in the simplex, so it passes
+to the limit. Fatou gives $\int x\le\int e$; Walras' law gives $p\cdot\int x=p\cdot\int e$, so each term
+$p_i(\int e_i-\int x_i)\ge0$ vanishes.
+\end{proof}
+
+\begin{theorem}[Free-disposal equilibrium distributions]
+\label{thm:free_disposal_eq}
+\lean{Econ.DistExistence.exists_freeDisposalEquilibriumDistribution}
+\leanok
+\uses{thm:quasi_eq_dist}
+If moreover $e\gg0$ almost surely, a.e.\ $x$ is in the demand: an equilibrium distribution with free disposal at prices
+in the simplex.
+\end{theorem}
+\begin{proof}
+\leanok
+$p\ge0$, $p\ne0$ and $e\gg0$ give $p\cdot e>0$; apply Lemma~\ref{lem:quasi_demand}.
+\end{proof}
+
+\begin{theorem}[Witness: Leontief]
+\label{thm:leontief_witness}
+\lean{Econ.DistExistence.leontief, Econ.DistExistence.continuous_leontief, Econ.DistExistence.monotonePref_leontief,
+  Econ.DistExistence.not_freeGoodImproves_leontief, Econ.DistExistence.leontief_demand_eq, Econ.DistExistence.leoLaw,
+  Econ.DistExistence.integrable_leoLaw, Econ.DistExistence.integral_leoLaw, Econ.DistExistence.leoLaw_pos,
+  Econ.DistExistence.leontief_exists, Econ.DistExistence.leontief_no_positive_equilibrium}
+\leanok
+\uses{thm:free_disposal_eq}
+Traders with utility $\min(x_0,x_1)$ (monotone, without the free-good property) owning $(1,2)$: an equilibrium distribution
+with free disposal exists, but none with $p\gg0$ and exact clearing, since at $p\gg0$ demand has $x_0=x_1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Theorem~\ref{thm:free_disposal_eq}; at $p\gg0$ a bundle with $x_0<x_1$ is beaten by an equally costly diagonal bundle.
+\end{proof}
+
