@@ -104,6 +104,8 @@ public import EconLean.GE.AumannFiniteTypes
 public import EconLean.GE.AumannInterior
 public import EconLean.GE.FreeGoodDemand
 public import EconLean.GE.AumannInteriorExistence
+public import EconLean.GE.PolishTypes
+public import EconLean.GE.AumannPolishWitness
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost

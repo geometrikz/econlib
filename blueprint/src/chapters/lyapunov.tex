@@ -1214,17 +1214,20 @@ $c_2\ge 0$ integrable, trader $a$ has utility $U(c_1(a),\cdot)$ and endowment $c
 \begin{theorem}[Aumann 1966 with integrable endowments]
 \label{thm:integrable_allocation}
 \lean{Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_prob,
+  Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn_of_monotone,
   Econ.DistExistence.exists_isWalrasianEquilibrium_charEconomyOn, Econ.DistExistence.charEconomyOn_core}
 \leanok
-\uses{def:char_economy_on, thm:integrable_endowment, thm:aumann_population}
-Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ compact metric, $U$ jointly continuous with every
+\uses{def:char_economy_on, thm:integrable_endowment, thm:polish_types, thm:aumann_population}
+Let $(\Omega,\mu)$ be a finite nonatomic measure space, $K$ Polish (complete separable metric; not necessarily
+compact), $U$ jointly continuous with every
 $U(t,\cdot)$ strongly monotone (not necessarily quasiconcave), and $c$ measurable with $c_2\ge0$ integrable (possibly
 unbounded) and $\int c_2\,d\mu\gg0$. Then a Walrasian equilibrium with $p\gg0$ exists, the core is nonempty, and the
-core equals the set of Walrasian allocations.
+core equals the set of Walrasian allocations. Existence holds more generally for monotone utilities with the
+free-good property.
 \end{theorem}
 \begin{proof}
 \leanok
-Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:integrable_endowment}) and purify it as in
+Take an equilibrium distribution for the law of $c$ (Theorem~\ref{thm:polish_types}) and purify it as in
 Theorem~\ref{thm:aumann_population}: disintegrate, represent the kernel on $[0,1]$, and average the selections
 using Lyapunov convexity and the barycenter lemma. Demanded bundles of trader $a$ are bounded by
 $p\cdot c_2(a)/\min_i p_i$, an integrable function, which justifies Fubini. A finite $\mu$ is rescaled to a probability.
@@ -1339,7 +1342,7 @@ Budget sets, blocking bundles and feasible allocations all lie in the orthant.
 \lean{Econ.DistExistence.relEconomyOn, Econ.DistExistence.relEconomyOn_core}
 \leanok
 \uses{lem:pref_orthant, thm:continuous_utility_family, thm:integrable_allocation}
-Let $K$ be compact metric and $(\succsim_t)_{t\in K}$ rational, strongly monotone preferences with closed graph
+Let $K$ be Polish and $(\succsim_t)_{t\in K}$ rational, strongly monotone preferences with closed graph
 $\{(t,x,y):x,y\ge0,\ x\succsim_t y\}$. On a finite nonatomic population with measurable characteristics
 $a\mapsto(t(a),e(a))$, $e\ge0$ integrable and $\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is
 nonempty and equals the set of Walrasian allocations.
@@ -1516,7 +1519,7 @@ monotonicity.
   Econ.DistExistence.relEconomyOn_interior_core}
 \leanok
 \uses{thm:integrable_allocation, thm:aumann_core_interior, thm:continuous_utility_family, lem:pref_orthant}
-Let $K$ be compact metric and $(\succsim_t)_{t\in K}$ rational, strictly monotone in the interior, with interior bundles
+Let $K$ be Polish and $(\succsim_t)_{t\in K}$ rational, strictly monotone in the interior, with interior bundles
 strictly preferred to boundary ones, and with closed graph. On a finite nonatomic population with measurable
 characteristics, $e\ge0$ integrable and $\int e\gg0$, a Walrasian equilibrium with $p\gg0$ exists, the core is
 nonempty, and the core equals the set of Walrasian allocations.
@@ -1543,5 +1546,70 @@ $-\log a$ of each good: an equilibrium exists, the core is nonempty and equals t
 \begin{proof}
 \leanok
 The utility vanishes on the boundary, is strictly increasing in the interior, and is jointly continuous.
+\end{proof}
+
+\section{Non-compact (Polish) type spaces}
+\label{sec:polish_types}
+
+\begin{lemma}[Type truncation]
+\label{lem:type_trunc}
+\lean{Econ.DistExistence.typeTrunc, Econ.DistExistence.measurable_typeTrunc, Econ.DistExistence.typeTrunc_mem,
+  Econ.DistExistence.typeTrunc_of_mem, Econ.DistExistence.exists_typeStage}
+\leanok
+\uses{thm:integrable_endowment}
+For $C\subseteq K$ and $t_0\in C$ let $T_C(t,e)=(t,e)$ if $t\in C$ and $(t_0,e)$ otherwise. If $C$ is compact and
+$\nu$ is a probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable and $\int e\,d\nu\gg0$, then the law of
+$T_C$ under $\nu$ has an equilibrium distribution with prices in the simplex, $p\gg0$, and mean endowment
+$\int e\,d\nu$.
+\end{lemma}
+\begin{proof}
+\leanok
+$T_C$ is measurable and leaves endowments unchanged; apply Theorem~\ref{thm:integrable_endowment} on the compact
+metric space $C$ and push forward along the inclusion.
+\end{proof}
+
+\begin{theorem}[Equilibrium distributions on a Polish type space]
+\label{thm:polish_types}
+\lean{Econ.DistExistence.exists_equilibriumDistribution_of_polish}
+\leanok
+\uses{lem:type_trunc, lem:free_good, thm:integrable_endowment}
+Let $K$ be a Polish space, $U:K\times\mathbb{R}^\iota\to\mathbb{R}$ jointly continuous with every $U(t,\cdot)$ monotone
+and with the free-good property, and $\nu$ a Borel probability on $K\times\mathbb{R}^\iota$ with $e\ge0$ integrable
+and $\int e\,d\nu\gg0$. Then there are $p\gg0$ and a probability $\rho$ on $(K\times\mathbb{R}^\iota)\times\mathbb{R}^\iota$
+with first marginal $\nu$, $\rho$-a.e.\ $x\in$ demand of type $t$ at $p$ and wealth $p\cdot e$, $x$ integrable and
+$\int x\,d\rho=\int e\,d\nu$ (Hildenbrand 1974, without compactness of the type space).
+\end{theorem}
+\begin{proof}
+\leanok
+By Ulam's theorem the type marginal is tight: take compact $C_n$, increasing, containing $t_0$, with
+$\nu(t\notin C_n)\le 1/(n+1)$. Stage $n$ is Lemma~\ref{lem:type_trunc} for $C_n$. The stage distributions are tight:
+the types lie in $C_n$ except for mass $\le 1/(n+1)$, and endowments and bundles are bounded in mean (Markov). Along a
+subsequence prices converge in the simplex and the distributions converge weakly (Prokhorov). The limit prices are
+$\gg0$: otherwise demand explodes on a compact set of types of positive mass (Lemma~\ref{lem:free_good}),
+contradicting the mean bound. The type marginal converges to $\nu$ since truncation eventually does nothing, by
+dominated convergence; the limit is supported in the closed demand graph (portmanteau), and Fatou plus market
+clearing give $\int x\,d\rho=\int e\,d\nu$ as in Theorem~\ref{thm:integrable_endowment}.
+\end{proof}
+
+\begin{theorem}[Witness: unbounded types]
+\label{thm:polish_types_witness}
+\lean{Econ.DistExistence.cdSq, Econ.DistExistence.cdSqRel, Econ.DistExistence.continuous_cdSq,
+  Econ.DistExistence.interiorStronglyMonotone_cdSqRel, Econ.DistExistence.boundaryWorse_cdSqRel,
+  Econ.DistExistence.rational_cdSqRel, Econ.DistExistence.isClosed_cdSqRel_graph,
+  Econ.DistExistence.not_stronglyMonotone_cdSqRel, Econ.DistExistence.cdSqRel_zero_ne_one,
+  Econ.DistExistence.polChar, Econ.DistExistence.measurable_polChar, Econ.DistExistence.polChar_nonneg,
+  Econ.DistExistence.integrable_polChar, Econ.DistExistence.not_ae_le_polType,
+  Econ.DistExistence.cdSq_polChar_core}
+\leanok
+\uses{thm:aumann_interior_existence}
+Traders $a\in[0,1]$ have type $t=-\log a\in\mathbb{R}$ (essentially unbounded, so no compact subset of $\mathbb{R}$
+carries the type law; the same preferences could be reparametrized over $[0,1]$ by $\tau=1/(1+t^2)$),
+utility $x_0x_1(1+t^2x_0)$ (not strongly monotone, heterogeneous) and $-\log a$ of each good. A Walrasian equilibrium
+exists, the core is nonempty, and the core equals the set of Walrasian allocations.
+\end{theorem}
+\begin{proof}
+\leanok
+As for Theorem~\ref{thm:aumann_interior_witness} with $t^2\ge0$ in place of $t\in[0,1]$; apply
+Theorem~\ref{thm:aumann_interior_existence} with $K=\mathbb{R}$.
 \end{proof}
 

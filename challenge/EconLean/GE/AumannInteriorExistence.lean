@@ -31,7 +31,8 @@ theorem boundaryWorse_congr {R R' : (ι → ℝ) → (ι → ℝ) → Prop}
 theorem relEconomyOn_interior_core [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K]
+    [MeasurableSpace K] [BorelSpace K]
     {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (hrat : ∀ t, Rational (R t))
     (hism : ∀ t, InteriorStronglyMonotone (R t)) (hbw : ∀ t, BoundaryWorse (R t))
     (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2})

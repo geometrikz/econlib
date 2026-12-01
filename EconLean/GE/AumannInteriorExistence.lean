@@ -8,7 +8,7 @@ with every interior bundle beating every boundary bundle (`BoundaryWorse`).
 
 ## Main results
 
-* `relEconomyOn_interior_core`: for a compact metric family of rational,
+* `relEconomyOn_interior_core`: for a Polish (complete separable metric) family of rational,
   continuous (closed graph) relations of this kind, on any finite nonatomic
   population with measurable characteristics, integrable (possibly unbounded)
   endowments and `∫ e ≫ 0`: a Walrasian equilibrium with `p ≫ 0` exists, the
@@ -62,7 +62,7 @@ theorem boundaryWorse_congr {R R' : (ι → ℝ) → (ι → ℝ) → Prop}
   exact ⟨(h y x hy0 hx).1 h1, fun h' => h2 ((h x y hx hy0).2 h')⟩
 
 /-- **Aumann (1964, 1966) for Cobb–Douglas-type preference relations.** Types
-range over a compact metric space `K`; each `≿ₜ` is rational, strictly monotone
+range over a Polish (complete separable metric) space `K`; each `≿ₜ` is rational, strictly monotone
 in the interior, ranks interior bundles above boundary ones, and the graph
 `{(t, x, y) | x, y ≥ 0, x ≿ₜ y}` is closed. On a finite nonatomic population
 with measurable characteristics, nonnegative integrable endowments and
@@ -73,7 +73,8 @@ congruence lemmas.) -/
 theorem relEconomyOn_interior_core [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K]
+    [MeasurableSpace K] [BorelSpace K]
     {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (hrat : ∀ t, Rational (R t))
     (hism : ∀ t, InteriorStronglyMonotone (R t)) (hbw : ∀ t, BoundaryWorse (R t))
     (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2})

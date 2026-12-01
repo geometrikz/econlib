@@ -45,7 +45,8 @@ def relEconomyOn {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) {K : Type*}
 theorem relEconomyOn_core [Nonempty ι] [DecidableEq ι]
     {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ]
     (hμ : Lyapunov.Nonatomic μ) {K : Type*}
-    [MetricSpace K] [CompactSpace K] [MeasurableSpace K] [BorelSpace K]
+    [MetricSpace K] [SecondCountableTopology K] [CompleteSpace K]
+    [MeasurableSpace K] [BorelSpace K]
     {R : K → (ι → ℝ) → (ι → ℝ) → Prop} (hrat : ∀ t, Rational (R t))
     (hmono : ∀ t, StronglyMonotone (R t))
     (hcl : IsClosed {z : K × (ι → ℝ) × (ι → ℝ) | 0 ≤ z.2.1 ∧ 0 ≤ z.2.2 ∧ R z.1 z.2.1 z.2.2})
