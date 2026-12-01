@@ -615,6 +615,8 @@ public import EconLean.Macro.IKCRicardian
 public import EconLean.Audit.Statements.MacroBatch47
 public import EconLean.Macro.Fiscal.AMSSTree
 public import EconLean.Audit.Statements.MacroBatch48
+public import EconLean.Macro.DP.MarkovLLN
+public import EconLean.Audit.Statements.MacroBatch49
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
