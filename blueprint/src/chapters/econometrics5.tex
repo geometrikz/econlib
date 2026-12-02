@@ -974,3 +974,105 @@ For $\psi_j=1/(j+1)^2$ and Rademacher noise, $x_t$ has mean zero, $\gamma$ is th
 \leanok
 Apply Theorem~\ref{thm:linproc-spectrum} with $\sigma^2=1$, and use $\sum_{j\ge0}1/(j+1)^2=\pi^2/6$ (Euler).
 \end{proof}
+
+\section{The lag-3 partial autocorrelation}
+\label{sec:pacf3}
+
+\begin{definition}[Lag-3 PACF, Durbin--Levinson]
+\label{def:pacf3}
+\lean{Econ.TimeSeries.MA.dl21, Econ.TimeSeries.MA.pacf3}
+\leanok
+\uses{thm:pacf2-yw}
+With $\rho=\mathrm{acf}\,\gamma$, $\alpha_2=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$ and $\phi_{21}=\rho(1)(1-\alpha_2)$, set
+$\alpha_3=(\rho(3)-\phi_{21}\rho(2)-\alpha_2\rho(1))/(1-\phi_{21}\rho(1)-\alpha_2\rho(2))$.
+\end{definition}
+
+\begin{theorem}[$\alpha_3$ is the last Yule--Walker coefficient]
+\label{thm:pacf3-solution}
+\lean{Econ.TimeSeries.MA.pacf3_of_solution}
+\leanok
+\uses{def:pacf3}
+Suppose $(a_1,a_2,a_3)$ solves $\rho(1)=a_1+a_2\rho(1)+a_3\rho(2)$, $\rho(2)=a_1\rho(1)+a_2+a_3\rho(1)$ and $\rho(3)=a_1\rho(2)+a_2\rho(1)+a_3$. If $\rho(1)^2\ne1$ and the Durbin--Levinson denominator is nonzero, then $a_3=\alpha_3$.
+\end{theorem}
+\begin{proof}
+\leanok
+Write $c_1=\phi_{21}$ and $c_2=\alpha_2$. Then $(c_1,c_2)$ solves the order-2 system, and $c_2(1-\rho(1)^2)=\rho(2)-\rho(1)^2$.
+\begin{itemize}
+\item Subtracting $\rho(1)$ times the first equation from the second gives $a_2=c_2-a_3c_1$.
+\item Substituting this into the first equation, and using $c_1\rho(1)-\rho(2)=-c_2$, gives $a_1=c_1-a_3c_2$.
+\item Substituting both into the third equation gives $a_3(1-c_1\rho(1)-c_2\rho(2))=\rho(3)-c_1\rho(2)-c_2\rho(1)$.
+\end{itemize}
+\end{proof}
+
+\begin{theorem}[PACF cutoff for AR(2)]
+\label{thm:pacf3-ar}
+\lean{Econ.TimeSeries.MA.pacf3_of_yw, Econ.TimeSeries.MA.ar2_causal_pacf3, Econ.TimeSeries.MA.ar1_pacf3}
+\leanok
+\uses{def:pacf3, thm:pacf2-yw, thm:ar-acf-rec, thm:ar-causal-acf1, thm:acf-ar1-arma11}
+If $\rho$ satisfies the AR(2) Yule--Walker recursion $\rho(k)=\phi_1\rho(k-1)+\phi_2\rho(k-2)$ for $k=1,2,3$, and $\rho(1)^2\ne1$, then $\alpha_3=0$.
+In particular, $\alpha_3=0$ for every causal AR(2) with bounded white noise of variance $\sigma^2>0$, and for every AR(1) with $|a|<1$.
+\end{theorem}
+\begin{proof}
+\leanok
+By Theorem~\ref{thm:pacf2-yw}, $\alpha_2=\phi_2$. Then $\phi_{21}=\rho(1)(1-\phi_2)=\phi_1$, so the numerator of $\alpha_3$ is $\rho(3)-\phi_1\rho(2)-\phi_2\rho(1)=0$.
+For the causal AR(2), use the recursion of Theorem~\ref{thm:ar-acf-rec}, and get $\rho(1)^2<1$ from Theorem~\ref{thm:ar-causal-acf1}. For the AR(1), $\rho(k)=a^k$, so the recursion holds with $\phi=(a,0)$.
+\end{proof}
+
+\begin{theorem}[MA(1): lag-3 PACF]
+\label{thm:pacf3-ma1}
+\lean{Econ.TimeSeries.MA.ma1_pacf3, Econ.TimeSeries.MA.ma1_pacf3_ne_zero}
+\leanok
+\uses{def:pacf3, thm:pacf2-ar1-ma1, thm:ma1-witness}
+For $x_t=\varepsilon_t+b\varepsilon_{t-1}$,
+$\alpha_3=b^3/((1+b^2)(1+b^4))=b^3(1-b^2)/(1-b^8)$, which is nonzero for $b\ne0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Here $\rho(1)=b/(1+b^2)$, $\rho(2)=\rho(3)=0$ and $\alpha_2=-b^2/(1+b^2+b^4)$. The denominator is $(1+b^4)/(1+b^2+b^4)$ and the numerator is $b^3/((1+b^2)(1+b^2+b^4))$.
+\end{proof}
+
+\begin{theorem}[Examples: AR(2) and MA(1)]
+\label{thm:pacf3-witness}
+\lean{Econ.TimeSeries.MA.ar2_pacf3_witness, Econ.TimeSeries.MA.ma1_pacf3_witness}
+\leanok
+\uses{thm:pacf3-ar, thm:pacf3-ma1, thm:ar2-acf-witness, thm:ar2-pacf2-witness, thm:ma1-witness}
+With Rademacher noise:
+\begin{itemize}
+\item The causal AR(2) with $\phi=(5/6,-1/6)$ solves its recursion, has autocovariance $\gamma$, and has $\alpha_2=-1/6$ and $\alpha_3=0$.
+\item The MA(1) with $b=1$ has autocovariance $\gamma$ and $\alpha_3=1/4$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorems~\ref{thm:pacf3-ar} and~\ref{thm:pacf3-ma1}.
+\end{proof}
+
+\section{Spectral inversion and Parseval for a linear process}
+\label{sec:linproc-inversion}
+
+\begin{theorem}[Spectral inversion for a linear process]
+\label{thm:linproc-inversion}
+\lean{Econ.TimeSeries.MA.linAutocov_summable, Econ.TimeSeries.MA.linProc_inversion, Econ.TimeSeries.MA.linProc_parseval}
+\leanok
+\uses{thm:linproc-spectrum, thm:specof-inversion, lem:summable-abs-cross}
+If $\sum|\psi_j|<\infty$, then for every $k\in\mathbb N$,
+$\int_{-\pi}^{\pi}\frac{\sigma^2}{2\pi}|\psi(e^{-i\omega})|^2\cos(k\omega)\,d\omega=\sigma^2\sum_j\psi_j\psi_{j+k}$, where $|\psi(e^{-i\omega})|^2$ is written in real form. The case $k=0$ with $\sigma^2=1$ is Parseval's identity, $\frac1{2\pi}\int_{-\pi}^{\pi}|\psi(e^{-i\omega})|^2\,d\omega=\sum_j\psi_j^2$.
+\end{theorem}
+\begin{proof}
+\leanok
+Since $|\gamma(h)|\le|\sigma^2|\sum_j|\psi_j||\psi_{j+h}|$, the autocovariances are absolutely summable by Lemma~\ref{lem:summable-abs-cross}. Apply Theorem~\ref{thm:specof-inversion}, and rewrite the spectrum with Theorem~\ref{thm:linproc-spectrum}.
+\end{proof}
+
+\begin{theorem}[Example: $\psi_j=1/(j+1)^2$]
+\label{thm:zeta-parseval-witness}
+\lean{Econ.TimeSeries.MA.hasSum_inv_succ_pow_four, Econ.TimeSeries.MA.zeta_parseval_witness}
+\leanok
+\uses{thm:linproc-inversion, thm:zeta-spec-witness, thm:specof-inversion}
+With Rademacher noise, $\gamma$ is the autocovariance of $x_t=\sum_j\varepsilon_{t-j}/(j+1)^2$, and
+$\int_{-\pi}^{\pi}s=\gamma(0)=\sum_j1/(j+1)^4=\pi^4/90$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:specof-inversion} with $k=0$, and use $\zeta(4)=\pi^4/90$.
+\end{proof}
+
