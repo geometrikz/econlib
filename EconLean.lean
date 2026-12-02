@@ -824,5 +824,7 @@ public import EconLean.Behavioral.HedonicEditing
 public import EconLean.Audit.Statements.BehavioralLXXIX
 public import EconLean.Behavioral.CondorcetJury
 public import EconLean.Audit.Statements.BehavioralLXXX
+public import EconLean.Behavioral.CondorcetJuryLimit
+public import EconLean.Audit.Statements.BehavioralLXXXI
 
 @[expose] public section

@@ -587,5 +587,6 @@ public import EconLean.Networks.MajorityDynamics
 public import EconLean.Networks.AsyncMajority
 public import EconLean.Behavioral.HedonicEditing
 public import EconLean.Behavioral.CondorcetJury
+public import EconLean.Behavioral.CondorcetJuryLimit
 
 @[expose] public section
