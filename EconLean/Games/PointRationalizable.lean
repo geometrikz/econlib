@@ -30,8 +30,9 @@ the own strategy with single crossing in (own strategy; profile).
   equilibria `(0, 0)` and `(1, 1)` where the action `2` is a best response (to `3`) but is not
   point-rationalizable, as the bound shows.
 
-Not formalized: Milgrom–Roberts's statement for strategies surviving iterated strict dominance
-(equivalently, rationalizability with mixed or correlated beliefs).
+Milgrom–Roberts's statement for strategies surviving iterated strict dominance is in
+`Games/SupermodularISD` and `Games/SupermodularRationalizable` (finite chains) and
+`Games/SeriallyUndominatedLattice` (complete lattices).
 -/
 module
 

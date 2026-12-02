@@ -812,6 +812,36 @@ $\bar x\le\bar b(\bar x)$, and Tarski gives $\bar x\le$ the greatest fixed point
 the least. Equilibrium strategies form singleton best-response sets.
 \end{proof}
 
+\begin{theorem}[Serially undominated strategies on complete lattices; Milgrom--Roberts 1990, Thm.~5]
+\label{thm:serially-undominated-lattice}
+\lean{Econ.UndominatedIn, Econ.undomStep, Econ.undomStep_mono, Econ.serialUndom, Econ.serialUndom_succ_subset, Econ.undomStepHom, Econ.serialUndom_eq_iterate, Econ.SeriallyUndominated, Econ.SeriallyUndominated.mem_serialUndom, Econ.undominatedIn_of_bestResponse, Econ.PointRationalizable.seriallyUndominated, Econ.seriallyUndominated_of_nash, Econ.lt_ownPayoff_inf_of_not_le, Econ.lt_ownPayoff_sup_of_not_le, Econ.le_greatestBRMap_of_mem_undomStep, Econ.leastBRMap_le_of_mem_undomStep, Econ.serialUndom_le_iterate, Econ.iterate_le_serialUndom, Econ.isNash_of_greatestBRMap_eq, Econ.isNash_of_leastBRMap_eq, Econ.seriallyUndominated_le_greatest_nash, Econ.least_nash_le_seriallyUndominated, Econ.isGreatest_seriallyUndominated, Econ.isLeast_seriallyUndominated, Econ.seriallyUndominated_iff_of_unique, Econ.exists_iterate_top_fixed, Econ.exists_iterate_bot_fixed, Econ.seriallyUndominated_iff_forall_mem_serialUndom, Econ.exists_serialUndom_extremal, Econ.exists_serialUndom_eq_of_unique, Econ.rpGame_three_not_mem_serialUndom_one, Econ.rpGame_two_eliminated}
+\leanok
+\uses{thm:point-rationalizable-bounds}
+Under the hypotheses of Theorem~\ref{thm:nash-tarski} (complete lattice strategy sets, quasisupermodularity, single
+crossing, greatest and least best responses), call $a\in S_i$ strictly dominated relative to sets $R=(R_j)$ if some
+$b\in S_i$ does strictly better against every profile drawn from $R$, and let $U(R)$ collect the undominated
+strategies. Strategies surviving $k$ rounds ($U^k(S)$) lie between the $k$-th iterates of the least and greatest
+best-response maps from the bottom and top profiles. Every serially undominated strategy (a member of some $R$ with
+$R\subseteq U(R)$) lies between the $i$-th components of the least and greatest pure equilibria, and these bounds are
+serially undominated. (Here ``serially undominated'' is the greatest post-fixed point of $U$; on infinite lattices
+it may be smaller than $\bigcap_k U^k(S)$, and Milgrom--Roberts's order-continuity condition, which closes the gap,
+is not formalized.) On finite lattices the two notions coincide and, after finitely many rounds the least and greatest survivors are the
+extremal equilibrium strategies; a unique equilibrium is dominance solvable. In the game of
+Theorem~\ref{thm:point-rationalizable-bounds}, action $3$ is eliminated in the first round and action $2$, a best
+response to $3$, in the second round; the serially undominated actions are $0$ and $1$.
+\end{theorem}
+\begin{proof}
+\leanok
+Key step: let $\bar b$ be the greatest best response to $\bar x$ and $a\not\le\bar b$. Then $a\vee\bar b$ is not a best
+response to $\bar x$, so $u_i(a\vee\bar b,\bar x)<u_i(\bar b,\bar x)$; single crossing gives the same strict inequality
+at every $z\le\bar x$, and quasisupermodularity then gives $u_i(a,z)<u_i(a\wedge\bar b,z)$. So $a$ is strictly
+dominated relative to any $R$ whose profiles lie below $\bar x$. By induction survivors of $k$ rounds lie below
+$\bar b^k(\top)$. For $R\subseteq U(R)$ with $\bar x=\sup R$, the key step gives $\bar x\le\bar b(\bar x)$, so $\bar x$
+lies below the greatest fixed point of $\bar b$, the greatest equilibrium. Point best-response sets satisfy
+$R\subseteq U(R)$, so equilibrium strategies are serially undominated. On a finite lattice the decreasing iterates
+$\bar b^k(\top)$ reach a fixed point, an equilibrium. Dually for the least.
+\end{proof}
+
 \begin{theorem}[Sequential best-response dynamics; Topkis 1979, Vives 1990]
 \label{thm:sequential-br}
 \lean{Econ.Fair, Econ.roundRobin, Econ.fair_roundRobin, Econ.Fair.comp_equiv, Econ.seqLeastBR, Econ.seqGreatestBR, Econ.seqLeastBR_le_leastBR, Econ.seqLeastBR_monotone, Econ.seqLeastBR_le_nash, Econ.seqLeastBR_eventually_least_nash, Econ.seqLeastBR_bot_eventually_least_nash, Econ.greatestBR_le_seqGreatestBR, Econ.seqGreatestBR_antitone, Econ.nash_le_seqGreatestBR, Econ.seqGreatestBR_eventually_greatest_nash, Econ.seqGreatestBR_top_eventually_greatest_nash, Econ.coordGame_leastBR, Econ.coordGame_simultaneous_cycle, Econ.alternate, Econ.fair_alternate, Econ.coordGame_seqLeastBR, Econ.constGame, Econ.constGame_complements, Econ.constGame_isNash, Econ.constGame_greatestBR, Econ.constGame_seqGreatestBR}
