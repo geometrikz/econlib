@@ -2349,6 +2349,25 @@ twice from $2m+1$ to $2m+3$ jurors and using $\binom{2m+2}{m+1}=2\binom{2m+1}{m+
 difference formula, whose sign is that of $2p-1$.
 \end{proof}
 
+\begin{theorem}[Condorcet: large juries are almost surely right]
+\label{thm:condorcet-limit}
+\lean{Econ.CondorcetJury.sum_bin, Econ.CondorcetJury.one_sub_maj,
+  Econ.CondorcetJury.maj_le_one, Econ.CondorcetJury.one_sub_maj_le,
+  Econ.CondorcetJury.maj_tendsto_one}
+\leanok
+\uses{thm:condorcet-jury}
+With $P_m$ as in Theorem~\ref{thm:condorcet-jury} and $1/2\le p\le1$, the majority errs with
+probability $1-P_m\le(1-p)\,(4p(1-p))^m$. Hence for $1/2<p\le1$, $P_m\to1$ as $m\to\infty$,
+geometrically fast.
+\end{theorem}
+
+\begin{proof}
+By the binomial theorem $1-P_m=\sum_{k\le m}\binom{2m+1}{k}p^k(1-p)^{2m+1-k}$. For $k\le m$
+and $1-p\le p$, $p^k(1-p)^{2m+1-k}\le p^m(1-p)^{m+1}$, and
+$\sum_{k\le m}\binom{2m+1}{k}=4^m$. Since $0\le4p(1-p)<1$ for $p>1/2$, the bound tends to
+$0$, and $P_m\le1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
