@@ -820,5 +820,7 @@ public import EconLean.Networks.MajorityDynamics
 public import EconLean.Audit.Statements.BehavioralLXXVII
 public import EconLean.Networks.AsyncMajority
 public import EconLean.Audit.Statements.BehavioralLXXVIII
+public import EconLean.Behavioral.HedonicEditing
+public import EconLean.Audit.Statements.BehavioralLXXIX
 
 @[expose] public section

@@ -2309,6 +2309,26 @@ schedule each agent revises after the last change without changing, so it alread
 its threshold response.
 \end{proof}
 
+\begin{theorem}[Thaler's hedonic editing]
+\label{thm:hedonic-editing}
+\lean{Econ.HedonicEditing.segregate_gains, Econ.HedonicEditing.integrate_losses,
+  Econ.HedonicEditing.integrate_mixed_gain, Econ.HedonicEditing.silver_lining}
+\leanok
+Let $v$ be a value function with $v(0)=0$, concave over gains and convex over losses.
+For $x,y\ge0$: $v(x+y)\le v(x)+v(y)$ (segregate gains) and
+$v(-x)+v(-y)\le v(-(x+y))$ (integrate losses). If moreover $v(-y)\le-v(y)$ for $y\ge0$
+(loss aversion) and $y\le x$, then $v(x)+v(-y)\le v(x-y)$ (integrate a net gain). A small
+gain can however be strictly better segregated from a large loss: there is a strictly
+increasing, loss-averse, piecewise-linear such $v$ with $v(1/2-3)<v(1/2)+v(-3)$.
+\end{theorem}
+
+\begin{proof}
+Concavity with $v(0)=0$ gives $t\,v(z)\le v(tz)$ for $t\in[0,1]$, $z\ge0$; apply it with
+$t=x/(x+y)$ and $t=y/(x+y)$ to $z=x+y$ and add. Losses are symmetric. For the mixed case,
+$v(x)\le v(x-y)+v(y)\le v(x-y)-v(-y)$. For the example take gains $\min(2z,z+1)$ and
+losses $\max(4z,\tfrac32z-\tfrac52)$: $v(-\tfrac52)=-\tfrac{25}4<-6=v(\tfrac12)+v(-3)$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
