@@ -1,0 +1,47 @@
+% Lean: EconLean/Macro/DP/MarkovStrongLaw.lean
+\chapter{The Strong Law of Large Numbers for Finite Markov Chains}
+\label{chap:markov_strong_law}
+
+Sources: Norris, \emph{Markov Chains}, Theorem~1.10.2; Ljungqvist and Sargent, \emph{Recursive Macroeconomic Theory}, Section~2.2. In heterogeneous-agent models a household's time average is identified with the cross-sectional average. This chapter proves that identification path by path.
+
+\begin{definition}[The chain on infinite paths]
+\label{def:slln_path_measure}
+\lean{Econ.MarkovSLLN.toMeasure, Econ.MarkovSLLN.stepKernel, Econ.MarkovSLLN.pathMeasure, Econ.MarkovSLLN.pre}
+\leanok
+Given a stochastic matrix \(Q\) and an initial distribution \(\mu\) on a finite set \(Z\), the path measure \(P\) on \(Z^{\mathbb N}\) is built by the Ionescu-Tulcea theorem. Its initial law is \(\mu\), and its kernel at date \(n\) draws \(X_{n+1}\) from the row \(Q(X_n,\cdot)\).
+\end{definition}
+
+\begin{theorem}[Finite-dimensional laws]
+\label{thm:slln_fdd}
+\uses{def:slln_path_measure}
+\lean{Econ.MarkovSLLN.toMeasure_univ, Econ.MarkovSLLN.isProbabilityMeasure_toMeasure, Econ.MarkovSLLN.toMeasure_real_singleton, Econ.MarkovSLLN.integral_toMeasure, Econ.MarkovSLLN.isMarkovKernel_stepKernel, Econ.MarkovSLLN.measurable_pre, Econ.MarkovSLLN.integral_pre, Econ.MarkovSLLN.measureReal_pre, Econ.MarkovSLLN.pathMeasure_cylinder, Econ.MarkovSLLN.isProbabilityMeasure_pathMeasure}
+\leanok
+\(P\) is a probability measure. For every functional \(g\) of \((X_0,\dots,X_n)\), \(\int g\,dP\) equals the finite path expectation. In particular \(P(X_0=x_0,\dots,X_n=x_n)=\mu(x_0)Q(x_0,x_1)\cdots Q(x_{n-1},x_n)\).
+\end{theorem}
+\begin{proof}
+\leanok
+By induction on \(n\). The joint law of the history up to \(n\) and \(X_{n+1}\) is the law of the history composed with the date-\(n\) kernel. Integrating out \(X_{n+1}\) against the row \(Q(X_n,\cdot)\) gives the one-step recursion of the path expectation.
+\end{proof}
+
+\begin{lemma}[Fourth moments]
+\label{lem:slln_fourth}
+\lean{Econ.MarkovSLLN.ex_succ, Econ.MarkovSLLN.step_bound, Econ.MarkovSLLN.ex_mart_four, Econ.MarkovSLLN.lln_four, Econ.MarkovSLLN.tail_four}
+\leanok
+If \(|u|\le K\), the Poisson martingale satisfies \(\mathbb E M_n^4\le C(n+1)^2\) with \(C\) depending only on \(K\). Hence, uniformly in \(\mu\), \(\mathbb E(\bar f_n-\pi\cdot f)^4\le C/(n+1)^2\) and \(P(|\bar f_n-\pi\cdot f|\ge\delta)\le C/(\delta^4(n+1)^2)\).
+\end{lemma}
+\begin{proof}
+\leanok
+Expand \((M_n+d)^4\). The term linear in the centred increment \(d\) has conditional mean zero. The remaining terms are bounded by \(24K^2M_n^2+32K^3|M_n|+16K^4\), and \(\mathbb E M_n^2\le4K^2n\). The time average equals a bounded boundary term plus \(M_n/(n+1)\). Finally apply Markov's inequality to the fourth power.
+\end{proof}
+
+\begin{theorem}[Strong law]
+\label{thm:slln_strong_law}
+\uses{thm:slln_fdd, lem:slln_fourth}
+\lean{Econ.MarkovSLLN.strong_law, Econ.MarkovSLLN.employment_strong_law}
+\leanok
+Let \(Q\) be irreducible with invariant \(\pi\), and let \(f:Z\to\mathbb R\) and \(\mu\) be arbitrary. Then \(P\)-almost surely \(\frac1{n+1}\sum_{t\le n}f(X_t)\to\pi\cdot f\). In particular, almost every worker in the two-state employment chain spends a long-run fraction \(s/(s+\phi)\) of periods unemployed.
+\end{theorem}
+\begin{proof}
+\leanok
+For \(\delta=1/(k+1)\) the tail probabilities are summable, so by Borel--Cantelli almost every path eventually stays within \(\delta\) of \(\pi\cdot f\). Intersect over the countably many \(k\).
+\end{proof}

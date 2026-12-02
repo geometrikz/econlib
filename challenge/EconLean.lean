@@ -485,6 +485,7 @@ public import EconLean.Macro.Fiscal.AMSSTree
 public import EconLean.Macro.DP.MarkovLLN
 public import EconLean.Macro.HA.SequenceSpace
 public import EconLean.Macro.DP.MarkovVariance
+public import EconLean.Macro.DP.MarkovStrongLaw
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
