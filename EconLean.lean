@@ -211,6 +211,7 @@ public import EconLean.Econometrics.TimeSeries.ARMASpectralInversion
 public import EconLean.Econometrics.TimeSeries.LinearProcessSpectrum
 public import EconLean.Econometrics.TimeSeries.PACF3
 public import EconLean.Econometrics.TimeSeries.LinearProcessInversion
+public import EconLean.Econometrics.TimeSeries.PACFGeneral
 public import EconLean.Econometrics.Asymptotics.ChiSquared
 public import EconLean.Econometrics.Asymptotics.ChiSquaredTests
 public import EconLean.Econometrics.Asymptotics.GMMWald

@@ -1076,3 +1076,54 @@ $\int_{-\pi}^{\pi}s=\gamma(0)=\sum_j1/(j+1)^4=\pi^4/90$.
 Apply Theorem~\ref{thm:specof-inversion} with $k=0$, and use $\zeta(4)=\pi^4/90$.
 \end{proof}
 
+\section{The partial autocorrelation function of any order}
+\label{sec:pacf-general}
+
+\begin{definition}[PACF]
+\label{def:pacf}
+\lean{Econ.TimeSeries.MA.pacf}
+\leanok
+\uses{def:yule-walker}
+For $m\in\mathbb N$, the lag-$(m+1)$ partial autocorrelation $\alpha_{m+1}$ is the last entry of $\Gamma_{m+1}^{-1}(\gamma(1),\dots,\gamma(m+1))$, where $\Gamma_{m+1}=[\gamma(i-j)]_{i,j\le m}$. Here $\Gamma^{-1}$ is the matrix inverse, taken to be $0$ when $\Gamma_{m+1}$ is singular, so $\alpha_{m+1}$ is meaningful only when $\Gamma_{m+1}$ is invertible.
+\end{definition}
+
+\begin{theorem}[PACF as the Yule--Walker coefficient; lags 1 and 2]
+\label{thm:pacf-solution}
+\lean{Econ.TimeSeries.MA.pacf_of_solution, Econ.TimeSeries.MA.pacf_zero, Econ.TimeSeries.MA.pacf_one}
+\leanok
+\uses{def:pacf, thm:pacf2-yw, def:pacf3}
+\begin{itemize}
+\item If $\Gamma_{m+1}$ is invertible and $\Gamma_{m+1}a=(\gamma(1),\dots,\gamma(m+1))$, then $\alpha_{m+1}=a_{m+1}$.
+\item If $\gamma(0)\ne0$, then $\alpha_1=\rho(1)$.
+\item If $\gamma$ is even, $\gamma(0)\ne0$ and $\rho(1)^2\ne1$, then $\alpha_2=(\rho(2)-\rho(1)^2)/(1-\rho(1)^2)$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\leanok
+The first item follows from $\Gamma^{-1}\Gamma a=a$. For lag 1, $\Gamma_1=[\gamma(0)]$ and $a=\gamma(1)/\gamma(0)$. For lag 2, $\det\Gamma_2=\gamma(0)^2(1-\rho(1)^2)\ne0$, and the vector $(\rho(1)(1-\alpha_2),\alpha_2)$ solves the $2\times2$ system.
+\end{proof}
+
+\begin{theorem}[PACF cutoff for a causal autoregression]
+\label{thm:ar-causal-pacf}
+\lean{Econ.TimeSeries.MA.padCoef, Econ.TimeSeries.MA.sum_padCoef, Econ.TimeSeries.MA.ar_causal_pacf}
+\leanok
+\uses{def:pacf, thm:pacf-solution, thm:ar-causal-yule-walker, thm:toeplitz-pd}
+Consider a causal autoregression with $p+1$ lags, i.e.\ coefficients $\phi_1,\dots,\phi_{p+1}$, driven by bounded white noise with variance $\sigma^2>0$. For every $m\ge p$, $\alpha_{m+1}=\phi_{p+1}$ if $m=p$, and $\alpha_{m+1}=0$ if $m>p$.
+\end{theorem}
+\begin{proof}
+\leanok
+The process has nondegenerate innovations, so every $\Gamma_{m+1}$ is positive definite (Brockwell--Davis \S5.1) and in particular invertible. Pad $\phi$ with zeros to length $m+1$. By the Yule--Walker recursion $\gamma(i+1)=\sum_j\phi_j\gamma(i-j)$ (Theorem~\ref{thm:ar-causal-yule-walker}), the padded vector solves the order-$(m+1)$ system. Its last entry is $\phi_{p+1}$ when $m=p$ and $0$ when $m>p$.
+\end{proof}
+
+\begin{theorem}[Example: causal AR(2)]
+\label{thm:ar2-pacf-witness}
+\lean{Econ.TimeSeries.MA.ar2_pacf_witness}
+\leanok
+\uses{thm:ar-causal-pacf, thm:pacf-solution, thm:ar2-acf-witness}
+For $\phi=(5/6,-1/6)$ with Rademacher noise, the process solves its recursion, has mean zero and autocovariance $\gamma$. Its PACF is $\alpha_1=5/7$, $\alpha_2=-1/6$, and $\alpha_{m}=0$ for every $m\ge3$.
+\end{theorem}
+\begin{proof}
+\leanok
+$\alpha_1=\rho(1)=5/7$; the rest follows from Theorem~\ref{thm:ar-causal-pacf}.
+\end{proof}
+
