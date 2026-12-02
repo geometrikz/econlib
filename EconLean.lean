@@ -816,5 +816,7 @@ public import EconLean.Networks.WeakBalance
 public import EconLean.Audit.Statements.BehavioralLXXV
 public import EconLean.Networks.Homophily
 public import EconLean.Audit.Statements.BehavioralLXXVI
+public import EconLean.Networks.MajorityDynamics
+public import EconLean.Audit.Statements.BehavioralLXXVII
 
 @[expose] public section

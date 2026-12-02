@@ -1,4 +1,4 @@
-% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean % also EconLean/Networks/PublicGoodsStar.lean % also EconLean/Networks/CoAuthor.lean % also EconLean/Networks/CoAuthorStability.lean % also EconLean/Networks/CoAuthorComplete.lean % also EconLean/Networks/MyersonValue.lean % also EconLean/Networks/ImprovingPaths.lean % also EconLean/Networks/ImprovingCycle.lean % also EconLean/Networks/DegreeLinkStable.lean % also EconLean/Networks/BestShotDegree.lean % also EconLean/Networks/BestShotExistence.lean % also EconLean/Networks/ComplementsDegree.lean % also EconLean/Behavioral/FriedkinJohnsen.lean % also EconLean/Behavioral/FriedkinJohnsenInfluence.lean % also EconLean/Networks/PublicGoodsStability.lean % also EconLean/Networks/MyersonExistence.lean % also EconLean/Networks/FriendshipParadox.lean % also EconLean/Behavioral/GranovetterThreshold.lean % also EconLean/Behavioral/GranovetterComparative.lean % also EconLean/Networks/WeakTies.lean % also EconLean/Networks/StructuralBalance.lean % also EconLean/Networks/WeakBalance.lean % also EconLean/Networks/Homophily.lean
+% Lean: EconLean/Behavioral/{PresentBias,RankDependent,RabinCalibration,ReferenceDependence,CPERiskAttitudes,CPEGeneral,CPEDominance,Temptation,Logit,RationalInattention,RISymmetric,Ambiguity,GilboaSchmeidler,StochasticChoice,Falmagne,GumbelLogit,LevelKForwardGuidance,DeGroot,SocialPreferences,Salience,ShroudedAttributes,ShroudedEducation,ContractDesign}.lean  % also EconLean/Networks/JacksonWolinsky.lean % also EconLean/Information/PersuasionMessages.lean % also EconLean/Networks/EisenbergNoe.lean % also EconLean/Networks/Contagion.lean % also EconLean/Networks/ContagionLarge.lean % also EconLean/Networks/ContagionRingLarge.lean % also EconLean/Networks/ContagionIslands.lean % also EconLean/Networks/ContagionDelta.lean % also EconLean/Networks/JacksonWolinskyUnique.lean % also EconLean/Networks/JacksonWolinskyEfficiency.lean % also EconLean/Networks/JacksonWolinskyHighCost.lean % also EconLean/Networks/JacksonWolinskyStar.lean % also EconLean/Networks/BalaGoyal.lean % also EconLean/Networks/BalaGoyalStrict.lean % also EconLean/Networks/BalaGoyalOneWay.lean % also EconLean/Networks/BalaGoyalCharacterize.lean % also EconLean/Networks/BalaGoyalOneWayNash.lean % also EconLean/Networks/BalaGoyalOneWayStrict.lean % also EconLean/Networks/PublicGoods.lean % also EconLean/Networks/PublicGoodsStar.lean % also EconLean/Networks/CoAuthor.lean % also EconLean/Networks/CoAuthorStability.lean % also EconLean/Networks/CoAuthorComplete.lean % also EconLean/Networks/MyersonValue.lean % also EconLean/Networks/ImprovingPaths.lean % also EconLean/Networks/ImprovingCycle.lean % also EconLean/Networks/DegreeLinkStable.lean % also EconLean/Networks/BestShotDegree.lean % also EconLean/Networks/BestShotExistence.lean % also EconLean/Networks/ComplementsDegree.lean % also EconLean/Behavioral/FriedkinJohnsen.lean % also EconLean/Behavioral/FriedkinJohnsenInfluence.lean % also EconLean/Networks/PublicGoodsStability.lean % also EconLean/Networks/MyersonExistence.lean % also EconLean/Networks/FriendshipParadox.lean % also EconLean/Behavioral/GranovetterThreshold.lean % also EconLean/Behavioral/GranovetterComparative.lean % also EconLean/Networks/WeakTies.lean % also EconLean/Networks/StructuralBalance.lean % also EconLean/Networks/WeakBalance.lean % also EconLean/Networks/Homophily.lean % also EconLean/Networks/MajorityDynamics.lean % also EconLean/Networks/AsyncMajority.lean % also EconLean/Behavioral/HedonicEditing.lean % also EconLean/Behavioral/CondorcetJury.lean % also EconLean/Behavioral/CondorcetJuryLimit.lean % also EconLean/Behavioral/BassDiffusion.lean
 \chapter{Behavioral Decision Theory}
 \label{chap:behavioral}
 
@@ -2259,6 +2259,29 @@ The profile weights factor over agents, so sums of products of per-agent factors
 products of per-agent sums; the event ``$i$ true, $j$ false'' has probability $p(1-p)$,
 and symmetrically. Summing over ordered adjacent pairs counts each link twice, and
 $\sum_i d_i=2|E|$. The index facts follow from $1-w>0$.
+\end{proof}
+
+\begin{theorem}[Goles--Olivos: threshold dynamics have period at most two]
+\label{thm:goles-olivos}
+\lean{Econ.MajorityDynamics.lyap_diff, Econ.MajorityDynamics.lyap_le,
+  Econ.MajorityDynamics.lyap_strict, Econ.MajorityDynamics.step_double,
+  Econ.MajorityDynamics.eventually_period_two, Econ.MajorityDynamics.majority_period_two}
+\leanok
+Agents hold opinions $x_i\in\{\pm1\}$ and update simultaneously,
+$x_i'=+1$ iff $\sum_j a_{ij}x_j>\theta_i$, with symmetric integer weights $a_{ij}=a_{ji}$
+and integer thresholds. From every initial state the dynamics eventually reaches a fixed
+point or a cycle of length two. In particular this holds for majority dynamics on any
+finite graph.
+\end{theorem}
+
+\begin{proof}
+For consecutive states $x,y=F(x)$ let
+$L(x,y)=-\sum_{i,j}a_{ij}y_ix_j+\sum_i\theta_i(y_i+x_i)$. By symmetry of $a$,
+$L(y,F(y))-L(x,y)=-\sum_i(F(y)_i-x_i)(\sum_ja_{ij}y_j-\theta_i)$, and each summand is
+$\ge0$. If no field ever equals its threshold, a summand is $>0$ whenever
+$F(y)_i\ne x_i$, so $L$ strictly falls until $F(F(x))=x$; as $L$ takes finitely many
+values this must happen, and then the orbit is $2$-periodic. Ties are removed by replacing
+$(a,\theta)$ with $(2a,2\theta+1)$, which gives the same dynamics.
 \end{proof}
 
 \section{Information design: the number of messages}
