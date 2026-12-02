@@ -1127,3 +1127,71 @@ For $\phi=(5/6,-1/6)$ with Rademacher noise, the process solves its recursion, h
 $\alpha_1=\rho(1)=5/7$; the rest follows from Theorem~\ref{thm:ar-causal-pacf}.
 \end{proof}
 
+\section{Consistency of the Yule--Walker estimator}
+\label{sec:yw-consistency}
+
+\begin{lemma}[Joint convergence in probability of a finite vector]
+\label{lem:tendsto-in-measure-pi}
+\lean{Econ.TimeSeries.MA.tendstoInMeasure_pi}
+\leanok
+If every coordinate of a finite vector of random elements converges in probability, the vector converges in probability (sup metric).
+\end{lemma}
+\begin{proof}
+\leanok
+If the vector is at distance at least $\varepsilon$, some coordinate is at distance at least $\varepsilon$. So $P(\text{vector off by }\varepsilon)\le\sum_kP(\text{coordinate }k\text{ off by }\varepsilon)\to0$.
+\end{proof}
+
+\begin{theorem}[Consistency of Yule--Walker]
+\label{thm:yw-consistent}
+\lean{Econ.TimeSeries.MA.ywEst, Econ.TimeSeries.MA.yule_walker_consistent}
+\leanok
+\uses{lem:tendsto-in-measure-pi, def:yule-walker, thm:toeplitz-pd}
+Let $\hat\gamma_n(h)\to_p\gamma(h)$ for every $|h|\le m+1$, and let $\Gamma=[\gamma(i-j)]_{i,j\le m}$ be invertible. Then
+$\hat\phi_n=\hat\Gamma_n^{-1}(\hat\gamma_n(1),\dots,\hat\gamma_n(m+1))\to_p\Gamma^{-1}(\gamma(1),\dots,\gamma(m+1))$.
+For an AR process with nondegenerate innovations, $\Gamma$ is positive definite and the limit is the AR coefficient vector.
+\end{theorem}
+\begin{proof}
+\leanok
+The pair $(\hat\Gamma_n,\hat\gamma_n)$ converges in probability (Lemma~\ref{lem:tendsto-in-measure-pi}, applied to each entry). The map $(H,v)\mapsto H^{-1}v$ is continuous at an invertible $H$, so the continuous mapping theorem for convergence in probability gives the result.
+\end{proof}
+
+\begin{theorem}[AR(1)]
+\label{thm:ar1-yw-consistent}
+\lean{Econ.TimeSeries.MA.ar1_yw_consistent}
+\leanok
+\uses{thm:acf-ar1-arma11}
+For $|a|<1$ and $\sigma^2\ne0$, if $\hat\gamma_n(0)\to_p\gamma(0)$ and $\hat\gamma_n(1)\to_p\gamma(1)$ for the AR(1) autocovariances, then $\hat\gamma_n(1)/\hat\gamma_n(0)\to_p a$.
+\end{theorem}
+\begin{proof}
+\leanok
+Apply the continuous mapping theorem with $(x,y)\mapsto y/x$, which is continuous at $(\gamma(0),\gamma(1))$ since $\gamma(0)\ne0$. The limit is $\gamma(1)/\gamma(0)=\rho(1)=a$.
+\end{proof}
+
+\begin{theorem}[Rademacher white noise: sample autocovariances]
+\label{thm:rad-sample-autocov}
+\lean{Econ.TimeSeries.MA.sampleAutocov, Econ.TimeSeries.MA.integral_rad_mul_eq_zero, Econ.TimeSeries.MA.abs_rad_le, Econ.TimeSeries.MA.integral_rad_four, Econ.TimeSeries.MA.rad_sampleAutocov_zero, Econ.TimeSeries.MA.rad_sampleAutocov_one}
+\leanok
+\uses{thm:ar1-yule-walker-witness}
+Let $\hat\gamma_n(h)=\frac1n\sum_{t<n}x_tx_{t+h}$, with $x_t=r_t$ independent fair signs. Then:
+\begin{itemize}
+\item $\hat\gamma_n(0)=1$ for $n\ge1$;
+\item $E[r_sr_{s+1}r_tr_{t+1}]=\mathbf 1[s=t]$;
+\item $E[\hat\gamma_n(1)^2]=1/n$, so $\hat\gamma_n(1)\to_p0$.
+\end{itemize}
+\end{theorem}
+\begin{proof}
+\leanok
+If $s<t$, the coordinate $s$ appears only once in the product. It is independent of the other coordinates and has mean zero, so the product has expectation zero. Expanding the square of the sum then gives $E[(\sum_{t<n}r_tr_{t+1})^2]=n$. Finally, Chebyshev's inequality gives $P(|\hat\gamma_n(1)|\ge\varepsilon)\le1/(n\varepsilon^2)$.
+\end{proof}
+
+\begin{theorem}[Example: Yule--Walker on white noise]
+\label{thm:rad-yw-witness}
+\lean{Econ.TimeSeries.MA.rad_yw_witness}
+\leanok
+\uses{thm:ar1-yw-consistent, thm:rad-sample-autocov}
+Rademacher white noise is the AR(1) with $a=0$, with autocovariance $\mathbf 1[h=0]$. Its sample autocovariances satisfy the hypotheses of Theorem~\ref{thm:ar1-yw-consistent}, and the Yule--Walker estimator $\hat\gamma_n(1)/\hat\gamma_n(0)$ converges in probability to $0$.
+\end{theorem}
+\begin{proof}
+\leanok
+Combine Theorems~\ref{thm:rad-sample-autocov} and~\ref{thm:ar1-yw-consistent}.
+\end{proof}
