@@ -2329,6 +2329,26 @@ $v(x)\le v(x-y)+v(y)\le v(x-y)-v(-y)$. For the example take gains $\min(2z,z+1)$
 losses $\max(4z,\tfrac32z-\tfrac52)$: $v(-\tfrac52)=-\tfrac{25}4<-6=v(\tfrac12)+v(-3)$.
 \end{proof}
 
+\begin{theorem}[The Condorcet jury theorem]
+\label{thm:condorcet-jury}
+\lean{Econ.CondorcetJury.tail_succ, Econ.CondorcetJury.maj_succ, Econ.CondorcetJury.maj_zero,
+  Econ.CondorcetJury.maj_strictMono, Econ.CondorcetJury.maj_gt, Econ.CondorcetJury.maj_half,
+  Econ.CondorcetJury.maj_strictAnti}
+\leanok
+Let $P_m$ be the probability that a majority of $2m+1$ independent jurors, each correct with
+probability $p$, is correct. Then
+$P_{m+1}-P_m=\binom{2m+1}{m+1}(p(1-p))^{m+1}(2p-1)$ and $P_0=p$. Hence if $1/2<p<1$, $P_m$
+is strictly increasing and every jury of at least three beats a single juror; at $p=1/2$,
+$P_m=1/2$; and for $0<p<1/2$, $P_m$ is strictly decreasing.
+\end{theorem}
+
+\begin{proof}
+Conditioning on the last juror gives $T_{n+1}(j+1)=T_n(j+1)+p\,b_n(j)$ for the tail
+probabilities $T_n(j)$ of at least $j$ correct, and $T_n(j)=T_n(j+1)+b_n(j)$. Applying these
+twice from $2m+1$ to $2m+3$ jurors and using $\binom{2m+2}{m+1}=2\binom{2m+1}{m+1}$ gives the
+difference formula, whose sign is that of $2p-1$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]

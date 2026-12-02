@@ -586,5 +586,6 @@ public import EconLean.Networks.Homophily
 public import EconLean.Networks.MajorityDynamics
 public import EconLean.Networks.AsyncMajority
 public import EconLean.Behavioral.HedonicEditing
+public import EconLean.Behavioral.CondorcetJury
 
 @[expose] public section
