@@ -640,6 +640,8 @@ public import EconLean.Macro.DP.MarkovLLN
 public import EconLean.Audit.Statements.MacroBatch49
 public import EconLean.Macro.HA.SequenceSpace
 public import EconLean.Audit.Statements.MacroBatch50
+public import EconLean.Macro.DP.MarkovVariance
+public import EconLean.Audit.Statements.MacroBatch51
 public import EconLean.Behavioral.BeliefRule
 public import EconLean.Behavioral.CognitiveDiscounting
 public import EconLean.Behavioral.DiagnosticExpectations
