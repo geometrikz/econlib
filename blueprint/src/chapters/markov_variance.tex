@@ -1,0 +1,52 @@
+% Lean: EconLean/Macro/DP/MarkovVariance.lean
+\chapter{Asymptotic Variance of Markov Time Averages}
+\label{chap:markov_variance}
+
+Source: Meyn and Tweedie, \emph{Markov Chains and Stochastic Stability}, Chapter~17. This chapter gives the variance in the Markov-chain central limit theorem. Convergence in distribution and the strong law are not formalized.
+
+\begin{definition}[Conditional and asymptotic variance]
+\label{def:mvar_asymvar}
+\lean{Econ.MarkovVar.condVar, Econ.MarkovVar.asymVar}
+\leanok
+For a stochastic matrix \(Q\) and \(u:Z\to\mathbb R\), the conditional variance is \(h(z)=(Q u^2)(z)-((Qu)(z))^2\). For an invariant \(\pi\), the asymptotic variance is \(\sigma^2=\pi\cdot h\), where \(u\) solves the Poisson equation \(u-Qu=f-\pi\cdot f\).
+\end{definition}
+
+\begin{lemma}[Orthogonal increments]
+\label{lem:mvar_mart}
+\uses{def:mvar_asymvar}
+\lean{Econ.MarkovVar.condVar_eq_sum, Econ.MarkovVar.condVar_nonneg, Econ.MarkovVar.ex_mart_sq_succ, Econ.MarkovVar.ex_mart_sq_eq_sum, Econ.MarkovVar.ex_mart_sq_eq}
+\leanok
+\(h\ge0\). The martingale \(M_n=\sum_{t<n}(u(X_{t+1})-Qu(X_t))\) satisfies \(\mathbb E_\mu M_n^2=\sum_{k<n}(\mu Q^k)\cdot h\).
+\end{lemma}
+\begin{proof}
+\leanok
+Each new increment is centred given the past, so the cross terms vanish. Its conditional second moment is \(h(X_n)\).
+\end{proof}
+
+\begin{theorem}[Asymptotic variance]
+\label{thm:mvar_tendsto}
+\uses{lem:mvar_mart}
+\lean{Econ.MarkovVar.sum_eq_cesaro, Econ.MarkovVar.mart_sq_tendsto, Econ.MarkovVar.asymVar_tendsto, Econ.MarkovVar.asymVar_eq, Econ.MarkovVar.asymVar_nonneg, Econ.MarkovVar.asymVar_indep}
+\leanok
+Let \(Q\) be irreducible with invariant \(\pi\). From any initial distribution \(\mu\),
+\[\tfrac1{n+1}\,\mathbb E_\mu\Big[\Big(\textstyle\sum_{t\le n}f(X_t)-(n+1)\,\pi\cdot f\Big)^2\Big]\to\sigma^2=\pi\cdot\big(u^2-(Qu)^2\big)\ge0,\]
+and \(\sigma^2\) does not depend on the choice of Poisson solution.
+\end{theorem}
+\begin{proof}
+\leanok
+The centred sum equals \(M_n\) plus a bounded boundary term \(B_n\). By the lemma and Ces\`aro convergence of \(\mu Q^k\to\pi\), \(\mathbb E M_n^2/(n+1)\to\sigma^2\). The cross term is bounded by \(2|B_n M_n|\le M_n^2/\sqrt{n+1}+\sqrt{n+1}\,B_n^2\), so it is \(O(1/\sqrt{n})\) after normalisation.
+\end{proof}
+
+\begin{corollary}[Examples]
+\label{cor:mvar_examples}
+\uses{thm:mvar_tendsto}
+\lean{Econ.MarkovVar.iid_asymVar, Econ.MarkovVar.employment_asymVar, Econ.MarkovVar.flip_asymVar}
+\leanok
+(i) For i.i.d. draws from \(\pi\), \(\sigma^2=\pi\cdot f^2-(\pi\cdot f)^2\).
+(ii) For the unemployment indicator of the two-state worker chain, with separation rate \(s\), job-finding rate \(\phi\), and \(\lambda=1-s-\phi\), \(\sigma^2=u^*(1-u^*)\frac{1+\lambda}{1-\lambda}\), where \(u^*=s/(s+\phi)\).
+(iii) The periodic flip chain has \(\sigma^2=0\).
+\end{corollary}
+\begin{proof}
+\leanok
+Apply the theorem with explicit Poisson solutions: \(u=f-\pi\cdot f\) in case (i), \(u=g/(s+\phi)\) with \(g\) the centred indicator in case (ii), and \(u=(1/4,-1/4)\) in case (iii).
+\end{proof}
