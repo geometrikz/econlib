@@ -3045,3 +3045,38 @@ company ($f(m,x)=-m(x)$) and moves are free, everyone at location $0$ and everyo
 equilibria: without monotonicity uniqueness fails.
 \end{remark}
 
+\section{Ergodic equilibria as approximate equilibria of finite games}
+\label{sec:mfg_ergodic_nplayer}
+
+In the $N$-player frequency game each player chooses a stationary state--action frequency and is paid its long-run
+average payoff against the population distribution $\frac1N\sum_j m(\rho_j)$, which includes the player's own state.
+If everyone else plays $\rho$ and one player deviates to $\sigma$, the population is
+$\frac{N-1}{N}m(\rho)+\frac1Nm(\sigma)$. Payoffs depend on long-run frequencies, not on the realized empirical
+distribution at each date, so the $1/N$ rate reflects the absence of sampling noise; the stochastic finite-horizon
+version is Section~\ref{sec:mfg_nplayer}.
+
+\begin{theorem}[Approximate equilibrium]
+\label{thm:mfg_ergodic_nplayer}
+\lean{Econ.ErgMFG.ErgGame.l1, Econ.ErgMFG.ErgGame.IsLipschitz, Econ.ErgMFG.ErgGame.devPop,
+  Econ.ErgMFG.ErgGame.payoff_sub_le, Econ.ErgMFG.ErgGame.l1_le_two, Econ.ErgMFG.ErgGame.l1_devPop_le,
+  Econ.ErgMFG.ErgGame.epsNash}
+\leanok
+\uses{thm:mfg_ergodic_exists}
+If $r$ is $L$-Lipschitz in $m$ in $\ell^1$ and $\rho$ is an ergodic mean field equilibrium, then in the $N$-player
+frequency game no player gains more than $2L/N$ by deviating from the profile in which everyone plays $\rho$.
+\end{theorem}
+\begin{proof}
+\leanok
+The deviator moves the population by $\frac1N(m(\sigma)-m(\rho))$, at most $2/N$ in $\ell^1$, which changes the
+deviator's payoff by at most $2L/N$. Against $m(\rho)$ itself, $\sigma$ does no better than $\rho$.
+\end{proof}
+
+\begin{remark}[Congestion]
+\label{ex:mfg_ergodic_nplayer}
+\lean{Econ.ErgMFG.cong_isLipschitz, Econ.ErgMFG.cong_epsNash}
+\leanok
+\uses{thm:mfg_ergodic_nplayer, ex:mfg_ergodic}
+The congestion game of Section~\ref{sec:mfg_ergodic} is $1$-Lipschitz, so half at each location with everyone staying
+is a $2/N$-Nash equilibrium of every $N$-player version (here the bound is loose: the profile is in fact an exact
+Nash equilibrium, which is not formalized).
+\end{remark}
