@@ -2914,3 +2914,76 @@ $\kappa=1/4$ both theorems apply to every shock with $\|b\|\le1/4$ (in market-cl
 $L=2$). Both remainders satisfy the quadratic bound with $M=1/8$, so the second-order estimates apply. For $b\ne0$
 the nonlinear path is not the linear one.
 \end{remark}
+
+\section{Stationary equilibria of discounted mean field games}
+\label{sec:mfg_stationary}
+
+The mean field games above have a finite horizon. Stationary models instead have an infinite horizon, discounting and
+a stationary population distribution; this is the reduced-form analogue of the stationary equilibria of Bewley,
+Aiyagari and Hopenhayn models, where agents interact through prices (Jovanovic--Rosenthal 1988;
+Adlakha--Johari--Weintraub 2015; Light--Weintraub 2022). States $X$ and actions $A$ are finite, $A$ nonempty; an agent
+in state $x$ taking action $a$ moves to $y$ with probability $P(x,a,y)$, earns $r(m,x,a)$, continuous in the population
+distribution $m$ (payoffs depend on the population only through the state marginal), and discounts at
+$\beta\in[0,1)$.
+
+\begin{lemma}[The individual problem]
+\label{lem:mfg_stat_individual}
+\lean{Econ.StatMFG.Game, Econ.StatMFG.abs_sup'_sub_le, Econ.StatMFG.Game.abs_sum_P_le, Econ.StatMFG.Game.qOf,
+  Econ.StatMFG.Game.bellOp, Econ.StatMFG.Game.abs_qOf_sub_le, Econ.StatMFG.Game.norm_bellOp_sub_le,
+  Econ.StatMFG.Game.contracting, Econ.StatMFG.Game.V, Econ.StatMFG.Game.Q, Econ.StatMFG.Game.bellOp_V,
+  Econ.StatMFG.Game.V_eq_sup, Econ.StatMFG.Game.rGap, Econ.StatMFG.Game.abs_r_sub_le_rGap,
+  Econ.StatMFG.Game.dist_V_le, Econ.StatMFG.Game.continuous_rGap, Econ.StatMFG.Game.rGap_self,
+  Econ.StatMFG.Game.continuous_V, Econ.StatMFG.Game.continuous_Q, Econ.StatMFG.IsPolicy, Econ.StatMFG.Game.polOp,
+  Econ.StatMFG.Game.norm_polOp_sub_le, Econ.StatMFG.Game.polContracting, Econ.StatMFG.Game.polVal,
+  Econ.StatMFG.Game.polOp_polVal, Econ.StatMFG.Game.IsGreedy, Econ.StatMFG.Game.polVal_greedy,
+  Econ.StatMFG.Game.bellOp_mono, Econ.StatMFG.Game.polOp_le_bellOp, Econ.StatMFG.Game.polVal_le_V}
+\leanok
+Against a fixed $m$ the Bellman operator $(T_mv)(x)=\max_a[r(m,x,a)+\beta\sum_yP(x,a,y)v(y)]$ is a $\beta$-contraction
+in the sup norm; its fixed point $V_m$ is the value function and $Q_m(x,a)$ the action value. A stationary randomized
+policy supported on maximizers of $Q_m(x,\cdot)$ has value $V_m$ at every state, and no stationary randomized policy
+does better at any state. Moreover $\|V_m-V_{m'}\|\le\sum_{x,a}|r(m,x,a)-r(m',x,a)|/(1-\beta)$, so $V$ and $Q$ are
+continuous in $m$.
+\end{lemma}
+\begin{proof}
+\leanok
+Maxima and probability averages are $1$-Lipschitz in the sup norm. A greedy policy's evaluation operator fixes $V_m$,
+so its value is $V_m$. For any policy $\alpha$ with value $J$, $J=T_\alpha J\le T_mJ$, so by monotonicity
+$J\le T_m^nJ\to V_m$. The bound on $V_m-V_{m'}$ is the fixed-point perturbation bound for contractions.
+\end{proof}
+
+\begin{theorem}[Existence of a stationary mean field equilibrium]
+\label{thm:mfg_stationary}
+\lean{Econ.StatMFG.Game.IsStationaryMFE, Econ.StatMFG.marg, Econ.StatMFG.SA, Econ.StatMFG.Game.bestSA,
+  Econ.StatMFG.Game.IsStationaryEq, Econ.StatMFG.sum_SA, Econ.StatMFG.convex_SA, Econ.StatMFG.isClosed_SA,
+  Econ.StatMFG.isCompact_SA, Econ.StatMFG.Game.convex_bestSA, Econ.StatMFG.continuous_marg,
+  Econ.StatMFG.Game.isClosed_graph_bestSA, Econ.StatMFG.Game.greedyAct, Econ.StatMFG.Game.greedyAct_spec,
+  Econ.StatMFG.Game.bestSA_nonempty, Econ.StatMFG.Game.exists_stationaryEq, Econ.StatMFG.Game.polOf,
+  Econ.StatMFG.marg_nonneg, Econ.StatMFG.eq_zero_of_marg_eq_zero, Econ.StatMFG.Game.marg_mul_polOf,
+  Econ.StatMFG.Game.isPolicy_polOf, Econ.StatMFG.Game.isGreedy_polOf, Econ.StatMFG.Game.isStationaryMFE_of_eq,
+  Econ.StatMFG.Game.exists_stationaryMFE}
+\leanok
+\uses{lem:mfg_stat_individual, thm:kakutani, thm:exists_invariant}
+If $X$ is nonempty there are a distribution $m$ and a stationary randomized policy $\alpha$ such that $m$ is invariant
+under the dynamics induced by $\alpha$ and $\alpha$ is optimal against $m$ at every state among stationary randomized
+policies.
+\end{theorem}
+\begin{proof}
+\leanok
+On state--action distributions $\rho$ let $\Phi(\rho)$ be the invariant state--action distributions supported on
+maximizers of $Q_{m(\rho)}$, $m(\rho)$ the state marginal. $\Phi(\rho)$ is convex (linear constraints and a support
+restriction), nonempty (a greedy deterministic policy and an invariant distribution of its Markov chain), and $\Phi$
+has a closed graph because $Q$ is continuous in $m$. Kakutani gives $\rho\in\Phi(\rho)$. Set
+$\alpha(x,\cdot)=\rho(x,\cdot)/m(x)$ where $m(x)>0$ and a greedy action elsewhere.
+\end{proof}
+
+\begin{remark}[Two locations with congestion]
+\label{ex:mfg_stationary}
+\lean{Econ.StatMFG.exampleGame, Econ.StatMFG.example_exists, Econ.StatMFG.stay, Econ.StatMFG.half,
+  Econ.StatMFG.example_V, Econ.StatMFG.example_Q, Econ.StatMFG.example_isStationaryMFE}
+\leanok
+\uses{thm:mfg_stationary}
+Two locations; the action is the destination; the payoff is minus the share at the destination minus a moving cost
+$1/4$; $\beta=9/10$. With half the population at each location and everyone staying put, $V\equiv-5$, moving costs
+$1/4$ and gains nothing, so this is a stationary equilibrium.
+\end{remark}
+
