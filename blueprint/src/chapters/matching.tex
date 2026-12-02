@@ -430,3 +430,24 @@ theorem then follow from Theorems~\ref{thm:hm-optimal} and~\ref{thm:hm-rural-age
 checked over all $64$ assignments.
 \end{proof}
 
+\begin{theorem}[Men-optimal and women-optimal stable matchings with unacceptable partners; Gale--Shapley 1962, Knuth 1976]
+\label{thm:acceptable-optimal}
+\lean{Econ.exists_accD_ge, Econ.exists_accH_ge, Econ.menPrefers_of_accD, Econ.womenPrefers_of_accH, Econ.exists_accStable_menOptimal, Econ.exists_accStable_womenOptimal, Econ.eq_of_menPrefers_antisymm, Econ.eq_of_womenPrefers_antisymm, Econ.womenPrefers_of_menPrefers, Econ.womenPessimal_of_menOptimal, Econ.accStable_menOptimal_unique, Econ.accStable_womenOptimal_unique, Econ.daMatching_accMenOptimal, Econ.roth_menOptimal}
+\leanok
+\uses{thm:acceptable-partners, thm:hm-rural}
+In the setting of Theorem~\ref{thm:acceptable-partners}, there is a stable matching that every man weakly prefers to
+every stable matching and that every woman finds weakly worse than every stable matching; dually for women. If all
+men weakly prefer one stable matching to another, all women weakly prefer the other (opposition of interests). The
+optimal stable matchings are unique, and when everybody is acceptable it is the outcome of men-proposing deferred
+acceptance. In Roth's $3\times3$ market it is $\mu_M$ and the women-optimal one is $\mu_W$.
+\end{theorem}
+\begin{proof}
+\leanok
+Take Hatfield--Milgrom's doctor-optimal, hospital-pessimal stable allocation $Y^*$: for every stable $Y$ the men
+choose $Y^*$ from $Y^*\cup Y$ and the women choose $Y$. Each man's best contract in $Y^*\cup Y$ is chosen, hence lies in
+$Y^*$, so he weakly prefers his $Y^*$ partner to his $Y$ partner; symmetrically each woman's best contract lies in $Y$.
+Translate through the bijection between stable matchings and stable allocations. Opposition of interests: if a woman
+$w$ matched to $m$ under $\mu$ strictly preferred $m$ to her $\nu$-assignment, then $m$, who weakly prefers $\mu$, would
+strictly prefer $w$ (strictness over acceptable partners), so $(m,w)$ would block $\nu$. Uniqueness: two men-optimal
+matchings are weakly preferred to each other by every man, and strictness over acceptable partners forces equality.
+\end{proof}
