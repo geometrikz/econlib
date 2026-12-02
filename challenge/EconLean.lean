@@ -302,6 +302,7 @@ public import EconLean.Games.NashTarski
 public import EconLean.Games.NashZhou
 public import EconLean.Games.NashZhouUSC
 public import EconLean.Games.PointRationalizable
+public import EconLean.Games.SeriallyUndominatedLattice
 public import EconLean.Games.SequentialBR
 public import EconLean.Games.SequentialBROrdinal
 public import EconLean.Games.PerfectFolk
