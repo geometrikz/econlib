@@ -46,10 +46,11 @@ let `f : Z → ℝ`.
 `E Mₙ² ≤ 4‖u‖²∞ n`.
 
 **Deviations.** Convergence in mean square and in probability (the weak
-law), not almost surely along a single infinite history (Norris Thm 1.10.2 is
-the strong law). Finite state
-space. The path measure is built on finite horizons, not as a measure on
-infinite sequences; for each `n` it is the exact law of `(X₀, …, Xₙ)`.
+law) here; the almost-sure version (Norris Thm 1.10.2) is
+`MarkovSLLN.strong_law` in `MarkovStrongLaw.lean`. Finite state
+space. The path measure here is built on finite horizons; for each `n` it is
+the exact law of `(X₀, …, Xₙ)` (the infinite-path measure is
+`MarkovSLLN.pathMeasure`).
 -/
 module
 

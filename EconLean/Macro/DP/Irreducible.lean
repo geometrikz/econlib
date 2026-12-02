@@ -24,8 +24,8 @@ natural condition, and with it the time averages converge.
   distribution `μ`, the **Cesàro averages** `(1/(n+1)) ∑_{k ≤ n} μQᵏ` converge
   to `π`. Equivalently, the *expected* fraction of the first `n + 1` periods
   spent in each state converges to its stationary probability. (The
-  sample-path, almost-sure version is Norris Thm 1.10.2 and is not
-  formalized here.)
+  sample-path, almost-sure version is Norris Thm 1.10.2; it is
+  `MarkovSLLN.strong_law` in `MarkovStrongLaw.lean`.)
 * `flip_*`: the two-state flip chain (`flipChain`) is irreducible, has the unique invariant
   `(1/2, 1/2)`, and from `(1, 0)` the sequence `μQⁿ` does **not** converge.
   So Cesàro averaging cannot be dropped.
