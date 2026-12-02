@@ -2368,6 +2368,25 @@ $\sum_{k\le m}\binom{2m+1}{k}=4^m$. Since $0\le4p(1-p)<1$ for $p>1/2$, the bound
 $0$, and $P_m\le1$.
 \end{proof}
 
+\begin{theorem}[Bass diffusion]
+\label{thm:bass-diffusion}
+\lean{Econ.Bass.bassF, Econ.Bass.bassF_zero, Econ.Bass.hasDerivAt_bassF,
+  Econ.Bass.bassF_lt_one, Econ.Bass.bassF_strictMono, Econ.Bass.bassF_tendsto_one,
+  Econ.Bass.rate_le, Econ.Bass.rate_peak, Econ.Bass.bassF_peak_time, Econ.Bass.peak_sales}
+\leanok
+Let $p>0$, $q\ge0$ and $F(t)=\dfrac{1-e^{-(p+q)t}}{1+\frac qp e^{-(p+q)t}}$. Then $F(0)=0$ and
+$F'=(p+qF)(1-F)$; $F<1$, $F$ is strictly increasing and $F(t)\to1$. For $q>0$ the adoption
+rate satisfies $(p+qF)(1-F)\le(p+q)^2/(4q)$ with equality at $F^*=(q-p)/(2q)$. If $p\le q$,
+then $F(t^*)=F^*$ at $t^*=\log(q/p)/(p+q)$, and $F'(t)\le F'(t^*)$ for all $t$.
+\end{theorem}
+
+\begin{proof}
+Write $E=e^{-(p+q)t}$, so $E'=-(p+q)E$; the quotient rule and algebra give $F'=(p+qF)(1-F)$,
+and $p+qF=(p+q)/(1+\frac qpE)>0$, $1-F>0$, so $F'>0$. As $E\to0$, $F\to1$. The bound is
+$4q(p+qF)(1-F)=(p+q)^2-(2qF-(q-p))^2$. At $t^*$, $E=p/q$ and $F=(1-p/q)/2=F^*$, so
+$F'(t)\le(p+q)^2/(4q)=F'(t^*)$.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
