@@ -31,7 +31,8 @@ With every partner acceptable no `2 × 2` market works (with at most two men, me
 strategy-proof for women too: `daMatching_women_strategyproof_of_card_le_two`), which is why the
 example is `3 × 3`; smaller examples need truncation.
 
-Scope: markets with unacceptable partners and truncation strategies are not formalized. The
+Scope: markets with unacceptable partners and a truncation in this example are in
+`Matching/Acceptable.lean` (`rothTrunc_stable`). The
 extension to every market with at least three agents on each side is
 `not_stable_strategyproof_of_card` in `Matching/StableImpossibilityGeneral.lean`.
 -/
