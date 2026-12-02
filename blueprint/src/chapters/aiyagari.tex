@@ -2987,3 +2987,61 @@ $1/4$; $\beta=9/10$. With half the population at each location and everyone stay
 $1/4$ and gains nothing, so this is a stationary equilibrium.
 \end{remark}
 
+\section{Ergodic mean field equilibria: existence and uniqueness}
+\label{sec:mfg_ergodic}
+
+The Lasry--Lions uniqueness argument does not apply verbatim to the discounted game of
+Section~\ref{sec:mfg_stationary}; it does apply to the long-run average criterion. A \emph{stationary state--action
+frequency} is a distribution $\rho$ on $X\times A$ whose state marginal $m(\rho)$ is invariant:
+$\sum_{x,a}\rho(x,a)P(x,a,y)=m(\rho)(y)$. Its long-run average payoff against a population $m$ is
+$\sum_{x,a}\rho(x,a)r(m,x,a)$ (Manne 1960). An \emph{ergodic equilibrium} is a stationary frequency that maximizes
+this payoff against its own marginal (Jovanovic--Rosenthal 1988).
+
+\begin{theorem}[Existence]
+\label{thm:mfg_ergodic_exists}
+\lean{Econ.ErgMFG.ErgGame, Econ.ErgMFG.ErgGame.Inv, Econ.ErgMFG.ErgGame.payoff, Econ.ErgMFG.ErgGame.IsErgodicEq,
+  Econ.ErgMFG.ErgGame.convex_Inv, Econ.ErgMFG.ErgGame.isClosed_Inv, Econ.ErgMFG.ErgGame.isCompact_Inv,
+  Econ.ErgMFG.ErgGame.inv_nonempty, Econ.ErgMFG.ErgGame.continuous_r_marg, Econ.ErgMFG.ErgGame.best,
+  Econ.ErgMFG.ErgGame.convex_best, Econ.ErgMFG.ErgGame.best_nonempty, Econ.ErgMFG.ErgGame.isClosed_graph_best,
+  Econ.ErgMFG.ErgGame.exists_ergodicEq}
+\leanok
+\uses{thm:mfg_stationary, thm:kakutani, thm:exists_invariant}
+With finite nonempty $X$ and $A$ and payoffs continuous in $m$, an ergodic equilibrium exists.
+\end{theorem}
+\begin{proof}
+\leanok
+Stationary frequencies form a nonempty (fix an action and take an invariant distribution of the induced chain) compact
+convex polytope. The best replies to $m(\rho)$, the maximizers of a linear functional, are nonempty and convex, and
+the correspondence has a closed graph since $r$ is continuous in $m$. Apply Kakutani.
+\end{proof}
+
+\begin{theorem}[Lasry--Lions uniqueness]
+\label{thm:mfg_ergodic_unique}
+\lean{Econ.ErgMFG.ErgGame.IsSeparable, Econ.ErgMFG.ErgGame.IsStrictlyMonotone, Econ.ErgMFG.ErgGame.sum_prod_eq,
+  Econ.ErgMFG.ErgGame.payoff_sep, Econ.ErgMFG.ErgGame.marg_mem, Econ.ErgMFG.ErgGame.marg_unique}
+\leanok
+\uses{thm:mfg_ergodic_exists}
+If $r(m,x,a)=c(x,a)-f(m,x)$ and $\sum_x(f(m,x)-f(m',x))(m(x)-m'(x))>0$ for distinct distributions $m\ne m'$, all
+ergodic equilibria have the same population distribution.
+\end{theorem}
+\begin{proof}
+\leanok
+For equilibria $\rho,\rho'$ with marginals $m\ne m'$, add the optimality inequalities of $\rho$ against $\rho'$ and
+of $\rho'$ against $\rho$. The private terms $c$ cancel and what is left is
+$\sum_x(f(m,x)-f(m',x))(m(x)-m'(x))\le0$, a contradiction.
+\end{proof}
+
+\begin{remark}[Congestion versus coordination]
+\label{ex:mfg_ergodic}
+\lean{Econ.ErgMFG.congGame, Econ.ErgMFG.cong_separable, Econ.ErgMFG.cong_strictlyMonotone, Econ.ErgMFG.congStay,
+  Econ.ErgMFG.marg_congStay, Econ.ErgMFG.congStay_mem, Econ.ErgMFG.cong_isErgodicEq, Econ.ErgMFG.cong_unique,
+  Econ.ErgMFG.coordGame, Econ.ErgMFG.coordAt, Econ.ErgMFG.marg_coordAt, Econ.ErgMFG.coordAt_eq,
+  Econ.ErgMFG.coord_not_unique}
+\leanok
+\uses{thm:mfg_ergodic_unique}
+Two locations, the action is the destination. With congestion cost $f(m,x)=m(x)$ and moving cost $1/4$, half at each
+location and everyone staying is an equilibrium, and every equilibrium has distribution $(1/2,1/2)$. If agents like
+company ($f(m,x)=-m(x)$) and moves are free, everyone at location $0$ and everyone at location $1$ are both
+equilibria: without monotonicity uniqueness fails.
+\end{remark}
+
