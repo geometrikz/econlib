@@ -354,6 +354,7 @@ public import EconLean.Matching.ContractsRuralAgent
 public import EconLean.Matching.StableImpossibility
 public import EconLean.Matching.StableImpossibilityGeneral
 public import EconLean.Matching.Acceptable
+public import EconLean.Matching.AcceptableOptimal
 public import EconLean.Matching.StableLattice
 public import EconLean.Matching.StableLatticeDual
 public import EconLean.Matching.StableStrategyProofSmall
