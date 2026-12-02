@@ -121,6 +121,7 @@ public import EconLean.GE.OpenGraphContinuum
 public import EconLean.GE.OpenGraphDistribution
 public import EconLean.GE.OpenGraphAllocation
 public import EconLean.GE.OpenGraphNonconvex
+public import EconLean.GE.OpenGraphIntegrable
 
 public import EconLean.Producer.Production
 public import EconLean.Producer.Cost
