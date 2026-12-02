@@ -403,3 +403,30 @@ Let $Y^*$ be the doctor-optimal, hospital-pessimal stable allocation. By the law
 least as many contracts in $Y^*$ as in a stable $Y$, and each hospital at most as many. Summing over doctors gives
 $|Y| \le |Y^*|$, summing over hospitals $|Y^*| \le |Y|$, so every per-agent inequality is an equality.
 \end{proof}
+
+\begin{theorem}[Unacceptable partners: existence, rural hospitals, truncation; Gale--Shapley 1962, McVitie--Wilson 1970, Roth--Sotomayor 1990]
+\label{thm:acceptable-partners}
+\lean{Econ.AccBlocking, Econ.IsAccStable, Econ.isAccStable_iff_of_pos, Econ.lowerCard, Econ.lowerCard_le_iff, Econ.AccPair, Econ.accD, Econ.accH, Econ.mem_accD_C, Econ.mem_accH_C, Econ.accD_spec, Econ.accH_spec, Econ.accToAlloc, Econ.accOfAlloc, Econ.isStableAlloc_accToAlloc, Econ.accAlloc_eq_of_fst_eq, Econ.accAlloc_eq_of_snd_eq, Econ.accOfAlloc_eq_some_iff, Econ.isAccStable_accOfAlloc, Econ.accToAlloc_accOfAlloc, Econ.accOfAlloc_accToAlloc, Econ.exists_isAccStable, Econ.accStable_rural, Econ.AccStableNat, Econ.isAccStable_natCast_iff, Econ.rothWomenTrunc, Econ.rothTrunc_stable, Econ.IsAccStableMechanism, Econ.natU_injOn, Econ.rothTrunc_manipulates}
+\leanok
+\uses{thm:hm-rural-agent, thm:roth-impossibility}
+In a marriage market with preferences strict over acceptable partners where being single is worth $0$ and a partner is acceptable when
+worth more, call a matching stable if every matched agent finds the partner acceptable and no mutually acceptable
+pair prefer each other to their assignments. When everybody is acceptable this is ordinary stability. A stable
+matching exists, and the same men and the same women are matched in every stable matching. In the market of
+Theorem~\ref{thm:roth-impossibility}, men-proposing deferred acceptance matches $w_0$ with her second choice $m_2$;
+if she truncates her list to $m_0$ alone, the only stable matching of the reported market gives her $m_0$. So
+every mechanism that is stable for reported preferences and returns the men-optimal matching at the truth is
+manipulated by this truncation.
+\end{theorem}
+\begin{proof}
+\leanok
+Take as contracts the mutually acceptable pairs and let each side choose by unit demand with its ranking (encoded
+by the number of worse alternatives); unit demand satisfies substitutes, irrelevance of rejected contracts and the
+law of aggregate demand. The contracts of a stable matching form a stable allocation: a blocking set contains a
+contract both parties choose over their current ones, which by strictness is a blocking pair. Conversely, in a
+stable allocation each agent holds at most one contract, so it defines a matching (the two maps are inverse), individually rational since
+contracts are acceptable, and a blocking pair would be a blocking singleton. Existence and the rural hospitals
+theorem then follow from Theorems~\ref{thm:hm-optimal} and~\ref{thm:hm-rural-agent}. The truncation example is
+checked over all $64$ assignments.
+\end{proof}
+

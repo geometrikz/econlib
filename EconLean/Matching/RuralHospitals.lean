@@ -17,7 +17,8 @@ acceptable, being unmatched is worst; the two sides may have different sizes.
   stable matching is chosen.
 
 Not formalized: the many-to-one version (a hospital that does not fill its quota gets the same
-doctors in every stable matching), and markets with unacceptable partners.
+doctors in every stable matching). Markets with unacceptable partners: `accStable_rural` in
+`Matching/Acceptable.lean`.
 -/
 module
 
@@ -92,8 +93,8 @@ theorem matched_eq_daMatching (hum : ∀ m, Function.Injective (um m))
   exact ⟨eq_of_subset_of_card_le hA (by omega), (eq_of_subset_of_card_le hB (by omega)).symm⟩
 
 /-- **Rural hospitals theorem**: any two stable matchings match the same set of men and the
-same set of women. One-to-one version with everybody acceptable; markets with unacceptable
-partners and the many-to-one version are not covered. -/
+same set of women. One-to-one version with everybody acceptable (for unacceptable partners see
+`accStable_rural`); the many-to-one version is not covered. -/
 theorem rural_hospitals (hum : ∀ m, Function.Injective (um m))
     (huw : ∀ w, Function.Injective (uw w)) {ν ν' : M → Option W}
     (hν : IsStableMatching um uw ν) (hν' : IsStableMatching um uw ν') :

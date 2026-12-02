@@ -414,6 +414,7 @@ public import EconLean.Matching.ContractsRural
 public import EconLean.Matching.ContractsRuralAgent
 public import EconLean.Matching.StableImpossibility
 public import EconLean.Matching.StableImpossibilityGeneral
+public import EconLean.Matching.Acceptable
 public import EconLean.Matching.StableLattice
 public import EconLean.Matching.StableLatticeDual
 public import EconLean.Matching.StableStrategyProofSmall
@@ -479,6 +480,7 @@ public import EconLean.Audit.Statements.Batch49
 public import EconLean.Audit.Statements.Batch50
 public import EconLean.Audit.Statements.Batch51
 public import EconLean.Audit.Statements.Batch52
+public import EconLean.Audit.Statements.Batch53
 public import EconLean.Audit.Statements.GlobalGames
 public import EconLean.Audit.Statements.Relational
 public import EconLean.Macro.Consumption.Precautionary
