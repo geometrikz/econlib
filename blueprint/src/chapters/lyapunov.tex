@@ -2315,3 +2315,67 @@ formalized.
 \leanok
 At positive wealth the budget contains $0$ and the constant bundle $w\mathbf 1$, which differ.
 \end{proof}
+
+\section{Non-transitive preferences with integrable endowments}
+\label{sec:open_graph_integrable}
+
+\begin{lemma}[Truncated stage]
+\label{lem:open_graph_trunc_stage}
+\lean{Econ.OpenGraph.exists_truncStage_openGraph}
+\leanok
+\uses{thm:open_graph_distribution}
+Clamp endowments to $[0,M]$ and add $\delta>0$ of every good. The resulting economy on the compact type space
+$K\times[0,M]^n$ has a free-disposal equilibrium distribution, recorded as a quasi-demand at the perturbed wealth.
+\end{lemma}
+\begin{proof}
+\leanok
+Apply Theorem~\ref{thm:open_graph_distribution} to the compact type space and push forward.
+\end{proof}
+
+\begin{theorem}[Quasi-equilibrium distributions with integrable endowments]
+\label{thm:open_graph_quasi_distribution}
+\lean{Econ.OpenGraph.exists_quasiEquilibriumDistribution_openGraph}
+\leanok
+\uses{lem:open_graph_trunc_stage, lem:sMax_full}
+Let characteristics $(t,e)\in K\times\mathbb R^n$ have a distribution $\nu$ with $e\ge0$ integrable. Then there are
+prices in the simplex and a distribution with first marginal $\nu$ such that almost every bundle is a quasi-demand and
+exhausts the budget, $\int x\le\int e$, and goods in excess supply are free.
+\end{theorem}
+\begin{proof}
+\leanok
+Stages with $M=k+1$, $\delta=1/(k+1)$; Markov tightness, Prokhorov, convergence of truncated laws, the closed
+quasi-demand graph with a wealth perturbation parameter, Fatou, Walras' law.
+\end{proof}
+
+\begin{theorem}[Allocations with integrable endowments]
+\label{thm:open_graph_integrable_alloc}
+\lean{Econ.OpenGraph.exists_quasiEquilibriumAllocation_openGraph_prob,
+  Econ.OpenGraph.exists_quasiEquilibriumAllocation_openGraph,
+  Econ.OpenGraph.exists_quasiEquilibriumAllocation_openGraph_nontrivial,
+  Econ.OpenGraph.exists_equilibriumAllocation_openGraph_integrable}
+\leanok
+\uses{thm:open_graph_quasi_distribution, thm:open_graph_allocation}
+On a finite nonatomic population with measurable characteristics and nonnegative integrable endowments there is a
+quasi-equilibrium allocation with free disposal. If $\int e\gg0$, agents with positive wealth form a set of positive
+measure and are at a genuine demand. If $e\gg0$ a.e., every agent is: an equilibrium allocation.
+\end{theorem}
+\begin{proof}
+\leanok
+Disintegrate the quasi-equilibrium distribution and use Lyapunov's theorem as in Theorem~\ref{thm:open_graph_allocation};
+positive aggregate wealth $p\cdot\int e>0$ gives a positive-measure set of positive-wealth agents.
+\end{proof}
+
+\begin{theorem}[Witness: cyclic traders with unbounded endowments]
+\label{thm:cycQ_unbounded}
+\lean{Econ.OpenGraph.unbEndow, Econ.OpenGraph.unbChar, Econ.OpenGraph.measurable_unbChar,
+  Econ.OpenGraph.unbChar_pos, Econ.OpenGraph.integrable_unbChar, Econ.OpenGraph.unbEndow_unbounded,
+  Econ.OpenGraph.unbEndow_ess_unbounded, Econ.OpenGraph.cycQ_unbounded_allocation_exists}
+\leanok
+\uses{thm:open_graph_integrable_alloc, thm:cycQ_witness}
+Traders $a\in[0,1]$ (Lebesgue), trader $a$ with the cyclic preference of type $a$ and endowment
+$(1+a^{-1/2},1)$, which is integrable and essentially unbounded: an equilibrium allocation exists.
+\end{theorem}
+\begin{proof}
+\leanok
+$a^{-1/2}$ is integrable on $[0,1]$ and exceeds any level on an interval $(0,c^{-2})$.
+\end{proof}
