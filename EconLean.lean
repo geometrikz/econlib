@@ -818,5 +818,7 @@ public import EconLean.Networks.Homophily
 public import EconLean.Audit.Statements.BehavioralLXXVI
 public import EconLean.Networks.MajorityDynamics
 public import EconLean.Audit.Statements.BehavioralLXXVII
+public import EconLean.Networks.AsyncMajority
+public import EconLean.Audit.Statements.BehavioralLXXVIII
 
 @[expose] public section

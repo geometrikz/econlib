@@ -2284,6 +2284,31 @@ values this must happen, and then the orbit is $2$-periodic. Ties are removed by
 $(a,\theta)$ with $(2a,2\theta+1)$, which gives the same dynamics.
 \end{proof}
 
+\begin{theorem}[Asynchronous threshold dynamics converge]
+\label{thm:async-majority}
+\lean{Econ.MajorityDynamics.energy_update, Econ.MajorityDynamics.energy_strict,
+  Econ.MajorityDynamics.async_converges, Econ.MajorityDynamics.async_stable,
+  Econ.MajorityDynamics.async_majority, Econ.MajorityDynamics.selfInhibit_never_settles}
+\leanok
+\uses{thm:goles-olivos}
+In the setting of Theorem~\ref{thm:goles-olivos}, let agents revise one at a time
+according to any schedule. If the weights are symmetric and every self-weight is
+nonnegative, the opinions eventually stop changing; if every agent revises infinitely
+often, the final state is stable (every agent agrees with its threshold rule). This
+applies to majority dynamics on any finite graph. A negative self-weight can make an
+agent flip forever.
+\end{theorem}
+
+\begin{proof}
+For the energy $E(x)=-\sum_{j,k}a_{jk}x_jx_k+2\sum_j\theta_jx_j$, changing $x_i$ by $d$
+changes $E$ by $-2d(\sum_ka_{ik}x_k-\theta_i)-d^2a_{ii}$. A revision moves $x_i$ towards
+the sign of $\sum_ka_{ik}x_k-\theta_i$, so without ties and with $a_{ii}\ge0$ every actual
+change strictly lowers the integer-valued, bounded-below energy. Hence only finitely many
+changes occur; ties are removed as in Theorem~\ref{thm:goles-olivos}. Under a fair
+schedule each agent revises after the last change without changing, so it already plays
+its threshold response.
+\end{proof}
+
 \section{Information design: the number of messages}
 
 \begin{theorem}[Kamenica--Gentzkow: $|\Omega|$ messages suffice]
